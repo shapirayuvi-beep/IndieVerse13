@@ -52,7 +52,7 @@ if __name__ == '__main__':
     ms, best = [], []
     for i, v in enumerate((sys.argv[3] if len(sys.argv) > 3 else VIEWS[genre]).split(';')):
         print('VIEW', i, flush=True); q = [float(k) for k in v.split(',')]; y = c.y0 + q[1]; z = q[4] if len(q) > 4 else h.ground(q[0], y, 50); p = Vec3(q[0], y, z + 1.7)
-        g.body.setPos(HALL_POS + p); g.body.setH(q[2]); g.head.setP(q[3]); h._set_lamps(p, 1.0); g.render.setShaderInput('camPos', HALL_POS + p); c.life.update(0.03, Point3(p))
+        g.body.setPos(HALL_POS + p); g.body.setH(q[2]); g.head.setP(q[3]); h._set_lamps(p, 1.0); look.live(g.render, 'camPos', HALL_POS + p); c.life.update(0.03, Point3(p))
         if getattr(c, 'close', None) is not None:
             c.close.settle(q[0], y)
         if getattr(c, 'night', None) is not None:

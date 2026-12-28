@@ -77,7 +77,7 @@ if __name__ == '__main__':
     if g.post:
         g.set_look(genre); g.post.sync_lens()
     for i, v in enumerate(w.split(';')):
-        q = [float(c) for c in v.split(',')]; z = q[4] if len(q) > 4 else h.ground(q[0], q[1], 50); p = Vec3(q[0], q[1], z + 1.7); g.body.setPos(HALL_POS + p); g.body.setH(q[2]); g.head.setP(q[3]); h._set_lamps(p, 1.0); g.render.setShaderInput('camPos', HALL_POS + p)
+        q = [float(c) for c in v.split(',')]; z = q[4] if len(q) > 4 else h.ground(q[0], q[1], 50); p = Vec3(q[0], q[1], z + 1.7); g.body.setPos(HALL_POS + p); g.body.setH(q[2]); g.head.setP(q[3]); h._set_lamps(p, 1.0); look.live(g.render, 'camPos', HALL_POS + p)
         for _ in range(4):
             g.graphicsEngine.renderFrame(); g.taskMgr.step()
         tex = g.win.getScreenshot(); tex.write(Filename.fromOsSpecific(os.path.abspath(f'{out}/{i}.png')))

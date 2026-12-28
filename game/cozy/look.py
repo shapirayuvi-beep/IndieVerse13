@@ -3,7 +3,7 @@ water, nebula skies for the Discovery stages, and a small particle system."""
 import math
 import random
 import numpy as np
-from panda3d.core import (NodePath, Shader, Texture, SamplerState, FrameBufferProperties, WindowProperties, GraphicsPipe,
+from panda3d.core import (LVecBase3f, LVecBase4f, PTA_LVecBase3f, PTA_LVecBase4f, PTA_float, NodePath, Shader, Texture, SamplerState, FrameBufferProperties, WindowProperties, GraphicsPipe,
                           GraphicsOutput, OrthographicLens, Camera, BitMask32, Vec3, Vec4, Point3, LightAttrib, CardMaker,
                           TransparencyAttrib, ColorBlendAttrib, ClockObject)
 
@@ -621,14 +621,29 @@ DEFAULTS = dict(camPos=Vec3(0), pcenter=Vec3(0, 0, -1e6), skyCol=Vec3(0.2, 0.2, 
                 shadowTexel=1.0 / 2048)
 
 
+def live(np_, name, v):
+    """A value for the shaders that changes from picture to picture. setShaderInput gives the node a new state each time, and the state of everything under it
+    has to be worked out again; here the node keeps one state and the number behind it is written in place"""
+    kind = PTA_LVecBase3f if isinstance(v, LVecBase3f) else PTA_LVecBase4f if isinstance(v, LVecBase4f) else PTA_float if isinstance(v, (int, float)) else None
+    if kind is None:
+        np_.setShaderInput(name, v); return
+    kept = np_.getPythonTag('live')
+    if kept is None:
+        kept = {}; np_.setPythonTag('live', kept)
+    q = kept.get(name)
+    if q is None or q[0] is not kind or np_.getShaderInput(name) != q[2]:          # new here, or somebody gave the node a fixed value since
+        a = kind.emptyArray(1); a[0] = v; np_.setShaderInput(name, a); kept[name] = (kind, a, np_.getShaderInput(name)); return
+    q[1][0] = v
+
+
 def set_lamps(np_, lamps):
     """lamps: up to 6 of (pos Vec3, (r,g,b), k). Missing slots are switched off."""
     for i in range(6):
         if i < len(lamps):
             pos, col, k = lamps[i]
-            np_.setShaderInput(f'pl{i}p', Vec4(pos[0], pos[1], pos[2], 1)); np_.setShaderInput(f'pl{i}c', Vec4(col[0], col[1], col[2], k))
+            live(np_, f'pl{i}p', Vec4(pos[0], pos[1], pos[2], 1)); live(np_, f'pl{i}c', Vec4(col[0], col[1], col[2], k))
         else:
-            np_.setShaderInput(f'pl{i}p', Vec4(0, 0, 0, 1)); np_.setShaderInput(f'pl{i}c', Vec4(0, 0, 0, 1))
+            live(np_, f'pl{i}p', Vec4(0, 0, 0, 1)); live(np_, f'pl{i}c', Vec4(0, 0, 0, 1))
 
 
 def install(base):
@@ -724,7 +739,7 @@ class Shadows:
         if self.ok and on != self.on:
             self.buf.setActive(on); self.drawn = False
         self.on = on
-        self.base.render.setShaderInput('shadowOn', 1.0 if (on and self.ok) else 0.0)
+        live(self.base.render, 'shadowOn', 1.0 if (on and self.ok) else 0.0)
 
 
 def water(radius, level=5):

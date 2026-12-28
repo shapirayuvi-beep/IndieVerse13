@@ -267,7 +267,7 @@ class Game(ShowBase):
         c = getattr(hp, 'city', None)
         on = c is not None and hp.in_city() and c.theme.get('sun', 0) > 0.5       # faint moonlight casts none
         self.shadows.set_active(on); on = self.shadows.on      # Low has no shadows: reading the empty map there made the whole street dark
-        hp.root.setShaderInput('shadowOn', 1.0 if (on and self.shadows.ok) else 0.0)
+        look.live(hp.root, 'shadowOn', 1.0 if (on and self.shadows.ok) else 0.0)
         if on:
             self.shadows.follow(self.body.getPos(self.render), Vec3(*c.theme['sun_dir']))
 
@@ -770,14 +770,14 @@ class Game(ShowBase):
         from panda3d.core import Vec4
         sb = self.world.sky_bodies(p) if p is not None else None
         if sb is None:
-            sky.setShaderInput('bodyDir', Vec4(0, 0, 1, 0)); sky.setShaderInput('moonDir', Vec4(0, 0, 1, 0)); sky.setShaderInput('bodyRing', Vec4(0, 0, 0, 0))
+            look.live(sky, 'bodyDir', Vec4(0, 0, 1, 0)); look.live(sky, 'moonDir', Vec4(0, 0, 1, 0)); look.live(sky, 'bodyRing', Vec4(0, 0, 0, 0))
             return
         b, m = sb['body'], sb['moon']
-        sky.setShaderInput('bodyDir', Vec4(float(b[0]), float(b[1]), float(b[2]), sb['bsize']))
-        sky.setShaderInput('bodyCol', Vec3(*sb['c1'])); sky.setShaderInput('bodyCol2', Vec3(*sb['c2']))
+        look.live(sky, 'bodyDir', Vec4(float(b[0]), float(b[1]), float(b[2]), sb['bsize']))
+        look.live(sky, 'bodyCol', Vec3(*sb['c1'])); look.live(sky, 'bodyCol2', Vec3(*sb['c2']))
         rc = sb['ring']
-        sky.setShaderInput('bodyRing', Vec4(rc[0], rc[1], rc[2], sb['flat']) if rc else Vec4(0, 0, 0, 0))
-        sky.setShaderInput('moonDir', Vec4(float(m[0]), float(m[1]), float(m[2]), sb['msize'])); sky.setShaderInput('moonCol', Vec3(*sb['mc']))
+        look.live(sky, 'bodyRing', Vec4(rc[0], rc[1], rc[2], sb['flat']) if rc else Vec4(0, 0, 0, 0))
+        look.live(sky, 'moonDir', Vec4(float(m[0]), float(m[1]), float(m[2]), sb['msize'])); look.live(sky, 'moonCol', Vec3(*sb['mc']))
 
     def _environment(self, dt):
         if getattr(self, 'post', None) is not None:
@@ -787,8 +787,8 @@ class Game(ShowBase):
             if getattr(self, 'specks', None) is not None:
                 self.specks.tick(dt, cam, None, 1.0, False)
             self._sky_bodies(self.world.sky, None)
-            self.render.setShaderInput('camPos', cam)
-            sky = self.world.sky; sky.setPos(cam); sky.setShaderInput('camPos', cam)
+            look.live(self.render, 'camPos', cam)
+            sky = self.world.sky; sky.setPos(cam); look.live(sky, 'camPos', cam)
             if self.mode == 'home' and self.inside is not self.home:
                 hp = self.inside
                 self.set_look(f'{hp.genre}_city' if getattr(hp, 'city', None) is not None and hp.in_city() and f'{hp.genre}_city' in LOOKS else hp.genre)
@@ -806,13 +806,13 @@ class Game(ShowBase):
                         self.ui.set_where(f"{pl['name']}  ·  {hp.name}", f"{GENRES[hp.genre][0]} games. Walk up to a frame and press E.")
             elif self.mode == 'home':
                 self.set_look('cabin')
-                self.render.setShaderInput('sunCol', Vec3(1.5, 1.32, 1.08))
+                look.live(self.render, 'sunCol', Vec3(1.5, 1.32, 1.08))
                 hz = hexc(PLANET['hearth']['sky'][1]); z = hexc(PLANET['hearth']['sky'][0])
                 k = 0.55 if self.home.day and hasattr(self.home, 'beams') else 1.0       # through the new windows the sky is a view, not a white sheet
-                sky.setShaderInput('upv', Vec3(0, 0, 1)); sky.setShaderInput('zenith', Vec3(*z) * k); sky.setShaderInput('horizon', Vec3(*hz) * k)
-                sky.setShaderInput('dayAmt', 1.0 if self.home.day else 0.0); sky.setShaderInput('atmoAmt', 1.0)
-                sky.setShaderInput('cloudAmt', 0.55)
-                sky.setShaderInput('sunDir', Vec3(0.3, 0.9, 0.35).normalized())
+                look.live(sky, 'upv', Vec3(0, 0, 1)); look.live(sky, 'zenith', Vec3(*z) * k); look.live(sky, 'horizon', Vec3(*hz) * k)
+                look.live(sky, 'dayAmt', 1.0 if self.home.day else 0.0); look.live(sky, 'atmoAmt', 1.0)
+                look.live(sky, 'cloudAmt', 0.55)
+                look.live(sky, 'sunDir', Vec3(0.3, 0.9, 0.35).normalized())
                 self.ui.set_where('Hearth  ·  Your cabin', 'Day outside.' if self.home.day else 'Night outside. The fire is warm.')
             else:
                 self.set_look('stage')
@@ -822,7 +822,7 @@ class Game(ShowBase):
         self.set_look(f'planet_{p.id}' if p else 'space')
         sky = self.world.sky
         sky.setPos(cam)
-        sky.setShaderInput('camPos', cam)
+        look.live(sky, 'camPos', cam)
         sun_dir = (SUN_POS - cam); sun_dir.normalize()
         if getattr(self, 'post', None) is not None and self.post.on:
             # where the sun is on screen, for the light shafts in the finishing pass
@@ -839,11 +839,11 @@ class Game(ShowBase):
                     upv = (cam - pl.center).normalized()
                     k *= 0.25 * max(0.0, min(1.0, upv.dot(sun_dir) * 3.0 + 0.3))
             self.post.set_sun(ux, uy, k)
-        sky.setShaderInput('sunDir', sun_dir)
-        self.world.root.setShaderInput('camPos', cam)
+        look.live(sky, 'sunDir', sun_dir)
+        look.live(self.world.root, 'camPos', cam)
         for pl in self.world.planets:
             space.see_air(pl, cam)
-        self.world.sun.setShaderInput('camPos', cam); self.world.sun.setShaderInput('haze', 0.0)
+        look.live(self.world.sun, 'camPos', cam); look.live(self.world.sun, 'haze', 0.0)
         # flying out of or into a world's air takes the sky a moment to follow, however fast the ship is
         here = p
         if p is None and self.mode in ('ship', 'auto') and getattr(self, '_air', 0.0) > 0.01:
@@ -858,17 +858,17 @@ class Game(ShowBase):
             self._air = atmo; self._air_p = p
             day = smooth(-0.25, 0.3, up.dot(sun_dir))
             z, hz = hexc(p.d['sky'][0]), hexc(p.d['sky'][1])
-            sky.setShaderInput('upv', up); sky.setShaderInput('zenith', Vec3(*z)); sky.setShaderInput('horizon', Vec3(*hz))
-            sky.setShaderInput('dayAmt', day); sky.setShaderInput('atmoAmt', atmo); self.world.sun.setShaderInput('haze', day * atmo)
-            sky.setShaderInput('cloudAmt', {'hearth': 0.55, 'bloomfall': 0.6, 'skyhop': 0.85, 'kettle': 0.5, 'tessera': 0.35,
+            look.live(sky, 'upv', up); look.live(sky, 'zenith', Vec3(*z)); look.live(sky, 'horizon', Vec3(*hz))
+            look.live(sky, 'dayAmt', day); look.live(sky, 'atmoAmt', atmo); look.live(self.world.sun, 'haze', day * atmo)
+            look.live(sky, 'cloudAmt', {'hearth': 0.55, 'bloomfall': 0.6, 'skyhop': 0.85, 'kettle': 0.5, 'tessera': 0.35,
                                             'lumen': 0.3, 'bazaar': 0.25, 'ironpeak': 0.2, 'hollowmoon': 0.8}.get(p.id, 0.4))
             self._sky_bodies(sky, p)
             fc = [hz[i] * (0.25 + 0.75 * day) for i in range(3)]
             self.fog.setColor(*fc)
             self.fog.setExpDensity(p.d['fog'] * atmo * (0.28 if p.id != 'hollowmoon' else 0.9))
-            self.render.setShaderInput('fogCol', Vec3(*fc)); self.render.setShaderInput('fogDens', self.fog.getExpDensity())
+            look.live(self.render, 'fogCol', Vec3(*fc)); look.live(self.render, 'fogDens', self.fog.getExpDensity())
             for k, v in p.look.items():
-                self.render.setShaderInput(k, v)
+                look.live(self.render, k, v)
             fl = 1.0 + 0.09 * ripple(self.flight.t)
             pos, col, kk = p.lamp
             extra = list(getattr(self.flight, 'lamps', [])) + getattr(p, 'lights', [])
@@ -894,20 +894,20 @@ class Game(ShowBase):
             if hasattr(p, 'floaters'):
                 p.floaters.setH(p.floaters.getH() + dt * 0.4)
         else:
-            sky.setShaderInput('atmoAmt', 0.0); sky.setShaderInput('dayAmt', 0.0)
+            look.live(sky, 'atmoAmt', 0.0); look.live(sky, 'dayAmt', 0.0)
             self._sky_bodies(sky, None)
-            self.render.setShaderInput('sunCol', Vec3(0.86, 0.77, 0.66))
+            look.live(self.render, 'sunCol', Vec3(0.86, 0.77, 0.66))
             # out here "up" is toward the sun, so the ship is in daylight whichever world it left
-            self.render.setShaderInput('pcenter', cam - sun_dir * 1000.0)
+            look.live(self.render, 'pcenter', cam - sun_dir * 1000.0)
             self.render.clearFog()
-            self.render.setShaderInput('fogDens', 0.0)
+            look.live(self.render, 'fogDens', 0.0)
             self.amb.node().setColor(LColor(0.13, 0.14, 0.24, 1))
         p = here
         if not self.world.simple and look.ACTIVE:                      # dust in open space, weather on the ground
             if getattr(self, 'specks', None) is None:
                 self.specks = heavens.Air(self)
             self.specks.tick(dt, cam, p, smooth(-0.25, 0.3, (cam - p.center).normalized().dot(sun_dir)) if p else 1.0, (self.mode == 'foot' and p is not None) or (p is None and self.mode in ('ship', 'auto')))
-        self.render.setShaderInput('camPos', cam)
+        look.live(self.render, 'camPos', cam)
         if self.shadows:
             near = self.world.planet_at(self.body.getPos(self.render) if self.mode == 'foot' else self.ship.getPos())
             on = near is not None and self.mode in ('foot', 'ship', 'auto', 'match', 'title')

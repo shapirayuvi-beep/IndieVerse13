@@ -95,7 +95,7 @@ def see_air(p, cam):
         p.atmo_side = side
         a.setAttrib(CullFaceAttrib.make(CullFaceAttrib.M_cull_clockwise if side else CullFaceAttrib.M_cull_counter_clockwise))
     k = max(0.0, min(1.0, (dist / p.R - 1.08) / (p.atmo_top / p.R - 1.08)))
-    a.setShaderInput('camPos', cam)
+    look.live(a, 'camPos', cam)
     a.setShaderInput('air', (float(p.R) * 0.99, float(p.atmo_top), AIR.get(p.id, 1.0), k * k * (3 - 2 * k)))
 
 

@@ -40,7 +40,7 @@ if __name__ == '__main__':
     h.root.setShaderInput('pcenter', Vec3(HALL_POS - Vec3(0, 0, 1e5))); h.apply_theme(c.theme); h.t = 2.0
 
     def stand(x, y, head, pitch=3.0):
-        p = Vec3(x, y, h.ground(x, y, 50) + 1.7); g.body.setPos(HALL_POS + p); g.body.setH(head); g.head.setP(pitch); h._set_lamps(p, 1.0); g.render.setShaderInput('camPos', HALL_POS + p)
+        p = Vec3(x, y, h.ground(x, y, 50) + 1.7); g.body.setPos(HALL_POS + p); g.body.setH(head); g.head.setP(pitch); h._set_lamps(p, 1.0); look.live(g.render, 'camPos', HALL_POS + p)
         if getattr(c, 'close', None) is not None:
             c.close.settle(x, y)
         if getattr(c, 'night', None) is not None:

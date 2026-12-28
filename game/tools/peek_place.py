@@ -33,7 +33,7 @@ if __name__ == '__main__':
         for i, v in enumerate((sys.argv[4] if len(sys.argv) > 4 else VIEWS[key]).split(';')):
             q = [float(c) for c in v.split(',')]; z = q[4] if len(q) > 4 else 0.0; p = Vec3(q[0], q[1], z + 1.7); g.body.setPos(HALL_POS + p); g.body.setH(q[2]); g.head.setP(q[3])
             for _ in range(6):
-                h.update(0.05); g.body.setPos(HALL_POS + p); g.render.setShaderInput('camPos', HALL_POS + p); g.graphicsEngine.renderFrame(); g.taskMgr.step()
+                h.update(0.05); g.body.setPos(HALL_POS + p); look.live(g.render, 'camPos', HALL_POS + p); g.graphicsEngine.renderFrame(); g.taskMgr.step()
             g.win.getScreenshot().write(Filename.fromOsSpecific(os.path.abspath(f'{out}/{key}{i}.png')))
         n = h.node.findAllMatches('**/+GeomNode'); print('NODE', key, 'meshes', len(n), 'triangles', sum(x.getPrimitive(0).getNumFaces() for c in n for x in c.node().getGeoms())); h.unload(); h.root.removeNode()
     sys.stdout.flush(); os._exit(0)
