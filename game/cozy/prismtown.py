@@ -90,9 +90,9 @@ ROWS = (
 )
 HOUSES = ((-168.6, 50.2, 13, 8.6, 180, 'arcade', 16), (-168.6, 69.8, 13, 8.6, 0, 'arcade', 10), (-126.6, 50.2, 9.8, 8.6, 180, 'arcade', 10))
 PLACES = (
-    dict(key='arcade', name='The Thousand Levels', kind='Arcade', at=(-136.3, 32), w=11, d=8.6, face=-90, style='arcade', n=10, look='shop', sign='stick', district='arcade'),
+    dict(key='arcade', name='The Thousand Levels', kind='Arcade', at=(-136.3, 31.5), w=11, d=8.6, face=-90, style='arcade', n=10, look='shop', sign='stick', district='arcade'),
     dict(key='noodle', name='One Long Noodle', kind='Noodle bar', at=(-126.6, 69.8), w=9.8, d=8.6, face=0, style='arcade', n=10, look='glass', sign='bowl', district='arcade'),
-    dict(key='capsule', name='The Soft Landing', kind='Capsule hotel', at=(-155.7, 90), w=11, d=8.6, face=90, style='arcade', n=16, look='wall', sign='bed', district='arcade'),
+    dict(key='capsule', name='The Soft Landing', kind='Capsule hotel', at=(-155.7, 88.5), w=11, d=8.6, face=90, style='arcade', n=16, look='wall', sign='bed', district='arcade'),
     dict(key='clockcore', name='The Clock Core', kind='Heartbeat of the city', at=(-146, 198), w=9, d=8.8, face=0, style=None, sign='gear', district='gears', board=(4.72, -0.30, (1.9, 3.7))),
     dict(key='clinic', name='Loose Screws', kind='Robot clinic', at=(-126.6, 156), w=10.6, d=8.6, face=-90, style='gears', n=10, look='glass', sign='robot', district='gears'),
     dict(key='lightworks', name='The Lightworks', kind='Light, made by hand', at=(-166.6, 130), w=11, d=8.6, face=90, style='gears', n=10, look='shop', sign='bulb', district='gears'),
@@ -107,7 +107,7 @@ PLACES = (
 # ---------------------------------------------------------------- great things: model, u, v, face, size, what is solid, where it shines
 _cols = tuple((s * 4.7, 0, 0.34) for s in (-1, 1)); _v = ((0, 0, 7.2, 4.6),)
 GREAT = (
-    *(('pri_vault', -146, v, 0, 1.0, _cols, _v if i % 2 == 0 else ()) for i, v in enumerate((*range(14, 50, 5), *range(71, 107, 5)))), *(('pri_vault', u, 60, 90, 1.0, _cols, _v if i % 2 == 0 else ()) for i, u in enumerate((*range(-137, -116, 5), *range(-175, -154, 5)))),
+    *(('pri_vault', -146, v, 0, 1.0, _cols, _v if i % 2 == 0 else ()) for i, v in enumerate((*range(14, 50, 5), *range(71, 107, 5)))), *(('pri_vault', u + (2.1 if u > -146 else 0), 60, 90, 1.0, _cols, _v if i % 2 == 0 else ()) for i, u in enumerate((*range(-137, -116, 5), *range(-175, -154, 5)))),
     ('pri_dome', -146, 60, 0, 1.0, tuple((6.6 * c, 6.6 * s, 0.44) for c, s in ((.924, .383), (.383, .924), (-.383, .924), (-.924, .383), (-.924, -.383), (-.383, -.924), (.383, -.924), (.924, -.383))), ((0, 0, 9.6, 6.5),)),
     ('pri_core', -146, 198, 0, 1.0, ((0, 0, 8.6, 8.6),), ((0, 0, 7.2, 4.0), (0, 0, 14.8, 4.0))), ('pri_library', 148, 13, 180, 1.0, ((0, 0, 15.6, 10.8),), ((-5, -6, 3.4, 3.4), (5, -6, 3.4, 3.4))),
     ('pri_shell', 150, 110, 0, 1.0, ((0, 5.2, 7.4, 2.2), (-4.9, -0.6, 1.4, 2.8), (4.9, -0.6, 1.4, 2.8), (-4.0, 2.2, 1.4, 3.2), (4.0, 2.2, 1.4, 3.2)), ((0, 0, 3.6, 4.6),)),
@@ -152,6 +152,6 @@ ROPES = (
 )
 
 # where the tests look at the city, and at what happens now and then: u, v, heading(, pitch)
-VIEWS = dict(plaza=(0, 60, 0, 8), arcade=(-118, 60, 90, 6), dome=(-146, 46, 0, 12), arcade2=(-146, 104, 180, 6), gears=(-146, 146, 0, 12), gears2=(-134, 189, 120, 4), garden=(116, 60, -90, 3), garden2=(152, 47, 0, 2), garden3=(148, 34, 180, 4), shell=(150, 92, 0, 5), under=(127, 170, -90, -8), under2=(152, 193, 180, 6), under3=(140, 145, -30, 6),
+VIEWS = dict(plaza=(0, 60, 0, 8), arcade=(-118, 60, 90, 6), dome=(-146, 46, 0, 12), arcade2=(-146, 104, 180, 6), gears=(-146, 146, 0, 12), gears2=(-141, 186, 140, 4), garden=(116, 60, -90, 3), garden2=(152, 47, 0, 2), garden3=(148, 34, 180, 4), shell=(150, 92, 0, 5), under=(127, 170, -90, -8), under2=(152, 193, 180, 6), under3=(140, 145, -30, 6),
              heights=(-36, 226, 0, 10), heights2=(-100, 252, -90, 8), heights3=(0, 258, 0, 6), hill=(0, 280, 0, 10), hill2=(0, 325, 180, -3), hill3=(-20, 330, -30, 8))
 SIGHTS = dict(parade=(5, 170, 0), shower=(0, 252, 60), stars=(0, 312, 0), bell=(-146, 168, 0))

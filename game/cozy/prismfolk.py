@@ -275,7 +275,7 @@ MOTH = ((.62, .70, .92), (.44, .84, .90)); GLASS = ((.50, .62, .72), (.70, .78, 
 BEASTS = (('pigeon', -146, 116, 2.4, 5, MOTH), ('pigeon', 134, 78, 2.0, 5, MOTH), ('pigeon', 168, 32, 2.6, 5, MOTH), ('pigeon', 0, 250, 3.0, 6, GLASS), ('pigeon', 30, 331, 2.6, 5, MOTH), ('cat', 152, 158, 2.4, 2, GLASS), ('cat', -120, 57, 1.6, 2, GLASS), ('cat', 40, 252, 2.4, 2, GLASS), ('rabbit', 120, 96, 3.0, 3, MOTH), ('rabbit', -70, 330, 3.0, 3, MOTH))
 
 RIDE = dict(model='pri_tram', p=((108, 14), (108, 211), (102, 217), (-102, 217), (-108, 211), (-108, 14)), stops=(('The Night Gardens', 0.08), ('The Undercity', 0.26), ('The Glass Heights', 0.50), ('The Gearworks', 0.72), ('The Neon Arcades', 0.93)),
-            on='Step onto the light tram', off='Step off', hello='It hums. It is glad you came. Press E to step off.', bye='The tram blinks twice. That means goodbye.', fast=5.6, wait=9.0, seat=(0.0, 0.0, 1.55), half=(3.9, 1.35), lift=0.03, steam=False,
+            on='Step onto the light tram', off='Step off', hello='It hums. It is glad you came. Press E to step off.', bye='The tram blinks twice. That means goodbye.', fast=5.6, wait=9.0, seat=(0.0, 0.0, 1.9), half=(3.9, 1.35), lift=0.03, steam=False,
             bell='glasstram', rail='pri_rail', lamps=((-1.6, 0, 2.6), (1.6, 0, 2.6)), glow=(1.0, 0.82, 0.56), crew=((_r('bell'), 2.75, 0.0, 0.72, 90, '', 'idle', 910), (('critter', 'mouse'), -2.0, 0.45, 1.2, 90, '', 'sit', 911)))
 BOATS = ()
 MOORED = (('pri_swan', 141, 58, 30, -0.72), ('pri_swan', 141.4, 74, 110, -0.72), ('pri_swan', 163, 59, 200, -0.72), *(('pri_lily', u, v, 40 * u, -0.70) for u, v in ((138, 54.6), (145.6, 62), (144, 80), (137.8, 86), (143.8, 89.6), (138.6, 68), (158, 55), (166, 62), (160.6, 62.4), (147, 55))))
