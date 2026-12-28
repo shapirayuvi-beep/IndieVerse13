@@ -29,10 +29,10 @@ class SamePlay(unittest.TestCase):
                 with self.subTest(k):
                     self.assertEqual(new[k], old[k])
 
-    def test_kettleton(self):
-        """Kettleton has grown (stage C2): all that stood in the old town still stands there, only its back and side walls are gone"""
+    def grown(self, genre):
+        """the city has grown: all that stood in the old town still stands there, only its back and side walls are gone"""
         with tempfile.TemporaryDirectory() as d:
-            out, (new, old) = both('cozy', d)
+            out, (new, old) = both(genre, d)
         self.assertIn('new look', out[0]); self.assertEqual(set(new), set(old))
         for k in old:
             if k in ('chimneys', 'bounds'):
@@ -44,9 +44,10 @@ class SamePlay(unittest.TestCase):
                     have = [json.dumps(q) for q in new[k]]; gone = [q for q in old[k] if json.dumps(q) not in have]; self.assertLessEqual(len(gone), 3 if k == 'rects' else 0, gone[:5])
         self.assertLess(new['bounds'][0], old['bounds'][0] - 60); self.assertGreater(new['bounds'][3], old['bounds'][3] + 100)
 
-    def test_hollow_town(self): self.same('horror')
+    def test_kettleton(self): self.grown('cozy')          # since stage C2
+    def test_hollow_town(self): self.grown('horror')      # since stage C3
+    def test_prism_city(self): self.grown('puzzle')       # since stage C3
     def test_ironhold(self): self.same('pvp')
-    def test_prism_city(self): self.same('puzzle')
     def test_bounce_town(self): self.same('platformer')
     def test_the_wildlands(self): self.same('open')
 
