@@ -2214,7 +2214,7 @@ class Game(ShowBase):
                     vz = 0.0
             wet = hall.city.big.splash(x, y, feet) if hall.city is not None and hall.city.big is not None else None
             if wet:
-                self.particles.burst(hall.root, Point3(x, y, -2.7), (0.75, 0.9, 0.95), 60, 4, 0.9, 0.16, -6); self.sfx('splash', 0.6); self.ui.toast('Splash! You climb out on the quay, dripping.', 2.6)
+                self.particles.burst(hall.root, Point3(x, y, -2.7), (0.75, 0.9, 0.95), 60, 4, 0.9, 0.16, -6); self.sfx('splash', 0.6); self.ui.toast(getattr(hall.city.big.p, 'WORDS', {}).get('splash', 'Splash! You climb out on the quay, dripping.'), 2.6)
                 (x, y, feet), vz = wet, 0.0; self.vel = Vec3(0)
             if feet < -30:
                 feet, vz = 0.0, 0.0; x, y = HALL_SPAWN

@@ -64,7 +64,10 @@ if __name__ == '__main__':
         if not reach(s['x'], s['y'], s['z'], 4):
             bad.append(('shrine', s['name'], round(s['x'], 1), round(s['y'] - y0, 1)))
     from cozy.townrooms import WAYS
+    mine = {q['key'] for q in F.plan.PLACES}
     for w, v in WAYS.items():
+        if w not in mine:
+            continue
         for n, (u, vv, hd, words) in v.items():
             x, y = u, y0 + vv; z = h.ground(x, y, 50); q = h.collide(x, y, z)
             if abs(q[0] - x) + abs(q[1] - y) > 0.3 or not reach(x, y, z, 0.8):
@@ -96,7 +99,7 @@ if __name__ == '__main__':
     T = F.tram; s = 0.0; hit = []
     while s < T.path.long:
         x, y, _, _ = T.path.at(s)
-        if stuck(x, y, 0) > 0.2:
+        if stuck(x, y, F.high(x, y, True)) > 0.2:
             hit.append((round(x), round(y - y0)))
         s += 1.0
     bad += [('tram', len(hit), hit[:12])] if hit else []

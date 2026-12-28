@@ -60,7 +60,7 @@ def speak(g, plan, name, job, lines, where, hall=None):
         if k + 1 < len(t['steps']):
             who = t['steps'][k + 1][0]; extra = f"\n\n{t['name']}  ·  {k + 1} of {len(t['steps'])}\nNext: {who}, {place_of(plan, who)}."
         else:
-            extra = f"\n\n{t['name']}  ·  the end."; (hall or g.inside).reward('thread-' + t['key'], 40, f"{t['name']}: a story of Kettleton")
+            extra = f"\n\n{t['name']}  ·  the end."; (hall or g.inside).reward('thread-' + t['key'], 40, f"{t['name']}: a story of {getattr(plan, 'TOWN', 'Kettleton')}")
     else:
         line = lines[next_line(lines, said)]
     g._last_line = line; btns = [('Tell me more', lambda: speak(g, plan, name, job, lines, where, hall))]
@@ -132,35 +132,37 @@ class Path:
 
 
 KINDS = (('critter', None), ('maker', None), ('traveller', None))
+# who fills the streets, unless the plan has a CAST of its own: those who walk, what they carry, the children (kind, which)
+CAST = dict(walk=KINDS, tools=('basket', None, None, 'book', None, 'cup'), door='basket', kids=(('critter', 'mouse'), ('maker', 'frog'), ('critter', 'fox'), ('maker', 'squirrel'), ('critter', 'rabbit'), ('maker', 'cat')))
 
 
 class Streets:
     """the life of the new districts"""
     def __init__(self, city):
-        self.c, self.h, self.g, self.big, self.plan = city, city.h, city.h.g, city.big, city.big.p; self.t = 0.0; self.rng = R = np.random.default_rng(77); self.y0 = city.y0; self.walkers, self.people, self.scenes, self.kids, self.errands, self.beasts = [], [], [], [], [], []; P = self.plan; self.greet = 3.0; self.n = self.frame = 0
+        self.c, self.h, self.g, self.big, self.plan = city, city.h, city.h.g, city.big, city.big.p; self.t = 0.0; self.rng = R = np.random.default_rng(77); self.y0 = city.y0; self.walkers, self.people, self.scenes, self.kids, self.errands, self.beasts = [], [], [], [], [], []; P = self.plan; C = dict(CAST, **getattr(P, 'CAST', {})); self.greet = 3.0; self.n = self.frame = 0
         for q in P.PEOPLE:
             if 'at' in q:
                 u, v = q['at']; y = self.y0 + v; z = self.big.gz(u, y); s = Somebody(city.node, q, u, y, z, q['face']); self.people.append(s); city.items.append((Point3(u, y, z + 1.4), f"Talk to {q['name']}, {q['job']}", ('mg', 'life', 'folk', q['name']), 2.0)); city.circles.append((u, y, 0.42)); breathe()
         for i, (u, v, face, fig, tools, clip) in enumerate(P.SCENES):
             y = self.y0 + v; f = self._figure(fig, i); f.node.setPos(u, y, self.big.gz(u, y)); f.node.setH(face); [f.hold(t) for t in tools.split()]; f.play(clip); self.scenes.append(dict(f=f, x=u, y=y, h=face, clip=clip)); city.circles.append((u, y, 0.36))
         for k, w in enumerate(P.WALKS):
-            path = Path([(u, self.y0 + v) for u, v in w['p']]); deck = any(v == 256 for _, v in w['p'])
+            path = Path([(u, self.y0 + v) for u, v in w['p']]); deck = w.get('deck', any(q[1] == 256 for q in w['p']))
             for i in range(w['n']):
-                f = self._figure(KINDS[(i + k) % 3], 100 + 13 * k + i); tool = ('basket', None, None, 'book', None, 'cup')[(i + 2 * k) % 6]; f.hold(tool) if tool else None
+                f = self._figure(C['walk'][(i + k) % len(C['walk'])], 100 + 13 * k + i); tool = C['tools'][(i + 2 * k) % len(C['tools'])]; f.hold(tool) if tool else None
                 self.walkers.append(dict(f=f, path=path, s=float(R.uniform(0, path.long)), dir=1 if i % 2 else -1, side=w['side'] * (0.75 + 0.5 * R.random()), speed=float(R.uniform(0.85, 1.45)), pause=0.0, deck=deck, on=True, off=0.0))
         for k, (u, v, r, n) in enumerate(P.CHILDREN):
             for i in range(n):
-                f = self._figure((('critter', 'maker')[i % 2], (('mouse', 'rabbit', 'fox')[i % 3], ('squirrel', 'frog', 'cat')[i % 3])[i % 2]), 300 + 9 * k + i); f.node.setScale(0.66 + 0.05 * (i % 3)); self.kids.append(dict(f=f, x=u, y=self.y0 + v, r=r, a=i * 0.55, k=k, i=i))
+                f = self._figure(C['kids'][i % len(C['kids'])], 300 + 9 * k + i); f.node.setScale(0.66 + 0.05 * (i % 3)); self.kids.append(dict(f=f, x=u, y=self.y0 + v, r=r, a=i * 0.55, k=k, i=i))
         for i, (key, d) in enumerate(self.big.doors.items()):
-            f = self._figure(KINDS[i % 3], 400 + i); f.hold('basket') if i % 2 else None; s = 1 if i % 2 else -1; ox, oy = math.cos(math.radians(d['deg'])) * s, math.sin(math.radians(d['deg'])) * s; x, y = d['x'], d['y']
+            f = self._figure(C['walk'][i % len(C['walk'])], 400 + i); f.hold(C['door']) if i % 2 and C['door'] else None; s = 1 if i % 2 else -1; ox, oy = math.cos(math.radians(d['deg'])) * s, math.sin(math.radians(d['deg'])) * s; x, y = d['x'], d['y']
             self.errands.append(dict(f=f, path=Path([(x + d['fx'] * 0.2, y + d['fy'] * 0.2), (x + d['fx'] * 2.2, y + d['fy'] * 2.2), (x + d['fx'] * 2.8 + ox * 6, y + d['fy'] * 2.8 + oy * 6)]), s=6.0, dir=-1, wait=float(R.uniform(0, 14)), speed=1.15))
-        for kind, u, v, r, n in (('pigeon', -132.5, 169, 2.4, 6), ('pigeon', 128, 158, 2.6, 5), ('rabbit', -150, 30, 5, 3), ('cat', 60, 253, 3, 2), ('cat', -20, 288, 3, 1), ('pigeon', 2, 352, 3, 4)):
+        for kind, u, v, r, n, *dye in P.BEASTS:
             for i in range(n):
-                f = folk.figure(city.node, kind, ((.5 + .1 * (i % 3), .46, .42), (.7, .64, .56)), i * 17 + n, None, f'beast-{kind}{u}{i}')
+                f = folk.figure(city.node, kind, dye[0] if dye else ((.5 + .1 * (i % 3), .46, .42), (.7, .64, .56)), i * 17 + n, None, f'beast-{kind}{u}{i}')
                 if f is not None:
                     x, y = u + R.uniform(-r, r), self.y0 + v + R.uniform(-r, r); f.node.setPos(x, y, self.big.gz(x, y)); self.beasts.append(dict(f=f, kind=kind, home=(u, self.y0 + v, r), x=x, y=y, to=(x, y), wait=float(R.uniform(0, 5)), fly=0.0))
             breathe()
-        self.tram = Tram(self); self.boats = [Boat(self, 'ket_punt', 266 + 4.4, 1.1, True)]; self.flour = Boat(self, 'ket_boat', 270.0, 3.4, False); self.news = Events(self)
+        self.tram = Tram(self, P.RIDE); self.boats = [Boat(self, b, i) for i, b in enumerate(P.BOATS)]; self.news = Events(self)
 
     def _figure(self, fig, i):
         """somebody without a name"""
@@ -168,7 +170,7 @@ class Streets:
 
     def followed(self):
         """nodes that move by themselves, for hidden.Hidden: node, height, half width"""
-        out = [(s.f.node, 2.4, 1.6) for s in self.people] + [(q['f'].node, 2.4, 1.6) for w in (self.walkers, self.scenes, self.kids, self.errands, self.beasts) for q in w]; return out + [(self.tram.n, 3.6, 4.2)] + [(b.n, 1.0, 5.2) for b in (*self.boats, self.flour)]
+        out = [(s.f.node, 2.4, 1.6) for s in self.people] + [(q['f'].node, 2.4, 1.6) for w in (self.walkers, self.scenes, self.kids, self.errands, self.beasts) for q in w]; return out + [(self.tram.n, 3.6, 4.2)] + [(b.n, 2.0, 5.2) for b in self.boats]
 
     def count(self):
         """how many are out at once in the whole city, the old town included"""
@@ -177,7 +179,7 @@ class Streets:
     def high(self, x, y, deck):
         """how high somebody walks there: the ground, or the back of a bridge"""
         v = y - self.y0
-        return max(self.big.deck(v - 256) + 0.02, self.big.gz(x, y)) if deck and 256 <= v <= 280 else self.big.gz(x, y)
+        z = self.big.over(x, y) if deck else None; return self.big.gz(x, y) if z is None else max(z, self.big.gz(x, y))
 
     def talk(self, name):
         s = next(q for q in self.people if q.q['name'] == name); s.talk(self.t); speak(self.g, self.plan, name, s.q['job'], s.q['lines'], self.where(s.x, s.y), self.h)
@@ -229,7 +231,7 @@ class Streets:
                 n.setPos(x, y, self.big.gz(x, y)); n.setH(math.degrees(math.atan2(dx * q['dir'], -dy * q['dir']))); f.walk(q['speed'])
         for b in self.beasts:
             self._beast(b, dt, p)
-        self.tram.update(dt, p); [b.update(dt) for b in self.boats]; self.flour.update(dt); self.news.update(dt, p)
+        self.tram.update(dt, p); [b.update(dt) for b in self.boats]; self.news.update(dt, p)
 
     def _walker(self, w, dt, p, hurry):
         """somebody on their way along a street"""
@@ -276,15 +278,18 @@ class Streets:
 
 
 class Tram:
-    """the little steam tram: five stops, there and back. She waits for anybody who stands on the rails, and you can ride along"""
+    """what carries you through the city: a little steam tram, a lamplighter's cart, a tram of light. There and back between its stops; it waits for anybody who stands
+    in its way, and you can ride along. All it is comes from the plan (RIDE)"""
     FAST, WAIT, SEAT = 5.2, 11.0, (1.5, 0.0, 2.5)          # on the bench on her roof, where you see the whole town
 
-    def __init__(self, st):
-        self.st, T = st, st.plan.TRAM; self.path = Path([(u, st.y0 + v) for u, v in T['p']]); self.stops = [(n, f * self.path.long) for n, f in T['stops']]; self.at = 1; self.s = self.stops[1][1] - 0.5; self.dir = 1; self.v = 0.0; self.wait = self.WAIT; self.riding = False; self.rung = 0.0
-        self.n = st.c.node.attachNewNode('tram'); assets3d.place(self.n, 'ket_tram', (0, 0, 0)); self.on, self.off = Point3(0, 0, -99), Point3(0, 0, -99); st.c.items += [(self.on, 'Ride on the roof of the little tram', ('mg', 'life', 'tram'), 3.0), (self.off, 'Get off the tram', ('mg', 'life', 'tram'), 2.4)]; self._put()
+    def __init__(self, st, T):
+        self.st, self.T = st, T; self.FAST, self.WAIT, self.SEAT, self.half, self.lift = T.get('fast', self.FAST), T.get('wait', self.WAIT), T.get('seat', self.SEAT), T.get('half', (3.85, 1.6)), T.get('lift', 0.1); self.path = Path([(u, st.y0 + v) for u, v in T['p']]); self.stops = [(n, f * self.path.long) for n, f in T['stops']]; self.at = 1; self.s = self.stops[1][1] - 0.5; self.dir = 1; self.v = 0.0; self.wait = self.WAIT; self.riding = False; self.rung = 0.0
+        self.n = st.c.node.attachNewNode('tram'); body = self.n.attachNewNode('body'); assets3d.place(body, T['model'], (0, 0, 0)); self.body = body; [folk_on(st, self.n, *q) for q in T.get('crew', ())]; self.lamps = [Point3(0, 0, -99) for _ in T.get('lamps', ())]; st.c.lamps += [[q, T.get('glow', (1.0, 0.8, 0.5)), 0.05, False] for q in self.lamps]; self.on, self.off = Point3(0, 0, -99), Point3(0, 0, -99); st.c.items += [(self.on, T['on'], ('mg', 'life', 'tram'), 3.0), (self.off, T['off'], ('mg', 'life', 'tram'), 2.4)]; self._put()
 
     def _put(self):
-        a, b = self.path.at(self.s - 1.9), self.path.at(self.s + 1.9); x, y = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2; self.deg = math.degrees(math.atan2(b[1] - a[1], b[0] - a[0])); self.x, self.y = x, y; self.n.setPos(x, y, 0.1); self.n.setH(self.deg)
+        a, b = self.path.at(self.s - self.half[0] / 2), self.path.at(self.s + self.half[0] / 2); x, y = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2; self.deg = math.degrees(math.atan2(b[1] - a[1], b[0] - a[0])); self.x, self.y = x, y; self.z = self.st.high(x, y, True); self.n.setPos(x, y, self.z + self.lift); back = self.T.get('turns') and self.dir < 0; self.n.setH(self.deg + (180 if back else 0)); k = -1 if back else 1
+        for q, (u, w, up) in zip(self.lamps, self.T.get('lamps', ())):
+            c, s = math.cos(math.radians(self.deg)) * k, math.sin(math.radians(self.deg)) * k; q.set(x + c * u - s * w, y + s * u + c * w, self.z + up)
 
     def local(self, x, y):
         a = math.radians(self.deg); dx, dy = x - self.x, y - self.y; return dx * math.cos(a) + dy * math.sin(a), -dx * math.sin(a) + dy * math.cos(a)
@@ -292,13 +297,13 @@ class Tram:
     def ride(self):
         g = self.st.g
         if self.riding:
-            self.riding = False; a = math.radians(self.deg); s = -1 if abs(self.x) > 104 and self.x * math.sin(a) > 0 or abs(self.x) <= 104 else 1; g.vel = Vec3(0); self.st.h.travel_to(self.x + math.sin(a) * 2.5 * s, self.y - math.cos(a) * 2.5 * s, g.body.getH()); g.ui.toast('Digby lifts his cap. Mind the step!', 2.2)
+            self.riding = False; a = math.radians(self.deg); w = self.half[1] + 0.9; s = -1 if self.T.get('side') is None and (abs(self.x) > 104 and self.x * math.sin(a) > 0 or abs(self.x) <= 104) else 1; g.vel = Vec3(0); self.st.h.travel_to(self.x + math.sin(a) * w * s, self.y - math.cos(a) * w * s, g.body.getH()); g.ui.toast(self.T['bye'], 2.2)
         else:
-            self.riding = True; g.sfx('trambell', 0.5); g.ui.toast('You sit on the roof bench. Look round as you like, press E to get off.', 3.6); g.save.d['rode'] = True
+            self.riding = True; g.sfx(self.T.get('bell', 'trambell'), 0.5); g.ui.toast(self.T['hello'], 3.6); g.save.d['rode'] = True
 
     def update(self, dt, p):
         g = self.st.g; near = abs(p.x - self.x) < 60 and abs(p.y - self.y) < 60; u, w = self.local(p.x, p.y); target = self.stops[self.at][1]; left = (target - self.s) * self.dir; self.rung -= dt
-        ahead = not self.riding and abs(w) < 1.9 and 0 < u * self.dir < 9.5 and abs(p.z) < 1.5; want = 0.0
+        ahead = not self.riding and abs(w) < self.half[1] + 0.3 and 0 < u * self.dir < 9.5 and abs(p.z - self.z) < 1.5; want = 0.0
         if self.wait > 0:
             self.wait -= dt
             if self.wait <= 0:
@@ -306,7 +311,7 @@ class Tram:
                 if not 0 <= self.at < len(self.stops):
                     self.dir *= -1; self.at += 2 * self.dir
                 if near:
-                    g.sfx('trambell', 0.4)
+                    g.sfx(self.T.get('bell', 'trambell'), 0.4)
         elif left < 0.12:
             self.wait = self.WAIT; self.v = 0.0
             if self.riding:
@@ -314,29 +319,33 @@ class Tram:
         else:
             want = 0.0 if ahead else min(self.FAST, 0.35 + left * 0.7)
             if ahead and self.rung < 0:
-                g.sfx('trambell', 0.5); self.rung = 3.2
+                g.sfx(self.T.get('bell', 'trambell'), 0.5); self.rung = 3.2
         self.v += (want - self.v) * min(1.0, dt * (4.5 if want < self.v else 1.0)); self.s += self.dir * self.v * dt; self._put()
-        if near and random.random() < dt * (2.5 + 5 * self.v):
+        if self.T.get('steam', True) and near and random.random() < dt * (2.5 + 5 * self.v):
             a = math.radians(self.deg); q = 2.75; g.particles.spark(self.st.c.node, Vec3(self.x + math.cos(a) * q, self.y + math.sin(a) * q, 3.5), Vec3(random.gauss(0, .15), random.gauss(0, .15), random.uniform(.7, 1.2)), (0.94, 0.92, 0.90), 2.4, 0.3, 0, 0.3, 0.35)
         if self.riding:
             from .game import EYE
-            a = math.radians(self.deg); sx, sy, sz = self.SEAT; g.body.setPos(self.st.h.root, Point3(self.x + math.cos(a) * sx - math.sin(a) * sy, self.y + math.sin(a) * sx + math.cos(a) * sy, sz + EYE)); g.vel = Vec3(0); g.vz = 0.0; self.off.set(self.x + math.cos(a) * sx, self.y + math.sin(a) * sx, sz + 1.4); self.on.set(0, 0, -99)
+            a = math.radians(self.deg); sx, sy, sz = self.SEAT; sx *= -1 if self.T.get('turns') and self.dir < 0 else 1; sz += self.z; g.body.setPos(self.st.h.root, Point3(self.x + math.cos(a) * sx - math.sin(a) * sy, self.y + math.sin(a) * sx + math.cos(a) * sy, sz + EYE)); g.vel = Vec3(0); g.vz = 0.0; self.off.set(self.x + math.cos(a) * sx, self.y + math.sin(a) * sx, sz + 1.4); self.on.set(0, 0, -99)
         else:
-            self.off.set(0, 0, -99); self.on.set(self.x, self.y, 1.4) if self.v < 1.2 else self.on.set(0, 0, -99)
-            if abs(u) < 3.85 and abs(w) < 1.6 and p.z < 2.5:                          # her side is solid
-                k = (1.6 - abs(w)) * (1 if w >= 0 else -1); a = math.radians(self.deg); g.body.setPos(g.body.getPos() + Vec3(-math.sin(a) * k, math.cos(a) * k, 0))
+            self.off.set(0, 0, -99); self.on.set(self.x, self.y, self.z + 1.4) if self.v < 1.2 else self.on.set(0, 0, -99)
+            if abs(u) < self.half[0] and abs(w) < self.half[1] and abs(p.z - self.z) < 2.5:                          # her side is solid
+                k = (self.half[1] - abs(w)) * (1 if w >= 0 else -1); a = math.radians(self.deg); g.body.setPos(g.body.getPos() + Vec3(-math.sin(a) * k, math.cos(a) * k, 0))
+
+
+def folk_on(st, node, fig, x, y, z, h, tools, clip, i, size=1.0, dye=None):
+    """somebody who rides along on a cart or a boat"""
+    f = st._figure(fig, i) if dye is None else folk.figure(st.c.node, fig[0], dye, i, fig[1], f'crew{i}'); f.node.reparentTo(node); f.node.setPos(x, y, z); f.node.setH(h); f.node.setScale(size); [f.hold(t) for t in tools.split()]; f.play(clip); return f
 
 
 class Boat:
-    """a boat on the river: one drifts up and down all day, the flour boat comes only now and then"""
-    def __init__(self, st, model, v, speed, always):
-        self.st, self.speed, self.always = st, speed, always; self.n = st.c.node.attachNewNode('boat'); assets3d.place(self.n, model, (0, 0, 0)); self.u, self.v, self.dir = -150.0, v, 1; self.go = always; self.hold = 0.0; self.z = -3.02 if model == 'ket_punt' else -3.2; self.n.setPos(self.u, st.y0 + v, self.z)
-        if always:
-            f = st._figure(('traveller', 'otter'), 900); f.node.reparentTo(self.n); f.node.setPos(-0.6, 0, 0.18); f.node.setH(90); f.hold('rod'); f.play('hold'); self.rower = f
-        else:
-            self.u = 186.0; self.dir = -1; self.n.stash()
+    """a boat on the water: some drift up and down all day, one comes only when it is called (an event). q: a line of BOATS in the plan"""
+    def __init__(self, st, q, i):
+        self.st, self.q, self.speed, self.always, self.v, self.z = st, q, q['speed'], q.get('always', True), q['v'], q['z']; self.a, self.b = q['ends']; self.n = st.c.node.attachNewNode('boat'); assets3d.place(self.n, q['model'], (0, 0, 0)); self.dir = 1; self.go = self.always; self.hold = 0.0; self.u = q.get('from', self.a + 18.0); self.halt = q.get('halt', 34.0)
+        self.crew = [folk_on(st, self.n, *k) for k in q.get('crew', ())]; self.n.setPos(self.u, st.y0 + self.v, self.z)
+        if not self.always:
+            self.u = self.b + 18.0; self.dir = -1; self.n.stash()
 
-    def call(self): self.go, self.u, self.dir, self.hold = True, 176.0, -1, 0.0; self.n.unstash()
+    def call(self): self.go, self.u, self.dir, self.hold = True, self.b + 8.0, -1, 0.0; self.n.unstash()
 
     def update(self, dt):
         if not self.go:
@@ -347,13 +356,13 @@ class Boat:
                 self.dir = 1
         else:
             self.u += self.dir * self.speed * dt
-            if self.always and abs(self.u) > 168:
-                self.dir = -1 if self.u > 0 else 1
-            elif not self.always and self.dir < 0 and self.u < 34:
+            if self.always and not self.a <= self.u <= self.b:
+                self.dir = -1 if self.u > self.b else 1
+            elif not self.always and self.dir < 0 and self.u < self.halt:
                 self.hold = 24.0
-            elif not self.always and self.u > 178:
+            elif not self.always and self.u > self.b + 10:
                 self.go = False; self.n.stash(); return
-        t = self.st.t; h = self.n.getH(); want = 0 if self.dir > 0 else 180; self.n.setPos(self.u, self.st.y0 + self.v + (0 if self.always else 0.6 * math.sin(self.u * 0.05)), self.z + 0.04 * math.sin(t * 1.1)); self.n.setH(h + ((want - h + 180) % 360 - 180) * min(1.0, dt * 0.8)); self.n.setR(1.5 * math.sin(t * 0.9)); self.n.setP(1.2 * math.sin(t * 0.7 + 1))
+        t = self.st.t; h = self.n.getH(); want = 0 if self.dir > 0 else 180; self.n.setPos(self.u, self.st.y0 + self.v + (0 if self.always else self.q.get('sway', 0.6) * math.sin(self.u * 0.05)), self.z + 0.04 * math.sin(t * 1.1)); self.n.setH(h + ((want - h + 180) % 360 - 180) * min(1.0, dt * 0.8)); self.n.setR(1.5 * math.sin(t * 0.9)); self.n.setP(1.2 * math.sin(t * 0.7 + 1))
 
 
 class Events:
@@ -361,19 +370,21 @@ class Events:
     def __init__(self, st): self.rain = None; self.st, self.now, self.left, self.wait, self.k, self.band, self.old = st, None, 0.0, 70.0, 0, [], []
 
     def start(self, key):
-        st, g = self.st, self.st.g; e = next(q for q in st.plan.EVENTS if q['key'] == key); self.now, self.left, self.clock = key, e['long'], 0.0
+        st, g = self.st, self.st.g; e = next(q for q in st.plan.EVENTS if q['key'] == key); self.now, self.left, self.clock, self.told = key, e['long'], 0.0, e
         g.ui.toast(e['words'], 3.6)
         if key == 'boat':
-            g.sfx('tramwhistle', 0.35, 0.6); st.flour.call()
+            g.sfx(e.get('sound', 'tramwhistle'), 0.35, 0.6); [b.call() for b in st.boats if not b.always]
+        elif key == 'stars':
+            g.sfx(e.get('sound', 'chime4'), 0.35, 0.6)
         elif key == 'bell':
-            self.rings = 3
+            self.rings = e.get('rings', 3)
         elif key == 'parade':
             if not self.band:
-                for i in range(12):
-                    kind, which = (('maker', 'frog'), ('critter', 'fox'), ('maker', 'cat'), ('traveller', 'badger'), ('maker', 'pig'), ('critter', 'rabbit'), ('maker', 'goose'), ('critter', 'mouse'), ('maker', 'squirrel'), ('traveller', 'ram'), ('maker', 'hog'), ('critter', 'bear'))[i]; f = st._figure((kind, which), 700 + i); f.hold(('lute', 'horn', None, 'crook')[i % 4]) if i % 4 != 2 else None; f.node.setScale(0.7 if i in (7, 8) else 1.0); self.band.append(f)
+                for i, (fig, tool, size) in enumerate(st.plan.PARADE['band']):
+                    f = st._figure(fig, 700 + i); f.hold(tool) if tool else None; f.node.setScale(size); self.band.append(f)
                     if st.c.hidden is not None:
                         st.c.hidden.follow(f.node)
-            self.path = Path([(5.2, st.y0 + 206), (5.2, st.y0 + 112)]); [f.node.unstash() for f in self.band]
+            self.path = Path([(u, st.y0 + v) for u, v in st.plan.PARADE['p']]); [f.node.unstash() for f in self.band]
 
     DEEP = 9.0
 
@@ -401,19 +412,26 @@ class Events:
                 keys = [q['key'] for q in st.plan.EVENTS]; self.start(keys[self.k % len(keys)]); self.k += 1
             return
         self.left -= dt; self.clock += dt
-        if self.now == 'bell' and self.rings > 0 and self.clock > (3 - self.rings) * 2.2:
-            self.rings -= 1; g.sfx('clockbell', 0.5)
+        if self.now == 'bell' and self.rings > 0 and self.clock > (self.told.get('rings', 3) - self.rings) * 2.2:
+            self.rings -= 1; g.sfx(self.told.get('sound', 'clockbell'), 0.5)
         elif self.now == 'shower':
             k = min(1.0, self.clock / 4, self.left / 6)
             if self.rain is None:
                 self.rain = self._drops()
             self.rain.unstash(); self.rain.setPos(p.x, p.y, p.z - 3.0 - self.clock * 8.5 % self.DEEP); self.rain.setAlphaScale(max(0.0, k))
+        elif self.now == 'fog':                                      # it comes up from the water, stays a while, and goes
+            k = max(0.0, min(1.0, self.clock / 8, self.left / 8)); d, c = st.c.theme['fog']; st.h.root.setShaderInput('fogDens', d * (1 + 1.1 * k))
+        elif self.now == 'stars':                                    # they fall slowly, far up, one after the other
+            if random.random() < dt * 1.1 * min(1.0, self.clock / 5, self.left / 6):
+                a, r = random.uniform(0, math.tau), random.uniform(16, 46); x, y, z = p.x + math.cos(a) * r, p.y + math.sin(a) * r, p.z + random.uniform(17, 27); b = random.uniform(0, math.tau)
+                for i in range(9):
+                    g.particles.spark(st.c.node, Point3(x - math.cos(b) * 0.45 * i, y - math.sin(b) * 0.45 * i, z + 0.24 * i), Vec3(math.cos(b) * 6.5, math.sin(b) * 6.5, -3.4), ((1.0, .92, .7), (.7, .9, 1.0))[i % 2], 2.6 - 0.12 * i, 0.20 - 0.017 * i, 0, 0.0)
         elif self.now == 'parade':
             for i, f in enumerate(self.band):
-                s = self.clock * 1.25 - (i // 2) * 1.7; x, y, dx, dy = self.path.at(s); go = 0 < s < self.path.long; f.node.setPos(x + (0.75 if i % 2 else -0.75), y, 0.0); f.node.setH(math.degrees(math.atan2(dx, -dy))); f.walk(1.25) if go else f.play(('play', 'wave', 'talk')[i % 3])
+                s = self.clock * 1.25 - (i // 2) * 1.7; x, y, dx, dy = self.path.at(s); go = 0 < s < self.path.long; k = 0.75 if i % 2 else -0.75; x, y = x - dy * k, y + dx * k; f.node.setPos(x, y, st.high(x, y, True)); f.node.setH(math.degrees(math.atan2(dx, -dy))); f.walk(1.25) if go else f.play(('play', 'wave', 'talk')[i % 3])
                 if go and abs(x - p.x) < 40 and abs(y - p.y) < 40 and random.random() < dt * 0.8:
-                    g.particles.spark(st.c.node, Point3(x, y, 2.2), Vec3(random.gauss(0, .5), random.gauss(0, .5), random.uniform(.8, 1.6)), random.choice(((1.0, .75, .4), (.95, .5, .5), (.6, .8, .7))), 2.2, 0.08, -1.2, 0.0)
-            if self.clock % 8 < dt and abs(p.x) < 50 and abs(self.path.at(self.clock)[1] - p.y) < 60:
-                g.sfx('tune', 0.35)
+                    g.particles.spark(st.c.node, Point3(x, y, 2.2), Vec3(random.gauss(0, .5), random.gauss(0, .5), random.uniform(.8, 1.6)), random.choice(st.plan.PARADE.get('sparks', ((1.0, .75, .4), (.95, .5, .5), (.6, .8, .7)))), 2.2, 0.08, -1.2, 0.0)
+            if self.clock % 8 < dt and math.hypot(*(a - b for a, b in zip(self.path.at(self.clock)[:2], (p.x, p.y)))) < 60:
+                g.sfx(st.plan.PARADE.get('tune', 'tune'), 0.35)
         if self.left <= 0:
             self.stop()

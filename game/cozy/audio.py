@@ -8,6 +8,10 @@ LOOPS = ('amb_wind', 'amb_night', 'amb_space', 'amb_town')
 # what you hear in the districts of a grown city and inside its places: the loop, how loud
 DISTRICT = dict(garden=('loc_garden', .30), bakers=('loc_bakers', .26), craft=('loc_craft', .24), halt=('loc_halt', .24), river=('loc_river', .30), steps=('loc_steps', .26))
 ROOM = dict(bakery=('loc_fire', .34), books=('loc_clock', .30), flowers=('loc_garden', .24), knit=('loc_clock', .16), toys=('loc_craft', .14), post=('loc_clock', .24), cats=('loc_fire', .24), music=('loc_strings', .30), pottery=('loc_wheel', .30), jam=('loc_fire', .28), cinema=('loc_film', .26))
+DISTRICT.update(lantern=('loc_lantern', .30), wharf=('loc_fog', .22), clock=('loc_clock', .20), stage=('loc_stage', .28), canal=('loc_fog', .32), graves=('loc_graves', .30), raven=('loc_ravens', .30),          # Hollow Town
+                arcade=('loc_arcade', .26), gears=('loc_gears', .26), glow=('loc_glow', .30), under=('loc_under', .30), heights=('loc_high', .28), stars=('loc_stars', .32))          # Prism City
+ROOM.update(nbakery=('loc_fire', .30), fortune=('loc_whisper', .10), lanterns=('loc_craft', .12), wax=('loc_boil', .30), clocks=('loc_clock', .34), puppets=('loc_stage', .20), ghosttea=('loc_whisper', .14), under=('loc_strings', .22), belltower=('loc_ravens', .16), raven=('loc_fire', .28), whispers=('loc_whisper', .30), crypt=('loc_choir', .30))
+ROOM.update(lightworks=('loc_glow', .20), glasslib=('loc_stars', .24), clinic=('loc_craft', .12), arcade=('loc_arcade', .32), noodle=('loc_boil', .30), riddle=('loc_whisper', .12), carto=('loc_clock', .16), clockcore=('loc_gears', .34), observatory=('loc_stars', .34), musiclab=('loc_synth', .28), lens=('loc_wheel', .24), capsule=('loc_high', .16))
 HARD_FLOORS = {'pvp', 'puzzle', 'shop'}        # stone and metal underfoot; elsewhere earth and grass
 
 

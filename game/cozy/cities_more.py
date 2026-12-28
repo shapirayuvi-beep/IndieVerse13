@@ -32,6 +32,8 @@ def landmark(T, items, x, y, near=60.0):
 HW = tuple('hol_' + n[4:] for n in WALLS)
 NEEDED['horror'] = COMMON + HW + flats(HW) + own('hol_', 'post quoin ridge barge dormer turret chimney lamp fence bench board wall tower gate shrine well bell cart coach stall sign_a sign_b tree tree_b tree_c tomb millwheel candle tent cat lantern '
     'c_side c_end c_tower c_butt c_door c_spire c_truss') + ('hollow_grave_a', 'hollow_grave_b', 'hollow_grave_c', 'thorn_bush', 'kettle_pumpkin', 'kettle_pumpkin_b')
+NEEDED['horror'] += own('hol_', 'span play belfry timegate market lampcart skiff barge lantree papermoon ticket posters waxpot candles parts perch sheets teatable barrow lampbox bookpost deck dstep dpost '
+    's_bread s_clock s_eye s_raven s_candle s_key s_book s_puppet s_hat s_bell s_cup s_lantern') + own('ket_', 'quay middle square')          # the districts round it (hollowtown.py)
 
 
 class HollowLook(Look):
@@ -179,11 +181,11 @@ def roofed(put, w, d, top, tint, rise, slope, panels, ridge, names=('gable', 'ga
 
 def pieces(h):
     """the list a house is written into and the function that writes: name, sideways, backwards, up, turn, 'near' or None"""
-    x, y, face = h['x'], h['y'], h['face']; a = math.radians(face); ca, sa = math.cos(a), math.sin(a); deep = []
+    x, y, face = h['x'], h['y'], h['face']; a = math.radians(face); ca, sa = math.cos(a), math.sin(a); deep = []; z0 = h.get('z', 0.0)
 
     def put(name, u, v, z, dg=0.0, only=None, **kw):
-        deep.append((name, x + u * ca - v * sa, y + u * sa + v * ca, z, face + dg, 'side' if only is None and dg != 0 and '_g_' in name + '_' or only is None and dg != 0 and '_u_' in name else only, kw))
-    return deep, put, lambda u, v, z=0.12: (x + u * ca - v * sa, y + u * sa + v * ca, z)
+        deep.append((name, x + u * ca - v * sa, y + u * sa + v * ca, z + z0, face + dg, 'side' if only is None and dg != 0 and '_g_' in name + '_' or only is None and dg != 0 and '_u_' in name else only, kw))
+    return deep, put, lambda u, v, z=0.12: (x + u * ca - v * sa, y + u * sa + v * ca, z + z0)
 
 
 def fort(T, h, far_only=False):
@@ -338,9 +340,17 @@ TOWNS['pvp'] = Iron
 # ================================================================ Prism City
 PW = own('pri_', 'g_wall g_glass g_lobby g_shop u_grid u_fins u_bands u_solid u_line u_prism')
 NEEDED['puzzle'] = COMMON + PW + flats(PW) + own('pri_', 'g_edge edge parapet parapet_b deck plant mast garden bridge collar sign_a sign_b lamp fence bench board wall tower gate shrine hedge hedge_post heart spire pyramid plinth cube_a cube_b cube_c float_a float_b float_c '
-    'glyph pad chime crystal gearframe stall cart dash') + ('clock_gear_a', 'clock_gear_b', 'clock_gear_c', 'hearth_tree', 'hearth_tree_b', 'hearth_tree_c', 'hearth_tree_d')
+    'glyph pad chime crystal gearframe stall cart dash') + ('clock_gear_a', 'clock_gear_b', 'clock_gear_c', 'hearth_tree', 'hearth_tree_b', 'hearth_tree_c', 'hearth_tree_d') + own('ket_', 'quay middle square steps cheek arm')
+NEEDED['puzzle'] += own('pri_', 'vault dome observe core boiler library shell armil span tram rail sdeck sstep spost srail glowtree glowcap fern lily swan cabinet noodles table screen globes pipes valve press bots barrow scope dish s_bulb s_shelf s_robot s_stick s_bowl '
+                        's_riddle s_compass s_gear s_star s_note s_lens s_bed')          # the city that grew round it (prismtown.py)
 FACADE = ((('u_grid',) * 3, 'u_solid'), (('u_fins',) * 3, 'u_grid'), (('u_solid', 'u_line', 'u_solid'), 'u_solid'), (('u_prism',) * 3, 'u_fins'), (('u_bands',) * 3, 'u_solid'), (('u_grid', 'u_line', 'u_grid'), 'u_fins'), (('u_fins', 'u_prism', 'u_fins'), 'u_solid'), (('u_solid', 'u_prism', 'u_solid'), 'u_grid'))
 HALLS = (('g_glass', 'g_lobby', 'g_glass'), ('g_shop', 'g_lobby', 'g_shop'), ('g_wall', 'g_lobby', 'g_glass'), ('g_shop', 'g_lobby', 'g_glass'), ('g_glass', 'g_lobby', 'g_shop'))
+
+
+class PrismLook:
+    """how the towers of one district look. faces: (front, sides) from the second floor up; halls: the street floor; tones; how many carry a blade of neon; what stands on the roofs"""
+    lean = 0; faces, halls = FACADE, HALLS; tones = ((1.0, 1.0, 1.0),); blades = 0.62; roofs = ('pri_mast', 'pri_garden'); tile = ((1.0, 1.0, 1.0),)
+    looks = dict(shop=('g_shop', 'g_lobby', 'g_shop'), glass=('g_glass', 'g_lobby', 'g_glass'), wall=('g_wall', 'g_lobby', 'g_wall'))          # the fronts of the places you can go into
 
 
 def tower(T, h, far_only=False):
@@ -348,6 +358,10 @@ def tower(T, h, far_only=False):
     glass do: nobody gets nearer than ten metres to them"""
     w, d, H0 = h['w'], h['d'], h['h']; R = np.random.default_rng(int(abs(h['x']) * 131 + abs(h['y']) * 17)); deep, put, P = pieces(h); n = max(1, round((H0 - 4.0) / 6.0)); q = (H0 - 4.0) / 6.0 / n; f = -d / 2
     front, side = FACADE[int(R.integers(len(FACADE)))]; hall = HALLS[int(R.integers(len(HALLS)))]; tone = ((1.0, 1.0, 1.0), (0.90, 0.92, 1.0), (1.02, 0.94, 1.06), (0.88, 1.04, 1.08))[h['wall'] % 4]; step = n - max(1, n // 3) if n >= 3 and R.random() < 0.7 else 99; W, D = w, d; night = T.night is not None and not far_only
+
+    S = h.get('style'); Z = h.get('z', 0.0)
+    if S is not None:
+        front, side = S.faces[int(R.integers(len(S.faces)))]; hall = S.looks.get(h.get('kind')) or S.halls[int(R.integers(len(S.halls)))]; tone = S.tones[h['wall'] % len(S.tones)]
 
     def rim(w, d, z, name):
         for dg, L, off in ((0, w, d / 2), (90, d, w / 2), (180, w, d / 2), (-90, d, w / 2)):
@@ -383,24 +397,26 @@ def tower(T, h, far_only=False):
                 put('pri_edge' if fl else 'pri_g_edge', su * (W / 2 - 0.02), sv * (D / 2 - 0.02), z, 0, 'near', sz=sz)
     if night:
         x, y, _ = P(0, 0); turned = round(h['face'] / 90) % 2; g = 4.0 + 6.0 * q * (step - 1) if step < 99 else H0; own_r = np.random.default_rng(int(abs(h['x']) * 17 + abs(h['y']) * 131))
-        T.night.block(x, y, *((d, w) if turned else (w, d)), 0, g)
+        T.night.block(x, y, *((d, w) if turned else (w, d)), Z, Z + g)
         if step < 99:
-            T.night.block(x, y, *((D, W) if turned else (W, D)), g, H0)
-        if own_r.random() < 0.62 and H0 > 9:
+            T.night.block(x, y, *((D, W) if turned else (W, D)), Z + g, Z + H0)
+        if own_r.random() < (0.62 if S is None else S.blades) and H0 > 9:
             s = -1 if own_r.random() < 0.5 else 1; hh = float(min(H0 - 5.4, own_r.uniform(3.4, 6.6))); T.night.blade(*P(s * (w / 2 - 0.35), f, 4.6), h['face'], hh, NEON[int(own_r.integers(len(NEON)))], int(own_r.integers(9999)))
     rim(W, D, H0, 'pri_parapet_b' if R.random() < 0.45 else 'pri_parapet'); r = R.random()
     put('pri_plant', W * 0.12, D * 0.18, H0 + 0.05, 0, None)
-    if r < 0.4:
+    if S is not None:
+        put(S.roofs[int(r * 97) % len(S.roofs)], -W * 0.2, -D * 0.1, H0 + 0.05, 0, None) if r < 0.75 else None
+    elif r < 0.4:
         put('pri_mast', -W * 0.25, D * 0.2, H0, 0, None)
     elif r < 0.75:
         put('pri_garden', -W * 0.05, -D * 0.22, H0 + 0.05, 0, None)
     if 'g_shop' in hall:
         put('pri_sign_a' if hall[0] == 'g_shop' else 'pri_sign_b', (-w if hall[0] == 'g_shop' else w) / 6, f - 0.06, 3.0, 0, 'near')
     if not far_only:
-        for s in (-1, 1):
+        for s in (-1, 1) if h.get('place') is None else ():
             if R.random() < 0.6:
                 nm, k = (('pri_crystal', 0.6), ('pri_bench', 0.8), ('prop_crate', 0.9), ('pri_cart', 0.8))[int(R.integers(4))]; T.things.put(nm, *P(s * (w / 2 - 0.9), f - 0.72), h['face'], k)
-    return deep, (h['x'], h['y'], H0)
+    return deep, (h['x'], h['y'], H0 + Z)
 
 
 class Prism(Town):

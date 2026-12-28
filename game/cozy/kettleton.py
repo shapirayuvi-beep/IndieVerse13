@@ -93,5 +93,15 @@ LANDMARKS = (('ket_oven', -128, 173, 90, 1.0), ('ket_kiln', 153.5, 93.5, -20, 1.
              ('ket_passage', 117, 90, 90, 1.0), ('ket_passage', 117, 36, 90, 1.0))
 GLASS = dict(u=-160, v0=46.0, n=8, s=3.1)          # the great greenhouse: its bays run along v
 POND = (-125, 52, 8.5)
-TRAM = dict(p=((108, 14), (108, 211), (102, 217), (-102, 217), (-108, 211), (-108, 14)), stops=(('Craft Yards', 0.10), ('Railway Halt', 0.27), ('Avenue End', 0.50), ("Bakers' Lane", 0.73), ('Garden Gate', 0.95)))
-BOATS = (('ket_punt', -58, 266.2, 8, 0), ('ket_punt', 22, 266.0, -6, 0), ('ket_punt', 88, 274.4, 176, 0), ('ket_boat', 146, 273, 3, 0), ('ket_punt', -140, 266.2, 4, 0))
+RIDE = dict(model='ket_tram', p=((108, 14), (108, 211), (102, 217), (-102, 217), (-108, 211), (-108, 14)), stops=(('Craft Yards', 0.10), ('Railway Halt', 0.27), ('Avenue End', 0.50), ("Bakers' Lane", 0.73), ('Garden Gate', 0.95)),
+            on='Ride on the roof of the little tram', off='Get off the tram', hello='You sit on the roof bench. Look round as you like, press E to get off.', bye='Digby lifts his cap. Mind the step!')
+MOORED = (('ket_punt', -58, 266.2, 8, 0), ('ket_punt', 22, 266.0, -6, 0), ('ket_punt', 88, 274.4, 176, 0), ('ket_boat', 146, 273, 3, 0), ('ket_punt', -140, 266.2, 4, 0))
+BOATS = (dict(model='ket_punt', v=270.4, z=-3.02, ends=(-168, 168), speed=1.1, crew=((('traveller', 'otter'), -0.6, 0, 0.18, 90, 'rod', 'hold', 900),)), dict(model='ket_boat', v=270.0, z=-3.2, ends=(-168, 168), speed=3.4, always=False))
+BEASTS = (('pigeon', -132.5, 169, 2.4, 6), ('pigeon', 128, 158, 2.6, 5), ('rabbit', -150, 30, 5, 3), ('cat', 60, 253, 3, 2), ('cat', -20, 288, 3, 1), ('pigeon', 2, 352, 3, 4))
+PARADE = dict(p=((5.2, 206), (5.2, 112)), band=tuple((fig, ('lute', 'horn', None, 'crook')[i % 4], 0.7 if i in (7, 8) else 1.0) for i, fig in enumerate((('maker', 'frog'), ('critter', 'fox'), ('maker', 'cat'), ('traveller', 'badger'), ('maker', 'pig'), ('critter', 'rabbit'),
+    ('maker', 'goose'), ('critter', 'mouse'), ('maker', 'squirrel'), ('traveller', 'ram'), ('maker', 'hog'), ('critter', 'bear')))))
+
+# where the tests look at the town, and at what happens now and then: u, v, heading(, pitch)
+VIEWS = dict(avenue=(0, 40, 0, 3), garden=(-114, 24, 60, 3), garden2=(-150, 84, 200, 3), bakers=(-122, 128, 50, 4), bakers2=(-126, 168, 90, 2), craft=(112, 36, -90, 3), craft2=(142, 40, 40, 2), halt=(113, 142, -60, 4), halt2=(134, 200, 170, 3), river=(0, 246, 40, 0), quay=(-128, 259.6, 100, 2), bridge=(0, 268, -90, 2),
+             river2=(40, 250, -90, 2), steps=(0, 292, 0, 8), steps2=(-60, 303, 90, 3), terrace=(-8, 350, 180, -4))
+SIGHTS = dict(parade=(1.5, 172, 0), shower=(0, 150, 0), boat=(-108, 256.2, 10), bell=(128, 150, 0))

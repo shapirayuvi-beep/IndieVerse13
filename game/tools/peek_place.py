@@ -5,10 +5,11 @@ import os
 import sys
 import time
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.argv = [sys.argv[0], 'cozy', *sys.argv[1:]]
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); GENRE = os.environ.get('PEEK_CITY', 'cozy'); sys.argv = [sys.argv[0], GENRE, *sys.argv[1:]]
 from peek_hall import Peek, Vec3
 from panda3d.core import Filename, Point3
-from cozy import kettleton, look, townrooms
+from cozy import look, townrooms
+from cozy.bigtown import plan_of
 from cozy.halls import HALL_POS
 
 VIEWS = dict(bakery='0,1.6,-12,2;-3,2.6,-40,0;0.6,8,-40,0;5.5,12,140,-4', books='0,1.4,0,8;-3.6,1.4,-30,6;2.6,10,120,-8,2.6;0,8,180,6', flowers='0,1.6,0,6;0.8,9,0,4;0,17.6,0,8;-1,20,170,6', knit='0,1.4,0,4;-3.4,3.6,-40,2;3.6,9,130,2', toys='0,1.4,0,-4;-2.8,1.6,-30,-6;3,3,40,-4',
@@ -18,19 +19,19 @@ VIEWS = dict(bakery='0,1.6,-12,2;-3,2.6,-40,0;0.6,8,-40,0;5.5,12,140,-4', books=
 class Outer:
     """as much of a city as a place needs"""
     def __init__(self, g):
-        self.g, self.genre = g, 'cozy'; self.city = self; self.big = self; self.p = kettleton; self.y0 = 0.0; self.doors = {q['key']: dict(q, x=0, y=0, z=0, fx=0, fy=-1, deg=0) for q in kettleton.PLACES}
+        self.g, self.genre = g, GENRE; self.city = self; self.big = self; self.p = plan_of(GENRE); self.y0 = 0.0; self.doors = {q['key']: dict(q, x=0, y=0, z=0, fx=0, fy=-1, deg=0) for q in self.p.PLACES}
 
 
 if __name__ == '__main__':
-    out = sys.argv[2]; keys = sys.argv[3].split(',') if len(sys.argv) > 3 and sys.argv[3] else list(VIEWS); os.makedirs(out, exist_ok=True); g = Peek('cozy'); o = Outer(g); print('READY', townrooms.ready())
+    out = sys.argv[2]; keys = sys.argv[3].split(',') if len(sys.argv) > 3 and sys.argv[3] else [q['key'] for q in plan_of(GENRE).PLACES]; os.makedirs(out, exist_ok=True); g = Peek(GENRE); o = Outer(g); print('READY', townrooms.ready())
     for key in keys:
         t = time.perf_counter(); h = townrooms.Place(o, key); h._build_room(); print('BUILD', key, round(time.perf_counter() - t, 2), 's'); h.root.show(); g.inside = h
         if not g.simple:
             look.mark_unlit(h.root)
         h.root.setShaderInput('pcenter', Vec3(HALL_POS - Vec3(0, 0, 1e5))); h.apply_theme(h.theme); h.hud = None
         if g.post:
-            g.set_look('cozy'); g.post.sync_lens()
-        for i, v in enumerate((sys.argv[4] if len(sys.argv) > 4 else VIEWS[key]).split(';')):
+            g.set_look(GENRE); g.post.sync_lens()
+        for i, v in enumerate((sys.argv[4] if len(sys.argv) > 4 else VIEWS.get(key, '0,1.4,0,3;-2.6,2.6,-35,2;2.6,7.4,140,0')).split(';')):
             q = [float(c) for c in v.split(',')]; z = q[4] if len(q) > 4 else 0.0; p = Vec3(q[0], q[1], z + 1.7); g.body.setPos(HALL_POS + p); g.body.setH(q[2]); g.head.setP(q[3])
             for _ in range(6):
                 h.update(0.05); g.body.setPos(HALL_POS + p); look.live(g.render, 'camPos', HALL_POS + p); g.graphicsEngine.renderFrame(); g.taskMgr.step()

@@ -58,7 +58,29 @@ def plan_of(genre):
     if genre == 'cozy':
         from . import kettleton
         return kettleton
+    if genre == 'horror':
+        from . import hollowtown
+        return hollowtown
+    if genre == 'puzzle':
+        from . import prismtown
+        return prismtown
     return None
+
+
+def grow(city, plan):
+    """lay a grown city out"""
+    if hasattr(plan, 'LAND'):
+        from .grown import Grown
+        return Grown(city, plan).lay()
+    return Big(city, plan).lay()
+
+
+def dresser(big):
+    """what dresses it"""
+    if hasattr(big.p, 'LAND'):
+        from .grown import Finery
+        return Finery
+    return Dress
 
 
 def seg_dist(X, Y, p, q):
@@ -69,7 +91,7 @@ def seg_dist(X, Y, p, q):
 class Big:
     """the layout of the new districts: ground levels, walls, houses, things to use"""
     def __init__(self, city, plan):
-        self.legs = None; self.c, self.p, self.rng = city, plan, np.random.default_rng(2027); u0, v0, u1, v1 = plan.SIZE; self.full = (u0, city.y0 + v0, u1, city.y0 + v1); self.puts, self.trees, self.lamp_posts, self.doors, self.signs = [], [], [], {}, []
+        self.legs = None; self.c, self.p, self.rng = city, plan, np.random.default_rng(2027); u0, v0, u1, v1 = plan.SIZE; self.full = (u0, city.y0 + v0, u1, city.y0 + v1); self.puts, self.trees, self.lamp_posts, self.doors, self.signs = [], [], [], {}, []; self.styles, self.floors_of = getattr(plan, 'STYLES', STYLES), getattr(plan, 'FLOORS', FLOORS); self.old = getattr(plan, 'OLD', (104, 213))
 
     # ------------------------------------------------ how high the ground is
     def gz(self, x, y):
@@ -98,6 +120,20 @@ class Big:
             Z = np.where((np.abs(X - u) <= w / 2) & (V >= min(a, b)) & (V <= max(a, b)), self.foot(a, b) + RISE * (V - a) / (b - a) - 0.12, Z)
         return Z
 
+    def lines_of_land(self):
+        """where the ground has its corners: u, v"""
+        return [u + q * w / 2 for u, w, _, _ in self.p.STAIRS for q in (-1, 1)], [q for q in {q for l in self.p.LEVELS for q in l[:2] if 0 < q < 360} | {v for q in self.p.STAIRS for v in q[2:]}]
+
+    def floors(self):
+        """level pieces of ground: u0, v0, u1, v1, height"""
+        u0, _, u1, _ = self.p.SIZE; return [(u0, p, u1, q, h) for p, q, h in self.p.LEVELS if h > -3]
+
+    def wet(self, X, V): return (V > 250) & (V < 280)
+
+    def over(self, x, y):
+        """the height of the bridge there, or None"""
+        v = y - self.c.y0; return self.deck(v - 256) + 0.02 if 256 <= v <= 280 else None
+
     def paved(self, X, V, grow=0.2):
         """is there street or square here?"""
         m = (np.abs(X) < 104) & (V < 213)
@@ -110,7 +146,7 @@ class Big:
 
     def paved_at(self, x, v, grow=0.2):
         """paved() for one point, in plain numbers: thousands of trees and bushes ask it one at a time"""
-        if abs(x) < 104 and v < 213:
+        if abs(x) < self.old[0] and v < self.old[1]:
             return True
         if self.legs is None:
             self.legs = [(p[0], p[1], q[0] - p[0], q[1] - p[1], (q[0] - p[0]) ** 2 + (q[1] - p[1]) ** 2, s['w'] / 2) for s in self.p.STREETS for p, q in zip(s['p'], s['p'][1:])]
@@ -118,7 +154,7 @@ class Big:
             t = min(1.0, max(0.0, ((x - px) * dx + (v - pv) * dv) / n))
             if (x - px - t * dx) ** 2 + (v - pv - t * dv) ** 2 < (w + grow) ** 2:
                 return True
-        return any(a - grow < x < c + grow and b - grow < v < d + grow for (a, b, c, d), _, _ in self.p.SQUARES)
+        return any(a - grow < x < c + grow and b - grow < v < d + grow for (a, b, c, d), *_ in self.p.SQUARES)
 
     # ------------------------------------------------ the layout
     def rect(self, x0, v0, x1, v1): self.c.rect(x0, self.c.y0 + v0, x1, self.c.y0 + v1)
@@ -150,8 +186,8 @@ class Big:
         c.map.append(('river', u0, y0 + P.WATER[0], u1, y0 + P.WATER[1])); [c.map.append(('street', u - 4, y0 + 256, u + 4, y0 + 280)) for u in P.BRIDGES]
 
     def house(self, u, v, w, d, face, style, n, **kw):
-        c = self.c; z = self.gz(u, c.y0 + v); R = self.rng; h = dict(x=u, y=c.y0 + v, w=w, d=d, h=HEIGHT[n], face=face, roof=int(R.integers(12)), wall=int(R.integers(12)), style=STYLES[style], n=n, z=z, **kw)
-        c.notes.houses.append(h); self.houses.append(h); self.box(u, v, w, d, face); q = STYLES[style].tile[h['roof'] % len(STYLES[style].tile)]; c.map.append(('turned', u, c.y0 + v, w, d, face, (0.80 * q[0], 0.52 * q[1], 0.42 * q[2]))); return h
+        c = self.c; z = self.gz(u, c.y0 + v); R = self.rng; look_ = self.styles[style]; h = dict(x=u, y=c.y0 + v, w=w, d=d, h=HEIGHT.get(n, n), face=face, roof=int(R.integers(12)), wall=int(R.integers(12)), style=None if isinstance(look_, dict) else look_, n=n, z=z, **{**(dict(tower=look_) if isinstance(look_, dict) else {}), **kw})
+        c.notes.houses.append(h); self.houses.append(h); self.box(u, v, w, d, face); tiles = look_['map'] if isinstance(look_, dict) else look_.tile; q = tiles[h['roof'] % len(tiles)]; k = getattr(self.p, 'MAPS', (0.80, 0.52, 0.42)); c.map.append(('turned', u, c.y0 + v, w, d, face, (k[0] * q[0], k[1] * q[1], k[2] * q[2]))); return h
 
     def rows(self):
         P, R = self.p, self.rng; k = 0; taken = [(q['at'][0], q['at'][1], (q['w'] if q['face'] % 180 == 0 else q['d']) / 2, (q['d'] if q['face'] % 180 == 0 else q['w']) / 2) for q in P.PLACES]
@@ -169,7 +205,7 @@ class Big:
                     continue
                 n = max(1, min(n, round((b - a) / 9.6))); step = (b - a) / n
                 for i in range(n):
-                    m = a + step * (i + 0.5); w = min(step - (0.25 if R.random() < 0.6 else 1.1), 11.2); q = R.uniform(-0.25, 0.25); fl = FLOORS[r['style']]; f = fl[int(R.integers(len(fl)))]; u, v = (m, other + q) if along == 0 else (other + q, m); self.house(u, v, w, r['d'], r['face'], r['style'], f); k += 1
+                    m = a + step * (i + 0.5); w = min(step - (0.25 if R.random() < 0.6 else 1.1), 11.2); q = R.uniform(-0.25, 0.25); fl = self.floors_of[r['style']]; f = fl[int(R.integers(len(fl)))]; u, v = (m, other + q) if along == 0 else (other + q, m); self.house(u, v, w, r['d'], r['face'], r['style'], f); k += 1
         for u, v, w, d, face, style, n in P.HOUSES:
             self.house(u, v, w, d, face, style, n)
         for q in P.PLACES:
@@ -232,7 +268,7 @@ class Big:
         self.doors['flowers'].update(x=u, y=y0 + v0, z=0.0); self.c.items = [q for q in self.c.items if q[2] != ('place', 'flowers')]; self.c.items.append((Point3(u, y0 + v0 - 1.4, 1.4), 'Go into The Glass Garden', ('place', 'flowers'), 1.9))
         u, v, r = P.POND; self.round(u, v, r + 0.1)
         self.c.map.append(('turned', G['u'], y0 + v0 + n * s / 2, 11.2, n * s, 0, (0.62, 0.84, 0.72))); self.c.map.append(('water', u - r, y0 + v - r, u + r, y0 + v + r))
-        for name, u, v, deg, _ in P.BOATS:
+        for name, u, v, deg, _ in P.MOORED:
             self.put(name, u, v, -3.2 if name == 'ket_boat' else -3.02, deg, 1.0)
 
     def clear(self, u, v, r):
@@ -424,7 +460,7 @@ class Dress:
             if abs(z) < 0.1:
                 T.site_pool(x + fx, y + fy, 4.0, 0.10)
         n = 0
-        for (x0, y0_), (x1, y1_) in zip(b.p.TRAM['p'], b.p.TRAM['p'][1:]):          # the rails
+        for (x0, y0_), (x1, y1_) in zip(b.p.RIDE['p'], b.p.RIDE['p'][1:]):          # the rails
             L = math.hypot(x1 - x0, y1_ - y0_); m = round(L / 2); a = math.degrees(math.atan2(y1_ - y0_, x1 - x0))
             for i in range(m):
                 t = (i + 0.5) / m; T.things.put('ket_track', x0 + (x1 - x0) * t, self.c.y0 + y0_ + (y1_ - y0_) * t, 0.075, a, big=True, sx=L / m / 2)

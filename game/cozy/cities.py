@@ -222,10 +222,10 @@ class City:
             self._town()
         self.full = (-self.W / 2, self.y0, self.W / 2, self.y0 + self.D); self.big, self.walls = None, []
         if self.art and not os.environ.get('COZY_SMALL_CITY'):
-            from .bigtown import Big, plan_of
+            from .bigtown import grow, plan_of
             plan = plan_of(self.genre)
             if plan is not None:                                      # the city has grown far beyond its old walls
-                Big(self, plan).lay(); self.full = self.big.full
+                grow(self, plan); self.full = self.big.full
         self.bounds = (self.full[0] + 1.0, self.y0 - 2.0, self.full[2] - 1.0, self.full[3] - 1.0)
         self._sky()
         from .citylife import Life

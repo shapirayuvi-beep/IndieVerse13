@@ -7,6 +7,7 @@ Bells) or single acts (Touch). The people who work here come from the city's pla
 Room coordinates: the street door is at (0, 0), the room lies toward +y. Faces as everywhere: 0 looks to -y, 90 to +x, 180 to +y, -90 to -x."""
 import math
 import random
+import sys
 
 import numpy as np
 from panda3d.core import CardMaker, NodePath, Point3, TransparencyAttrib, Vec3
@@ -84,7 +85,7 @@ class Place(Room):
         self.company = None; self.movers, self.parts, self.walls = [], {}, []; super().unload()
 
     # ------------------------------------------------ what the rooms are made of
-    def shell(self, S, pts, wall='home', H=4.0, floor='home', gaps=(), windows='home', ceiling=True, tint=None, dark=0.62, beams=0, sun=SUN, reach=4.2, low=None):
+    def shell(self, S, pts, wall='home', H=4.0, floor='home', gaps=(), windows='home', ceiling=True, tint=None, dark=0.62, beams=0, sun=SUN, reach=4.2, pane=(1.0, 0.86, 0.62), ground=1.0):
         """walls along the corner points (counterclockwise, the street door in the first side), a floor and a ceiling. gaps: side, metres along it, 'window' or a width"""
         names, w0, h0 = WALLS[wall]; wn, ww, wh = WINDOWS[windows]; n = len(pts); xs, ys = [p[0] for p in pts], [p[1] for p in pts]; self.bounds = (min(xs) - 0.4, min(ys) - 0.2, max(xs) + 0.4, max(ys) + 0.4); k = 0; shade = []
         for i in range(n):
@@ -100,12 +101,12 @@ class Place(Room):
                     p = a + d * (s + (e - s) * (j + 0.5) / c); k += 1; S.put(names[(k * 7 + k // 3) % len(names)], p[0], p[1], 0, deg, sx=(e - s) / c / w0 * 1.004, sz=H / h0, tint=tint)
                 p = a + d * t
                 if q == 'window':
-                    S.put(wn, p[0], p[1], 0, deg, sz=H / wh, glow=(1.0, 0.86, 0.62)); moonlight(self, p[0], p[1], deg, ww * 0.6, 1.0, H * 0.68, reach, sun)
+                    S.put(wn, p[0], p[1], 0, deg, sz=H / wh, glow=pane); moonlight(self, p[0], p[1], deg, ww * 0.6, 1.0, H * 0.68, reach, sun)
                 elif q == 'door':
                     c = max(1, round(w / w0)); [S.put(names[0], p[0] - d[0] * w * ((j + 0.5) / c - 0.5), p[1], 0, deg, sx=w / c / w0, sz=H / h0, tint=tint) for j in range(c)]
                 s = t + w / 2
             shade.append((min(a[0], b[0]) - 0.1, min(a[1], b[1]) - 0.1, max(a[0], b[0]) + 0.1, max(a[1], b[1]) + 0.1)) if min(abs(d)) < 0.01 else None
-        self.pts = pts; self.tiles(S, floor, 0.0)
+        self.pts = pts; self.tiles(S, floor, 0.0, dark=ground)
         if ceiling:
             self.tiles(S, ceiling if isinstance(ceiling, str) else 'tea', H, True, dark)
         for j in range(beams):
@@ -132,7 +133,7 @@ class Place(Room):
             for j in range(ny):
                 x, y = cx + (i - (nx - 1) / 2) * w, cy + (j - (ny - 1) / 2) * d
                 if any(self.inside(x + a * w / 2, y + b * d / 2) for a in (-1, 0, 1) for b in (-1, 0, 1)) or self.inside(x, y, w * 0.45):
-                    nm = names[(i + 2 * j) % len(names)]; S.put(nm, x + (off if not over else -off), y, z, 0, tint=(dark,) * 3 if over else None, roll=180 if over else 0)
+                    nm = names[(i + 2 * j) % len(names)]; S.put(nm, x + (off if not over else -off), y, z, 0, tint=(dark,) * 3 if over and not isinstance(dark, tuple) else dark if over or isinstance(dark, tuple) else None, roll=180 if over else 0)
 
     def shade(self, S, dark=0.75):
         (x0, y0, x1, y1), w = self.shades; S.shade(self.node, x0, y0, x1, y1, w, dark=dark)
@@ -345,9 +346,9 @@ ROOMS = dict(bakery=bakery, books=books, flowers=flowers, knit=knit, toys=toys, 
 NEEDED = ('kr_oven', 'kr_counter', 'kr_seats', 'kr_stage', 'kr_sort', 'kr_petal', 'home_wall', 'home_floor', 'manor_wall', 'lodge_wall', 'tea_wall', 'tea_floor_b', 'trade_boards', 'hall_exit')
 
 
-def ready():
+def ready(plan=None):
     """are the models here? Without them the doors of the places stay shut"""
-    return assets3d.on() and all(assets3d.load(n) is not None for n in NEEDED)
+    m = getattr(plan, 'ROOMS', None); extra = sys.modules[f'{__package__}.{m}'].NEEDED if m else (); return assets3d.on() and all(assets3d.load(n) is not None for n in (*NEEDED, *extra))
 
 
 _HAZE = None
@@ -760,3 +761,13 @@ class Bells(MiniGame):
                     self.h.show_hud('YOUR TURN', f'0 of {len(self.tune)}')
         if self.active and p.y < 5.0:
             self.stop(); self.h.g.ui.toast('The bells wait for you.', 1.8)
+
+
+# ==================================================================== the places of the other cities
+def _book(*mods):
+    for m in mods:
+        WAYS.update(m.WAYS); COLOURS.update(m.COLOURS); ROOMS.update(m.ROOMS)
+
+
+from . import hollowrooms, prismrooms          # noqa: E402  (they use the tools above)
+_book(hollowrooms, prismrooms)

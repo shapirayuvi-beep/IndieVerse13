@@ -240,7 +240,7 @@ KINDS = {0: ('cottage', 'cottage', 'long'), 1: ('bakery', 'home', 'cross', 'row'
 FRONT = dict(cottage=('ket_g_win', 'ket_g_door', 'ket_g_win'), long=('ket_g_win', 'ket_g_door', 'ket_g_brick'), bakery=('ket_g_bow', 'ket_g_door', 'ket_g_bow'), home=('ket_g_win', 'ket_g_door', 'ket_g_brick'), cross=('ket_g_bow', 'ket_g_door', 'ket_g_win'),
              row=('ket_g_shop', 'ket_g_door', 'ket_g_shop'), tower=('ket_g_win', 'ket_g_door', 'ket_g_shop'), merchant=('ket_g_shop', 'ket_g_door', 'ket_g_brick'))
 ABOVE = dict(bakery=('ket_u_win', 'ket_u_twin', 'ket_u_win'), home=('ket_u_win', 'ket_u_cross', 'ket_u_win'), cross=('ket_u_twin', 'ket_u_win', 'ket_u_twin'), row=('ket_u_win', 'ket_u_balcony', 'ket_u_win'), tower=('ket_u_plain', 'ket_u_twin', 'ket_u_win'),
-             merchant=('ket_u_twin', 'ket_u_balcony', 'ket_u_twin'))
+             merchant=('ket_u_twin', 'ket_u_balcony', 'ket_u_twin'), long=('ket_u_win', 'ket_u_plain', 'ket_u_win'), cottage=('ket_u_plain', 'ket_u_twin', 'ket_u_plain'))
 SIGN = dict(bakery='b', row='c', merchant='a', cross='d', tower='c')
 
 
@@ -257,7 +257,7 @@ def house(T, h, far_only=False):
     x, y, w, d, H0, face = (h[k] for k in ('x', 'y', 'w', 'd', 'h', 'face')); R = np.random.default_rng(int(abs(x) * 131 + abs(y) * 17)); a = math.radians(face); ca, sa = math.cos(a), math.sin(a)
     L_ = h.get('style') or getattr(T, 'style', Look); PRE = L_.pre; TAN = L_.rise / 4.6; PITCH = math.atan(TAN); KINDS, FRONT, ABOVE, SIGN = L_.kinds, L_.front, L_.above, L_.sign; own = lambda nm: PRE + nm[4:] if nm.startswith('ket_') else nm
     n = 0 if H0 < 6.0 and not h['poster'] and R.random() < 0.7 else 1 if H0 < 6.9 else 2; n = h.get('n', n); kind = KINDS[n][int(R.integers(len(KINDS[n])))]; kind = h.get('kind') or kind; Z = h.get('z', 0.0)
-    pl = L_.plaster[h['wall'] % len(L_.plaster)]; pt = tuple(p * q for p, q in zip(pl, L_.paint[int(R.integers(4))])); rf = L_.tile[h['roof'] % len(L_.tile)]; roofs = 'ket_roof_b' if R.random() < 0.5 else 'ket_roof'
+    pl = L_.plaster[h['wall'] % len(L_.plaster)]; pt = tuple(p * q for p, q in zip(pl, L_.paint[int(R.integers(4)) % len(L_.paint)])); rf = L_.tile[h['roof'] % len(L_.tile)]; roofs = 'ket_roof_b' if R.random() < 0.5 else 'ket_roof'
     jet = (0.0, 0.2, 0.34); top = G + U * n; deep = []                          # what is put: (near only, name, u, v, z, turn, extras)
 
     bent = []                                                     # each floor of a crooked town leans its own way, the next stands on where it ended
@@ -435,8 +435,8 @@ class Town:
         k += S.melt(c.node)
         self.streets(); self.edges(); self.plaza(); self.parks(); self.market(); self.props(); self.lights()
         if c.big is not None:
-            from .bigtown import Dress
-            D = Dress(self); D.pave(); breathe(); D.river(); breathe(); D.stand(); breathe(); D.doors(); D.strings(); breathe()
+            from .bigtown import dresser
+            D = dresser(c.big)(self); D.pave(); breathe(); D.river(); breathe(); D.stand(); breathe(); D.doors(); D.strings(); breathe()
         k += self.floor.melt(c.node); k += self.things.melt(c.node, self.close); self.land(); self.shade(); print('city', c.genre, 'new look, houses', len(N.houses), 'meshes', k)
 
     # ------------------------------------------------ streets
@@ -507,7 +507,7 @@ class Town:
             grid(np.linspace(x0, x1, 7), np.linspace(a0, a1, 7), lambda X, Y: z + 0.022 * wave(X, Y), tone)
         V, F, C = np.concatenate(V), np.concatenate(F), np.concatenate(C); land(self.site, V, F, C, self.ground[0], self.ground[1], (), 1.0, self.ground[2]); pts = []; n = 700 if self.low else 2600
         if B is not None:                      # grass on the open ground of the new districts
-            m = 1600 if self.low else 6500; X, Y = rng.uniform(-179, 179, m), y0 + rng.uniform(2, 359, m); v = Y - y0; ok = ~B.paved(X, v, 0.5) & ~((v > 250) & (v < 280)); inside = c.h
+            m = 1600 if self.low else 6500; X, Y = rng.uniform(-179, 179, m), y0 + rng.uniform(2, 359, m); v = Y - y0; ok = ~B.paved(X, v, 0.5) & ~B.wet(X, v)
             for x, y in zip(X[ok], Y[ok]):
                 if B.clear(x, y - y0, 0.25):
                     pts.append((x, y, c.gz(x, y) + 0.03, 0, 0))
@@ -530,9 +530,9 @@ class Town:
 
     def land_lines(self, s):
         """where the ground of a grown city has its corners: close together in the new districts, a pair at every step in height"""
-        c = self.city; B = c.big; y0 = c.y0; f = 3.0 if self.low else 2.0; e = 0.05; x0, a, x1, b = c.full
-        xs = [*np.arange(x0 - 140, x0, 14), *np.arange(x0, -104, f), *np.arange(-104, 104, 4.0), *np.arange(104, x1 + 0.1, f), *np.arange(x1 + 14, x1 + 141, 14)] + [u + q * w / 2 + k for u, w, _, _ in B.p.STAIRS for q in (-1, 1) for k in (-e, e)]
-        ys = [*np.arange(a - 140, a, 14), *np.arange(a, b + 0.1, f), *np.arange(b + 14, b + 141, 14)] + [y0 + v + k for v in {q for l in B.p.LEVELS for q in l[:2] if 0 < q < 360} | {v for q in B.p.STAIRS for v in q[2:]} for k in (-e, e)]
+        c = self.city; B = c.big; y0 = c.y0; f = 3.0 if self.low else 2.0; e = 0.05; x0, a, x1, b = c.full; us, vs = B.lines_of_land(); ou = B.old[0]
+        xs = [*np.arange(x0 - 140, x0, 14), *np.arange(x0, -ou, f), *np.arange(-ou, ou, 4.0), *np.arange(ou, x1 + 0.1, f), *np.arange(x1 + 14, x1 + 141, 14)] + [u + k for u in us for k in (-e, e)]
+        ys = [*np.arange(a - 140, a, 14), *np.arange(a, b + 0.1, f), *np.arange(b + 14, b + 141, 14)] + [y0 + v + k for v in vs for k in (-e, e)]
         thin = lambda v: np.array([p for i, p in enumerate(v) if i == 0 or p - v[i - 1] > 1e-3]); return thin(sorted(map(float, xs))), thin(sorted(map(float, ys)))
 
     def far_home(self, S, h, z):
@@ -774,11 +774,11 @@ class Town:
     # ------------------------------------------------ last: glows, shade, water
     def shade(self):
         from .halls_out import water
-        c = self.city; S = Stage(self.low); S.marks = self.things.marks; walls = [r for r in c.rects if r[2] - r[0] < 13 or r[3] - r[1] < 13]; x0, a, x1, b = c.full; px = 3 if self.low else 5; parts = [(a - 4, b + 4, 0.0)]
+        c = self.city; S = Stage(self.low); S.marks = self.things.marks; walls = [r for r in c.rects if r[2] - r[0] < 13 or r[3] - r[1] < 13]; x0, a, x1, b = c.full; px = 3 if self.low else 5; parts = [(x0 - 4, a - 4, x1 + 4, b + 4, 0.0)]
         if c.big is not None:                      # one picture for each level of the ground
-            S.marks = S.marks + [((-w, -d), (w, d), x, y, geo.rot_z(t)) for x, y, w, d, t in c.walls]; parts = [(a - 4, a + 256.7, 0.0)] + [(a + p + 0.3, a + q - 0.3, h) for p, q, h in c.big.p.LEVELS if p > 0 and h > -3]
-        for p, q, h in parts:
-            n = S.shade(c.node, x0 - 4, p, x1 + 4, q, walls, px=px if c.big is None else px * 0.8, z=h + 0.155, dark=0.6); n.setName('city-shade'); breathe()
+            S.marks = S.marks + [((-w, -d), (w, d), x, y, geo.rot_z(t)) for x, y, w, d, t in c.walls]; parts = c.big.shaded(a) if hasattr(c.big, 'shaded') else [(p + 0.3 if p > x0 else p - 4, a + q + 0.3 if q > 0 else a - 4, r - 0.3 if r < x1 else r + 4, a + s - 0.3 if s < 360 else a + 364, h) for p, q, r, s, h in c.big.floors()]
+        for u0, p, u1, q, h in parts:
+            n = S.shade(c.node, u0, p, u1, q, walls, px=px if c.big is None else px * 0.8, z=h + 0.155, dark=0.6); n.setName('city-shade'); breathe()
         c.node.attachNewNode(self.wires.node('wires')).setTwoSided(False); look.unlit(c.node.attachNewNode(self.bulbs.node('bulbs')))
         if look.ACTIVE and self.water:
             V, F = [], []

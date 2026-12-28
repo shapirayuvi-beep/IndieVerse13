@@ -1562,11 +1562,11 @@ def run(g):
         gen = os.environ.get('COZY_HALL', 'cozy'); keys = os.environ.get('COZY_PLACES', '').split(',') if os.environ.get('COZY_PLACES') else None; bad = []
         H = lambda: g.halls[gen]
         def fail(*a): bad.append(a); print('TOWN-WRONG', *a)
-        at(0.2, lambda: g.teleport('kettle'))
+        at(0.2, lambda: g.teleport(dict(cozy='kettle', horror='hollowmoon', puzzle='tessera', pvp='ironpeak', platformer='skyhop', open='bloomfall')[gen]))
         def enter(): g.mode = 'foot'; g.camera.reparentTo(g.head); g.camera.setPosHpr(0, 0, 0, 0, 0, 0); g.enter_hall(gen)
         at(2.0, enter); at(1.5, lambda: H().need_city()); at(1.0, shot('t00_in'))
         from .townrooms import WAYS
-        from . import kettleton as plan
+        from .bigtown import plan_of; plan = plan_of(gen)
         said = {}
         def talk(name, tag):
             def ask(k):
@@ -1584,7 +1584,7 @@ def run(g):
         if what == 'places':
             for p in plan.PLACES:
                 key = p['key']
-                if key == 'tea' or keys and key not in keys: continue
+                if p.get('room') or key == 'tea' or keys and key not in keys: continue
                 def stand(k=key): d = H().city.big.doors[k]; H().travel_to(d['x'] + d['fx'] * 5.5, d['y'] + d['fy'] * 5.5, d['deg']); g.pitch = 8; g.head.setP(8)
                 at(0.2, stand); at(1.0, shot(f't1_{key}_a'))
                 for w in (None, *WAYS.get(key, {})):
@@ -1609,7 +1609,7 @@ def run(g):
                         print('TOWN-OUT', k, way, round(x, 1), round(y - H().city.y0, 1), round(z, 1))
                     at(2.2, out); at(0.1, shot(f't1_{key}_out_{w or "door"}'))
         else:
-            only = os.environ.get('COZY_ONLY', ''); views = {} if only else dict(avenue=(0, 40, 0, 3), garden=(-114, 24, 60, 3), garden2=(-150, 84, 200, 3), bakers=(-122, 128, 50, 4), bakers2=(-126, 168, 90, 2), craft=(112, 36, -90, 3), craft2=(142, 40, 40, 2), halt=(113, 142, -60, 4), halt2=(134, 200, 170, 3), river=(0, 246, 40, 0), quay=(-128, 259.6, 100, 2), bridge=(0, 268, -90, 2), river2=(40, 250, -90, 2), steps=(0, 292, 0, 8), steps2=(-60, 303, 90, 3), terrace=(-8, 350, 180, -4))
+            only = os.environ.get('COZY_ONLY', ''); views = {} if only else plan.VIEWS
             for k, (u, v, h, p) in views.items():
                 def go(u=u, v=v, h=h, p=p): H().travel_to(u, H().city.y0 + v, h); g.pitch = p; g.head.setP(p)
                 at(0.2, go); at(1.5, shot('t3_' + k))
@@ -1621,10 +1621,10 @@ def run(g):
                 def old(i=i, name=name): k = next(j for j, q in enumerate(H().city.life.talkers) if q['name'] == name); g._last_line = None; H().action(('life', 'talk', k)); said.setdefault(name, set()).add(g._last_line); g.ui.close()
                 for _ in range(14): at(0.05, old)
                 at(0.05, lambda name=name: (print('TOWN-SAID', name, len(said[name] & set(plan.MORE[name])), 'of', len(plan.MORE[name]), 'new lines'), set(plan.MORE[name]) <= said[name] or fail('lines missing', name)))
-            def ride(): T = H().city.folk.tram; H().travel_to(T.x + 3, T.y, 90); T.wait = 1.0; T.ride()
+            def ride(): T = H().city.folk.tram; H().travel_to(T.x + 3, T.y, 90) if gen == 'cozy' else None; T.wait = 1.0; T.ride()
             at(0.2, ride); at(2.0, shot('t5_tram_a')); at(5.0, shot('t5_tram_b')); at(0.1, lambda: H().city.folk.tram.ride()); at(0.8, shot('t5_tram_c'))
             at(0.1, lambda: g._on_b()); at(1.6, shot('t6_map')); at(0.1, lambda: g._on_b()); at(0.6, shot('t6_minimap'))
-            for k, (u, v, h) in dict(parade=(1.5, 172, 0), shower=(0, 150, 0), boat=(-108, 256.2, 10), bell=(128, 150, 0)).items():
+            for k, (u, v, h) in plan.SIGHTS.items():
                 def happen(k=k, u=u, v=v, h=h): E = H().city.folk.news; E.now and E.stop(); H().travel_to(u, H().city.y0 + v, h); g.pitch = 2; g.head.setP(2); E.start(k)
                 at(0.2, happen); at(14.0 if k == 'parade' else 9.0 if k == 'boat' else 5.0, shot('t7_' + k))
             at(0.1, lambda: print('TOWN-COUNT', H().city.folk.count(), 'residents,', len(plan.PEOPLE) + len(H().city.life.talkers), 'with a name,', len({q['fig'] for q in plan.PEOPLE}), 'looks,', len(plan.PLACES), 'places,', len(plan.DISTRICTS), 'districts,', len(plan.THREADS), 'stories'))

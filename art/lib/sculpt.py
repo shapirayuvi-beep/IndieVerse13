@@ -168,7 +168,7 @@ def look(o, name, views):
     for m in o.data.materials:
         q = PAINTS.get(m.name)
         if q: q.wire('nrm', 1.0); q.put([n for n in q.t.nodes if n.type == 'BSDF_DIFFUSE'][-1].inputs['Color'], q.col)
-    sc.render.engine = 'CYCLES'; sc.render.resolution_x = sc.render.resolution_y = 800; sc.cycles.samples = 10; sc.cycles.use_denoising = True; sc.view_settings.view_transform = 'Standard'
+    sc.render.engine = 'CYCLES'; sc.render.resolution_x = sc.render.resolution_y = int(os.environ.get('ART_RES', 800)); sc.cycles.samples = 10; sc.cycles.use_denoising = True; sc.view_settings.view_transform = 'Standard'
     for v in views:
         az, el = dict(front=(-90, 8), side=(-35, 14), left=(-140, 12), back=(100, 14))[v.rstrip('+')]; a, e = math.radians(az), math.radians(el); co.location = c + Vector((math.cos(a) * math.cos(e), math.sin(a) * math.cos(e), math.sin(e))) * r * 1.75; cam.lens = 105 if v.endswith('+') else 60; cam.shift_y = .22 if v.endswith('+') and 'sword' in name else 0
         co.rotation_euler = (c - co.location).to_track_quat('-Z', 'Y').to_euler(); sc.render.filepath = os.path.join(ROOT, 'art', '_out', f'look_{name}_{v.rstrip("+")}.png'); bpy.ops.render.render(write_still=True)
