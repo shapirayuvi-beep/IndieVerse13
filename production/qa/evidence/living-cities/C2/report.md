@@ -27,7 +27,7 @@ On the charger, 1600 x 900, window on top, the same walk in turns, ms per pictur
 - Medium, one run each: old 18.8 median, 32.7 / 82 worst / 11 over 50; new 28.8, 40.8 / 76 / 17 over 50.
 - What was done: people far off or behind houses take their turns less often, without losing time (`Life._turn`); shader values that change every picture are written in place (`look.live`), so the state of the whole city is not worked out again; the six nearest lamps are looked up every sixth picture.
 - What is left is drawing: about 260 pieces and 600,000 triangles in the avenue against 85 and 300,000 in the old city. Tried and dropped, less than half a millisecond: larger squares for the night lights, rough far houses from 92 m.
-- Checked after it: 26 unit files, 183 tests; same play in six cities 6/6; `check_town` WRONG 0; all 11 places in and out, 0 wrong; the five other cities toured, 25 pictures each; planets and Kettleton compared with the pictures before; the built game, 25 pictures, no errors. One tour of Ironhold stopped on an old fault (no `arena` outside the gate of a city without a room): fixed, with a test. ZIP 298,721,117 bytes.
+- Checked after it: 26 unit files, 184 tests; same play in six cities 6/6; `check_town` WRONG 0; all 11 places in and out, 0 wrong; the five other cities toured, 25 pictures each; planets and Kettleton compared with the pictures before; the built game, 25 pictures, no errors. One tour of Ironhold stopped on an old fault (no `arena` outside the gate of a city without a room): fixed, with a test. ZIP 298,721,117 bytes.
 
 ## Speed before that, on battery (kept for the record)
 Low, 1600 x 900, window on top, on battery, the same walk in turns (old / new / old / new), ms per picture. `walk-low-*.txt`.
