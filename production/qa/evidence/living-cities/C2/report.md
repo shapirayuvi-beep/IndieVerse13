@@ -14,7 +14,22 @@ Decision: `docs/architecture/adr-0005-a-grown-city.md`. Pictures: `before-after.
 | Built game from the ZIP | 4 places, no errors; an old save opens and keeps everything |
 | ZIP | 298,719,135 bytes (limit 300 MB). Was 304.2 MB: textures and models packed tighter, bit for bit the same |
 
-## Speed: the 10% limit is NOT met
+## Speed after the speed work: smooth on Low, the 10% limit still NOT met
+On the charger, 1600 x 900, window on top, the same walk in turns, ms per picture. `walk-charger-*.txt`. "Old city" is the code before this work (e4ad055) with the small Kettleton.
+
+| Low | Median | 95% under | Worst | Over 50 ms |
+|---|---|---|---|---|
+| Old city, two runs | 11.8 / 11.8 | 20.3 / 20.8 | 45 / 40 | 0 / 0 |
+| New city before the speed work, one run | 20.1 | 30.8 | 71 | 2 of 6023 |
+| New city now, two runs | 17.2 / 17.2 | 24.7 / 24.3 | 46 / 39 | 0 / 0 |
+
+- Now 17.2 ms (58 a second): 14% less than before the work, 46% more than the old city. "No freeze over 50 ms" is met on Low. Doors 0.35 s, longest veil picture 30 ms.
+- Medium, one run each: old 18.8 median, 32.7 / 82 worst / 11 over 50; new 28.8, 40.8 / 76 / 17 over 50.
+- What was done: people far off or behind houses take their turns less often, without losing time (`Life._turn`); shader values that change every picture are written in place (`look.live`), so the state of the whole city is not worked out again; the six nearest lamps are looked up every sixth picture.
+- What is left is drawing: about 260 pieces and 600,000 triangles in the avenue against 85 and 300,000 in the old city. Tried and dropped, less than half a millisecond: larger squares for the night lights, rough far houses from 92 m.
+- Checked after it: 26 unit files, 183 tests; same play in six cities 6/6; `check_town` WRONG 0; all 11 places in and out, 0 wrong; the five other cities toured, 25 pictures each; planets and Kettleton compared with the pictures before; the built game, 25 pictures, no errors. One tour of Ironhold stopped on an old fault (no `arena` outside the gate of a city without a room): fixed, with a test. ZIP 298,721,117 bytes.
+
+## Speed before that, on battery (kept for the record)
 Low, 1600 x 900, window on top, on battery, the same walk in turns (old / new / old / new), ms per picture. `walk-low-*.txt`.
 
 | | Median | 95% under | Worst | Over 50 ms |
@@ -31,5 +46,5 @@ Low, 1600 x 900, window on top, on battery, the same walk in turns (old / new / 
 - Memory (private) after a walk: about 2,740 MB, the old city 2,245 MB. Two rounds in one hidden run: 3,148 then 3,213 MB.
 
 ## Not checked
-On the charger; Medium, High and Ultra while walking since the fix; the 18 new sounds by ear; the four small activities and the stories from beginning to end in the running game (unit tests only).
+High and Ultra while walking; the 18 new sounds by ear; the four small activities and the stories from beginning to end in the running game (unit tests only).
 Small flaws: the railing knobs on the quay are coarse from very near.
