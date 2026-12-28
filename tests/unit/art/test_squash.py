@@ -23,5 +23,25 @@ class Squash(unittest.TestCase):
             squash.unsquash(b'pbj\0' + bytes(20))
 
 
+class SmallerKind(unittest.TestCase):
+    """BMZ3: whole steps, colours, odd numbers and triangle lists all come back to the last bit"""
+    def _raw(self, steps):
+        rng = np.random.default_rng(3); n = 700; rows = np.zeros((n, 9), '<f4'); rows[:, :6] = np.round(rng.normal(0, 3, (n, 6)) * steps) / steps if steps else rng.normal(0, 3, (n, 6))
+        rows.view('<u4')[:, 6] = rng.integers(0, 2 ** 32, n, dtype=np.uint64); rows[:, 7:] = np.round(rng.random((n, 2)) * 8192) / 8192
+        t = np.array([(i, i + 1, i + 2) for i in range(n - 2)], '<u2'); head = b'some words before'
+        return head + rows.tobytes() + b'between' + t.tobytes() + b'end', [(len(head), n * 36, 36), (len(head) + n * 36 + 7, t.size * 2, 2)]
+
+    def test_whole_steps_come_back(self):
+        raw, lists = self._raw(4096); d = squash.pack3(raw, lists); self.assertEqual(d[:4], b'BMZ3'); self.assertEqual(squash.unsquash(d), raw); self.assertLess(len(d), len(squash.squash(raw, lists, small=True)))
+
+    def test_any_numbers_come_back(self):
+        raw, lists = self._raw(0); self.assertEqual(squash.unsquash(squash.pack3(raw, lists)), raw)
+
+    def test_corners_in_any_order_come_back(self):
+        t = np.random.default_rng(1).integers(0, 500, 900).astype('<u2').tobytes(); self.assertEqual(squash.unsquash(squash.pack3(t, [(0, len(t), 2)])), t)
+
+    def test_nothing_to_fold(self): self.assertEqual(squash.unsquash(squash.pack3(b'abc', [])), b'abc')
+
+
 if __name__ == '__main__':
     unittest.main()

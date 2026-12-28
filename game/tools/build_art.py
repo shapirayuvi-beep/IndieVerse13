@@ -96,14 +96,14 @@ PLAIN = {'town_kbig', 'town_kware', 'town_kroom', 'town_kshelf', 'folk_kettle', 
 
 def late(name):
     """is this file read only once the game is up? Then it is packed as small as it goes (squash.py)"""
-    return not name.startswith('folk_moves')          # since C3 the images of the home planet too: 5 MB less to download for a slightly longer start; its models stay quick to open
+    return not name.startswith('folk_moves')          # since C3 the images of the home planet too: 5 MB less to download for a slightly longer start
 
 
 def squeeze():
     """pack what was built before in the same way, bit for bit the same content"""
     import zlib
     from concurrent.futures import ProcessPoolExecutor
-    fs = [f for f in [*(GAME / 'assets' / 'textures').glob('*.txo.pz'), *(GAME / 'assets' / 'textures').glob('*.xz'), *OUT.glob('*.bmz')] if late(f.name) and (f.suffix != '.bmz' or not f.name.startswith('hearth_'))]
+    fs = [f for f in [*(GAME / 'assets' / 'textures').glob('*.txo.pz'), *(GAME / 'assets' / 'textures').glob('*.xz'), *OUT.glob('*.bmz')] if late(f.name)]
     with ProcessPoolExecutor(6) as ex:
         print('squeezed', len(fs), 'files, bytes saved', sum(ex.map(_squeeze, fs, chunksize=4)))
 
@@ -124,10 +124,11 @@ def _squeeze(f):
         raw = zlib.decompress(a); b = squash.tight(raw, image=True); g = f.with_suffix('.xz'); g.write_bytes(b); import lzma; assert lzma.decompress(g.read_bytes()) == raw; f.unlink(); n = len(a) - len(b)
     elif f.suffix == '.xz':
         n = _swap(f, squash.tight(lzma.decompress(a), image=True), lzma.decompress)
-    elif a[:4] == b'BMZ2':
-        k, = struct.unpack_from('<I', a, 4); h = 8 + 12 * k; n = _swap(f, a[:h] + squash.tight(lzma.decompress(a[h:])), squash.unsquash)
-    elif a[:4] == b'BMZ1':
-        k, = struct.unpack_from('<I', a, 4); h = 8 + 12 * k; b = b'BMZ2' + a[4:h] + squash.tight(zlib.decompress(a[h:])); assert squash.unsquash(b) == squash.unsquash(a); f.write_bytes(b); n = len(a) - len(b)
+    elif a[:4] in (b'BMZ1', b'BMZ2'):                                   # into the smaller kind of today
+        from panda3d.core import BamFile, StringStream
+        raw = squash.unsquash(a); m = BamFile(); s = StringStream(raw); assert m.openRead(s); n = _swap(f, squash.pack3(raw, squash.lists_in(raw, m.readNode())), squash.unsquash)
+    elif a[:4] == b'BMZ3':
+        n = 0
     return n
 
 

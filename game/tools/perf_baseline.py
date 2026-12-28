@@ -299,6 +299,9 @@ elif PART == 'walk':
     # Kettleton on foot through all its districts and through some doors, PASSES times: every frame over 50 ms, and the memory after each round
     from cozy.halls import HALL_POS
     ROUTE = ((0, 9), (0, 100), (0, 214), (-106, 217), (-106, 128), (-136, 133), (-152, 165), (-138, 199), (-106, 212), (0, 217), (0, 300), (0, 349), (0, 222), (106, 217), (112, 160), (136, 150), (136, 205), (112, 90), (146, 84), (127, 36), (106, 36), (0, 36), (-106, 36), (-136, 40), (-140, 70), (-106, 88), (-30, 90))
+    GEN = os.environ.get('PERF_CITY', 'cozy')                        # another city: PERF_CITY=<genre>, and PERF_ROUTE='u,v;u,v;...' for the way through it
+    if os.environ.get('PERF_ROUTE'):
+        ROUTE = tuple(tuple(float(q) for q in p.split(',')) for p in os.environ['PERF_ROUTE'].split(';'))
     if os.environ.get('PERF_TOP'):                                   # keep the window in sight: Windows gives a covered one only some seven pictures a second
         from panda3d.core import WindowProperties
         wp = WindowProperties(); wp.setZOrder(WindowProperties.Z_top); g.win.requestProperties(wp); spin(0.5)
@@ -323,7 +326,7 @@ elif PART == 'walk':
     gc.callbacks.append(lambda when, info: clean.append((time.perf_counter(), when, info.get('generation'), info.get('collected'))))
     if os.environ.get('PERF_WHY'):
         threading.Thread(target=watch, daemon=True).start()
-    go('kettle'); hall('cozy'); spin(2.0); h = g.halls['cozy']; c = h.city; rounds = []
+    go(dict(horror='hollowmoon', pvp='ironpeak', open='bloomfall', cozy='kettle', puzzle='tessera', platformer='skyhop')[GEN]); hall(GEN); spin(2.0); h = g.halls[GEN]; c = h.city; rounds = []
     for r in range(int(os.environ.get('PERF_ROUNDS', 2))):
         slow, n, doors, every = [], 0, [], []
         lo, hi = (int(q) for q in os.environ.get('PERF_LEGS', '0,99').split(','))          # only these legs of the walk, for a quick look
