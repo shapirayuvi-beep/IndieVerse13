@@ -3,7 +3,7 @@ from setuptools import setup
 
 # parts of Python the game never uses, left out to keep the folder small
 NOT_NEEDED = ['tkinter', '_tkinter', 'IPython', 'requests', 'urllib3', 'charset_normalizer', 'setuptools', 'pkg_resources', 'pip',
-              'pytest', 'numpy.f2py', 'numpy.testing', 'numpy.distutils', '_testcapi', '_testinternalcapi', '_testlimitedcapi']
+              'pytest', 'numpy.f2py', 'numpy.testing', 'numpy.distutils', '_testcapi', '_testinternalcapi', '_testlimitedcapi', '_ssl', '_hashlib', '_bz2']          # no secure connections: the only server is the small form on this computer (devform.py)
 
 setup(
     name='IndieVerse',

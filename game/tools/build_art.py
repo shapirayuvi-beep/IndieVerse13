@@ -96,14 +96,14 @@ PLAIN = {'town_kbig', 'town_kware', 'town_kroom', 'town_kshelf', 'folk_kettle', 
 
 def late(name):
     """is this file read only once the game is up? Then it is packed as small as it goes (squash.py)"""
-    return not name.startswith(('hearth_', 'folk_moves'))          # the start waits for the home planet alone (assets3d.warm_up reads it first)
+    return not name.startswith('folk_moves')          # since C3 the images of the home planet too: 5 MB less to download for a slightly longer start; its models stay quick to open
 
 
 def squeeze():
     """pack what was built before in the same way, bit for bit the same content"""
     import zlib
     from concurrent.futures import ProcessPoolExecutor
-    fs = [f for f in [*(GAME / 'assets' / 'textures').glob('*.txo.pz'), *(GAME / 'assets' / 'textures').glob('*.xz'), *OUT.glob('*.bmz')] if late(f.name)]
+    fs = [f for f in [*(GAME / 'assets' / 'textures').glob('*.txo.pz'), *(GAME / 'assets' / 'textures').glob('*.xz'), *OUT.glob('*.bmz')] if late(f.name) and (f.suffix != '.bmz' or not f.name.startswith('hearth_'))]
     with ProcessPoolExecutor(6) as ex:
         print('squeezed', len(fs), 'files, bytes saved', sum(ex.map(_squeeze, fs, chunksize=4)))
 
