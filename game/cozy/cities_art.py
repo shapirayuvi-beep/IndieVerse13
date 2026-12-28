@@ -61,7 +61,7 @@ class One(Stage):
         own = name[4:] if name.startswith(KITS) else None
         if kind != 'body' or name[1:].startswith(KITS) or not (far or self.step and own is not None and (self.light or own in TRIM)):
             return node
-        o = own or name; q = 0.2 if o == 'rill' else 0.11 if o == 'slab' else 0.10 if o.startswith('gable') else 0.15; q = q * COARSE.get(own, 1.0) * self.rough if far else self.step * (1.6 if o in ('wall', 'tower', 'cap_a', 'cap_b', 'cap_c', 'cap_d', 'pad', 'slide', 'straw', 'parapet', 'lip') else 0.5 if o in ('border', 'pots', 'lamp', 'fence') else 1.0); k = (*melt.key(node), q)
+        o = own or name; q = 0.2 if o == 'rill' else 0.11 if o == 'slab' else 0.10 if o.startswith('gable') else 0.15; q = q * COARSE.get(own, 1.0) * self.rough if far else self.step * (1.6 if o in ('wall', 'tower', 'cap_a', 'cap_b', 'cap_c', 'cap_d', 'pad', 'slide', 'straw', 'parapet', 'lip') else 0.5 if o in ('border', 'pots', 'lamp', 'fence') else 0.3 if o in ('steps', 'cheek') else 1.0); k = (*melt.key(node), q)
         if k not in _thin:
             _thin[k] = (melt.thinned(node, q), node)
         return _thin[k][0]
@@ -149,7 +149,7 @@ def _fill(items, lv, low=False, rough=1.0):
     def make(node):
         S = One(); S.light = low; S.step = 0.065 if low else 0.0; S.rough = rough
         for name, at, kw in items:
-            S.put(name, *at, lv=lv, **kw)
+            S.put(name, *at, lv=max(0, lv - 1) if name.endswith('_steps') else lv, **kw)          # a stair made lighter is a heap of rubble: always one step finer
         return S.melt(node)
     return make
 
@@ -160,6 +160,7 @@ class Things:
     GRAND = ('shrine', 'bandstand', 'board', 'tree', 'statue'); GREAT = ('oven', 'kiln', 'library', 'clock', 'river', 'passage', 'glass', 'glassend')          # the great ones of a grown city: built of many stones, they keep their own steps on every setting
     LINE = ('rail', 'quay', 'steps', 'cheek')          # long lines of masonry: whole stones near you, their rough shape beyond
 
+    SEEN = ('glowtree', 'glowcap')          # small things that light a garden: a rough shape of them stays when you are far away
     wide = 36.0          # the squares of the town wall (and of a forest)
 
     def __init__(self, low, cell=24.0):
@@ -195,7 +196,7 @@ class Things:
                 n.setColorScale(*kw['tint'], 1)
         for (i, j), items in self.lots.items():
             x, y = (i + 0.5) * c, (j + 0.5) * c; some = [t for t in items if t[0].startswith(KITS)]          # odd things with images of their own only near you
-            ln = ladder(root, x, y, (near + r, mid + r, mid + r + 1)); ln.setPythonTag('box', reach(items)); close.add(x, y, ln, 1, _fill(some, 2 if self.low else 1)); close.add(x, y, ln, 0, _fill(items, 1 if self.low else 0, self.low))
+            glow = [t for t in items if t[0][4:] in self.SEEN]; ln = ladder(root, x, y, (near + r, mid + r, 1500.0 if glow else mid + r + 1)); ln.setPythonTag('box', reach(items)); k += _fill(glow, 2)(ln.getChild(2)) if glow else 0; close.add(x, y, ln, 1, _fill(some, 2 if self.low else 1)); close.add(x, y, ln, 0, _fill(items, 1 if self.low else 0, self.low))
         for (i, j), items in self.ring.items():                       # the wall round the town: real stones near you, their rough shape beyond
             x, y = (i + 0.5) * self.wide, (j + 0.5) * self.wide; tops = (self.wide * 0.71 + 6.4, 1500.0) if not self.far else (self.wide * 0.71 + 6.4, 120.0, 1500.0); ln = ladder(root, x, y, tops); ln.setPythonTag('box', reach(items)); k += _fill(items, 2, rough=2.0)(ln.getChild(2)) if self.far else 0; k += _fill(items, 2)(ln.getChild(1)); close.add(x, y, ln, 0, _fill(items, 1, self.low))
         wide = {}
