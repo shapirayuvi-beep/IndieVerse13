@@ -46,6 +46,13 @@ class CityDoor(unittest.TestCase):
         self.assertEqual((d.x, d.y), (41.0, y0 + 96)); x, y, h = d.outside(); self.assertLess(x, 41.0 - 2); self.assertAlmostEqual(y, y0 + 96)
         look = (-math.sin(math.radians(h)), math.cos(math.radians(h))); self.assertAlmostEqual(look[0], d.fx); self.assertAlmostEqual(look[1], d.fy)
 
+    def test_outside_the_gate_of_a_city_without_a_room(self):
+        """nobody can walk there, but a jump may end there: the walls of the city hold, and nothing asks for the floor of a room that was never built"""
+        from types import SimpleNamespace
+        from cozy.halls import Hall
+        h = Hall.__new__(Hall); h.genre = 'pvp'; h.bounds = (-70, 170, 70, 400); h.city = SimpleNamespace(y0=170.0, bounds=h.bounds); h._solid = lambda x, y, feet: (x, y)
+        self.assertEqual(h.collide(0.0, 150.0), (0.0, 170))
+
 
 if __name__ == '__main__':
     unittest.main()

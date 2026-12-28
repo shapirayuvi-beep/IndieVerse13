@@ -96,7 +96,7 @@ class Hall:
         self.outer = None       # for a room in a city: the Hall of that city (cityrooms.Room)
         self.room = self.door = None        # for a city: its cityrooms.Room, and the door to it in the street
 
-    room = door = outer = None
+    room = door = outer = arena = None          # arena: the round floor of the duel hall; a hall that opens straight onto its city has none
     walls = ()
 
     # ================================================================ building helpers

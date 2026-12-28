@@ -1001,7 +1001,9 @@ class Life:
     def _turn(self, w, i, px, py, dt, gone):
         """The time that has passed for somebody since their last turn, or 0.0 when it is not their turn yet. Near you everybody moves in every picture; from
         some 30 m on every second, from 50 m every third, and those behind a house or far away only now and then"""
-        w['late'] = late = w.get('late', 0.0) + dt; n = w['node']
+        if 'late' not in w:                                          # the first turn puts them in their place
+            w['late'] = 0.0; return dt or 1e-4
+        w['late'] = late = w['late'] + dt; n = w['node']
         if w.get('looked', 0) <= self.beat:                          # how far away: that changes slowly
             q = n.getPos(); far = abs(q.x - px) + abs(q.y - py); w['looked'] = self.beat + 8; w['every'] = 12 if far > 110 or n in gone and far > 8 else 1 if far < 30 else 2 if far < 50 else 3
         if (self.beat + i) % w['every'] and late < 0.5:
