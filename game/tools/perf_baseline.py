@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT)); OUT = Path(sys.argv[1]).resolve(); PART = sys.arg
 os.chdir(ROOT)
 from panda3d.core import GeomNode, SceneGraphAnalyzer, Vec3, WindowProperties, loadPrcFileData
 
-loadPrcFileData('', '\n'.join(['window-title IndieVerse perf', 'win-size 1600 900', 'framebuffer-multisample 0', 'multisamples 0',      # as cozy.game.smoothing() gives on every level but Ultra
+loadPrcFileData('', '\n'.join(['garbage-collect-states-rate 0.25', 'window-title IndieVerse perf', 'win-size 1600 900', 'framebuffer-multisample 0', 'multisamples 0',      # as cozy.game.smoothing() gives on every level but Ultra
     
                                'sync-video 0', 'audio-library-name null', 'model-path $MAIN_DIR', 'textures-power-2 none']))
 if os.name == 'nt':                    # while this runs the PC does not fall asleep, and Windows does not slow this program down when its window is not the one in front
@@ -342,6 +342,56 @@ elif PART == 'walk':
                 for k, q in things.items():
                     p1 = cost(); q.hide(); p2 = cost(); q.show(); full.append(p1); diff[k].append((p1[0] - p2[0], p1[1] - p2[1]))
             print('PARTS standing', [round(statistics.median(q[i] for q in full), 1) for i in (0, 1)], {k: [round(statistics.median(q[i] for q in v), 1) for i in (0, 1)] for k, v in sorted(diff.items(), key=lambda t: -statistics.median(q[0] for q in t[1])) if abs(statistics.median(q[0] for q in v)) > 0.3})
+        if os.environ.get('PERF_COUNT'):                             # how many pieces are sent to the card, and of what, from a few places along the way
+            from panda3d.core import LODNode, Point3
+            def count(q, seen, name, deep):
+                n = q.node()
+                if n.isOverallHidden() or q.isStashed() or q.isHidden(g.cam.node().getCameraMask()):
+                    return
+                if q != h.root:
+                    b = n.getBounds()
+                    if b.isEmpty() and not n.isGeomNode():
+                        return
+                    if not b.isEmpty() and not b.isInfinite():
+                        b = b.makeCopy(); b.xform(q.getParent().getMat(g.cam)); 
+                        if not g.camLens.makeBounds().contains(b):
+                            return
+                if n.isGeomNode():
+                    seen[name][0] += n.getNumGeoms(); seen[name][1] += sum(e.getPrimitive(0).getNumFaces() for e in n.getGeoms() if e.getNumPrimitives())
+                kids = q.getChildren()
+                if isinstance(n, LODNode):
+                    d = (q.getRelativePoint(g.cam, Point3(0)) - n.getCenter()).length(); kids = [k for i, k in enumerate(q.getChildren()) if i < n.getNumSwitches() and n.getOut(i) <= d < n.getIn(i)]
+                for k in kids:
+                    count(k, seen, f'{name}/{k.getName()}' if deep else name, deep - 1 if deep else 0)
+            for u, v, a in ((0, 9, 0), (0, 100, 0), (72, 100, 0), (-72, 100, 0), (0, 150, 180), (36, 190, 90)):
+                h.travel_to(u, c.y0 + v, a); spin(1.5); seen = collections.defaultdict(lambda: [0, 0]); count(h.root, seen, '', int(os.environ['PERF_COUNT'])); e = []
+                for _ in range(40):
+                    t = time.perf_counter(); g.taskMgr.step(); finish(); e.append((time.perf_counter() - t) * 1000)
+                print('COUNT', (u, v, a), round(statistics.median(e), 1), 'ms', [sum(q[i] for q in seen.values()) for i in (0, 1)], '; '.join(f'{k} {q[0]} {q[1] // 1000}k' for k, q in sorted(seen.items(), key=lambda t: -t[1][0])[:26]))
+            os._exit(0)
+        if os.environ.get('PERF_SETS'):                              # what each kind of thing in the city costs from two places: all of a kind hidden together, in turns with nothing hidden
+            import re
+            import numpy as np
+            for u, v, a in ((0, 9, 0), (0, 100, 0)):
+                h.travel_to(u, c.y0 + v, a); spin(2.0); got = {}
+                kinds = collections.defaultdict(list)
+                for q in c.node.getChildren():
+                    k = re.sub(r'[-0-9].*', '', q.getName()); n = ''.join(q.getName().split('-')[:2]).rstrip('0123456789-') if k == 'body' else k; kinds['people' if k in ('walker', 'stroller', 'idler', 'resident', 'person', 'folk') or q.getName().startswith('folk') else n].append(q)
+                def one(m=6):
+                    e, w = [], []
+                    for _ in range(m):
+                        t = time.perf_counter(); g.graphicsEngine.renderFrame(); x = time.perf_counter(); finish(); e.append(x - t); w.append(time.perf_counter() - t)
+                    return np.array([statistics.median(e), statistics.median(w)]) * 1000
+                full = []
+                for k, some in kinds.items():
+                    if len(some) < 1:
+                        continue
+                    d = []
+                    for _ in range(4):
+                        p1 = one(); full.append(p1); up = [q for q in some if not q.isStashed()]; [q.stash() for q in up]; p2 = one(); [q.unstash() for q in up]; d.append(p1 - p2)
+                    got[k] = (np.median(d, 0).round(2).tolist(), len(some))
+                print('SETS', (u, v, a), 'all [program, with the card]', np.median(full, 0).round(1).tolist(), {k: v for k, v in sorted(got.items(), key=lambda t: -t[1][0][1])[:16]})
+            os._exit(0)
         if os.environ.get('PERF_PROFILE'):                           # which functions the time goes to: standing, then walking up the avenue
             import cProfile, pstats
             for what, pace in (('standing', 0.0), ('walking', 0.16)):

@@ -139,7 +139,7 @@ CAST = dict(walk=KINDS, tools=('basket', None, None, 'book', None, 'cup'), door=
 class Streets:
     """the life of the new districts"""
     def __init__(self, city):
-        self.c, self.h, self.g, self.big, self.plan = city, city.h, city.h.g, city.big, city.big.p; self.t = 0.0; self.rng = R = np.random.default_rng(77); self.y0 = city.y0; self.walkers, self.people, self.scenes, self.kids, self.errands, self.beasts = [], [], [], [], [], []; P = self.plan; C = dict(CAST, **getattr(P, 'CAST', {})); self.greet = 3.0; self.n = self.frame = 0
+        self.c, self.h, self.g, self.big, self.plan = city, city.h, city.h.g, city.big, city.big.p; self.t = 0.0; self.few = city.g.save.get('quality') == 'low'; self.rng = R = np.random.default_rng(77); self.y0 = city.y0; self.walkers, self.people, self.scenes, self.kids, self.errands, self.beasts = [], [], [], [], [], []; P = self.plan; C = dict(CAST, **getattr(P, 'CAST', {})); self.greet = 3.0; self.n = self.frame = 0
         for q in P.PEOPLE:
             if 'at' in q:
                 u, v = q['at']; y = self.y0 + v; z = self.big.gz(u, y); s = Somebody(city.node, q, u, y, z, q['face']); self.people.append(s); city.items.append((Point3(u, y, z + 1.4), f"Talk to {q['name']}, {q['job']}", ('mg', 'life', 'folk', q['name']), 2.0)); city.circles.append((u, y, 0.42)); breathe()
@@ -194,20 +194,25 @@ class Streets:
     # ------------------------------------------------ every frame
     def update(self, dt, p):
         self.t += dt; t = self.t; px, py = p.x, p.y; self.greet -= dt; hurry = 1.45 if self.news.now == 'shower' else 1.0
-        for s in self.people:
-            if abs(s.x - px) < NEAR and abs(s.y - py) < NEAR:
-                s.update(dt, t, p)
-        for q in self.scenes:
-            if abs(q['x'] - px) < NEAR and abs(q['y'] - py) < NEAR:
+        self.frame += 1; gone = self.c.hidden.gone if self.c.hidden is not None else ()
+        def due(w, i, x, y, n):                                        # the time since their last turn, or 0: near you every picture, farther off every third, behind a house every twelfth
+            w['late'] = w.get('late', 0.0) + dt; far = abs(x - px) + abs(y - py)
+            if far > 34 and (self.frame + i) % (12 if n in gone else 3):
+                return 0.0
+            late, w['late'] = w['late'], 0.0; return late
+        for i, s in enumerate(self.people):
+            if abs(s.x - px) < NEAR and abs(s.y - py) < NEAR and (late := due(s.__dict__, i, s.x, s.y, s.f.node if s.f is not None else None)):
+                s.update(late, t, p)
+        for i, q in enumerate(self.scenes):
+            if abs(q['x'] - px) < NEAR and abs(q['y'] - py) < NEAR and due(q, i, q['x'], q['y'], q['f'].node):
                 f = q['f']; d = math.hypot(q['x'] - px, q['y'] - py); f.look_at(px, py, p.z, dt, 5.0)
                 if q['clip'] == 'idle':
                     f.rest(t)
                 if d < 4 and self.greet < 0:
                     self.call(f.node, px, py)
-        self.frame += 1
         for i, w in enumerate(self.walkers):                            # those farther off take their steps every third frame, those out of sight every twelfth
             w['late'] = w.get('late', 0.0) + dt; far = abs(w.get('x', px) - px) + abs(w.get('y', py) - py)
-            if far > 34 and (self.frame + i) % (3 if w['on'] else 12):
+            if far > 34 and (self.frame + i) % (3 if w['on'] and w['f'].node not in gone else 12):
                 continue
             dt_, w['late'] = w['late'], 0.0; self._walker(w, dt_, p, hurry)
         for q in self.kids:                                             # a ring of children who run after each other, now this way, now that
@@ -229,8 +234,9 @@ class Streets:
                 q['s'], q['dir'], q['wait'] = q['path'].long, -1, random.uniform(4, 14)
             if not far:
                 n.setPos(x, y, self.big.gz(x, y)); n.setH(math.degrees(math.atan2(dx * q['dir'], -dy * q['dir']))); f.walk(q['speed'])
-        for b in self.beasts:
-            self._beast(b, dt, p)
+        for i, b in enumerate(self.beasts):
+            if abs(b['x'] - px) < NEAR and abs(b['y'] - py) < NEAR and (late := due(b, i, b['x'], b['y'], b['f'].node)):
+                self._beast(b, late, p)
         self.tram.update(dt, p); [b.update(dt) for b in self.boats]; self.news.update(dt, p)
 
     def _walker(self, w, dt, p, hurry):
@@ -244,7 +250,7 @@ class Streets:
                 w['s'] = min(w['path'].long, max(0.0, w['s'])); w['dir'] *= -1; w['pause'] = random.uniform(1, 5)
             elif random.random() < dt * 0.02:
                 w['pause'] = random.uniform(2, 6)
-        x, y, dx, dy = w['path'].at(w['s']); w['x'], w['y'] = x, y; near = abs(x - px) < FAR and abs(y - py) < FAR
+        x, y, dx, dy = w['path'].at(w['s']); w['x'], w['y'] = x, y; far_ = 72.0 if self.few else FAR; near = abs(x - px) < far_ and abs(y - py) < far_
         if near != w['on']:
             w['on'] = near; n.unstash() if near else n.stash()
         if not near:

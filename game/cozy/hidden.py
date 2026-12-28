@@ -14,6 +14,8 @@ MARGIN = 0.9                                 # metres you may walk before the sk
 EVERYONE = BitMask32.allOn() ^ BitMask32.bit(31)          # all cameras; the last bit belongs to hide() itself, so both can be used on one node
 STILL = ('parts', 'moonlight', 'windows', 'bulbs', 'beams', 'halos', 'body', 'leaf', 'glow', 'dark', 'ladder', 'blocks', 'place-door', 'things', 'site', 'wires', 'poster', 'card', 'token', 'statue', 'hall', 'folk', 'sign', 'shade', 'lamp')
 
+# in a grown city these small lights and shadows are not drawn from further away than this (metres; on the high settings half as far again)
+FAR_OFF = dict(moonlight=100.0, beams=110.0, wires=90.0, bulbs=130.0, halos=130.0, shade=80.0, glow=170.0, windows=170.0, lamps=60.0)
 
 _rays = None
 
@@ -55,13 +57,14 @@ class Hidden:
         for h in city.notes.houses:
             a = math.radians(h['face']); u = (X - h['x']) * math.cos(a) + (Y - h['y']) * math.sin(a); v = -(X - h['x']) * math.sin(a) + (Y - h['y']) * math.cos(a); m = MARGIN + 0.2
             q = (np.abs(u) < h['w'] / 2 - m) & (np.abs(v) < h['d'] / 2 - m); H[q] = np.maximum(H[q], h.get('z', 0.0) + h['h'] - 0.5)
-        self.parts, self.boxes, self.on = [], [], None; self.at = self.line = self.todo = self.spare = None; self.movers = {}; self.off = 0; self.gone = set()          # gone: who of those that move about is out of sight now
+        self.parts, self.boxes, self.on = [], [], None; self.far = [] if getattr(city, 'big', None) is not None else None; self.k = 1.0 if city.g.save.get('quality') == 'low' else 1.5; self.at = self.line = self.todo = self.spare = None; self.movers = {}; self.off = 0; self.gone = set()          # gone: who of those that move about is out of sight now
         for n in city.node.getChildren():
-            if n.getName().split('-')[0].rstrip('0123456789') in STILL:
+            if n.getName().split('-')[0].rstrip('0123456789') in STILL or n.getName() == 'city-shade':
                 self._take(n)
         if getattr(city, 'night', None) is not None:
             for n in city.night.stand.getChildren():                # the plain town that the wet stones mirror
                 self._take(n)
+        self.far = np.array(self.far) if self.far else None
         self.boxes = np.array(self.boxes) if self.boxes else np.zeros((0, 5))
 
     def _take(self, n):
@@ -73,9 +76,14 @@ class Hidden:
             box = (b[0].x, b[0].y, b[1].x, b[1].y, b[1].z)
         if name in ('things', 'site', 'fine', 'parts'):
             [self._take(q) for q in n.getChildren()]; return
-        if max(box[2] - box[0], box[3] - box[1]) > 150:
+        kind = name.split('-')[-1] if name == 'city-shade' else name; far = FAR_OFF.get(kind, 1e9) if self.far is not None and box[4] < 40.0 else 1e9          # what stands higher is the glow of the sky
+        if name != 'super' and max(box[2] - box[0], box[3] - box[1]) > 150:
             return
-        self.parts.append(n); m = MARGIN; self.boxes.append((box[0] - m, box[1] - m, box[2] + m, box[3] + m, box[4] + 0.3))
+        self.parts.append(n); m = MARGIN; self.far.append(far * self.k) if self.far is not None else None; self.boxes.append((box[0] - m, box[1] - m, box[2] + m, box[3] + m, box[4] + 0.3))
+        if name == 'super':
+            [self._take(q) for q in n.find('near').getChildren()]
+        if name == 'place-door' and self.far is not None and not (q := n.find('lamps')).isEmpty():
+            self._take(q)
         if name in ('blocks', 'lines'):
             fine = n.find('fine')                             # not every city has a finer step under it
             [self._take(q) for q in (fine.getChildren() if not fine.isEmpty() else ())]
@@ -103,6 +111,8 @@ class Hidden:
             self.todo = None; self.spare, self.line, self.eye = self.line, self.fresh, self.next
             if len(self.boxes):
                 on = seen(self.line, self.eye, self.boxes)
+                if self.far is not None:
+                    b, e = self.boxes, self.eye; on &= np.hypot(np.maximum(np.maximum(b[:, 0] - e[0], e[0] - b[:, 2]), 0), np.maximum(np.maximum(b[:, 1] - e[1], e[1] - b[:, 3]), 0)) < self.far
                 for i in np.nonzero(on != self.on)[0] if self.on is not None else range(len(on)):
                     self._show(self.parts[i], on[i])
                 self.on = on; self.off = int((~on).sum())

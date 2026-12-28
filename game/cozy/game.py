@@ -2255,7 +2255,7 @@ def smoothing():
 def main():
     from panda3d.core import loadPrcFileData
     autotest, ms = '--autotest' in sys.argv, smoothing()
-    loadPrcFileData('', '\n'.join([
+    loadPrcFileData('', '\n'.join(['garbage-collect-states-rate 0.25',          # old looks are cleared away in four pictures, not all in each
         'window-title IndieVerse',
         'win-size 1600 900' if not autotest else 'win-size ' + os.environ.get('COZY_WIN', '1280 720').replace('x', ' '),
         f'framebuffer-multisample {int(ms > 0)}', f'multisamples {ms}',

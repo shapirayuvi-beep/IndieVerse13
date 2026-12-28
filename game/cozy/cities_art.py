@@ -365,8 +365,15 @@ def _houses(T, parent, blocks, y0):
     k = 0; wide = {}; r = 25.5; G_ = T.city.genre
     for (i, j), hs in blocks.items():
         wide.setdefault((i // 2, j // 2), []).append((i, j, hs))
+    supers = {}
+    if T.city.big is not None:                       # and from very far four of those are one: seen over the roofs there would be dozens
+        for I, J in wide:
+            supers.setdefault((I // 2, J // 2), []).append((I, J))
+        for (A, B), some in supers.items():
+            far = LODNode('super'); top = parent.attachNewNode(far); far.setCenter(Point3(A * 144 + 72, y0 + B * 144 + 72, 3)); near, off = top.attachNewNode('near'), top.attachNewNode('off'); far.addSwitch(180, 0); far.addSwitch(1500, 180); all_ = [b for q in some for b in wide[q]]; every = [deep for _, _, hs in all_ for deep, _ in hs]; top.setPythonTag('box', homes([hs for _, _, hs in all_]))
+            S = One(); S.rough = 2.4; [_bays(S, deep, 'cards') for deep in every]; k += S.melt(off); far_lights(off, every, CARDS, G_, plain=True); supers[A, B] = near
     for (I, J), group in wide.items():
-        out = LODNode('blocks'); on = parent.attachNewNode(out); out.setCenter(Point3(I * 72 + 36, y0 + J * 72 + 36, 3)); fine, one, off = NodePath('fine'), NodePath('one'), NodePath('off'); front = 34.0 if T.low else 44.0; swap = 36 * 1.42 + front - r + 2
+        out = LODNode('blocks'); on = (supers[I // 2, J // 2] if supers else parent).attachNewNode(out); out.setCenter(Point3(I * 72 + 36, y0 + J * 72 + 36, 3)); fine, one, off = NodePath('fine'), NodePath('one'), NodePath('off'); front = 34.0 if T.low else 44.0; swap = 36 * 1.42 + front - r + 2
         S = One(); [_bays(S, deep, 'cards') for _, _, hs in group for deep, _ in hs]; k += S.melt(one); every = [deep for _, _, hs in group for deep, _ in hs]
         far_lights(one, every, CARDS, G_)
         if T.city.big is not None:                   # a grown city is seen from much further away: one step more, of rough shapes and one pane for each window

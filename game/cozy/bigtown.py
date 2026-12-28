@@ -473,8 +473,10 @@ class Dress:
         for key, d in self.b.doors.items():
             n = c.node.attachNewNode('place-door'); n.setPos(d['x'], d['y'], d['z']); n.setH(d['deg']); glass = d['style'] is None; up = 3.45 if glass else 2.72
             tex = halls_art.plaque(c.h, d['name'], d['kind'], 3.0, 0.62); out = 0.5 if glass else 0.62; assets3d.place(n, 'hall_board', (0, -out, up + 0.3)).setScale(3.2, 1.6, 2.7); card(n, tex, -1.5, 1.5, -0.31, 0.31, Point3(0, -out - 0.14, up + 0.3), 0)
+            two = n.attachNewNode('lamps')
             for s in (-1, 1):
-                assets3d.place(n, 'hall_lantern', (s * 1.35, -0.42, 2.0))
+                assets3d.place(two, 'hall_lantern', (s * 1.35, -0.42, 2.0))
+            two.flattenStrong()
             u, z = (3.1 if glass else 2.0), (3.6 if d.get('n') or glass else 2.9); assets3d.place(n, 'ket_arm', (u, -0.1, z)); h = n.attachNewNode('swing'); h.setPos(u, -1.35, z + 0.08); assets3d.place(h, 'ket_s_' + d['sign'], (0, 0, 0), None, 1.0 if not d.get('n') and not glass else 1.25); self.b.signs.append(h)
             self.T.lamps.append((d['x'] + d['fx'] * 0.6, d['y'] + d['fy'] * 0.6, d['z'] + 2.3, 1.7))
 

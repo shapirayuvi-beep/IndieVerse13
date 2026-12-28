@@ -448,8 +448,10 @@ class Finery(Dress):
         for key, d in self.b.doors.items():
             n = c.node.attachNewNode('place-door'); n.setPos(d['x'], d['y'], d['z']); n.setH(d['deg']); up, out, arm = d.get('board', M['board']); tex = halls_art.plaque(c.h, d['name'], d['kind'], 3.0, 0.62)
             assets3d.place(n, 'hall_board', (0, -out, up + 0.3)).setScale(3.2, 1.6, 2.7); card(n, tex, -1.5, 1.5, -0.31, 0.31, Point3(0, -out - 0.14, up + 0.3), 0)
+            two = n.attachNewNode('lamps')
             for s in (-1, 1):
-                assets3d.place(n, 'hall_lantern', (s * 1.35, -out + 0.2, 2.0))
+                assets3d.place(two, 'hall_lantern', (s * 1.35, -out + 0.2, 2.0))
+            two.flattenStrong()
             u, z = arm; assets3d.place(n, 'ket_arm', (u, -out + 0.52, z)); h = n.attachNewNode('swing'); h.setPos(u, -out - 0.73, z + 0.08); assets3d.place(h, b_ if assets3d.load(b_ := self.b.p.PRE + 's_' + d['sign']) is not None else 'ket_s_' + d['sign'], (0, 0, 0), None, 1.25); self.b.signs.append(h)
             self.T.lamps.append((d['x'] + d['fx'] * 0.6, d['y'] + d['fy'] * 0.6, d['z'] + 2.3, 1.7))
 
