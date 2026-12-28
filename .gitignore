@@ -1,0 +1,29 @@
+# built game and Python leftovers: py -3.13 setup.py build_apps makes them again
+game/build/
+game/dist/
+__pycache__/
+*.pyc
+*.tmp
+backups/
+
+# made by Blender from the scripts in art/ (several GB): py -3.13 tools/build_art.py
+art/_out/
+art/textures/
+art/renders/
+
+# the songs stay on the PC until their rights are confirmed; the game runs without them
+game/assets/music/
+
+# notes and logs of the work, and this PC's own settings
+production/session-state/
+production/session-logs/
+.claude/settings.local.json
+.claude/agent-memory/
+
+# test pictures and logs: only the reports and the overview pictures of a stage are kept
+production/qa/evidence/**
+!production/qa/evidence/**/
+!production/qa/evidence/**/*.md
+!production/qa/evidence/living-cities/C2/before-after.png
+!production/qa/evidence/living-cities/C2/inside.png
+!production/qa/evidence/living-cities/C2/districts.png

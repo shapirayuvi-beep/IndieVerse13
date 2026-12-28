@@ -1,0 +1,13 @@
+* text=auto
+*.bat text eol=crlf
+*.sh text eol=lf
+*.py text eol=lf
+*.png binary
+*.jpg binary
+*.ogg binary
+*.bmz binary
+*.xz binary
+*.pz binary
+*.npz binary
+*.ttf binary
+*.ico binary

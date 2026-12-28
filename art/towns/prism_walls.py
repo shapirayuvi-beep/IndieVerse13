@@ -1,0 +1,64 @@
+"""The towers of Prism City: dark glass behind stone fins and bronze frames, folded glass fronts like cut crystal, lobbies, a few thin lines of light, roofs with
+gardens and machines, covered bridges. A bay is 3.1 m wide; the ground floor is 4 m high, a piece of the tower above it holds two floors and is 6 m high."""
+import os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'lib'))
+from houses import *
+reset(); W, G, U = BAY, 4.0, 6.0; R = random.Random(4)
+st = stone('st', '#3a4152', '#242936', '#566078', bump=.007, mossy=False, lichen='#59637a').m; st2 = stone('st2', '#2b303d', '#1a1d26', '#434b5e', bump=.01, mossy=False, lichen='#59637a').m; pale = stone('pale', '#7f8799', '#555c6e', '#a7afc0', bump=.006, mossy=False, lichen='#59637a').m
+mt = iron('mt', '#20242c', '#59606c', '#3a3230', rusty=.12).m; bz = iron('bz', '#6b5238', '#b08a5c', '#40584c', rusty=.35).m; glass = flat('pane', '#0f1620', .1).m; glass2 = flat('pane2', '#1a2634', .1).m; dark = flat('dark', '#08090c', .9).m; oak = wood('oak', '#7d5a3e', '#3c271b', '#a88462', bump=.005).m; leaf = flat('leaf', '#3f5a38', .85).m; leaf2 = flat('leaf2', '#5d7440', .85).m
+K = Bays('pri_', frame=mt, shut=mt, glass=glass); rec = (-W / 2, W / 2, 0, G); recu = (-W / 2, W / 2, 0, U)
+CY, VI, AM = ('#8fe6ff', '#c8f4ff'), ('#a98cff', '#d6c8ff'), ('#e8963c', '#ffdc9a'); DIM, DIMW = ('#1c3242', '#28485c'), ('#4a3018', '#6e4a26')
+pn = lambda x, z, w, h, c, y=.075: (box(w, .004, h, plain(), x, y, z), *c)
+def rooms(cells, seed, some=.34):
+    """which panes are lit: a few warm rooms, some dim ones, the rest dark"""
+    r = random.Random(seed); g = []
+    for x, z, w, h, *y in cells:
+        q = r.random()
+        if q < some: g.append(pn(x, z, w, h, AM if q < some * .42 else DIMW if q < some * .62 else DIM, *y))
+        if q < some * .3: g[-1] = pn(x, z + h * .1, w, h * .9, AM, *y)
+    return g
+def put(nm, P, g=(), h=U, **kw): K.add(nm, P, dict(glow=glows(list(g))) if g else {}, None, rec if h == G else recu, size=6, **kw)
+def slabby(h, holes=(), seed=0, m=st, course=1.0, wide=(.9, 1.7)): return [box(W, .06, h, st2, 0, .06, 0)][:0 if holes else 1] + ashlar(W, h, m, holes, course, wide, .05, .0, 0, seed, .018, .01, gap=.03)
+# ------------------------------------------------------------ the street: 4 m
+P = slabby(3.7, (), 5) + [bar(W, .26, .3, pale, 0, -.05, 3.7, 6, .03, None, (0, 0, 0), .006, segs=1), bar(W, .22, .3, st2, 0, -.05, 0, 7, .03, None, (0, 0, 0), .008, segs=1)] + [box(1.1, .05, .06, mt, -.5, -.06, 2.6 + .11 * i) for i in range(5)] + [box(.5, .1, .8, mt, .95, -.09, 1.0), tube([(.95, -.1, 0), (.95, -.1, 1.0)], .04, mt, sides=6)]; put('g_wall', P, h=G)
+hole = [(0, .35, 2.7, 3.1)]; P = slabby(3.7, hole, 15) + [box(2.72, .02, 3.12, glass, 0, .1, .34), bar(W, .26, .3, pale, 0, -.05, 3.7, 6, .03, None, (0, 0, 0), .006, segs=1), bar(2.8, .3, .14, pale, 0, -.08, .25, 8, .02, None, (0, 0, 0), .005, segs=1)] + [box(.07, .14, 3.1, bz, -1.35 + .9 * i, .03, .35) for i in range(4)] + [box(2.7, .12, .06, bz, 0, .03, 2.7)]; cells = [(-.9 + .9 * i, z, .83, h) for i in range(3) for z, h in ((.36, 2.33), (2.77, .67))]; put('g_glass', P, rooms(cells, 8, .75), h=G)
+# the lobby: a tall door under a folded canopy
+P = slabby(3.7, [(0, 0, 2.3, 3.4)], 25) + [box(2.32, .02, 3.4, glass, 0, .2, 0), box(.1, .3, 3.4, bz, -1.14, .05, 0), box(.1, .3, 3.4, bz, 1.14, .05, 0), box(2.3, .16, .09, bz, 0, .1, 2.45), box(.05, .1, 2.45, bz, 0, .14, 0), box(.05, .1, 2.45, bz, -.72, .14, 0), box(.05, .1, 2.45, bz, .72, .14, 0), bar(W, .26, .3, pale, 0, -.05, 3.7, 6, .03, None, (0, 0, 0), .006, segs=1), slab((2.7, 1.3, .1), mt, at(0, -.6, 3.28, rx=5), 9, (0, 0, 0), .02, segs=1), bar(2.5, .9, .1, pale, 0, -.42, 0, 10, .02, None, (0, 0, 0), .005, segs=1)] + [tube([(s * .1, .06, .8), (s * .1, .06, 1.7)], .022, pal.brass, sides=6) for s in (-1, 1)] + [tube([(s * 1.2, -.02, 3.7), (s * 1.2, -1.15, 3.3)], .02, bz, sides=5) for s in (-1, 1)]
+put('g_lobby', P, [pn(-.36, .04, .66, 2.38, AM, .185), pn(.36, .04, .66, 2.38, AM, .185), pn(0, 2.56, 2.18, .8, DIMW, .185), (box(2.5, .03, .025, plain(), 0, -1.24, 3.17), *CY)], h=G)
+# a small shop: shelves of prisms and lenses behind glass, a line of light for a sign
+P = slabby(3.7, [(0, .55, 2.6, 2.3)], 35) + [box(2.6, .03, 2.3, dark, 0, .44, .55), box(.03, .4, 2.3, mt, -1.3, .24, .55), box(.03, .4, 2.3, mt, 1.3, .24, .55), box(2.6, .4, .03, oak, 0, .24, .55), box(2.6, .22, .035, oak, 0, .32, 1.55), bar(2.9, .34, .12, bz, 0, -.05, .45, 3, .02, None, (0, 0, 0), .004, segs=1), bar(2.8, .2, .1, bz, 0, -.02, 2.85, 4, .02, None, (0, 0, 0), .004, segs=1), bar(W, .26, .3, pale, 0, -.05, 3.7, 6, .03, None, (0, 0, 0), .006, segs=1), box(2.2, .06, .5, mt, 0, -.07, 3.05)]
+cr = [flat('c%d' % i, c, .15).m for i, c in enumerate(('#5d9fb8', '#8a78b8', '#c79a5a', '#4f8f80'))]
+for i in range(9): x = -1.05 + .52 * (i % 5) + (.26 if i > 4 else 0); z = .58 if i < 5 else 1.59; P.append(lathe([(0, 0), (.12, .06), (.13, .22 + .1 * (i % 3)), (0, .42 + .1 * (i % 3))] if i % 3 else [(.13, 0), (.13, .03), (.03, .06), (.03, .2), (.12, .32), (0, .46)], cr[i % 4], at(x, .26, z, rz=20 * i), i, 5 if i % 3 else 8, flat=True))
+put('g_shop', P, [(box(2.55, .01, 2.25, plain(), 0, .42, .57), '#6a4422', '#e8a862'), (box(1.9, .02, .035, plain(), 0, -.11, 3.17), *VI), (box(1.2, .02, .035, plain(), 0, -.11, 3.4), *VI)], h=G)
+# ------------------------------------------------------------ the tower: 6 m
+flo = lambda m=st, d=.2, t=.45: [bar(W, d, t, m, 0, -.02 + (.2 - d) / 2, z, 6 + int(z), .025, None, (0, 0, 0), .006, segs=1) for z in (0, 3.0)]
+P = [box(W, .02, U, glass, 0, .1, 0)] + flo() + [box(.07, .2, U, mt, -W / 2 + W / 3 * i, 0, 0) for i in range(4)] + [box(W, .1, .05, mt, 0, .04, z) for z in (1.15, 4.15)]; put('u_grid', P, rooms([(-W / 3 + W / 3 * i, z, .95, 1.75) for i in range(3) for z in (1.22, 4.22)] + [(-W / 3 + W / 3 * i, z, .95, .66) for i in range(3) for z in (.47, 3.47)], 11))
+P = [box(W, .02, U, glass, 0, .1, 0)] + flo(st2, .1, .5) + [bar(.17, .5, U, st, -W / 2 + W / 5 * (i + .5), -.12, 0, 20 + i, .025, None, (0, 0, 2), .006, segs=1) for i in range(5)] + [box(W, .3, .07, bz, 0, -.05, z) for z in (2.93, 5.93)]; put('u_fins', P, rooms([(-W / 2 + W / 5 * i, z, .4, 2.35) for i in range(1, 5) for z in (.54, 3.54)], 12, .5))
+P = [box(W, .02, U, glass, 0, .16, 0)] + [bar(W, .95, .26, st, 0, -.4, z, 30 + i, .03, None, (2, 0, 0), .008, segs=1) for i, z in enumerate((0, 3.0))] + [box(W, .03, .035, bz, 0, -.84, z + 1.2) for z in (0, 3.0)] + [box(.03, .03, .95, bz, -W / 2 + W * (i + .5) / 5, -.84, z + .25) for i in range(5) for z in (0, 3.0)] + [box(W, .015, .8, glass2, 0, -.83, z + .32) for z in (0, 3.0)] + [box(.06, .1, 2.74, mt, -W / 2 + W / 4 * i, .1, z + .26) for i in range(5) for z in (0, 3.0)] + [ball((.24, .16, .18), leaf, at(-1.0, -.6, .36), 3, 7, .05), ball((.2, .15, .16), leaf2, at(-.7, -.62, .36), 4, 7, .05), ball((.22, .16, .2), leaf2, at(.9, -.6, 3.37), 5, 7, .05)]; put('u_bands', P, rooms([(-W / 2 + W / 4 * (i + .5), z + .3, .7, 2.65, .14) for i in range(4) for z in (0, 3.0)], 13, .5))
+sl = [(-.62, .5, .42, 4.9), (.62, .5, .42, 4.9)]; P = slabby(U, sl, 55, st, 1.0, (1.0, 1.7)) + [box(.44, .02, 4.92, glass, s * .62, .12, .49) for s in (-1, 1)] + [box(.06, .2, 4.9, bz, s * .62 + q * .21, -.01, .5) for s in (-1, 1) for q in (-1, 1)] + [box(.42, .1, .35, mt, s * .62, .06, 2.8) for s in (-1, 1)]; put('u_solid', P, rooms([(s * .62, z, .36, 2.25, .1) for s in (-1, 1) for z in (.52, 3.18)], 9, .55))
+P = [box(W, .02, U, glass, 0, .1, 0)] + flo(mt, .12, .3) + [box(.06, .16, U, mt, x, .02, 0) for x in (-1.55, -.85, .85, 1.55)] + [bar(.34, .34, U, st, s * .3, -.08, 0, 40 + s, .02, None, (0, 0, 2), .006, segs=1) for s in (-1, 1)] + [box(.3, .04, U, dark, 0, .02, 0)]; put('u_line', P, rooms([(s * 1.2, z, .62, 2.55) for s in (-1, 1) for z in (.36, 3.36)], 15) + [(box(.05, .02, U, plain(), 0, -.02, 0), '#6fd2f0', '#8fe6ff')])
+# the cut-glass front: each floor folds out to an edge, one up, one down
+def tri(p, m, seed=0): bm = bmesh.new(); f = [bm.verts.new(q) for q in p]; bm.faces.new(f); return finish(bm, m, None, seed, smooth=False)
+P = [box(W, .02, .5, mt, 0, .1, 0)]; a, b, d = -W / 2, W / 2, -.62; g = []
+for j, z in enumerate((0, 3.0)):
+    mid = (.35 if j else -.35, d, z + 1.5); q = [(a, .02, z), (b, .02, z), (b, .02, z + 3), (a, .02, z + 3)]
+    for i in range(4): P.append(tri((q[i], q[(i + 1) % 4], mid), (glass, glass2)[(i + j) % 2], i))
+    for c in q: P.append(tube([c, mid], .028, bz, sides=4))
+    c = q[1 if j else 3]; c2 = q[2 if j else 0]; k = lambda u, v, w: tuple(u * np.array(c) + v * np.array(c2) + w * np.array(mid) + (0, -.012, 0)); g.append((tri((k(.8, .1, .1), k(.1, .8, .1), k(.12, .12, .76)) if j else (k(.1, .8, .1), k(.1, .1, .8), k(.8, .1, .1)), plain()), *(DIMW if j else DIM)))
+P += [box(W, .16, .07, bz, 0, .0, z) for z in (0, 2.96, 5.93)]; put('u_prism', P, g)
+# ------------------------------------------------------------ corners, tops
+K.free('g_edge', [bar(.5, .5, G, st2, 0, 0, 0, 1, .05, None, (0, 0, 3), .01, segs=1), bar(.62, .62, .3, pale, 0, 0, 3.7, 2, .03, segs=1), bar(.64, .64, .4, st, 0, 0, 0, 3, .04, segs=1)])
+K.free('edge', [bar(.36, .36, U, st, 0, 0, 0, 1, .04, None, (0, 0, 3), .008, segs=1)] + [box(.42, .42, .09, bz, 0, 0, z) for z in (0, 2.95)])
+K.free('parapet', [bar(W, .3, .9, st, 0, .02, -.1, 5, .03, None, (0, 0, 0), .008, segs=1), bar(W, .44, .12, pale, 0, .02, .78, 6, .025, None, (0, 0, 0), .005, segs=1), box(W, .05, .06, bz, 0, -.15, .1)])
+K.free('parapet_b', [bar(W, .3, .9, st, 0, .02, -.1, 5, .03, None, (0, 0, 0), .008, segs=1), bar(W, .44, .12, pale, 0, .02, .78, 6, .025, None, (0, 0, 0), .005, segs=1), box(W, .06, .1, dark, 0, -.13, .5)], dict(glow=glows([(box(W, .02, .035, plain(), 0, -.165, .53), *CY)])))
+K.free('deck', [slab((W - .02, W - .02, .1), st2, at(0, 0, -.03), 1, (0, 0, 0), .02, segs=1)] + [slab((1.5, 1.5, .05), (st, st2)[(i + j) % 2], at(-.775 + 1.55 * i, -.775 + 1.55 * j, .03), 5 + i * 2 + j, (0, 0, 0), .012, .004, segs=1) for i in range(2) for j in range(2)])
+P = [bar(2.6, 1.8, 1.7, st2, 0, 0, 0, 1, .04, None, (0, 0, 0), .008, segs=1), slab((2.8, 2.0, .1), mt, at(0, 0, 1.74), 2, (0, 0, 0), .02, segs=1)] + [box(2.2, .06, .07, mt, 0, -.92, .3 + .17 * i) for i in range(7)] + [lathe([(.42, 0), (.42, .5), (.36, .5), (.34, .36), (0, .36)], mt, at(x, 0, 1.78), 3, 12) for x in (-.62, .62)] + [tube([(1.35, .3, 0), (1.35, .3, 1.2), (.9, .3, 1.5)], .09, bz, sides=7)]; K.free('plant', P)
+P = [lathe([(.4, 0), (.3, .25), (.13, .4), (.1, 3.2), (.06, 3.3), (.045, 7.2), (0, 7.3)], mt, None, 1, 8)] + [tube([(0, 0, 3.2), (cos(a) * 1.3, sin(a) * 1.3, 0)], .02, bz, sides=4) for a in (.5, 2.6, 4.7)] + [box(w, .05, .05, bz, 0, 0, z) for w, z in ((1.3, 4.6), (.9, 5.4), (.55, 6.1))]; K.free('mast', P, dict(glow=glows([(ball((.1, .1, .14), plain(), at(0, 0, 7.36), 1, 8), *AM)])))
+P = [bar(2.7, 1.5, .55, st, 0, 0, 0, 1, .04, segs=1), box(2.5, 1.3, .06, leaf, 0, 0, .52)] + [ball((R.uniform(.3, .5), R.uniform(.28, .4), R.uniform(.3, .55)), (leaf, leaf2)[i % 2], at(-1.0 + .5 * i, R.uniform(-.3, .3), .75), i, 9, .08) for i in range(5)] + [tube([(.5, 0, .5), (.6, .05, 1.4), (.5, 0, 2.2)], .05, oak, sides=6)] + [ball((.75, .7, .55), leaf, at(.5, 0, 2.5), 8, 12, .12), ball((.5, .5, .42), leaf2, at(.1, -.2, 2.2), 9, 10, .1)] + [slab((1.3, .4, .08), oak, at(-.4, -1.15, .45), 10, (0, 0, 0), .01, segs=1), box(.08, .36, .42, st2, -.9, -1.15, 0), box(.08, .36, .42, st2, .1, -1.15, 0)]; K.free('garden', P)
+# a covered bridge between two towers, 4 m of it, 3 m wide, X along
+P = [bar(4.0, 3.0, .4, st, 0, 0, -.4, 1, .05, None, (2, 0, 0), .01, segs=1), bar(4.0, 3.2, .22, st, 0, 0, 3.0, 2, .05, None, (2, 0, 0), .01, segs=1), box(4.0, 2.0, .3, st2, 0, 0, -.68)] + [box(4.0, .02, 3.0, glass, 0, s * 1.36, 0) for s in (-1, 1)] + [box(.1, .16, 3.0, bz, -2 + 1.0 * i + .5, s * 1.4, 0) for i in range(4) for s in (-1, 1)] + [box(4.0, .1, .07, bz, 0, s * 1.4, 1.05) for s in (-1, 1)] + [tube([(-2, s * 1.42, 2.95), (0, s * 1.42, .1), (2, s * 1.42, 2.95)], .06, bz, sides=4, square=1) for s in (-1, 1)]
+K.free('bridge', P, dict(glow=glows([(box(3.9, .01, 1.0, plain(), 0, s * 1.38, 1.14), *DIMW) for s in (-1, 1)] + [(box(4.0, .05, .02, plain(), 0, s * 1.0, -.7), *CY) for s in (-1, 1)])))
+K.free('collar', [bar(.4, 3.8, 4.4, st, 0, 0, -.8, 3, .05, None, (0, 0, 0), .01, segs=1)] + [box(.46, 3.9, .1, bz, 0, 0, z) for z in (-.8, 3.55)])
+for nm, pts, c in (('a', [(0, .34), (.3, -.18), (-.3, -.18)], CY), ('b', [(0, .32), (.32, 0), (0, -.32), (-.32, 0)], VI)):
+    P = [box(.08, .08, 1.2, mt, 0, -.05, -.6), box(.06, .9, .06, mt, 0, -.5, .5), slab((.09, .86, 1.0), mt, at(0, -.6, -.1), 3, (0, 0, 0), .02, segs=1)]; K.free('sign_' + nm, P, dict(glow=glows([(tube([(s * .055, -.6 + u, -.1 + v) for u, v in pts + pts[:1]], .014, plain(), sides=4), *c) for s in (-1, 1)])), size=3)
+K.save('town_pwall', 2048, reach=.05)

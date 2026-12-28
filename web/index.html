@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CozyRings Galaxy</title>
+<meta name="claude:search" content="A playable 3D space galaxy that works as the CozyRings indie game store: fly a hand-drawn spaceship between planets for each game genre, a Points Shop planet, a Discovery planet with a sword-swipe Game Match, and a home planet with your cozy room. Everything is drawn in a sketchbook style with paper cutouts. Similar to a galaxy hub world in a platformer, used as a store menu.">
+<meta name="theme-color" content="#140A26">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head>
+<body>
+<canvas id="world" aria-label="3D galaxy. Use the planet buttons below or the arrow keys to travel."></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="hud-top">
+  <div class="brand">
+    <button id="home-btn" class="brand-btn" aria-label="CozyRings: fly home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="21" r="10" fill="#8f76e8" stroke="#f3ead8" stroke-width="2"/><ellipse cx="20" cy="22" rx="17" ry="5" fill="none" stroke="#f2c14e" stroke-width="2.5" transform="rotate(-14 20 22)"/></svg>
+      <span>CozyRings</span>
+    </button>
+    <span id="where" class="where">Galaxy</span>
+  </div>
+  <nav class="hud-right" aria-label="Your stuff">
+    <button id="pts-btn" class="pill" aria-label="Your points and rank"><span id="tier-dot" class="tier-dot"></span><b id="pts">2,340</b> pts</button>
+    <button id="lib-btn" class="pill">Library <b id="lib-count">0</b></button>
+    <button id="wish-btn" class="pill">Wishlist <b id="wish-count">0</b></button>
+    <button id="help-btn" class="pill round" aria-label="How to play">?</button>
+  </nav>
+</header>
+
+<button id="back-btn" class="back" hidden>&larr; Back to the galaxy</button>
+
+<!-- hub: planet card + quick travel -->
+<section id="hub-ui" class="hub-ui">
+  <div id="planet-card" class="planet-card" hidden>
+    <h2 id="pc-name"></h2>
+    <p id="pc-tag"></p>
+    <button id="land-btn" class="btn primary">Land <span class="key">Enter</span></button>
+  </div>
+  <nav id="chips" class="chips" aria-label="Fly to a planet"></nav>
+</section>
+
+<!-- surface: place picker -->
+<section id="surf-ui" class="surf-ui" hidden>
+  <div class="surf-head"><h2 id="sp-planet"></h2><p id="sp-tag"></p></div>
+  <div class="picker">
+    <button id="prev-place" class="arrow" aria-label="Previous place"><img src="art/arrow-left.webp" alt=""></button>
+    <button id="open-place" class="btn primary big"><span id="place-name"></span><span class="key">Enter</span></button>
+    <button id="next-place" class="arrow" aria-label="Next place"><img src="art/arrow-right.webp" alt=""></button>
+  </div>
+  <p id="place-hint" class="place-hint"></p>
+</section>
+
+<div id="tooltip" class="tooltip" hidden></div>
+
+<aside id="panel" class="panel" hidden aria-modal="false" role="dialog" aria-labelledby="panel-title">
+  <button id="panel-close" class="close" aria-label="Close">&times;</button>
+  <div id="panel-body"></div>
+</aside>
+
+<div id="match" class="match" hidden role="dialog" aria-modal="true" aria-labelledby="match-title">
+  <div class="match-top">
+    <h2 id="match-title">Game Match</h2>
+    <div id="match-meter" class="mini-meter" aria-label="Taste meter"></div>
+    <button id="match-close" class="close light" aria-label="Close Game Match">&times;</button>
+  </div>
+  <div id="arena" class="arena">
+    <div id="mcard" class="mcard"></div>
+    <img id="sword" class="sword" src="art/pvp-sword.webp" alt="" draggable="false">
+    <canvas id="slash" class="slash"></canvas>
+    <div id="stamp" class="stamp" hidden></div>
+  </div>
+  <div class="match-ctrl">
+    <button id="m-left" class="btn ghost"><img src="art/arrow-left.webp" alt=""> Not for me</button>
+    <button id="m-right" class="btn primary">Looks fun <img src="art/arrow-right.webp" alt=""></button>
+  </div>
+  <p class="match-hint">Swing the sword across the card: right if it looks fun, left if it's not for you. Arrow keys work too.</p>
+</div>
+
+<div id="wipe" class="wipe" aria-hidden="true"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<div id="loading" class="loading">
+  <div class="load-box">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="21" r="10" fill="#8f76e8" stroke="#f3ead8" stroke-width="2"/><ellipse cx="20" cy="22" rx="17" ry="5" fill="none" stroke="#f2c14e" stroke-width="2.5" transform="rotate(-14 20 22)"/></svg>
+    <h1>CozyRings</h1>
+    <p id="load-msg">Sharpening pencils and drawing the galaxy…</p>
+    <div class="bar"><i id="load-bar"></i></div>
+    <noscript>This galaxy needs JavaScript and WebGL.</noscript>
+  </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

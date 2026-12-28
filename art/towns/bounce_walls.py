@@ -1,0 +1,66 @@
+"""The houses of Bounce Town: thick hand-smoothed plaster with round corners, round and arched windows, broken-tile mosaics, painted doors under little tiled hoods,
+balconies of bent wood, and flat tiled roofs to jump on. The plaster is pale: the game gives each house its colour. A bay is 3.1 m wide; ground floor 3.2 m, a floor 2.8 m."""
+import os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'lib'))
+from houses import *
+reset(); W, G, U = BAY, 3.2, 2.8; R = random.Random(3)
+pl = stone('pl', '#efe4d0', '#d6c6ac', '#faf3e4', bump=.012, mossy=False, lichen='#d9c5a4').m; cream = stone('cream', '#f1e7d3', '#cdbb9e', '#fbf5e8', bump=.006, mossy=False, lichen='#e6d9bf').m; foot = stone('foot', '#b8a48a', '#83715c', '#d8c6aa', bump=.018, lichen='#a99a78').m
+tim = wood('tim', '#9a6f47', '#573a22', '#c79a68', bump=.006).m; dr = [wood('dr%d' % i, '#7a5a3c', '#3d2a1a', '#a9835a', paint=c, worn=.35, bump=.005).m for i, c in enumerate(('#2f7f86', '#c8553f', '#e0a63c'))]
+glass = flat('pane', '#5f8f9c', .12).m; dark = flat('dark', '#2c2420', .9).m; cv = cloth('cv', '#cf5a48', '#f3e6cc', stripes=8).m; cb = cloth('cb', '#3f8f9a', '#f3e6cc', stripes=8).m; rope = pal.rope; tc = [flat('t%d' % i, c, .35).m for i, c in enumerate(('#cf5a48', '#3f8f9a', '#e8b548', '#7d9f56', '#f3e6cc', '#8c6fa8'))]
+leaf, leaf2 = flat('leaf', '#5f8a3e', .85).m, flat('leaf2', '#85ab4e', .85).m; tile = roofpaint('tile', '#c4694a', '#8a4433', '#e59a6c', '#8c6a44', '#a88a54').m
+K = Bays('bou_', frame=tim, shut=dr[0], glass=glass); rec, recu = (-W / 2, W / 2, 0, G), (-W / 2, W / 2, 0, U)
+def mosaic(x, z, r, seed=0, n=0, y=-.012):
+    """broken tiles set in the plaster: a sun, 20 to 30 pieces"""
+    q = random.Random(seed); P = [slab((r * .5, .03, r * .5), tc[2], at(x, y, z, ry=45), seed, (0, 0, 0), .01, segs=1)]
+    for k, (rr, m) in enumerate(((.52, 7), (.86, 11))):
+        for i in range(m): a = tau * (i + .5 * k) / m; P.append(slab((r * .3, .028, r * (.3 + .1 * q.random())), tc[(i + k * 2 + seed) % 6], at(x + cos(a) * r * rr, y, z + sin(a) * r * rr, ry=90 - math.degrees(a) + q.uniform(-9, 9)), seed + i, (0, 0, 0), .008, segs=1))
+    return P
+def rim(x, z, r, m=cream, t=.11, y=-.03): return [ring(r + t * .55, t, m, at(x, y, z, rx=90), n=16, sides=5)]
+def roundwin(x, z, r, seed=0, m=tim):
+    """a round window: glass, a wooden cross-bar (one, never a cross: it turns with the seed), a fat plaster rim. Returns pieces and the shape that glows"""
+    disc = lambda y, rr, mt: lathe([(0, 0), (rr, .001)], mt, at(x, y, z, rx=90), seed, 18); a = (30, 150, 90)[seed % 3]
+    P = [disc(-.034, r, glass), ring(r, .035, m, at(x, -.045, z, rx=90), n=18, sides=4)] + [slab((.035, .04, r * 1.98), m, at(x, -.045, z, ry=b), seed, (0, 0, 0), 0) for b in (a, a + 60, a + 120)] + rim(x, z, r)
+    return P, (disc(-.04, r * .97, plain()), '#d98a3c', '#ffe2a8')
+def wall(h, hole=None, seed=0): return [face(W, h, pl, hole, .05, None, seed, .52, .03)] + ([bar(W, .24, .55, foot, 0, -.05, 0, seed + 1, .08, None, (3, 0, 0), .02, segs=1)] if h == G else [bar(W, .1, .13, cream, 0, -.03, 0, seed + 1, .05, None, (3, 0, 0), .01, segs=1)])
+def put(nm, P, g=(), h=G, fine=()):
+    """fine: small tiles that are only there for the bake"""
+    lo = join(windows_in(P, K.holes)); K.add(nm, lo, dict(glow=glows(list(g))) if g else {}, join([dup(lo)] + list(fine)) if fine else None, rec if h == G else recu)
+def lit(x, z, w, h, rise=0): return (box(w, .004, h, plain(), x, .055, z), '#d98a3c', '#ffe2a8')
+def hood(x, z, w, seed=0, d=.62):
+    """a small tiled roof over a door or a window, on two bent brackets"""
+    n = round(w / .2); return [slab((w / n * .94, d, .05), tile, at(x - w / 2 + w * (i + .5) / n, -d / 2, z + .1 - .05 * (i % 2), rx=26), seed + i, (0, 0, 0), 0) for i in range(n)] + [tube([(x + s * (w / 2 - .1), 0, z - .5), (x + s * (w / 2 - .1), -.28, z - .32), (x + s * (w / 2 - .1), -.42, z - .04)], .035, tim, sides=6) for s in (-1, 1)]
+def box_of_flowers(x, z, w, seed): return [bar(w, .24, .2, tim, x, -.16, z, seed, .02, None, (0, 0, 0), .005, segs=1)] + blossoms(x, -.17, z + .2, w * .92, (tc[0], tc[2], tc[4]), leaf, seed, 9)
+# ------------------------------------------------------------ ground floor
+put('g_wall', wall(G, None, 5) + [ball((.12, .1, .12), tc[1], at(.35, 0, 2.35), 1, 8)], fine=mosaic(-.55, 1.75, .52, 3) + mosaic(.75, 1.15, .3, 8))
+P, g = roundwin(0, 1.75, .62, 1); put('g_win', wall(G, None, 6) + P + box_of_flowers(0, .86, 1.5, 4), [g])
+aw, sp, rs = .62, 1.75, .6; P = wall(G, (0, .85, aw, sp - .85, rs), 7) + arch(aw, sp, rs, .16, .16, cream, seed=8, n=9, y=-.04) + [bar(1.6, .3, .13, cream, 0, -.08, .74, 9, .04, None, (0, 0, 0), .008, segs=1), box(1.24, .02, 1.56, glass, 0, .09, .85), box(.05, .06, 1.5, tim, 0, .05, .85), box(1.2, .05, .05, tim, 0, .05, 1.55)] + hood(0, 2.72, 1.9, 10); put('g_arch', P, [(box(1.1, .004, 1.25, plain(), 0, .075, .9), '#d98a3c', '#ffe2a8')])
+dw, dh, dr_ = .66, 1.65, .62; P = wall(G, (0, 0, dw, dh, dr_), 9)
+P = [face(W, G, pl, (0, 0, dw, dh, dr_), .05, None, 9, .52, .03)] + [bar(W / 2 - dw - .2, .24, .55, foot, s * (W / 2 + dw + .2) / 2, -.05, 0, 10 + s, .08, None, (1, 0, 0), .02, segs=1) for s in (-1, 1)] + arch(dw, dh, dr_, .2, .2, cream, seed=12, n=11, y=-.05) + [bar(.2, .24, dh, cream, s * (dw + .1), -.05, 0, 13 + s, .05, None, (0, 0, 2), .012, segs=1) for s in (-1, 1)] + [beam(.25, .05, dh + dr_ * math.sqrt(max(0, 1 - (min(.6, abs(-.52 + .26 * i)) / dw) ** 2)) - .01, dr[0], -.52 + .26 * i, .08, 0, 20 + i, edge=.008, cuts=(0, 0, 0)) for i in range(5)] + [ring(.2, .03, pal.brass, at(0, .045, 1.55, rx=90), n=14, sides=5), lathe([(0, 0), (.19, .001)], glass, at(0, .04, 1.55, rx=90), 1, 14), ball((.05, .05, .05), pal.brass, at(.4, .02, 1.0), 1, 8), bar(1.9, .8, .16, foot, 0, -.42, 0, 30, .06, None, (1, 0, 0), .015, segs=1)] + hood(0, 2.72, 2.0, 40, .8); put('g_door', P, [(lathe([(0, 0), (.18, .001)], plain(), at(0, .03, 1.55, rx=90), 1, 14), '#d98a3c', '#ffe2a8')], fine=mosaic(1.2, 1.7, .22, 5) + mosaic(-1.2, 1.7, .22, 6))
+# the shop: a wide arch, kites and jars on shelves, a striped canvas over it
+P = [face(W, G, pl, (0, .75, 1.2, .95, .5), .05, None, 11, .52, .03), bar(W, .24, .55, foot, 0, -.05, 0, 12, .08, None, (3, 0, 0), .02, segs=1)] + arch(1.2, 1.7, .5, .15, .16, cream, seed=13, n=13, y=-.03) + [beam(2.7, .5, .1, tim, 0, -.16, .72, 14, edge=.02), box(2.5, .03, 1.7, dark, 0, .44, .75), box(2.5, .44, .03, tim, 0, .22, 2.3), box(2.4, .2, .04, tim, 0, .32, 1.35)] + [lathe([(.1, 0), (.13, .08), (.12, .24), (0, .34)], tc[i % 6], at(-1.0 + .4 * i, .32, 1.39), i, 7) for i in range(6)] + [ball((.13, .13, .13), tc[(i * 2 + 1) % 6], at(-.95 + .32 * i, -.18 + .1 * (i % 2), .92), i, 6) for i in range(7)]
+P += [sheet(lambda u, v: (-1.5 + 3.0 * u, -.04 - 1.1 * v, 2.75 - .55 * v ** 1.3 - .06 * sin(u * pi * 4) ** 2 * v - (.14 * abs(sin(u * pi * 8)) if v > .99 else 0)), cv, nu=24, nv=3, thick=.014)] + [tube([(s * 1.42, 0, 1.95), (s * 1.42, -1.08, 2.2)], .025, tim, sides=5) for s in (-1, 1)]; put('g_shop', P, [(box(2.3, .01, 1.0, plain(), 0, .42, .8), '#c8772c', '#ffd998')])
+# ------------------------------------------------------------ floors above
+put('u_wall', wall(U, None, 15), h=U, fine=mosaic(.5, 1.4, .46, 9) + mosaic(-.7, 1.9, .26, 2) + mosaic(-.75, .9, .2, 4))
+P, g = roundwin(0, 1.42, .58, 2, dr[2]); put('u_round', wall(U, None, 16) + P, [g], U)
+P, g = roundwin(-.78, 1.6, .4, 1, dr[1]); P2, g2 = roundwin(.62, 1.25, .5, 3, dr[0]); put('u_twin', wall(U, None, 17) + P + P2 + mosaic(-.72, .72, .2, 7), [g, g2], U)
+P = [face(W, U, pl, (0, .62, .52, 1.05, .5), .05, None, 18, .52, .03), bar(W, .1, .13, cream, 0, -.03, 0, 19, .05, None, (3, 0, 0), .01, segs=1)] + arch(.52, 1.05 + .62, .5, .14, .15, cream, seed=20, n=9, y=-.03)[:9] + [box(1.04, .02, 1.5, glass, 0, .09, .62), box(.05, .05, 1.5, tim, 0, .05, .62), box(1.0, .05, .05, tim, 0, .05, 1.25)] + box_of_flowers(0, .42, 1.35, 6) + K.shutters(0, .66, 1.15, 1.0, 5, dr[0]); put('u_arch', P, [(box(1.0, .004, 1.3, plain(), 0, .075, .66), '#d98a3c', '#ffe2a8')], U)
+# a balcony like half a barrel, bent staves and a rope to hold
+P = [face(W, U, pl, (0, .1, .55, 1.55, .5), .05, None, 21, .52, .03)] + arch(.55, 1.65, .5, .15, .15, cream, seed=22, n=9, y=-.03) + [box(1.1, .02, 2.0, glass, 0, .09, .1), box(.06, .05, 2.0, dr[1], 0, .05, .1), box(1.06, .05, .5, dr[1], 0, .06, .1)] + [lathe([(0, -.08), (1.2, -.08), (1.25, 0), (0, .02)], tim, at(0, 0, .05), 5, 16)]
+for i in range(15): a = pi + pi * i / 14; P.append(tube([(cos(a) * 1.1, sin(a) * 1.0, .05), (cos(a) * 1.28, sin(a) * 1.18, .5), (cos(a) * 1.16, sin(a) * 1.06, .98)], .045, (dr[2], tim)[i % 2], sides=4))
+P += [tube([(cos(a) * 1.16, sin(a) * 1.06, 1.0) for a in np.linspace(pi, tau, 15)], .05, tim, sides=6), tube([(cos(a) * 1.25, sin(a) * 1.15, .5) for a in np.linspace(pi, tau, 15)], .025, rope, sides=5)] + [ball((.16, .14, .13), (leaf, tc[0], leaf2, tc[2])[i % 4], at(cos(a) * 1.0, sin(a) * .9, .98), i, 7, .03) for i, a in enumerate(np.linspace(pi + .5, tau - .5, 7))]; put('u_balcony', P, [(box(.95, .004, 1.3, plain(), 0, .075, .66), '#d98a3c', '#ffe2a8')], U)
+# ------------------------------------------------------------ corners, roof, domes
+K.free('g_corner', [lathe([(.62, 0), (.64, .35), (.5, .6), (.44, 1.2), (.42, 2.4), (.44, G)], pl, None, 1, 14, .02)] + mosaic(0, 1.5, .24, 11, y=-.44), size=3); K.free('corner', [lathe([(.45, 0), (.49, .07), (.44, .16), (.42, 1.4), (.44, U)], pl, None, 1, 14, .02)], size=3)
+K.free('lip', [bar(W + .02, .34, .3, cream, 0, .02, -.32, 1, .1, None, (4, 0, 0), .012, segs=1)] + [slab((.29, .05, .2), tc[(i * 2) % 6 if i % 2 else 4], at(-W / 2 + .31 * (i + .5), -.155, -.5), i, (0, 0, 0), .012, segs=1) for i in range(10)], size=3); K.free('lip_c', [lathe([(.44, -.62), (.5, -.4), (.58, -.3), (.6, -.16), (.55, -.03), (.4, .0), (0, .005)], cream, None, 1, 16, .01)], size=3)
+K.free('deck', [slab((W - .02, W - .02, .1), foot, at(0, 0, -.09), 1, (0, 0, 0), .02, segs=1)] + [slab((.755, .755, .06), (cream, tile, cream, tc[4])[(i + 2 * j) % 4], at(-1.16 + .775 * i, -1.16 + .775 * j, -.035), 5 + i * 4 + j, (0, 0, 0), .015, .003, segs=1) for i in range(4) for j in range(4)], size=4)
+def dome(nm, m, kb, kw):
+    prof = [(1.36, 0), (1.38, .35), (1.2, .85), (.82, 1.25), (.36, 1.5), (.09, 1.62)]; hl, hh = hatted(prof, m, at(0, 0, 1.3), 390, 16, 9, .26); base = join([lathe([(.1, -1.9), (.5, -1.55), (.95, -.95), (1.16, -.4), (1.16, 1.1), (1.3, 1.2), (1.34, 1.32)], pl, None, 1, 16, .012), ring(1.2, .07, cream, at(0, 0, -.38), n=18, sides=5), lathe([(.09, 2.9), (.13, 3.0), (.06, 3.1), (.12, 3.22), (.02, 3.5), (0, 3.7)], pal.brass, None, 2, 9)] + [q for i in range(5) for q in roundwin(0, .42, .3, i, tim)[0] if not q.data.transform(at(rz=i * 72 - 72) @ at(0, -1.17, 0))]); g = []
+    for i in range(5): o = roundwin(0, .42, .3, i, tim)[1]; o[0].data.transform(at(rz=i * 72 - 72) @ at(0, -1.17, 0)); g.append(o)
+    K.made.append(('bou_' + nm, join([dup(base), hl]), join([base] + hh), dict(glow=glows(g)), dict(size=6)))
+dome('dome', tile, 0, 0); dome('dome_b', roofpaint('tile2', '#3f8f9a', '#2a5f6c', '#7cc0c0', '#8c6a44', '#a88a54').m, 0, 0)
+K.free('chimney', [lathe([(.42, -.3), (.36, .3), (.27, .9), (.24, 1.5), (.3, 1.6), (.3, 1.72), (.2, 1.72)], pl, None, 1, 12, .015), lathe([(.36, 1.98), (.26, 2.16), (0, 2.26)], tile, None, 2, 12)] + [box(.05, .05, .3, tim, cos(a) * .22, sin(a) * .22, 1.7) for a in (.8, 2.4, 3.9, 5.5)], size=3)
+# a canvas slide beside a house, 4 m down from the roof; a rope bridge 4 m long, X along
+P = [sheet(lambda u, v: ((u - .5) * 1.1, -.4 - 3.6 * v, .35 + 3.6 * (1 - v) ** 1.25 + .28 * (2 * u - 1) ** 2 - .1 * sin(v * pi)), cb, nu=8, nv=16, thick=.02)] + [tube([(s * .56, -.4 - 3.6 * v, .66 + 3.6 * (1 - v) ** 1.25 - .1 * sin(v * pi)) for v in np.linspace(0, 1, 11)], .05, tim, sides=6) for s in (-1, 1)] + [tube([(s * .56, -.4 - 3.6 * v, 0), (s * .56, -.4 - 3.6 * v, .6 + 3.6 * (1 - v) ** 1.25)], .055, tim, sides=6) for s in (-1, 1) for v in (.03, .3, .6, .97)] + [tube([(-.56, -.4 - 3.6 * v, .3 + 3.4 * (1 - v) ** 1.25), (.56, -.4 - 3.6 * v, .3 + 3.4 * (1 - v) ** 1.25)], .035, tim, sides=5) for v in (.03, .3, .6)]; K.free('slide', P, size=5)
+sagz = lambda x: -.5 * (1 - (x / 2) ** 2); P = [slab((.3, 1.1, .05), tim, at(-1.84 + .335 * i, 0, sagz(-1.84 + .335 * i), ry=-math.degrees(math.atan(.25 * (-1.84 + .335 * i)))), i, (0, 0, 0), .012, segs=1) for i in range(12)] + [tube([(x, s * .55, sagz(x) + z) for x in np.linspace(-2, 2, 9)], r, rope, sides=5) for s in (-1, 1) for z, r in ((0, .03), (.85, .026))] + [tube([(x, s * .55, sagz(x)), (x + .2 * k, s * .55, sagz(x + .2 * k) + .85)], .012, rope, sides=4) for s in (-1, 1) for x in np.linspace(-1.7, 1.7, 6) for k in (-1, 1)]; K.free('ropes', P, size=5)
+for nm, m, c in (('a', tc[0], tc[4]), ('b', tc[1], tc[2])):
+    P = [tube([(0, 0, .5), (0, -.6, .68), (0, -1.1, .55)], .03, tim, sides=6), tube([(0, -.6, .66), (0, -.6, .42)], .01, rope, sides=4), lathe([(0, -.05), (.4, -.045), (.42, 0), (.4, .045), (0, .05)], m, at(0, -.6, .0, ry=90), 1, 16)] + [q for s in (-1, 1) for q in ([lathe([(0, 0), (.2, .01)], c, at(s * .055, -.6, 0, ry=90 * s), 1, 5)] if nm == 'a' else [ring(.2, .035, c, at(s * .05, -.6, 0, ry=90), n=12, sides=5)])]; K.free('sign_' + nm, P, size=3)
+K.save('town_bwall', 2048, reach=.05)

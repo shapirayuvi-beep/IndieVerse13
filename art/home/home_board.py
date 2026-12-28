@@ -1,0 +1,76 @@
+"""The traveller's side of the room: the big cork board in its timber frame with two brass lamps, the console under it, the gramophone, the map desk with its wooden computer, a stool, and the old television.
+Fronts face -Y; things for the wall have their back at y 0."""
+import os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'lib'))
+from inside import *
+reset(); made = []; R = random.Random(12); ok = pal.oak; dk = pal.dark; ho = pal.honey; br = pal.brass; fe = pal.iron
+ck = Paint('cork'); a = ck.noise(60, detail=3); b = ck.noise(130, detail=2, off=5); c = ck.mix(ck.ramp(a, .35, .65), lin('#8a6440'), lin('#b98f62')); c = ck.mix(ck.ramp(b, .62, .7), c, lin('#4f3420')); ck.col = ck.scale(c, ck.math('MULTIPLY_ADD', ck.noise(2.5, detail=4), .5, .72)); ck.height = a; ck.depth = .003; ck.rough = .95; ck = ck.m
+def board_map(name, land, sea, line, sc):
+    m = Paint(name); n = m.noise(sc, detail=6); k = m.ramp(n, .49, .51); c = m.mix(k, lin(sea), lin(land)); e = m.math('SUBTRACT', 1.0, m.ramp(m.math('ABSOLUTE', m.math('SUBTRACT', n, .5)), .0, .012)); c = m.mix(m.math('MULTIPLY', e, .8), c, lin(line)); t = m.ramp(m.math('PINGPONG', m.math('MULTIPLY', n, 26), 1.0), .82, .97); c = m.mix(m.math('MULTIPLY', t, m.math('MULTIPLY', k, .45)), c, lin(line))
+    m.col = m.scale(c, m.math('MULTIPLY_ADD', m.noise(12), .45, .76)); m.rough = .95; return m.m
+mp1 = board_map('map1', '#cdb687', '#9fae9f', '#6b4630', 5); mp2 = board_map('map2', '#d6c49a', '#c0a878', '#7a3c2c', 8); mp3 = board_map('map3', '#35456a', '#26304e', '#c9b27a', 9); pg = pal.paper
+def pinned(x, z, w, h, m, rz, sd, y=-.045):
+    c = (R.choice(('#a8433a', '#c2963e', '#3f6d6c'))); k = 'pin' + c; q = PAINTS.get(k); q = q.m if q else flat(k, c, .35).m
+    return [sheet(lambda u, v: ((u - .5) * w, -.012 * (abs(u - .5) * 2) ** 3 * (.5 + v) - .010 * max(0, .5 - v) ** 2 * 4, (v - .5) * h), m, at(x, y, z, ry=rz), sd, nu=6, nv=6, thick=.002), lathe([(.011, 0), (.012, .006), (.007, .01), (.006, .018), (.011, .022), (.002, .025)], q, at(x + math.sin(math.radians(rz)) * h * .42, y - .012, z + h * .42, rx=90), sides=10)]
+P = []; BW, BH = 4.5, 2.75; z0 = 0                                                               # cork board: opening 4.5 x 2.75; the game hangs the profile sheet (3.6 x 2.25) in its middle
+P.append(slab((BW + .06, .03, BH + .06), ck, at(0, -.02, BH / 2), seed=1, cuts=(8, 0, 5), edge=0, rough=.004))
+for z, s in ((-.09, 0), (BH + .09, 1)): P.append(slab((BW + .5, .11, .2), dk, at(0, -.055, z), seed=2 + s, cuts=(10, 0, 1), edge=.02, rough=.007, chips=.03, bend=.008, grain='x')); P.append(slab((BW, .05, .05), ho, at(0, -.06, z + (.115 if z < 0 else -.115)), seed=4 + s, cuts=(8, 0, 0), edge=.012, grain='x'))
+for s in (-1, 1):
+    P.append(slab((.2, .1, BH + .5), dk, at(s * (BW / 2 + .1), -.06, BH / 2), seed=6 + s, cuts=(1, 0, 7), edge=.02, rough=.007, chips=.03)); P.append(slab((.05, .05, BH), ho, at(s * (BW / 2 - .02), -.06, BH / 2), seed=9 + s, cuts=(0, 0, 6), edge=.012))
+    for z in (-.09, BH + .09):
+        P.append(slab((.26, .012, .26), fe, at(s * (BW / 2 + .1), -.118, z), seed=11, cuts=(1, 0, 1), edge=.005)); P += [ball((.016, .012, .016), fe, at(s * (BW / 2 + .1) + dx, -.126, z + dz), seg=8) for dx in (-.08, .08) for dz in (-.08, .08)]
+for i, (x, z, w, h, m, rz) in enumerate(((-2.0, 2.2, .3, .38, mp1, 5), (-2.03, 1.58, .27, .2, pg, -7), (-1.99, 1.02, .3, .36, mp3, 4), (-2.04, .38, .24, .3, mp2, -5), (2.03, 2.25, .27, .3, mp3, -6), (2.0, 1.66, .32, .4, mp2, 4), (2.04, 1.0, .24, .2, pg, 8), (2.0, .42, .3, .38, mp1, -4))): P += pinned(x, z, w, h, m, rz, i + 20)
+P.append(tube([(-2.0 + .02, -.075, 2.36), (-2.06, -.08, 1.9), (-2.0, -.075, 1.18), (-2.06, -.08, .8), (-2.03, -.075, .5)], .004, flat('thread', '#a8433a', .8).m, sides=4)); P.append(tube([(2.02, -.075, 2.36), (2.06, -.08, 2.05), (2.01, -.075, 1.84)], .004, flat('thread2', '#a8433a', .8).m, sides=4))
+lampsh = []
+for x in (-1.25, 1.25):                                                                          # picture lamps on swan necks
+    P.append(lathe([(.05, 0), (.05, .02), (.02, .03)], br, at(x, -.11, BH + .09, rx=90), sides=14)); P.append(tube([(x, -.13, BH + .09), (x, -.26, BH + .2), (x, -.42, BH + .25), (x, -.52, BH + .16)], .011, br, sides=8)); T = at(x, -.52, BH + .12, rx=24)
+    P.append(lathe([(.02, .05), (.05, .04), (.085, .0), (.1, -.05), (.104, -.052), (.09, -.045), (.07, 0), (.03, .03)], pal.teal, T @ Matrix.Diagonal((2.6, 1, 1, 1)), sides=20)); lampsh.append((slab((.4, .1, .01), plain(), T @ at(0, 0, -.035), cuts=(0, 0, 0), edge=0), '#ffe3b0'))
+made.append(('home_corkboard', join(P), dict(glow=glows(lampsh)), dict(size=5)))
+P = [slab((2.7, .52, .06), ho, at(0, -.27, .9), seed=30, cuts=(7, 1, 0), edge=.016, rough=.004, bend=.004, chips=.02, grain='x'), slab((2.46, .4, .13), ok, at(0, -.27, .8), seed=31, cuts=(5, 1, 0), edge=.012, grain='x'), slab((2.3, .34, .035), ok, at(0, -.27, .22), seed=32, cuts=(5, 1, 0), edge=.012, grain='x')]       # console
+for x in (-.78, 0, .78): P.append(slab((.62, .02, .1), ho, at(x, -.476, .8), seed=33, cuts=(2, 0, 0), edge=.008, grain='x')); P.append(ball((.016, .016, .016), br, at(x, -.498, .8), seg=10))
+P += [leg(x, y, .75, dk, r=.036) for x in (-1.2, 1.2) for y in (-.09, -.45)]
+def bowl(M): return lathe([(.05, 0), (.06, .01), (.1, .03), (.15, .08), (.155, .085), (.145, .082), (.09, .035), (.01, .022)], pal.teal, M, sides=22)
+P.append(bowl(at(.42, -.28, .93))); P += [ball((.034, .034, .036), flat('plum', '#6b2f3a', .4).m if k % 2 else flat('pear', '#a8973f', .5).m, at(.42 + math.cos(k * 2.1) * .055, -.28 + math.sin(k * 2.1) * .055, .985 + .012 * (k % 2)), k, seg=12) for k in range(4)]
+P += [slab((.3, .2, .035), leather('jr', '#5c3a2a').m, at(-.45, -.27, .95, rz=9), seed=40, cuts=(1, 1, 0), edge=.008), tube([(-.56, -.2, .975), (-.4, -.24, .98), (-.32, -.33, .975)], .005, br, sides=5)]
+for x in (-.75, -.66, .78): P += [lathe([(.05, .93), (.052, .938), (.02, .95), (.013, .97), (.013, 1.02 + (.05 if x == -.66 else 0)), (.034, 1.03 + (.05 if x == -.66 else 0)), (.034, 1.045 + (.05 if x == -.66 else 0))], br, at(x, -.25 - (.1 if x == -.66 else 0), 0), sides=14)]; P += candle(at(x, -.25 - (.1 if x == -.66 else 0), 1.043 + (.05 if x == -.66 else 0)), pal.wax, .15, .021, int(x * 9))
+for x, z in ((-1.0, .24), (.0, .24), (.9, .24)): P += [lathe([(.17, 0), (.19, .03), (.2, .2), (.19, .24), (.18, .235), (.17, .05), (.01, .03)], pal.rope, at(x, -.27, z), sides=20, rough=.006)] if x else [slab((.5, .28, .2), pal.red, at(x, -.27, z + .1), seed=43, cuts=(2, 1, 1), edge=.014, rough=.004), slab((.52, .3, .04), pal.red, at(x, -.27, z + .22), seed=44, cuts=(2, 1, 0), edge=.012), slab((.05, .31, .23), fe, at(x - .16, -.27, z + .115), cuts=(0, 0, 0), edge=.004), slab((.05, .31, .23), fe, at(x + .16, -.27, z + .115), cuts=(0, 0, 0), edge=.004)]
+made.append(('home_console', join(P), {}, dict(size=2.6)))
+P = [lathe([(.33, .68), (.35, .69), (.35, .715), (.33, .725)], ho, sides=30, seed=50), lathe([(.05, .02), (.045, .1), (.06, .3), (.035, .45), (.05, .6), (.1, .68)], ok, sides=16)]       # gramophone on a pedestal
+for k in range(3): a = k * 2.094; P.append(tube([(math.cos(a) * .03, math.sin(a) * .03, .22), (math.cos(a) * .16, math.sin(a) * .16, .16), (math.cos(a) * .25, math.sin(a) * .25, .015)], [.032, .026, .024], ok, sides=8, seed=k))
+P += [slab((.44, .44, .17), pal.red, at(0, 0, .82), seed=52, cuts=(2, 2, 1), edge=.014, rough=.003), slab((.48, .48, .035), dk, at(0, 0, .74), seed=53, cuts=(1, 1, 0), edge=.012), slab((.47, .47, .025), dk, at(0, 0, .915), seed=54, cuts=(1, 1, 0), edge=.01)]
+P += [slab((.16, .01, .08), br, at(0, -.222, .82), seed=55, cuts=(0, 0, 0), edge=.004)]; vin = Paint('vinyl'); vin.col = lin('#171517'); vin.rough = .3; vv = vin.n('NewGeometry'); vin.height = vin.noise(4); vin.depth = .0004
+P += [lathe([(.18, .93), (.185, .94), (.18, .945)], fe, at(-.01, -.01, 0), sides=30), lathe([(.175, .946), (.176, .95), (.06, .951)], vin.m, at(-.01, -.01, 0), sides=36), lathe([(.058, .9512), (.057, .953), (.002, .953)], flat('label', '#b0562f', .6).m, at(-.01, -.01, 0), sides=20), tube([(.24, 0, .8), (.3, 0, .8), (.3, 0, .74), (.34, 0, .74)], .01, br, sides=6)]
+P.append(tube([(.16, .17, .93), (.17, .18, 1.05), (.12, .17, 1.12), (.02, .1, 1.09), (-.05, .02, 1.0), (-.06, .0, .965)], [.018, .016, .014, .012, .011, .012], br, sides=10)); P.append(ball((.032, .02, .032), br, at(-.06, .0, .985), seg=12))
+hr = [(0, 0, .02), (.05, .10, .026), (.12, .22, .036), (.19, .33, .055), (.26, .43, .1), (.33, .5, .17), (.41, .55, .27), (.435, .565, .3)]          # horn: opens forward and up, with twelve petals
+bm = bmesh.new(); rows = []; n = 48
+for i, (s, z, r) in enumerate(hr):
+    c = V((.17 - s * .35, .18 - s * 1.0 + .05 * math.sin(s * 6), 1.05 + z * 1.0)); t = V((-.35, -1.0, .95 if i < 5 else .42)).normalized() if i else V((0, 0, 1)); ux = t.cross(V((0, 0, 1))).normalized() if i else V((1, 0, 0)); uy = ux.cross(t)
+    rows.append([bm.verts.new(c + (ux * math.cos(a) + uy * math.sin(a)) * r * (1 + (.05 * abs(math.cos(a * 6)) if i > 3 else 0))) for a in [k / n * math.tau for k in range(n)]])
+for a, b in zip(rows, rows[1:]):
+    for k in range(n): bm.faces.new((a[k], a[(k + 1) % n], b[(k + 1) % n], b[k]))
+bmesh.ops.recalc_face_normals(bm, faces=bm.faces); o = finish(bm, pal.gold, None, 58); m = o.modifiers.new('s', 'SOLIDIFY'); m.thickness = .007; bpy.context.view_layer.objects.active = o; bpy.ops.object.modifier_apply(modifier='s'); P.append(o)
+made.append(('home_gramophone', join(P), {}, dict(size=1.6)))
+P = [slab((1.86, .84, .055), ho, at(0, 0, .8), seed=60, cuts=(6, 3, 0), edge=.018, rough=.004, bend=.004, chips=.03, grain='x'), slab((1.7, .7, .1), ok, at(0, .02, .73), seed=61, cuts=(3, 1, 0), edge=.01, grain='x')]       # map desk; origin under the middle of the top, the sitter at -Y
+for s in (-1, 1):
+    P.append(slab((.46, .68, .6), ok, at(s * .64, .02, .4), seed=62 + s, cuts=(1, 2, 2), edge=.014, rough=.004))
+    for k in range(3): z = .18 + k * .19; P.append(slab((.4, .024, .165), ho, at(s * .64, -.33, z + .02), seed=65 + k, cuts=(2, 0, 0), edge=.012, rough=.002, grain='x')); P.append(tube([(s * .64 - .06, -.345, z + .03), (s * .64 - .05, -.375, z + .02), (s * .64 + .05, -.375, z + .02), (s * .64 + .06, -.345, z + .03)], .006, br, sides=6))
+    P += [leg(s * .64 + x, y, .12, dk, r=.03) for x in (-.18, .18) for y in (-.27, .3)]
+P.append(slab((.7, .4, .05), dk, at(0, .14, .85), seed=70, cuts=(1, 1, 0), edge=.014)); P += [slab((.76, .34, .54), pal.red, at(0, .18, 1.14), seed=71, cuts=(2, 1, 2), edge=.045, rough=.004)]       # computer in a wooden case; the screen is 0.6 x 0.38 at y .0
+P += [slab((.66, .02, .035), br, at(0, .004, .905 - .0), cuts=(1, 0, 0), edge=.006, grain='x'), slab((.66, .02, .03), br, at(0, .004, 1.32), cuts=(1, 0, 0), edge=.006, grain='x')] + [slab((.03, .02, .42), br, at(s * .325, .004, 1.115), cuts=(0, 0, 0), edge=.006) for s in (-1, 1)] + [slab((.62, .012, .4), pal.black, at(0, .006, 1.115), cuts=(0, 0, 0), edge=0)]
+P += [slab((.5, .17, .03), dk, at(-.02, -.2, .845, rx=6), seed=73, cuts=(1, 0, 0), edge=.01)]; P += [slab((.034, .034, .016), pal.cream, at(-.225 + .041 * i + .008 * j, -.255 + .041 * j, .862 + .0045 * j, rx=6), seed=i + j * 12, cuts=(0, 0, 0), edge=.006) for j in range(3) for i in range(11)]
+P.append(sheet(lambda u, v: (-.9 + u * .62 + .04 * v, -.4 + v * .55 - .03 * u, .831 + .05 * max(0, abs(u - .5) * 2 - .7) ** 1.3 * 2.4 + .003 * math.sin(v * 9)), mp1, seed=74, nu=16, nv=8, thick=.003)); P.append(sheet(lambda u, v: (.42 + u * .5, -.38 + v * .4 + .05 * u, .832 + .04 * max(0, abs(v - .5) * 2 - .7) ** 1.3 * 2.4), mp3, seed=75, nu=8, nv=14, thick=.003))
+P += [lathe([(.045, .835), (.048, .845), (.046, .862), (.04, .866), (.038, .856), (.002, .856)], br, at(-.52, -.2, 0), sides=20), slab((.006, .06, .003), flat('needle', '#a8433a', .4).m, at(-.52, -.2, .86, rz=35), cuts=(0, 0, 0), edge=0)]
+P += [lathe([(.07, .83), (.075, .84), (.078, 1.02), (.082, 1.03), (.074, 1.03), (.07, .86), (.002, .85)], pal.copper, at(.78, .2, 0), sides=18)]; P += [tube([(.78 + .03 * math.cos(k * 1.3), .2 + .03 * math.sin(k * 1.3), .86), (.78 + (.06 + .02 * (k % 3)) * math.cos(k * 1.3), .2 + .07 * math.sin(k * 1.3), 1.2 + .05 * (k % 3))], .017, (mp2, pg, mp1)[k % 3], seed=k, sides=9) for k in range(5)]
+P += [lathe([(.075, .83), (.08, .84), (.03, .855), (.012, .87), (.012, .9)], br, at(-.76, .22, 0), sides=16), tube([(-.76, .22, .88), (-.8, .24, 1.08), (-.72, .18, 1.24), (-.58, .08, 1.26)], .01, br, sides=8), lathe([(.018, .05), (.04, .045), (.08, -.02), (.095, -.05), (.088, -.05), (.03, .03)], pal.teal, at(-.56, .06, 1.23, rx=18, ry=-14), sides=20)]
+made.append(('home_desk', join(P), dict(glow=glows([(ball((.03, .03, .03), plain(), at(-.555, .055, 1.2), seg=10), '#ffe3b0')])), dict(size=2)))
+P = [cushion((.42, .4, .1), leather('seat', '#6e4630').m, at(0, 0, .47), 80, puff=.3, n=8, r=.45, wrinkle=.003), slab((.4, .38, .04), ok, at(0, 0, .41), seed=81, cuts=(1, 1, 0), edge=.012)] + [leg(x * .19, y * .18, .4, ok, r=.024, lean=(-x * .03, -y * .03)) for x in (-1, 1) for y in (-1, 1)] + [tube([(x * .17, -.16, .16), (x * .17, .16, .16)], .011, ok, sides=6) for x in (-1, 1)] + [tube([(-.17, 0, .16), (.17, 0, .16)], .011, ok, sides=6)]
+made.append(('home_stool', join(P), {}, dict(size=1)))
+P = [slab((1.9, .62, .06), ho, at(0, 0, .55), seed=90, cuts=(5, 1, 0), edge=.018, rough=.004, chips=.02, grain='x'), slab((1.8, .56, .05), ok, at(0, 0, .16), seed=91, cuts=(4, 1, 0), edge=.012, grain='x')]       # low cabinet with an old wooden television; its screen is 1.32 x .8, foot at .75, at y -.3
+P += [slab((.05, .56, .36), ok, at(x, 0, .35), seed=92, cuts=(0, 1, 1), edge=.012) for x in (-.88, -.3, .3, .88)] + [slab((1.76, .02, .34), dk, at(0, .26, .35), cuts=(1, 0, 0), edge=0)] + [leg(x, y, .14, dk, r=.035) for x in (-.82, .82) for y in (-.22, .22)]
+P += [slab((.52, .024, .32), ho, at(s * .59, -.28, .35), seed=93 + s, cuts=(1, 0, 1), edge=.012, rough=.002) for s in (-1, 1)] + [ball((.018, .018, .018), br, at(s * .38, -.305, .35), seg=10) for s in (-1, 1)] + [slab((.44, .3, .07), dk, at(0, -.06, .225), seed=94, cuts=(0, 0, 0), edge=.014)]
+bodyx = slab((1.84, .5, 1.02), pal.red, at(0, 0, 1.1), seed=95, cuts=(4, 1, 3), edge=.07, rough=.005); P.append(bodyx)
+P += [slab((1.4, .03, .05), br, at(-.14, -.256, z), cuts=(3, 0, 0), edge=.012, grain='x') for z in (.72, 1.545)] + [slab((.05, .03, .86), br, at(x, -.256, 1.13), cuts=(0, 0, 2), edge=.012) for x in (-.82, .54)] + [slab((1.34, .012, .8), pal.black, at(-.14, -.25, 1.13), cuts=(0, 0, 0), edge=0)]
+P += [lathe([(.055, 0), (.055, .025), (.04, .035), (.002, .036)], br, at(.73, -.25, z, rx=90), sides=18) for z in (1.4, 1.22)] + [slab((.22, .012, .012), dk, at(.73, -.255, .82 + k * .035), cuts=(0, 0, 0), edge=.003, grain='x') for k in range(7)]
+P += [lathe([(.06, 1.6), (.05, 1.63), (.02, 1.645)], fe, at(-.1, .05, 0), sides=14)] + [tube([(-.1, .05, 1.63), (-.1 + s * .3, .08, 2.02 + .06 * s)], .005, pal.chrome, sides=5) for s in (-1, 1)] + [ball((.011,) * 3, pal.chrome, at(-.1 + s * .3, .08, 2.02 + .06 * s), seg=8) for s in (-1, 1)]
+made.append(('home_tv', join(P), {}, dict(size=2)))
+family(made, 'home_board', 2048, aodist=.2, lods=(.4, .12))

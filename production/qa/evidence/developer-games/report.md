@@ -1,0 +1,11 @@
+# Evidence: games added by developers, 2026-12-27
+- `form_errors.jpg`: the form in a browser, refusing Hebrew text and an http link.
+- `in_game.png`: one full-game run: menu, form panel, square, screen with trailer, page, viewer, changed game, lists. The pictures and trailer are made by the test.
+- `other_cities.png`: the screens in the other five cities.
+- Unit tests: `tests/unit/devgames/test_devgames.py` (15). Full-game run: `COZY_DEVGAMES=<trailer>` with `main.py --autotest` and a throw-away home folder; screens alone: `tools/peek_screens.py`.
+- Checked: add, change and remove while the trailer plays, remove while the page or the catalogue is open, wishlist clean-up, no files left, sound in step with the picture (OpenAL).
+- `test_same_city`, `test_same_play` pass: with no added games nothing changed.
+- Not checked: long trailers for speed and memory, other browsers than the built-in one, speed on the charger.
+- Built program: the same full run and the Kettleton tour, 0 errors in its own log; the other five cities toured from source, 0 errors each, and in the built program with pictures only.
+- The built program writes its log to the real `AppData/Local/IndieVerse/output.log` whatever the home folder is: run one at a time and copy the log after each run.
+- Not checked by a run: that the button opens the player's own browser (test runs skip it).

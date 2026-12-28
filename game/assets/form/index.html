@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IndieVerse: add your game</title>
+<style>
+:root{--wood:#2a1a13;--wood2:#3a2419;--line:#8a6438;--brass:#e3b765;--paper:#f3e6cb;--ink:#3b2616;--soft:#d9c4a0;--bad:#ffb199;--good:#a8dba0;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#160d0a radial-gradient(1000px 600px at 50% -10%,#4a2b1c 0,transparent 70%) no-repeat;color:var(--paper);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:28px 20px 80px}
+h1{font-size:30px;margin:0 0 4px;color:var(--brass)}h2{font-size:19px;margin:0 0 14px;color:var(--brass)}
+.lead{margin:0 0 24px;color:var(--soft);max-width:62ch}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:22px;align-items:start}
+section{background:linear-gradient(var(--wood2),var(--wood));border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:22px}
+label,.lab{display:block;font-weight:600;margin:16px 0 5px}.first{margin-top:0}
+.hint{font-weight:400;color:var(--soft);font-size:14px}
+input[type=text],input[type=url],input[type=number],select,textarea{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:#1b110c;color:var(--paper);font:inherit}
+textarea{min-height:84px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+button{font:inherit;font-weight:600;border-radius:9px;border:1px solid var(--line);background:#1b110c;color:var(--paper);padding:9px 16px;cursor:pointer}
+button:hover{border-color:var(--brass)}button.main{background:var(--brass);color:var(--ink);border-color:var(--brass);padding:12px 24px;font-size:17px}button:disabled{opacity:.55;cursor:default}
+.err{color:var(--bad);font-size:14px;min-height:0;margin:4px 0 0}.err:empty{display:none}
+.drop{border:2px dashed var(--line);border-radius:10px;padding:14px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}.drop.over{border-color:var(--brass);background:#4a2f1f}
+.pic{position:relative}.pic img{display:block;height:92px;border-radius:6px;border:1px solid var(--line)}.pic button{position:absolute;top:4px;right:4px;padding:0 8px;font-size:14px;background:#160d0ae6}
+.ok{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin-top:20px}.ok input{margin-top:5px;width:18px;height:18px;flex:none}
+.row{display:flex;gap:14px;align-items:center;margin-top:20px;flex-wrap:wrap}#say{margin:0}.good{color:var(--good)}.badt{color:var(--bad)}
+.stand{background:#120a07;border:5px solid #7a5330;border-radius:8px;overflow:hidden}.stand img,.stand .none{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.none{display:grid;place-items:center;color:var(--soft);font-size:14px;text-align:center;padding:20px}
+.plate{background:var(--paper);color:var(--ink);border-radius:6px;padding:8px 12px;margin:10px 12px 0;text-align:center;overflow-wrap:anywhere}.plate b{display:block;font-size:18px}
+.game{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;border-top:1px solid #6b4a2b}.game:first-child{border:0}.game img{width:52px;border-radius:5px}.game b{display:block;overflow-wrap:anywhere}
+.game button{padding:4px 12px;font-size:14px;margin:6px 6px 0 0}
+@media(max-width:820px){.cols{grid-template-columns:1fr}}@media(max-width:480px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+<h1>Add your game to IndieVerse</h1>
+<p class="lead">Players find it on a big screen in the city of its kind. This is a trial: the game stays on this computer, and nothing is sent to the internet.</p>
+<div class="cols">
+<section>
+<h2 id="head">Your game</h2>
+<form id="f" novalidate>
+<label class="first" for="title">Name of the game <span class="hint">in English for now</span></label><input type="text" id="title" autocomplete="off"><p class="err" id="e-title"></p>
+<div class="two">
+<div><label for="studio">Made by</label><input type="text" id="studio" autocomplete="off"><p class="err" id="e-studio"></p></div>
+<div><label for="genre">Kind of game</label><select id="genre"><option value="">Choose</option></select><p class="err" id="e-genre"></p></div></div>
+<label for="blurb">What is it about? <span class="hint">one or two sentences, <span id="left"></span></span></label><textarea id="blurb"></textarea><p class="err" id="e-blurb"></p>
+<div class="two">
+<div><label for="link">Link to the game <span class="hint">itch.io, Steam, your site</span></label><input type="url" id="link" placeholder="https://" autocomplete="off" spellcheck="false"><p class="err" id="e-link"></p></div>
+<div><label for="price">Price in dollars <span class="hint">0 is free</span></label><input type="number" id="price" min="0" max="999" step="0.01" value="0"><p class="err" id="e-price"></p></div></div>
+<div class="lab" id="l-cover">Cover <span class="hint">an upright picture, cut to 3 by 4</span></div>
+<div class="drop" data-kind="cover" role="group" aria-labelledby="l-cover"><span class="pics"></span><button type="button">Choose a cover</button><input type="file" accept="image/*" hidden></div><p class="err" id="e-cover"></p>
+<div class="lab" id="l-shots">Pictures from the game <span class="hint">one to five, wide, cut to 16 by 9</span></div>
+<div class="drop" data-kind="shots" role="group" aria-labelledby="l-shots"><span class="pics" style="display:flex;gap:10px;flex-wrap:wrap"></span><button type="button">Choose pictures</button><input type="file" accept="image/*" multiple hidden></div><p class="err" id="e-shots"></p>
+<div class="lab" id="l-trailer">Trailer <span class="hint">if you have one: MP4 or WebM, up to three minutes and 150 MB</span></div>
+<div class="drop" data-kind="trailer" role="group" aria-labelledby="l-trailer"><span class="pics" id="tr"></span><button type="button">Choose a video</button><input type="file" accept="video/mp4,video/webm" hidden></div><p class="err" id="e-trailer"></p>
+<label class="ok"><input type="checkbox" id="mine"><span>I made this game, or its makers allowed me to show it, with these pictures and this video.</span></label><p class="err" id="e-mine"></p>
+<div class="row"><button class="main" id="go">Put it in the game</button><button type="button" id="stop" hidden>Stop editing</button><p id="say" role="status" aria-live="polite"></p></div>
+</form>
+</section>
+<div>
+<section><h2>How it will look</h2><div class="stand"><div id="shown"><div class="none">Your first picture comes here</div></div></div><div class="plate"><b id="p-title">Your game</b><span id="p-sub">by you</span></div></section>
+<section><h2>Added games</h2><div id="list"></div></section>
+</div></div></main>
+<script>
+'use strict';
+const $=i=>document.getElementById(i),F=['title','studio','genre','blurb','link','price'];
+let info=null,edit=null,busy=0,S={cover:null,shots:[],trailer:null};
+const api=async(p,body,raw)=>{let r;try{r=await fetch(p,body===undefined?{}:{method:'POST',body:raw?body:JSON.stringify(body)})}catch(e){throw{all:'The game is closed. Open IndieVerse, press Esc and choose "Add your game" again.'}}
+ let d={};try{d=await r.json()}catch(e){}if(!r.ok)throw d.errors||{all:'That did not work.'};return d};
+const say=(t,k)=>{$('say').textContent=t;$('say').className=k||''};
+const err=(o)=>{for(const k of [...F,'cover','shots','trailer','mine'])$('e-'+k).textContent=o[k]||'';if(o.all)say(o.all,'badt')};
+const el=(t,p,...c)=>{const e=Object.assign(document.createElement(t),p||{});e.append(...c);return e};
+function wait(n){busy+=n;$('go').disabled=busy>0}
+async function shrink(file,w,h){let b;try{b=await createImageBitmap(file)}catch(e){throw'This picture cannot be opened. Try a PNG or JPG file.'}
+ const k=Math.max(w/b.width,h/b.height),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#120a07';x.fillRect(0,0,w,h);x.imageSmoothingQuality='high';
+ x.drawImage(b,(w-b.width*k)/2,(h-b.height*k)/2,b.width*k,b.height*k);const j=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));if(!j)throw'This picture cannot be used.';return j}
+async function add(kind,files){$('e-'+kind).textContent='';for(const file of files){if(kind==='shots'&&S.shots.length>=info.shots){$('e-shots').textContent='Five pictures at most.';break}wait(1);try{
+ if(kind==='trailer'){if(file.size>info.trailer)throw{trailer:'At most 150 MB, please.'};say('Checking the video...');const d=await api('trailer',file,true);S.trailer={ref:d.ref,name:file.name};say('')}
+ else{const j=await shrink(file,...(kind==='cover'?[768,1024]:[1280,720])),d=await api('picture',j,true),p={ref:d.ref,url:URL.createObjectURL(j)};if(kind==='cover')S.cover=p;else S.shots.push(p)}
+ }catch(e){say('');$('e-'+kind).textContent=typeof e==='string'?e:e.picture||e.trailer||e.all||'That did not work.'}finally{wait(-1)}draw()}}
+function pic(p,name,off){return el('span',{className:'pic'},el('img',{src:p.url,alt:name}),el('button',{type:'button',textContent:'Remove',ariaLabel:'Remove '+name,onclick:off}))}
+function draw(){const box=k=>document.querySelector(`[data-kind=${k}] .pics`);
+ box('cover').replaceChildren(...(S.cover?[pic(S.cover,'cover',()=>{S.cover=null;draw()})]:[]));
+ box('shots').replaceChildren(...S.shots.map((p,i)=>pic(p,'picture '+(i+1),()=>{S.shots.splice(i,1);draw()})));
+ box('trailer').replaceChildren(...(S.trailer?[S.trailer.name+' ',el('button',{type:'button',textContent:'Remove',ariaLabel:'Remove the trailer',onclick:()=>{S.trailer=null;draw()}})]:[]));
+ $('shown').replaceChildren(S.shots[0]?el('img',{src:S.shots[0].url,alt:'The first picture on the big screen'}):el('div',{className:'none',textContent:'Your first picture comes here'}));
+ $('p-title').textContent=$('title').value.trim()||'Your game';$('p-sub').textContent='by '+($('studio').value.trim()||'you')+'  ·  '+(+$('price').value?'$'+(+$('price').value).toFixed(2):'Free');
+ if(info)$('left').textContent=$('blurb').value.length+' of '+info.limits.blurb[1]+' letters'}
+function fill(g){edit=g?g.id:null;$('head').textContent=g?'Change '+g.title:'Your game';$('go').textContent=g?'Save the changes':'Put it in the game';$('stop').hidden=!g;for(const k of F)$(k).value=g?g[k]:k==='price'?0:'';$('mine').checked=false;
+ const u=n=>({ref:n,url:`file/${g.id}/${n}`});S=g?{cover:u(g.cover),shots:g.shots.map(u),trailer:g.trailer?{ref:g.trailer,name:'The trailer it has'}:null}:{cover:null,shots:[],trailer:null};err({});draw()}
+async function list(){info=await api('games');if($('genre').length<2)for(const[k,v]of Object.entries(info.genres))$('genre').append(el('option',{value:k,textContent:v}));
+ $('list').replaceChildren(...(info.games.length?info.games.map(g=>{const rm=el('button',{type:'button',textContent:'Remove'});let sure=false;
+ rm.onclick=async()=>{if(!sure){sure=true;rm.textContent='Really remove? Its files are deleted';setTimeout(()=>{sure=false;rm.textContent='Remove'},5000);return}try{await api('remove',{id:g.id});if(edit===g.id)fill(null);await list();say(g.title+' was removed.')}catch(e){err(e)}};
+ return el('div',{className:'game'},el('img',{src:`file/${g.id}/${g.cover}`,alt:''}),el('div',{},el('b',{textContent:g.title}),el('span',{className:'hint',textContent:info.genres[g.genre]}),el('div',{},el('button',{type:'button',textContent:'Change',onclick:()=>{fill(g);say('');scrollTo({top:0});$('title').focus()}}),rm)))}):[el('p',{className:'hint',textContent:'None yet. Yours will be the first.'})]));draw()}
+document.querySelectorAll('.drop').forEach(d=>{const i=d.querySelector('input'),k=d.dataset.kind;d.querySelector(':scope > button').onclick=()=>i.click();i.onchange=()=>{add(k,[...i.files]).then(()=>{i.value=''})};
+ d.ondragover=e=>{e.preventDefault();d.classList.add('over')};d.ondragleave=()=>d.classList.remove('over');d.ondrop=e=>{e.preventDefault();d.classList.remove('over');const a=[...e.dataTransfer.files];add(k,k==='shots'?a:a.slice(0,1))}});
+addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>e.preventDefault());
+$('f').oninput=draw;$('stop').onclick=()=>{fill(null);say('')};
+$('f').onsubmit=async e=>{e.preventDefault();if(busy)return;err({});say('Saving...');wait(1);try{const v=Object.fromEntries(F.map(k=>[k,$(k).value]));v.price=$('price').value===''?null:+$('price').value;
+ const was=edit;await api('save',{...v,id:edit,mine:$('mine').checked,cover:S.cover&&S.cover.ref,shots:S.shots.map(s=>s.ref),trailer:S.trailer&&S.trailer.ref});const t=v.title;fill(null);await list();say(was?t+' was changed.':t+' is in the game now. Go back to IndieVerse to see it.','good')}
+ catch(x){say('Please look at the marked places.','badt');err(x);const b=[...F,'cover','shots','trailer','mine'].find(k=>x[k]);if(b)(F.includes(b)||b==='mine'?$(b):document.querySelector(`[data-kind=${b}] > button`)).focus()}finally{wait(-1)}};
+list().catch(err);
+</script></body></html>
