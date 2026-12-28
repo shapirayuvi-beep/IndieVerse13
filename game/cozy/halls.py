@@ -11,6 +11,7 @@ You walk at normal speed, jump with Space and press E to use things. Coordinates
 the door is at (0, 0) and you look toward +y when you come in. A card or poster with heading H faces
 the direction (sin H, -cos H): H=0 faces -y (toward the door), H=180 faces +y, H=90 faces +x, H=-90 faces -x."""
 import math
+from heapq import nsmallest
 import random
 import time
 import numpy as np
@@ -1340,7 +1341,10 @@ class Hall:
 
     def _set_lamps(self, p, fl):
         P = self.root.getPos()
-        ls = sorted(self.lamps, key=lambda l: (l[0] - p).lengthSquared() / max(0.2, sum(l[1])))[:6]
+        q = self.__dict__.get('_lamps_at')                      # which six are nearest: looked up again every sixth picture, or after a jump
+        if q is None or q[1] <= 0 or q[2] is not self.lamps or q[3] != len(self.lamps) or (q[0] - p).lengthSquared() > 1.0:
+            q = self._lamps_at = [Point3(p), 6, self.lamps, len(self.lamps), nsmallest(6, self.lamps, key=lambda l: (l[0] - p).lengthSquared() / max(0.2, sum(l[1])))]
+        q[1] -= 1; ls = q[4]
         look.set_lamps(self.root, [(P + l[0], tuple(c * (fl if l[3] else 1.0) for c in l[1]), l[2]) for l in ls])
 
     def leave(self):

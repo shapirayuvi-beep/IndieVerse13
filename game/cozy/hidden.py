@@ -55,7 +55,7 @@ class Hidden:
         for h in city.notes.houses:
             a = math.radians(h['face']); u = (X - h['x']) * math.cos(a) + (Y - h['y']) * math.sin(a); v = -(X - h['x']) * math.sin(a) + (Y - h['y']) * math.cos(a); m = MARGIN + 0.2
             q = (np.abs(u) < h['w'] / 2 - m) & (np.abs(v) < h['d'] / 2 - m); H[q] = np.maximum(H[q], h.get('z', 0.0) + h['h'] - 0.5)
-        self.parts, self.boxes, self.on = [], [], None; self.at = self.line = self.todo = self.spare = None; self.movers = {}; self.off = 0
+        self.parts, self.boxes, self.on = [], [], None; self.at = self.line = self.todo = self.spare = None; self.movers = {}; self.off = 0; self.gone = set()          # gone: who of those that move about is out of sight now
         for n in city.node.getChildren():
             if n.getName().split('-')[0].rstrip('0123456789') in STILL:
                 self._take(n)
@@ -111,7 +111,7 @@ class Hidden:
             ns = [n for n in self.movers if not n.isEmpty()]; P = [(n.getPos(self.c.node), self.movers[n]) for n in ns]
             if ns:
                 for n, s in zip(ns, seen(self.line, self.eye, [(p.x - r, p.y - r, p.x + r, p.y + r, p.z + t) for p, (t, r) in P])):
-                    self._show(n, s)
+                    self._show(n, s); self.gone.discard(n) if s else self.gone.add(n)
 
     @staticmethod
     def _show(n, on):
@@ -120,4 +120,4 @@ class Hidden:
 
     def all(self):
         """draw everything again"""
-        [self._show(n, True) for n in (*self.parts, *self.movers)]; self.at = self.on = self.line = self.todo = self.spare = None
+        [self._show(n, True) for n in (*self.parts, *self.movers)]; self.gone.clear(); self.at = self.on = self.line = self.todo = self.spare = None

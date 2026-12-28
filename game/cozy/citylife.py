@@ -998,6 +998,16 @@ class Life:
         np_.setLightOff(1); np_.setShaderOff(10); np_.setDepthWrite(False); np_.setBin('fixed', 30); np_.setTransparency(TransparencyAttrib.M_alpha)
         self.says.append([np_, 2.6])
 
+    def _turn(self, w, i, px, py, dt, gone):
+        """The time that has passed for somebody since their last turn, or 0.0 when it is not their turn yet. Near you everybody moves in every picture; from
+        some 30 m on every second, from 50 m every third, and those behind a house or far away only now and then"""
+        w['late'] = late = w.get('late', 0.0) + dt; n = w['node']
+        if w.get('looked', 0) <= self.beat:                          # how far away: that changes slowly
+            q = n.getPos(); far = abs(q.x - px) + abs(q.y - py); w['looked'] = self.beat + 8; w['every'] = 12 if far > 110 or n in gone and far > 8 else 1 if far < 30 else 2 if far < 50 else 3
+        if (self.beat + i) % w['every'] and late < 0.5:
+            return 0.0
+        w['late'] = 0.0; return late or 1e-4
+
     def update(self, dt, p):
         self.t += dt
         c = self.c
@@ -1015,9 +1025,12 @@ class Life:
         self.says = [sy for sy in self.says if sy[1] > 0]
         t = self.t
         px, py = p.x, p.y
+        real = dt; self.beat = getattr(self, 'beat', 0) + 1; gone = c.hidden.gone if c.hidden is not None else ()
         # walkers
-        for w in self.walkers:
-            n = w['node']
+        for i, w in enumerate(self.walkers):
+            n = w['node']; dt = self._turn(w, i, px, py, real, gone)
+            if dt == 0.0:
+                continue
             if w['pause'] > 0:
                 w['pause'] -= dt; f = self._fig(n)
                 if f is not None and abs(n.getX() - px) < 60 and abs(n.getY() - py) < 60:
@@ -1059,8 +1072,10 @@ class Life:
             n.setPos(x, y, z)
             n.setR(math.sin(ph) * 3.0 if not w['float'] else 0)
         # market shoppers and landmark walkers
-        for w in self.strollers:
-            n = w['node']
+        for i, w in enumerate(self.strollers):
+            n = w['node']; dt = self._turn(w, i, px, py, real, gone)
+            if dt == 0.0:
+                continue
             if w['pause'] > 0:
                 w['pause'] -= dt
             else:
@@ -1118,8 +1133,10 @@ class Life:
             n.setPos(x, y, z + (c.gz(x, y) if c.floor else 0.0))
             n.setR(math.sin(ph) * 3.0 if moving and not w['float'] else 0)
         # talkers turn to face you when you come close, and fidget a bit
-        for tk in self.talkers:
-            n = tk['node']
+        for i, tk in enumerate(self.talkers):
+            n = tk['node']; dt = self._turn(tk, i, px, py, real, gone)
+            if dt == 0.0:
+                continue
             d = math.hypot(px - tk['x'], py - tk['y'])
             if d < 7:
                 want = math.degrees(math.atan2(px - tk['x'], -(py - tk['y'])))
@@ -1143,8 +1160,10 @@ class Life:
             base = c.gz(tk['x'], tk['y'])
             n.setZ(base + abs(math.sin(t * 9)) * 0.3 * min(1.0, tk.get('hop', 0.0)) + 0.03 * math.sin(t * 2 + tk['ph']))
         # people standing around: they shift their weight, nod and gesture
-        for it in getattr(self, 'idlers', []):
-            n = it['node']
+        for i, it in enumerate(getattr(self, 'idlers', [])):
+            n = it['node']; dt = self._turn(it, i, px, py, real, gone)
+            if dt == 0.0:
+                continue
             if abs(n.getX() - px) > 70 or abs(n.getY() - py) > 70:
                 continue
             f = self._fig(n)
@@ -1161,8 +1180,10 @@ class Life:
             n.setH(it['h'] + 10 * math.sin(ph * 0.7))
             n.setR(2.5 * math.sin(ph))
         # animals
-        for an in self.animals:
-            n = an['node']
+        for i, an in enumerate(self.animals):
+            n = an['node']; dt = self._turn(an, i, px, py, real, gone)
+            if dt == 0.0:
+                continue
             if an['pause'] > 0:
                 an['pause'] -= dt
             else:
@@ -1199,6 +1220,7 @@ class Life:
             n.setPos(x, y, z)
             if 'item' in an:
                 an['item'].set(x, y, z + 0.6)
+        dt = real
         # birds
         for node, sp in self.flocks:
             node.setH(node.getH() + sp * dt)
@@ -1207,6 +1229,8 @@ class Life:
         got = self.g.save.d.setdefault('tokens', {}).setdefault(self.genre, [])
         for tk in self.tokens:
             if tk['i'] in got:
+                continue
+            if abs(px - tk['x']) + abs(py - tk['y']) > 90:
                 continue
             n = tk['node']
             n.setH(t * 90 + tk['i'] * 20); n.setZ(tk['z'] + 0.15 * math.sin(t * 3 + tk['i']))

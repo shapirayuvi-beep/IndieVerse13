@@ -326,7 +326,31 @@ elif PART == 'walk':
     go('kettle'); hall('cozy'); spin(2.0); h = g.halls['cozy']; c = h.city; rounds = []
     for r in range(int(os.environ.get('PERF_ROUNDS', 2))):
         slow, n, doors, every = [], 0, [], []
-        for (a, b), (a2, b2) in zip(ROUTE, ROUTE[1:]):
+        lo, hi = (int(q) for q in os.environ.get('PERF_LEGS', '0,99').split(','))          # only these legs of the walk, for a quick look
+        if os.environ.get('PERF_PARTS'):                             # what each part of the picture costs while standing still: hide it and look
+            def cost(k=8):
+                e = []
+                for _ in range(k):
+                    t = time.perf_counter(); g.taskMgr.step(); u = time.perf_counter(); finish(); e.append((time.perf_counter() - t, u - t))
+                return statistics.median(q[0] for q in e) * 1000, statistics.median(q[1] for q in e) * 1000
+            things = {f'render/{q.getName()}': q for q in g.render.getChildren()}; things |= {f'2d/{q.getName()}': q for q in g.aspect2d.getChildren()}; things['2d'] = g.render2d; things['hall'] = h.root; things |= {f'hall/{q.getName()}': q for q in h.root.getChildren()}
+            things = {k: q for k, q in things.items() if not q.isStashed() and not q.isHidden() and not q.isAncestorOf(g.camera)}; h.travel_to(0, c.y0 + 150, 0); spin(3.0); diff = collections.defaultdict(list); full = []
+            for _ in range(3):
+                for k, q in things.items():
+                    p1 = cost(); q.hide(); p2 = cost(); q.show(); full.append(p1); diff[k].append((p1[0] - p2[0], p1[1] - p2[1]))
+            print('PARTS standing', [round(statistics.median(q[i] for q in full), 1) for i in (0, 1)], {k: [round(statistics.median(q[i] for q in v), 1) for i in (0, 1)] for k, v in sorted(diff.items(), key=lambda t: -statistics.median(q[0] for q in t[1])) if abs(statistics.median(q[0] for q in v)) > 0.3})
+        if os.environ.get('PERF_PROFILE'):                           # which functions the time goes to: standing, then walking up the avenue
+            import cProfile, pstats
+            for what, pace in (('standing', 0.0), ('walking', 0.16)):
+                h.travel_to(0, c.y0 + 100, 0); spin(3.0); pr = cProfile.Profile(); e, w = [], []
+                for k in range(150):
+                    y = c.y0 + 100 + pace * k; g.body.setPos(HALL_POS + Vec3(0, y, h.ground(0, y, 50) + 1.7)); g.vel = Vec3(0); g.vz = 0.0
+                    t = time.perf_counter(); pr.enable(); g.taskMgr.step(); pr.disable(); u = time.perf_counter(); finish(); e.append((time.perf_counter() - t) * 1000); w.append((time.perf_counter() - u) * 1000)
+                st = pstats.Stats(pr).stats; print('PROFILE', what, 'median', round(statistics.median(e), 1), 'waiting for the card', round(statistics.median(w), 1), 'most', round(max(e)))
+                for name, i, n in (('own', 2, 22), ('with what it calls', 3, 26)):
+                    print('  ', name, '; '.join(f'{os.path.basename(k[0])[:-3]}.{k[2][:44]} {v[i] / 150 * 1000:.2f} x{v[0] / 150:.0f}' for k, v in sorted(st.items(), key=lambda q: -q[1][i])[:n]))
+            os._exit(0)
+        for (a, b), (a2, b2) in list(zip(ROUTE, ROUTE[1:]))[lo:hi]:
             long = math.hypot(a2 - a, b2 - b); s = 0.0; g.body.setH(math.degrees(math.atan2(-(a2 - a), b2 - b))); last = time.perf_counter(); cpu = time.process_time()
             while s < long:
                 x, y = a + (a2 - a) * s / long, c.y0 + b + (b2 - b) * s / long; g.body.setPos(HALL_POS + Vec3(x, y, h.ground(x, y, 50) + 1.7)); clock[0] = time.perf_counter(); g.vel = Vec3(0); g.vz = 0.0; g.taskMgr.step(); finish()
@@ -338,6 +362,7 @@ elif PART == 'walk':
                 if os.environ.get('PERF_WHY'):
                     [total.update([s]) for _, w, s in list(seen) if w == 'MAIN']
                 seen.clear(); clean.clear(); cpu = time.process_time()
+        print('TASKS', [(t.getName(), round(t.getAverageDt() * 1000, 2)) for t in sorted(g.taskMgr.getAllTasks(), key=lambda t: -t.getAverageDt())[:12]])
         clock[0] = 0; [print('WHERE', round(100 * v / total.total(), 1), '%', s) for s, v in total.most_common(45)]
         for k in (os.environ.get('PERF_DOORS', 'bakery,cats,cinema').split(',') if c.big is not None else ()):
             d = c.big.doors[k]; h.travel_to(d['x'] + d['fx'] * 14, d['y'] + d['fy'] * 14, d['deg']); spin(2.0); h.travel_to(d['x'] + d['fx'] * 3, d['y'] + d['fy'] * 3, d['deg']); walk = spin(1.5); t = time.perf_counter(); g.act(('place', k)); fr = []
