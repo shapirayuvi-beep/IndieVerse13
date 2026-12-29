@@ -6,7 +6,7 @@ import math
 import random
 
 import numpy as np
-from panda3d.core import NodePath, Point3, Vec3
+from panda3d.core import CardMaker, NodePath, Point3, Vec3
 
 from . import geo, look, townrooms as T
 from .halls import MiniGame
@@ -60,6 +60,10 @@ def lightworks(h, S):
     h.pendant(S, -2.6, 2.6, 2.7, 0.8, 2.4); h.pendant(S, 0.6, 7.4, 3.1, 0.8, 3.0); h.rug(S, 'pr_rug', 0, 3.2, 0, 0.8); h.shade(S); h.mg = Beam(h); h.touch(-4.4, 4.4, 1.3, 'Open the jar with nothing in it', 'dark', 1.5)
 
 
+# the shelves of the glass library: a kind of game, where it stands and the way it faces
+SHELVES = (('puzzle', -5.9, 2.0, 90), ('cozy', -5.9, 4.6, 90), ('open', -2.4, 11.3, 0), ('horror', 2.4, 11.3, 0), ('pvp', 5.9, 4.6, -90), ('platformer', 5.9, 2.0, -90))
+
+
 def glasslib(h, S):
     """a tall bright hall like the inside of a lamp; the books are glass and throw their pictures on the floor"""
     P = [(-6.0, 0), (6.0, 0), (6.0, 8.0), (3.6, 11.4), (-3.6, 11.4), (-6.0, 8.0)]
@@ -70,9 +74,8 @@ def glasslib(h, S):
         h.set(S, 'pr_reader', x, y, d, r=0.45)
     h.set(S, 'pr_desk', -2.7, 8.4, 20, box=(1.5, 1.1, 0)); h.set(S, 'home_armchair', 3.2, 3.2, -60, r=0.5); h.set(S, 'pr_stool', -1.4, 7.6, 0, r=0.25); h.set(S, 'kr_ladder', 5.4, 3.3, -90, r=0.25, sz=1.3); h.rug(S, 'pr_rug', 0, 6.0, 0, 1.3)
     h.pendant(S, 0, 6.0, 4.2, 1.1, 4.0); h.lamp((-4.0, 3.3, 2.6), CYAN, 0.07); h.lamp((4.0, 3.3, 2.6), VIOLET, 0.07); h.lamp((0, 10.2, 2.6), CYAN, 0.07)
-    h.page = Pages(h, (0, 6.0)); h.movers.append(h.page.update); h.touch(-2.0, 3.4, 1.4, 'Put a glass page in the reader', 'page', 1.5); h.touch(3.6, 10.2, 1.5, 'Take out a book', 'book', 1.6); h.touch(-2.6, 7.4, 1.1, 'Ask for the book that is missing', 'lost', 1.3); h.shade(S)
-    books = ('A blue one. It is about rain, and your hands feel wet.', 'A yellow one. Every page is the same morning, five minutes later.', 'A green one, so thin that you only find it when you stop looking.', 'A pink one. It giggles when you open it at the end.', '"Fragile," says the cover. "Aren\'t we all," says the first page.')
-    h.mg = T.Touch(h, page=h.page.next, book=lambda: (h.g.sfx('chime1', 0.35, 1.3), say(h, 'book', books, 3.8), times(h, 'book') == 3 and h.reward('glasslib', 25, 'Read three books of glass')), lost=lambda: say(h, 'lost', ('"It is made of glass," whispers Miss Pane. "It could be anywhere. You may be looking at it."', 'You hold out your hand. Something cool lies in it. When you look, it is only light.', '"Oh, there it is," says Miss Pane, and points at nothing, very pleased.'), 4.0))
+    h.page = Pages(h, (0, 6.0)); h.movers.append(h.page.update); h.touch(-2.0, 3.4, 1.4, 'Put a glass page in the reader', 'page', 1.5); h.touch(-2.6, 7.4, 1.1, 'Help Miss Pane find a lost book', 'lost', 1.3); h.shade(S)
+    h.books = GlassBooks(h, SHELVES); h.movers.append(h.books.update); h.mg = T.Touch(h, page=h.page.next, take=h.books.take, lost=h.books.riddle)
 
 
 def clinic(h, S):
@@ -260,6 +263,125 @@ class Pages:
         self.t += dt
         if self.k >= 0:
             self.n[self.k].setH(9 * self.t); self.n[self.k].setScale(1 + 0.04 * math.sin(self.t * 0.8))
+
+
+HELD = 0.64                     # how large an open book looks beside one on the shelf: it hangs close before your eyes
+
+
+class GlassBooks:
+    """every game of the galaxy is a book of glass. The books float before the shelf of their kind; the one you look at comes to meet you, and when you take it, it
+    opens in the air and its game rises out of the pages. Miss Pane's riddle: she knows what is in a book, but not where she put it"""
+    def __init__(self, h, shelves):
+        from . import devgames
+        from .data import GAME, GAMES, GENRES
+        from .halls_art import plaque, sign
+        from .reel import Reel
+        self.h, self.g, self.t, self.out, self.q, self.hunt = h, h.g, 0.0, None, [], None
+        for genre, x, y, d in shelves:
+            a = math.radians(d); fx, fy, ux, uy = math.sin(a), -math.cos(a), math.cos(a), math.sin(a); games = [q[0] for q in GAMES if q[3] == genre][:4]; extra = [q[0] for q in devgames.of_genre(genre)[:1]]
+            sign(h, plaque(h, GENRES[genre][0], None, 1.7, 0.36), x + fx * 0.52, y + fy * 0.52, 2.52, d, 1.7, 0.36, False)
+            for i, gid in enumerate(games + extra):
+                o, z = (-0.93 + 0.62 * i, 1.16 + 0.16 * (i % 2)) if i < 4 else (0.0, 1.86); px, py = x + fx * 0.62 + ux * o, y + fy * 0.62 + uy * o; col = COLS[(i + len(self.q)) % len(COLS)]
+                n = h.node.attachNewNode('glass-book'); body, front = one(h, 'pr_gbook', 0, 0, 0), one(h, 'pr_gbookfront', 0, 0, 0); hinge = n.attachNewNode('hinge'); body.reparentTo(n); front.reparentTo(hinge); cover = h.g.world.cover_tex(gid)
+                self._picture(hinge, cover, -0.0685); page = self._picture(n, cover, -0.064); page.hide(); k = len(self.q)
+                self.q.append(dict(gid=gid, title=GAME[gid]['title'], n=n, hinge=hinge, page=page, home=Vec3(px - ux * 0.22, py - uy * 0.22, z), h=float(d), u=Vec3(ux, uy, 0), f=Vec3(fx, fy, 0), pull=0.0, k=0.0, room=0.0, open=0.0)); h.items.append((Point3(px, py, z + 0.3), f"Take out {GAME[gid]['title']}", ('mg', 'take', k), 1.5))
+        self.show = h.node.attachNewNode('out-of-the-book'); self.reel = Reel(h.g, self.show, 0.66, 0.371); self._gold()
+
+    def _picture(self, parent, tex, y):
+        m = CardMaker('cover'); m.setFrame(0.065, 0.375, 0.085, 0.498); c = parent.attachNewNode(m.generate()); c.setY(y); c.setTexture(tex, 1); look.unlit(c); return c
+
+    def _gold(self):
+        """books you wished for wear a warm light"""
+        w = self.g.save['wish']
+        for q in self.q:
+            q['n'].setColorScale(*((1.35, 1.12, 0.72, 1) if q['gid'] in w else (1, 1, 1, 1)))
+
+    # ------------------------------------------------------------ a book in your hands
+    def take(self, k):
+        from . import finds
+        g, q = self.g, self.q[k]
+        if self.out is not None:
+            self.back()
+        if self.hunt is not None and not self._found(q):
+            return
+        mid = q['home'] + q['u'] * 0.22; q['face'] = q['h']; self.out = k; q['to'] = Vec3(mid.x, mid.y, 1.47) + q['f'] * 0.62; q['side'] = q['u']; q['by'] = Vec3(mid.x, mid.y, 0) + q['f'] * 1.9; f = -q['f']
+        self.show.setPos(q['to'] + Vec3(0, 0, 0.6) - f * 0.02); self.show.setH(q['face']); g.sfx('chime1', 0.4, 1.2); g.sfx('whoosh', 0.2, 1.3); seen = g.save.d.setdefault('glassbooks', []); m = finds.GAME[q['gid']]; self.wait = 1.1
+        if q['gid'] not in seen:
+            seen.append(q['gid']); g.save.write()
+        n = len(seen); self.words = f"{m['blurb']} {finds.why(q['gid'])}"
+        if n == 3:
+            self.h.reward('glasslib', 25, 'Read three books of glass')
+        elif n == len(self.q) and n >= 24:
+            self.h.reward('glasslib-all', 120, 'Read every book in the glass library')
+
+    def _step_back(self, q, p, dt):
+        g = self.g; k = min(1.0, dt * 6); b = g.body.getPos(self.h.root); turn = (q['h'] - g.body.getH(self.h.root) + 180) % 360 - 180; g.vel = Vec3(0)
+        g.body.setPos(self.h.root, b.x + (q['by'].x - b.x) * k, b.y + (q['by'].y - b.y) * k, b.z); g.body.setH(self.h.root, g.body.getH(self.h.root) + turn * k); g.pitch += -g.pitch * k; g.head.setP(g.pitch)
+
+    def _offer(self):
+        from . import finds
+        q = self.q[self.out]; self.reel.play(q['gid']); finds.offer(self.g, q['gid'], q['title'], self.words, self.answered, more='Put it back')
+
+    def answered(self, yes):
+        if yes is not None:
+            self.back(yes)
+        else:
+            self.wait = 0.6
+
+    def back(self, wished=False):
+        if self.out is not None:
+            q = self.q[self.out]; self.out = None; self.reel.stop(); self.g.chat.close(); self.g.sfx('tag', 0.3); q['page'].hide(); self._gold()
+            if wished:
+                puff(self.h, q['to'].x, q['to'].y, q['to'].z + 0.3, (1.0, 0.82, 0.45), 26)
+
+    # ------------------------------------------------------------ the riddle
+    def riddle(self):
+        if self.hunt is not None:
+            self.ask(); return
+        self.back(); pool = random.sample([q for q in self.q if not q['gid'].startswith('my-')], 3); self.hunt = dict(q=pool, i=0, miss=0); self.ask()
+
+    def ask(self):
+        from .data import GAME
+        w = self.hunt; b = GAME[w['q'][w['i']]['gid']]['blurb']; self.h.show_hud(f"LOST BOOK {w['i'] + 1} OF 3", b)
+        self.g.chat.say('Miss Pane', f'"I remember every word of it, only not where I put it. {b} Would you look for me?"', [('I will find it', lambda: None), ('Not now', self.drop)])
+
+    def drop(self): self.hunt = None; self.h.show_hud('')
+
+    def _found(self, q):
+        """was that the book she meant? True opens it"""
+        w, g = self.hunt, self.g
+        if q is not w['q'][w['i']]:
+            w['miss'] += 1; g.sfx('fail', 0.35); q['pull'] = 0.0; g.ui.toast(f"Miss Pane shakes her head. That one is {q['title']}.", 2.4); return False
+        w['i'] += 1; g.sfx(f"chime{w['i'] + 1}", 0.5); puff(self.h, q['home'].x, q['home'].y, 1.6, COLS[w['i'] % len(COLS)], 30)
+        if w['i'] < 3:
+            g.ui.toast('"That is it! Have a look, you have earned it."', 3.0); from .data import GAME; self.h.show_hud(f"LOST BOOK {w['i'] + 1} OF 3", GAME[w['q'][w['i']]['gid']]['blurb'])
+        else:
+            m = w['miss']; self.drop(); b, best = self.h.best('panebooks', m); g.sfx('win', 0.45); g.ui.toast('All three! ' + ('Not one wrong book. Miss Pane polishes her glasses, twice.' if m == 0 else f'{m} wrong book{"s" if m > 1 else ""} on the way. Best: {best}.'), 4.5); self.h.reward('panebooks', 40, 'Found the lost books of the glass library')
+        return True
+
+    def update(self, dt, p):
+        self.t += dt; g = self.g; fo = getattr(g, 'focus', None); look_at = fo.action[2] if fo is not None and fo.action[:2] == ('mg', 'take') else None
+        if self.out is not None:
+            q = self.q[self.out]
+            if q['k'] < 1.0:                                         # you take a step back with it, so that all of it is before your eyes
+                self._step_back(q, p, dt)
+            elif math.hypot(p.x - q['by'].x, p.y - q['by'].y) > 0.8 and not g.ui.open:
+                self.back()
+            elif self.wait is not None:
+                self.wait -= dt
+                if self.wait <= 0:
+                    self.wait = None; q['page'].show(); self._offer()
+            if self.reel.playing and not g.ui.open:
+                self.reel.update(dt)
+        for k, q in enumerate(self.q):
+            mine = k == self.out; near = k == look_at and not mine and self.out is None; q['pull'] += ((1.0 if near else 0.0) - q['pull']) * min(1.0, dt * 7); was = q['k']; q['k'] = min(1.0, was + dt * 1.5) if mine else max(0.0, was - dt * 1.6); u = q['k']; u = u * u * (3 - 2 * u); goal = 1.0 if mine and q['k'] > 0.75 else 0.0; q['open'] += (goal - q['open']) * min(1.0, dt * 4)
+            q['room'] += ((1.0 if self.out is not None and not mine else 0.0) - q['room']) * min(1.0, dt * 4)                  # the others draw back a little while one is open
+            at = q['home'] + q['f'] * (0.16 * q['pull'] - 0.34 * q['room']) + Vec3(0, 0, 0.03 * math.sin(self.t * 0.9 + k * 1.7) + 0.05 * q['pull'])
+            if u > 0:
+                to = q['to'] - q['side'] * (0.22 * HELD * (1 - q['open'])); at = at + (to - at) * u + Vec3(0, 0, 0.35 * math.sin(math.pi * u)); q['n'].setH(q['h'] + ((q['face'] - q['h'] + 180) % 360 - 180) * u)
+            else:
+                q['n'].setH(q['h'])
+            q['n'].setScale(1 + (HELD - 1) * u); q['n'].setPos(at); q['hinge'].setH(-158 * q['open']) if q['open'] > 0.002 or was > 0 else None
 
 
 class Wires(MiniGame):

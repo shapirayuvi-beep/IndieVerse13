@@ -129,6 +129,8 @@ class Game(ShowBase):
         self.keys = {}
         self._spawn()
         self._input()
+        from .chat import Chat
+        self.chat = Chat(self)
         from .minimap import MiniMap
         self.minimap = MiniMap(self)
         from .nav import Nav
@@ -188,7 +190,7 @@ class Game(ShowBase):
         self.ui.close()
         self.title.destroy(); self.title = None
         self.accept('space', self._on_space)
-        self.accept('enter', self._use_key); self.accept('mouse1', self._use_key)
+        self.accept('enter', self._use_key); self.accept('mouse1', self._on_click); self.accept('mouse1-up', self._off_click)
         self.camera.reparentTo(self.head); self.camera.setPosHpr(0, 0, 0, 0, 0, 0)
         self.mode = 'foot'; self.ui.hud_visible(True); self._set_mouse(True)
         self.minimap_visible(True)
@@ -344,12 +346,12 @@ class Game(ShowBase):
         np_.setQuat(self.render, np_.getQuat(self.render) * q)
 
     def _input(self):
-        for k in ('w', 'a', 's', 'd', 'space', 'shift', 'control', 'q', 'e', 'c', 'x', 'arrow_left', 'arrow_right', 'arrow_up', 'arrow_down'):
+        for k in ('w', 'a', 's', 'd', 'space', 'shift', 'control', 'q', 'e', 'c', 'x', 'arrow_left', 'arrow_right', 'arrow_up', 'arrow_down', 'mouse3'):
             self.accept(k, self.keys.__setitem__, [k, True]); self.accept(k + '-up', self.keys.__setitem__, [k, False])
         self.accept('e', self._on_e); self.accept('f', self._on_f)
         self.accept('t', self._on_t)
         self.accept('v', lambda: self.flight.toggle_assist() if self.mode == 'ship' and not self.ui.open else None)
-        self.accept('r', lambda: self.nav.lock() if not self.ui.open and self.mode in ('ship', 'auto', 'foot') else None)
+        self.accept('r', self._on_r)
         self.accept('j', lambda: self.nav.jump() if self.mode in ('ship', 'auto', 'foot') else None)
         self.accept('wheel_up', lambda: self.flight.wheel(1) if self.mode == 'ship' and not self.ui.open else None)
         self.accept('wheel_down', lambda: self.flight.wheel(-1) if self.mode == 'ship' and not self.ui.open else None)
@@ -357,7 +359,7 @@ class Game(ShowBase):
         self.accept('space', self._on_space)
         self.accept('arrow_left', self._side_key, [-1]); self.accept('arrow_right', self._side_key, [1])
         self.accept('a', self._side_key, [-1]); self.accept('d', self._side_key, [1])
-        self.accept('enter', self._use_key); self.accept('mouse1', self._use_key)
+        self.accept('enter', self._use_key); self.accept('mouse1', self._on_click); self.accept('mouse1-up', self._off_click)
         self.mouse_on = False
         self._set_mouse(True)
 
@@ -430,7 +432,7 @@ class Game(ShowBase):
         self._environment(dt)
         if not self._build_ahead(dt):
             self._paint_ahead()
-        self.ui.update()
+        self.ui.update(); self.chat.update(dt)
         if self.minimap is not None:
             self.minimap.update(dt)
         return task.cont
@@ -947,6 +949,44 @@ class Game(ShowBase):
         if self.mode == 'stage' and not self.ui.open:
             self.stage.use()
 
+    def range(self):
+        """the horse and the bow of the Wildlands, while you are out there"""
+        h = self.inside; r = getattr(getattr(h, 'city', None), 'range', None) if self.mode == 'home' else None; return r if r is not None and r.here() else None
+
+    def sport(self):
+        """a game of the open city that takes the mouse button, and perhaps your steps, for itself (duels.py, fair.py)"""
+        f = getattr(self.inside, '_city_user', None); u = f() if f is not None and self.mode == 'home' else None; return u if hasattr(u, 'move') else None
+
+    _rode = None
+
+    def _unsaddle(self):
+        """into a house or out of the valley: a plain camera again, and the bow away"""
+        if self._rode is not None:
+            self._rode.away(); self._rode = None
+
+    def _on_click(self):
+        r = self.range(); s = self.sport()
+        if s is not None and not self.ui.open:
+            s.press()
+        elif r is None or not r.press():
+            self._use_key()
+
+    def _off_click(self):
+        r = self.range(); s = self.sport()
+        if s is not None:
+            s.loose()
+        if r is not None:
+            r.loose()
+
+    def _on_r(self):
+        r = self.range(); s = self.sport()
+        if s is not None and not self.ui.open:
+            s.quit()
+        elif r is not None:
+            r.key()
+        elif not self.ui.open and self.mode in ('ship', 'auto', 'foot'):
+            self.nav.lock()
+
     def _side_key(self, d):
         if self.mode == 'stage' and not self.ui.open:
             self.stage.side(d)
@@ -1148,6 +1188,9 @@ class Game(ShowBase):
             self.open_map()
         elif kind == 'music':
             self.toggle_music()
+        elif kind == 'letters':
+            from . import kettleplay
+            kettleplay.read_all(self)
         elif kind == 'leave_home':
             self.leave_home()
         elif kind == 'hall':
@@ -1331,7 +1374,7 @@ class Game(ShowBase):
         self.ui.hud_visible(True)
         for w in (self.ui.where, self.ui.where_sub, self.ui.points, self.ui.rank):
             w.show()
-        self.accept('space', self._on_space); self.accept('enter', self._use_key); self.accept('mouse1', self._use_key)
+        self.accept('space', self._on_space); self.accept('enter', self._use_key); self.accept('mouse1', self._on_click); self.accept('mouse1-up', self._off_click)
         self.accept('escape', self._on_escape)
         self.keys.clear()
         black = DirectFrame(parent=self.render2d, frameColor=(0, 0, 0, 1), frameSize=(-1, 1, -1, 1), sortOrder=60)
@@ -1683,6 +1726,7 @@ class Game(ShowBase):
             self.camera.reparentTo(self.head); self.camera.setPosHpr(0, 0, 0, 0, 0, 0)
             self.mode = 'foot'
         elif self.mode == 'home':
+            self._unsaddle()
             (self.inside or self.home).leave(); self._hide_world(False); self.world.sky.show()
             self.inside = None
             self.mode = 'foot'
@@ -2187,8 +2231,15 @@ class Game(ShowBase):
         fwd.z = 0; right.z = 0
         ix = (1 if k('d') else 0) - (1 if k('a') else 0)
         iy = (1 if k('w') else 0) - (1 if k('s') else 0)
-        want = fwd * iy + right * ix
-        if want.length() > 0:
+        rd = self.range(); riding = rd is not None and rd.on
+        if rd is None:
+            self._unsaddle()
+        self._rode = rd
+        sp = self.sport()
+        if sp is not None and sp.move(dt, ix, iy):                       # it moves you itself: no steps, no doors
+            self.focus = None; self.ui.prompt.setText(''); self.ui.hints.setText(sp.hints()); self.ui.speed.setText(''); return
+        want = rd.steer(dt, ix, iy, k('shift')) if riding else fwd * iy + right * ix
+        if want.length() > 0 and not riding:
             outdoor = isinstance(self.inside, Hall) and self.inside.in_city()
             want.normalize(); want *= (10.5 if k('shift') else 6.0) if outdoor else (4.5 if k('shift') else 2.8)
         self.vel += (want - self.vel) * min(1, dt * 10)
@@ -2196,7 +2247,7 @@ class Game(ShowBase):
         loc = self.body.getPos(self.render) - O + self.vel * dt
         if isinstance(self.inside, Hall):
             hall = self.inside
-            feet = loc.z - EYE
+            lift = rd.lift if rd is not None else 0.0; feet = loc.z - EYE - lift
             x, y = hall.collide(loc.x, loc.y, feet)
             g = hall.ground(x, y, feet)
             vz = getattr(self, 'vz', 0.0) - 20.0 * dt
@@ -2219,7 +2270,12 @@ class Game(ShowBase):
             if feet < -30:
                 feet, vz = 0.0, 0.0; x, y = HALL_SPAWN
             self.vz = vz
-            self.body.setPos(self.render, O + Vec3(x, y, feet + EYE))
+            if rd is not None:
+                rd.sit(dt, x, y, feet, grounded)
+                lift = rd.lift
+            self.body.setPos(self.render, O + Vec3(x, y, feet + EYE + lift))
+            if rd is not None:
+                rd.follow()
         else:
             x, y = self.inside.collide(loc.x, loc.y)
             self.body.setPos(self.render, O + Vec3(x, y, EYE))
@@ -2239,6 +2295,8 @@ class Game(ShowBase):
         self.ui.prompt.setText(f'[E]  {self.focus.prompt}' if self.focus else '')
         self.ui.hints.setText('WASD walk   Shift faster   Space jump   Mouse look\nE use   T teleport   B map   H help' if isinstance(self.inside, Hall)
                               else 'WASD walk   Shift faster   Mouse look\nE use   T teleport   B map   H help')
+        if rd is not None:
+            self.ui.hints.setText(('WASD ride   Shift gallop   Space jump   Mouse look\nClick hold, let go to shoot   R get off   T teleport   B map' if riding else 'WASD walk   Shift faster   Space jump   Mouse look\nClick hold, let go to shoot   R whistle for your horse   E use   B map'))
         self.ui.speed.setText('')
 
 

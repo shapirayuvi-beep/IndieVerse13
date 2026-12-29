@@ -611,11 +611,11 @@ class Life:
 
     def _wildlife(self):
         c, rng = self.c, self.rng
-        y0 = c.y0
+        y0 = c.y0; wild = folk.assets3d.on() and folk.model('folk_horse_saddled') is not None                # with the Blender animals the valley has its own hunters and herds (wildrange.py)
         herds = [('deer', (0.62, 0.45, 0.3), (40.0, y0 + 170), 6, 12), ('deer', (0.58, 0.42, 0.28), (-90.0, y0 + 120), 5, 10),
                  ('rabbit', (0.75, 0.65, 0.55), (-20.0, y0 + 90), 6, 8), ('rabbit', (0.85, 0.82, 0.78), (60.0, y0 + 250), 5, 8),
                  ('sheep', (1, 1, 1), (0.0, y0 + 40), 7, 9)]
-        n = 0
+        herds = herds[-1:] if wild else herds; n = 0
         for kind, col, (hx, hy), count, rad in herds:
             for i in range(count):
                 node = self._beast(f'animal{n}', kind, col, rng); n += 1
@@ -626,6 +626,9 @@ class Life:
                     px, py = hx + rng.uniform(-rad, rad), hy + rng.uniform(-rad, rad)
                 self.animals.append(dict(node=node, home=(px, py), pos=[px, py], tgt=[px, py], speed=0.9 if kind != 'rabbit' else 2.4,
                                          pause=rng.uniform(0, 4), kind=kind, z=0.0, rad=rad, petted=False))
+        if wild:
+            from .wildrange import Range
+            c.range = Range(self)
 
     # ---------------------------------------------------------------- talkers
     def _talk_spots(self):
@@ -833,6 +836,10 @@ class Life:
         g = self.g
         if kind == 'talk':
             self.talk(args[1])
+        elif kind == 'horse':
+            self.c.range.mount()
+        elif kind == 'pike':
+            self.c.range.read_list()
         elif kind == 'folk':                                          # somebody in the new parts of a grown city
             self.c.folk.talk(args[1])
         elif kind == 'tram':
@@ -1182,7 +1189,11 @@ class Life:
             n.setH(it['h'] + 10 * math.sin(ph * 0.7))
             n.setR(2.5 * math.sin(ph))
         # animals
+        if getattr(c, 'range', None) is not None:
+            c.range.update(real, p)
         for i, an in enumerate(self.animals):
+            if 'own' in an:                                      # wildrange.py moves these
+                continue
             n = an['node']; dt = self._turn(an, i, px, py, real, gone)
             if dt == 0.0:
                 continue

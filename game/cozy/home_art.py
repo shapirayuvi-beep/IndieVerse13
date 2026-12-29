@@ -204,7 +204,7 @@ def build(h):
     if 'globe' in own:
         S.put('keep_globe', -9.0, 0.98, 2.07, 90, 1.25)
     so((-9.3, 0, 2.0)); it((P3(-8.2, 0, 0.8), 'Warm up by the fire (rank and quests)', ('profile',), 2.4))
-    _lounge(h, S); _library(h, S); _profile(h, S); _trophies(h, S); _gallery(h, S); _collection(h, S); _desk(h, S); _stars(h, S); _bed_tv(h, S); _green(h, S); _shop(h, S)
+    _lounge(h, S); _library(h, S); _profile(h, S); _trophies(h, S); _gallery(h, S); _collection(h, S); _desk(h, S); _stars(h, S); _bed_tv(h, S); _green(h, S); _shop(h, S); _letters(h, S)
     for t in list(h.names.findAllMatches('**/+TextNode')):           # the painted names never change: plain meshes, joined
         s = h.names.attachNewNode(t.node().generate()); s.setMat(t.getMat()); s.setState(t.getState()); t.removeNode()
     h.names.flattenStrong()
@@ -250,6 +250,18 @@ def _shell(S):
         x = -7.5 + 5 * i; S.put('home_beam', x, 0, H + RIDGE - 0.2)
         for side in (-1, 1):
             S.put('home_beam', x, side * 3.5, H + RIDGE / 2 - 0.17, s=0.8, sx=1.25)
+
+
+def _letters(h, S):
+    """beside the door: the rack for the letters you had sent home from the post office of Kettleton"""
+    from .kettleplay import SLOTS
+    x0, y0, z0 = 9.05, -D + 0.13, 1.06; q = [i for i in h.g.save.d.get('letters', []) if i in GAME][:SLOTS]
+    if assets3d.load('po_rack') is None or assets3d.load('po_letter') is None:
+        return
+    S.put('po_rack', x0, y0, z0, 180, 0.94)
+    for k, gid in enumerate(q):
+        i, j = k % 4, 2 - k // 4; x, y, z = x0 + (0.6 - 0.4 * i) * 0.94, y0 + 0.17 + 0.02 * (k % 2), z0 + (0.032 + 0.405 * j) * 0.94; S.put('po_letter', x, y, z, 180, 1.0); card(h, h.g.world.cover_tex(gid), -0.045, 0.045, 0, 0.12, (x - 0.09, y + 0.016, z + 0.075), 180)
+    sign(h, S, 'Letters', f"{len(h.g.save.d.get('letters', []))} from Kettleton" if q else 'The post halt in Kettleton sends them', x0, y0 + 0.02, z0 + 1.62, 1.0, 180); h.items.append((Point3(x0, y0 + 0.6, 1.6), 'Read your letters', ('letters',), 1.7))
 
 
 def _candle(h, S, x, y, z, k=1.0):

@@ -81,6 +81,12 @@ class Place(Room):
         if self.company is not None:
             self.company.update(dt, p)
 
+    def leave(self):
+        q = getattr(self, 'screen', None)
+        if q is not None and hasattr(q, 'close'):                      # a film must not go on playing in an empty house
+            q.close(); q.wait = 2.0
+        super().leave()
+
     def unload(self):
         self.company = None; self.movers, self.parts, self.walls = [], {}, []; super().unload()
 
@@ -169,7 +175,7 @@ def bakery(h, S):
     h.set(S, 'kr_bread', -3.2, 7.3, 0, box=(2.8, 0.6)); h.set(S, 'kr_bread', 3.9, 3.4, -90, box=(2.8, 0.6)); S.put('kr_baskets', -4.2, 2.9, 0.84, 90, 0.7)
     h.set(S, 'kr_dough', 4.4, 8.9, 10, box=(2.2, 1.2, 0)); h.set(S, 'kr_sacks', 7.2, 6.9, -90, r=0.8); h.set(S, 'kr_sacks', -0.7, 12.9, 60, r=0.8); h.set(S, 'prop_barrel', 7.4, 9.0, 0, r=0.4); h.set(S, 'kr_bread', 0.1, 13.9, 0, box=(2.4, 0.6), s=0.85)
     h.pendant(S, -1.4, 2.4, 2.7); h.pendant(S, 2.2, 7.0, 2.7); h.pendant(S, 5.0, 8.6, 2.5); S.put('tea_herbs', 0.6, 9.4, 3.7, 90, 0.8); S.put('hall_lantern', 7.75, 9.6, 2.5, -90, 0.8)
-    h.way_out(S, 'cellar', 7.9, 11.6, -90); h.shade(S); h.steam += [Vec3(4.0, 13.2, 1.2)]; h.mg = Bake(h, (4.4, 7.7), (3.0, 11.6)); h.touch(4.4, 7.9, 1.2, 'Bake with Poppy', 'start')
+    h.way_out(S, 'cellar', 7.9, 11.6, -90); h.shade(S); h.steam += [Vec3(4.0, 13.2, 1.2)]; from .kettleplay import Bakery, GameBake; h.mg = Bakery(Bake(h, (4.4, 7.7), (3.0, 11.6)), GameBake(h, (4.4, 7.9), (3.0, 11.6))); h.touch(4.1, 7.9, 1.2, 'Bake your own game', 'game'); h.touch(5.6, 11.9, 1.2, 'Bake bread with Poppy', 'start', 1.3)
 
 
 def books(h, S):
@@ -268,7 +274,7 @@ def post(h, S):
         h.items.append((Point3(x, 8.1, 1.3), ('Put it with the River Walk', 'Put it with the Craft Yards', 'Put it with the Garden Quarter')[i], ('mg', 'sort', i), 1.75)); from .halls_art import plaque, sign; sign(h, plaque(h, ('River Walk', 'Craft Yards', 'Garden Quarter')[i], None, 2.4, 0.42), x, 8.9, 3.05, 0, 2.4, 0.42, False)
     h.set(S, 'kr_counter', -3.4, 4.9, 0, box=(3.6, 0.9, 0), sx=1.05); h.set(S, 'kr_counter', 3.6, 4.9, 0, box=(3.6, 0.9, 0), sx=1.05); h.set(S, 'kr_sacks', -4.7, 6.6, 30, r=0.8); h.set(S, 'kr_sacks', 4.8, 6.4, 200, r=0.8); h.set(S, 'kr_mailbox', 4.8, 1.0, -60, r=0.55); h.set(S, 'ket_bench', 5.0, 3.0, -90, box=(2.1, 0.7, 0))
     h.set(S, 'lodge_drawers', -5.5, 8.0, 90, box=(2.0, 0.6), s=0.75); S.put('lodge_map', 5.5, 5.0, 2.4, -90, 1.2); S.put('kr_pile', -3.8, 4.9, 1.05, 10, 0.7); S.put('tea_planter', -5.0, 1.0, 0, 0, 0.7); h.circles.append((-5.0, 1.0, 0.6)); S.put('hall_lantern', 0, 0.35, 4.0, 180, 0.8)
-    h.chute = Letters(h, (-1.6, 1.6), 5.2, 3.4); h.movers.append(h.chute.update); h.touch(0, 5.2, 1.1, 'Sort a sack of letters', 'start', 1.6); h.shade(S); h.mg = Sort(h)
+    h.chute = Letters(h, (-1.6, 1.6), 5.2, 3.4); h.movers.append(h.chute.update); h.touch(-1.7, 4.4, 1.2, 'Sort a sack of letters', 'start', 1.3); h.touch(1.3, 6.2, 1.3, 'Ask Marjoram for a letter', 'letter', 1.9); h.shade(S); from .kettleplay import Post; h.mg = Post(h)
 
 
 def cats(h, S):
@@ -535,51 +541,71 @@ class Clowder:
 
 
 class Pictures:
-    """the screen of the cinema: covers of games drift past in the light of the projector; the curtain of light flickers softly, never fast"""
+    """the screen of the cinema. Sit down and a trailer begins; when it ends you are asked whether you want the game on your wishlist, and then the next one starts,
+    for as long as you like to stay. While nobody sits, the picture house shows its programme to the empty seats"""
     def __init__(self, h, lens, y, w, hgt, z0):
-        self.h, self.t = h, 0.0; from .data import GAMES
-        self.games = [q[0] for q in GAMES]; random.Random(9).shuffle(self.games); self.k = 0; self.w, self.hh, self.y = w, hgt, y; cm = CardMaker('white'); cm.setFrame(-w / 2, w / 2, 0, hgt); b = h.node.attachNewNode(cm.generate()); b.setPos(0, y, z0); b.setColor(0.86, 0.83, 0.76, 1); look.unlit(b); self.z0 = z0
-        cm = CardMaker('picture'); cm.setFrame(-0.5, 0.5, 0, 1); self.cards = []
-        for i in range(3):
-            c = h.node.attachNewNode(cm.generate()); c.setPos((i - 1) * w * 0.31, y - 0.03, z0 + 0.12); c.setScale((hgt - 0.24) / 1.3, 1, hgt - 0.24); look.unlit(c); c.setTransparency(TransparencyAttrib.M_alpha); self.cards.append(c)
+        from .reel import Reel
+        self.h, self.g, self.t, self.seat, self.wait, self.seen, self.liked = h, h.g, 0.0, None, 2.0, 0, 0; b = h.node.attachNewNode('screen'); b.setPos(0, y, z0 + hgt / 2); self.reel = Reel(h.g, b, w, hgt, hold=True)
+        cm = CardMaker('linen'); cm.setFrame(-w / 2, w / 2, -hgt / 2, hgt / 2); c = b.attachNewNode(cm.generate()); c.setY(0.02); c.setColor(0.30, 0.28, 0.27, 1); look.unlit(c); self.shown = []
         L = np.array(lens); C = [np.array(q, float) for q in ((-w / 2, y, z0), (w / 2, y, z0), (w / 2, y, z0 + hgt), (-w / 2, y, z0 + hgt))]
         for q in range(4):                                          # the beam: four thin sheets that fade toward the screen
             V = np.array([L, C[q], C[(q + 1) % 4]]); h.shafts.append((V, np.array([(0, 1, 2)]), np.array([(0.07, 0.065, 0.06), (0.006, 0.006, 0.006), (0.006, 0.006, 0.006)])))
-        self._show()
 
-    def _show(self):
-        w = self.h.g.world
-        for i, c in enumerate(self.cards):
-            c.setTexture(w.cover_tex(self.games[(self.k + i) % len(self.games)]), 1)
+    def _start(self):
+        from . import finds
+        gid = finds.match(self.g.save, skip=self.shown); self.shown = (self.shown + [gid])[-12:]; self.reel.play(gid)
 
     def next(self):
-        self.k = (self.k + 3) % len(self.games); self.t = 0.0; self.h.g.sfx('shutter', 0.4, 0.7); self._show()
+        self.g.sfx('shutter', 0.4, 0.7); self.g.chat.close(); self._start()
 
     def sit(self):
-        g = self.h.g; p = self.h.player(); s = -1 if p.x < 0 else 1; from .game import EYE
+        g = self.g; s = -1 if self.h.player().x < 0 else 1; from .game import EYE
         from .halls import HALL_POS
-        g.body.setPos(HALL_POS + Vec3(s * 3.0, 7.75, EYE - 0.25)); g.body.setH(s * 11); g.vel = Vec3(0); g.pitch = 3; g.head.setP(3); from .data import GAMES
-        names = [next(q[1] for q in GAMES if q[0] == self.games[(self.k + i) % len(self.games)]) for i in range(3)]; g.ui.toast('Now showing:  ' + '  ·  '.join(names), 5.0)
-        for i in range(3):
-            self.h.g.save.d.setdefault('heard', []); gid = self.games[(self.k + i) % len(self.games)]
-            if gid not in g.save.d['heard'] and not gid.startswith('my-'):
-                g.save.d['heard'].append(gid)
-        if self.h.count('sit') == 0:
+        self.seat = Vec3(s * 3.0, 7.75, 0); g.body.setPos(HALL_POS + Vec3(s * 3.0, 7.75, EYE - 0.25)); g.body.setH(s * 24); g.vel = Vec3(0); g.pitch = 5; g.head.setP(5); self.seen = self.liked = 0; self.wait = 0.0; g.sfx('shutter', 0.4, 0.7); g.ui.toast('The lights go down. Walk away whenever you like.', 3.0); self._start()
+
+    def ask(self, gid):
+        from . import finds
+        m = finds.GAME[gid]; self.seen += 1; finds.heard(self.g, gid)
+        if self.seen == 1:
             self.h.reward('cinema', 20, 'Saw a picture at The Little Moon')
 
-    def update(self, dt, p):
-        self.t += dt; T = 9.0; u = self.t % T; a = min(1.0, u / 1.2, (T - u) / 1.2)
-        if self.t > T:
-            self.next_quiet()
-        for c in self.cards:
-            c.setAlphaScale(max(0.0, a))
+        def yes(): finds.wish(self.g, gid); self.liked += 1; self.wait = 1.2
 
-    def next_quiet(self): self.k = (self.k + 3) % len(self.games); self.t = 0.0; self._show()
+        def no(): finds.no(self.g, gid); self.wait = 0.4
+        self.wait = None; self.g.chat.say('The Little Moon', f"That was {m['title']}. Would you like it on your wishlist?", [('Yes, add it', yes), ('No, next trailer', no), ('Open its page', lambda: (self.g.game_panel(gid), setattr(self, 'wait', 0.6))), ('That is enough', self.up)], gid=gid)
+
+    def up(self):
+        """the end of the evening"""
+        if self.seat is not None:
+            self.seat = None; self.g.chat.close(); self.wait = 9.0; self.g.ui.toast(f"{self.seen} trailer{'s' if self.seen != 1 else ''}, {self.liked} on your wishlist. Good night from The Little Moon." if self.seen else 'The seats stay warm for you.', 3.6)
+
+    def update(self, dt, p):
+        gid = self.reel.gid
+        if self.g.ui.open:
+            if self.reel.film is not None:                           # the page of a game lies over the screen: its film is quiet
+                self.reel.film.volume(0.0)
+            return
+        if self.seat is not None and math.hypot(p.x - self.seat.x, p.y - self.seat.y) > 1.3:
+            self.up()
+        if self.reel.film is not None:
+            v = self.g.save.get('sfx_vol'); self.reel.film.volume((1.0 if v is None else v) * (1.0 if self.seat is not None else 0.35))
+        if self.reel.playing:
+            if not self.reel.update(dt):
+                self.ask(gid) if self.seat is not None else setattr(self, 'wait', 5.0)
+        elif self.wait is not None:
+            self.wait -= dt
+            if self.wait <= 0:
+                self._start()
+        elif self.seat is not None and not self.g.chat.open:          # the question went away without an answer
+            self.wait = 1.0
+
+    def close(self): self.reel.stop(); self.seat = None
 
 
 # ==================================================================== small games with a beginning and an end
 class Meter(MiniGame):
     """a needle and a green part; E stops it"""
+    v = zone = 0.0
     captures_use = True
 
     def gauge(self, zone, wide):

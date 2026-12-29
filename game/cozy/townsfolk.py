@@ -290,7 +290,10 @@ class Tram:
 
     def __init__(self, st, T):
         self.st, self.T = st, T; self.FAST, self.WAIT, self.SEAT, self.half, self.lift = T.get('fast', self.FAST), T.get('wait', self.WAIT), T.get('seat', self.SEAT), T.get('half', (3.85, 1.6)), T.get('lift', 0.1); self.path = Path([(u, st.y0 + v) for u, v in T['p']]); self.stops = [(n, f * self.path.long) for n, f in T['stops']]; self.at = 1; self.s = self.stops[1][1] - 0.5; self.dir = 1; self.v = 0.0; self.wait = self.WAIT; self.riding = False; self.rung = 0.0
-        self.n = st.c.node.attachNewNode('tram'); body = self.n.attachNewNode('body'); assets3d.place(body, T['model'], (0, 0, 0)); self.body = body; [folk_on(st, self.n, *q) for q in T.get('crew', ())]; self.lamps = [Point3(0, 0, -99) for _ in T.get('lamps', ())]; st.c.lamps += [[q, T.get('glow', (1.0, 0.8, 0.5)), 0.05, False] for q in self.lamps]; self.on, self.off = Point3(0, 0, -99), Point3(0, 0, -99); st.c.items += [(self.on, T['on'], ('mg', 'life', 'tram'), 3.0), (self.off, T['off'], ('mg', 'life', 'tram'), 2.4)]; self._put()
+        self.n = st.c.node.attachNewNode('tram'); body = self.n.attachNewNode('body'); assets3d.place(body, T['model'], (0, 0, 0)); self.body = body; [folk_on(st, self.n, *q) for q in T.get('crew', ())]; self.lamps = [Point3(0, 0, -99) for _ in T.get('lamps', ())]; st.c.lamps += [[q, T.get('glow', (1.0, 0.8, 0.5)), 0.05, False] for q in self.lamps]; self.on, self.off = Point3(0, 0, -99), Point3(0, 0, -99); st.c.items += [(self.on, T['on'], ('mg', 'life', 'tram'), 3.0), (self.off, T['off'], ('mg', 'life', 'tram'), 2.4)]; self._put(); self.talk = None; self.was = None
+        if T.get('mates'):
+            from .ridetalk import RideTalk
+            self.talk = RideTalk(self, T)
 
     def _put(self):
         a, b = self.path.at(self.s - self.half[0] / 2), self.path.at(self.s + self.half[0] / 2); x, y = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2; self.deg = math.degrees(math.atan2(b[1] - a[1], b[0] - a[0])); self.x, self.y = x, y; self.z = self.st.high(x, y, True); self.n.setPos(x, y, self.z + self.lift); back = self.T.get('turns') and self.dir < 0; self.n.setH(self.deg + (180 if back else 0)); k = -1 if back else 1
@@ -303,9 +306,11 @@ class Tram:
     def ride(self):
         g = self.st.g
         if self.riding:
-            self.riding = False; a = math.radians(self.deg); w = self.half[1] + 0.9; s = -1 if self.T.get('side') is None and (abs(self.x) > 104 and self.x * math.sin(a) > 0 or abs(self.x) <= 104) else 1; g.vel = Vec3(0); self.st.h.travel_to(self.x + math.sin(a) * w * s, self.y - math.cos(a) * w * s, g.body.getH()); g.ui.toast(self.T['bye'], 2.2)
+            self.riding = False; self.was = None; self.talk and self.talk.leave(); a = math.radians(self.deg); w = self.half[1] + 0.9; s = -1 if self.T.get('side') is None and (abs(self.x) > 104 and self.x * math.sin(a) > 0 or abs(self.x) <= 104) else 1; g.vel = Vec3(0); self.st.h.travel_to(self.x + math.sin(a) * w * s, self.y - math.cos(a) * w * s, g.body.getH()); g.ui.toast(self.T['bye'], 2.2)
         else:
             self.riding = True; g.sfx(self.T.get('bell', 'trambell'), 0.5); g.ui.toast(self.T['hello'], 3.6); g.save.d['rode'] = True
+            if self.talk is not None:                                      # take the seat across from whoever rides along
+                g.body.setH(self.deg - 90); g.pitch = -3; g.head.setP(-3); self.talk.board()
 
     def update(self, dt, p):
         g = self.st.g; near = abs(p.x - self.x) < 60 and abs(p.y - self.y) < 60; u, w = self.local(p.x, p.y); target = self.stops[self.at][1]; left = (target - self.s) * self.dir; self.rung -= dt
@@ -321,7 +326,7 @@ class Tram:
         elif left < 0.12:
             self.wait = self.WAIT; self.v = 0.0
             if self.riding:
-                g.ui.toast(f'{self.stops[self.at][0]}!', 2.6)
+                g.ui.toast(f'{self.stops[self.at][0]}!', 2.6); self.talk and self.talk.stop(self.stops[self.at][0])
         else:
             want = 0.0 if ahead else min(self.FAST, 0.35 + left * 0.7)
             if ahead and self.rung < 0:
@@ -331,7 +336,9 @@ class Tram:
             a = math.radians(self.deg); q = 2.75; g.particles.spark(self.st.c.node, Vec3(self.x + math.cos(a) * q, self.y + math.sin(a) * q, 3.5), Vec3(random.gauss(0, .15), random.gauss(0, .15), random.uniform(.7, 1.2)), (0.94, 0.92, 0.90), 2.4, 0.3, 0, 0.3, 0.35)
         if self.riding:
             from .game import EYE
-            a = math.radians(self.deg); sx, sy, sz = self.SEAT; sx *= -1 if self.T.get('turns') and self.dir < 0 else 1; sz += self.z; g.body.setPos(self.st.h.root, Point3(self.x + math.cos(a) * sx - math.sin(a) * sy, self.y + math.sin(a) * sx + math.cos(a) * sy, sz + EYE)); g.vel = Vec3(0); g.vz = 0.0; self.off.set(self.x + math.cos(a) * sx, self.y + math.sin(a) * sx, sz + 1.4); self.on.set(0, 0, -99)
+            if self.talk is not None:                                      # you turn with her round the corners
+                g.body.setH(g.body.getH() + ((self.deg - self.was + 180) % 360 - 180 if self.was is not None else 0)); self.was = self.deg; self.talk.update(dt)
+            a = math.radians(self.deg); sx, sy, sz = self.SEAT; sx *= -1 if self.T.get('turns') and self.dir < 0 else 1; sz += self.z; g.body.setPos(self.st.h.root, Point3(self.x + math.cos(a) * sx - math.sin(a) * sy, self.y + math.sin(a) * sx + math.cos(a) * sy, sz + EYE)); g.vel = Vec3(0); g.vz = 0.0; self.off.assign(g.body.getPos(self.st.h.root) + g.camera.getQuat(g.render).getForward()); self.on.set(0, 0, -99)
         else:
             self.off.set(0, 0, -99); self.on.set(self.x, self.y, self.z + 1.4) if self.v < 1.2 else self.on.set(0, 0, -99)
             if abs(u) < self.half[0] and abs(w) < self.half[1] and abs(p.z - self.z) < 2.5:                          # her side is solid

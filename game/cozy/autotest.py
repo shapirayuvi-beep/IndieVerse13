@@ -32,6 +32,19 @@ def run(g):
     def at(delay, fn):
         t[0] += delay; steps.append((t[0], fn))
 
+    def until(cond, limit=90.0):
+        """the steps after this one wait until cond() is true (a city that is being built takes as long as it takes), or for limit seconds of real time"""
+        import time
+        w = dict(t=None)
+
+        def f():
+            w['t'] = w['t'] or time.monotonic()
+            if not cond():
+                if time.monotonic() - w['t'] < limit:
+                    return 'wait'
+                print('WAITED IN VAIN for', getattr(cond, '__name__', 'a step'))
+        at(0.05, f)
+
     def shot(name):
         return lambda: g.win.saveScreenshot(Filename.fromOsSpecific(os.path.join(OUT, name + '.png')))
 
@@ -1644,7 +1657,7 @@ def run(g):
 
     if os.environ.get('COZY_SCRIPT'):
         # a list of steps kept outside the game (tests/integration/play/*.py): it gets at(), shot(), walk() and the game itself
-        exec(compile(open(os.environ['COZY_SCRIPT'], encoding='utf8').read(), os.environ['COZY_SCRIPT'], 'exec'), dict(g=g, at=at, shot=shot, walk=walk, look=look, t=t, os=os, math=math, Vec3=Vec3))
+        exec(compile(open(os.environ['COZY_SCRIPT'], encoding='utf8').read(), os.environ['COZY_SCRIPT'], 'exec'), dict(g=g, at=at, shot=shot, walk=walk, look=look, until=until, t=t, os=os, math=math, Vec3=Vec3))
         at(0.5, g.userExit); os.environ['COZY_HALLS_ONLY'] = '1'; os.environ['COZY_MAP_ONLY'] = '1'
 
     if os.environ.get('COZY_HALLS_ONLY'):
@@ -1657,7 +1670,8 @@ def run(g):
             now = clock.now(task.time)
             while state['i'] < len(steps) and now >= steps[state['i']][0]:
                 try:
-                    steps[state['i']][1]()
+                    if steps[state['i']][1]() == 'wait':                 # not yet: the clock stands still with the step
+                        clock.t = steps[state['i']][0]; break
                 except Exception:
                     import traceback; traceback.print_exc()
                 state['i'] += 1

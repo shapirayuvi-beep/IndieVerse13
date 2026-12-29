@@ -382,7 +382,9 @@ class PhotoSafari(GenreGame):
         out = []
         for an in L.animals:
             x, y = an['pos']
-            out.append(({'deer': 'a deer', 'rabbit': 'a rabbit', 'sheep': 'a sheep'}.get(an['kind'], an['kind']), x, y, self.c.gz(x, y) + 0.6, 40.0))
+            if an.get('state') == 'down':
+                continue
+            out.append(({'deer': 'a deer', 'rabbit': 'a rabbit', 'sheep': 'a sheep', 'horse': 'a wild horse', 'wolf': 'a wolf', 'fox': 'a fox', 'boar': 'a boar', 'bear': 'the old bear'}.get(an['kind'], an['kind']), x, y, self.c.gz(x, y) + 0.6, 40.0))
         for w in L.strollers:
             if w['kind'] == 'poly' and 'last' in w:
                 out.append(('a hiker', w['last'][0], w['last'][1], self.c.gz(w['last'][0], w['last'][1]) + 1.2, 40.0))

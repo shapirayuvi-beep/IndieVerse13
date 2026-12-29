@@ -19,7 +19,7 @@ KINDS = {k: [f'{a}_{m}' for m in b.split()] for k, a, b in (
     ('knight', 'folk_knight', 'great sallet beaked winged'), ('squire', 'folk_knight', 'sfox sbear sotter smouse'), ('robot', 'folk_robot', 'round lamp bell square'),
     ('ghost', 'folk_ghost', 'round bonnet small scarf'), ('jelly', 'folk_jelly', 'star fish sweets leaf'), ('astra', 'folk_astra', 'astra'),
     ('cat', 'folk_cat', 'smooth tabby long'), ('deer', 'folk_deer', 'stag doe young'), ('rabbit', 'folk_rabbit', 'up lop'), ('bunny', 'folk_rabbit', 'up lop'),
-    ('sheep', 'folk_sheep', 'ewe bell brown'), ('pigeon', 'folk_pigeon', 'grey pale'), ('flock', 'folk_flock', 'ring'), ('cube', 'folk_cube', 'puzzle'))}
+    ('sheep', 'folk_sheep', 'ewe bell brown'), ('horse', 'folk_horse', 'saddled grey bay'), ('beast', 'folk_beast', 'wolf fox boar bear'), ('pigeon', 'folk_pigeon', 'grey pale'), ('flock', 'folk_flock', 'ring'), ('cube', 'folk_cube', 'puzzle'))}
 SWITCH = (7.0, 19.0, 120.0)
 FADE = .35
 _models, _moves = {}, None
@@ -101,7 +101,7 @@ def shade_rule(rig):
     cam = rig.cam.node(); cam.setTagStateKey('shade'); cam.setTagState('folk', tmp.getState())
 
 
-FEET = dict(cat=.2, rabbit=.17, pigeon=.1, deer=.4, sheep=.34, ghost=.3, jelly=.5, flock=0)          # how wide that patch is; .36 for the rest
+FEET = dict(cat=.2, rabbit=.17, pigeon=.1, deer=.4, sheep=.34, horse=.55, beast=.34, ghost=.3, jelly=.5, flock=0)          # how wide that patch is; .36 for the rest
 SHADE = 45.0          # metres up to which people cast a sun shadow and have a dark patch at their feet
 
 
@@ -139,7 +139,7 @@ def model(name):
     r = 0 if name.startswith('folk_things') else next((v for k2, v in FEET.items() if name.startswith('folk_' + k2)), .36)
     if r:
         for c in list(ln.getChildren())[:-1]:
-            s2 = footing().copyTo(c); s2.setPos(0, 0, .025); s2.setScale(r, r * (1.5 if name.split('_')[1] in ('cat', 'deer', 'sheep') else 1), 1)
+            s2 = footing().copyTo(c); s2.setPos(0, 0, .025); s2.setScale(r, r * (1.5 if name.split('_')[1] in ('cat', 'deer', 'sheep', 'horse', 'beast') else 1), 1)
     _models[name] = root
     return root
 
@@ -210,7 +210,7 @@ class Figure:
             self.t0 = t if fade else -10.0; self.fade = 1 / fade if fade else 1.0; self._set('clipB', Vec4(*old)); self._mix()
         self._set('clipA', Vec4(*self.row))
 
-    STRIDE = dict(biped=.86, ghost=2.2, jelly=1.5, cat=.36, deer=1.0, rabbit=.5, sheep=.7, bird=.12, cube=.5)      # metres in one round of the walk
+    STRIDE = dict(biped=.86, ghost=2.2, jelly=1.5, cat=.36, deer=1.0, rabbit=.5, sheep=.7, horse=2.6, beast=1.3, bird=.12, cube=.5)      # metres in one round of the walk
 
     def walk(self, speed, clip='walk'):
         """walk (or run) so fast that the feet do not slide"""

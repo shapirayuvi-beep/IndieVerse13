@@ -115,7 +115,16 @@ class Home:
         self._bed_and_tv()
         self._plants_and_lights()
         self._decor()
+        self._letters()
         self._close()
+
+    def _letters(self):
+        """the rack for letters beside the door (old look)"""
+        for z in (1.0, 1.4, 1.8, 2.2):
+            v, f = box(1.6, 0.24, 0.05, z); self.b.add(v, f, DARK, o=(9.0, -D + 0.35, 0))
+        for k, _ in enumerate(self.g.save.d.get('letters', [])[:12]):
+            v, f = box(0.3, 0.02, 0.2, 1.05 + 0.4 * (2 - k // 4)); self.b.add(v, f, (0.92, 0.86, 0.72), o=(9.6 - 0.4 * (k % 4), -D + 0.4, 0))
+        self.items.append((Point3(9.0, -D + 0.7, 1.6), 'Read your letters', ('letters',), 1.7))
 
     def _close(self):
         """turn the hand-drawn pieces into two meshes"""

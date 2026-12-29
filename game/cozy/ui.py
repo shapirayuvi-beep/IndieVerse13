@@ -245,15 +245,15 @@ class Skin:
 
 
 KEYS = {'WASD', 'W', 'A', 'S', 'D', 'E', 'F', 'B', 'T', 'H', 'J', 'R', 'V', 'X', 'Q', 'L', 'M', 'N', 'G', 'Shift', 'Space', 'Ctrl', 'Tab', 'Esc',
-        'Enter', 'Up', 'Down', 'Left', 'Right', 'Mouse', 'Wheel', '-', '+'}
+        'Enter', 'Up', 'Down', 'Left', 'Right', 'Mouse', 'Click', 'Wheel', '-', '+'}
 
 
 class KeyHints:
     """key hints drawn as little keys with their action beside them. Text comes in as before: 'E use   F ship' (three spaces between
     hints, a line break between rows); a row that does not name keys is written as a plain sentence"""
 
-    def __init__(self, ui, parent, pos, scale=0.034, right=False, center=False):
-        self.ui, self.sc, self.right, self.center = ui, scale, right, center
+    def __init__(self, ui, parent, pos, scale=0.034, right=False, center=False, more=()):
+        self.keys = KEYS | set(more); self.ui, self.sc, self.right, self.center = ui, scale, right, center
         self.root = parent.attachNewNode('key-hints'); self.root.setPos(pos[0], 0, pos[1])
         self.body = None; self.text = ''
 
@@ -282,7 +282,7 @@ class KeyHints:
             z = (len(rows) - 1 - i) * sc * 1.75; x = 0.0
             for part in [p.strip() for p in line.split('   ') if p.strip()]:
                 key, _, rest = part.partition(' ')
-                if rest and all(k in KEYS for k in key.split('/')):
+                if rest and all(k in self.keys for k in key.split('/')):
                     w = self.ui._text_w(key, sc * 0.82) + sc * 0.8
                     self._cap(x, z + sc * 0.26, w, sc * 1.35)
                     self._t(key, x + sc * 0.4, z, GOLD, self.ui.font, sc * 0.82)

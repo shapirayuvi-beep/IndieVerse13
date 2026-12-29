@@ -785,7 +785,7 @@ class Wild(Town):
 
     def build(self):
         from .cities_art import _walls, breathe
-        self.things.wide = 64.0 if self.low else 48.0; c = self.city; N = c.notes; c.theme = dict(c.theme, fog=(0.0026, (0.66, 0.76, 0.86))); self.rng = np.random.default_rng(77); k = 0; self.H = c.wild_h; self.far = lambda x, y: c.wild_h(x, y) - min(1.0, max(0.0, abs(x) - 150, y - c.y0 - 300) / 12) * ((e := max(0.0, abs(x) - 120) * 0.6) + (f := max(0.0, y - c.y0 - 270) * 0.6) - math.hypot(e, f)); self.site.shafts = []; self.paved = []; c.node.setShaderInput('airK', 0.15)          # a wide clear valley: its woods keep their colours
+        self.things.wide = 64.0 if self.low else 48.0; c = self.city; N = c.notes; c.theme = dict(c.theme, fog=(0.0017, (0.60, 0.72, 0.88))); self.rng = np.random.default_rng(77); k = 0; self.H = c.wild_h; self.far = lambda x, y: c.wild_h(x, y) - min(1.0, max(0.0, abs(x) - 150, y - c.y0 - 300) / 12) * ((e := max(0.0, abs(x) - 120) * 0.6) + (f := max(0.0, y - c.y0 - 270) * 0.6) - math.hypot(e, f)); self.site.shafts = []; self.paved = []; c.node.setShaderInput('airK', 0.15)          # a wide clear valley: its woods keep their colours
         for i, (x, y, z, dg) in enumerate(N.cabins):
             deep = cabin(self, i, x, y, z, dg); tops = ([] if self.low else [15.0]) + [30.0 if self.low else 46.0, 1500.0]; ln = ladder(c.node, x, y, tops); m = len(tops) - 2; k += _walls([[deep]], 'cards', genre=c.genre)(ln.getChild(m + 1)); self.close.add(x, y, ln, m, _walls([[deep]], 'front', self.low, c.genre))
             ln.setName('blocks')
@@ -903,16 +903,11 @@ class Wild(Town):
 
         def tone(X, Y, Z):
             t = np.clip(0.3 + 0.26 * np.sin(X * 0.09 + 1) * np.sin(Y * 0.075) + Z * 0.035, 0, 1)[..., None]; b = np.clip((-0.6 - Z) * 2.2, 0, 1)[..., None]; return (up * (1 - t) + dry * t) * (1 - b) + bed * b
-        x0, x1, a0, a1 = -171.0, 171.0, y0 - 9.0, y0 + 321.0; V, F, C = sheet(np.linspace(x0, x1, int(342 / step) + 1), np.linspace(a0, a1, int(330 / step) + 1), H, tone); land(self.site, V, F, C, self.ground[0], self.ground[1], (), 1.0, self.ground[2])
-        # the mountains all round: the slopes go on up into bare rock and snow
-        ridge = lambda X, Y: 1 - np.abs(np.sin(X * 0.021 + 0.8 * np.sin(Y * 0.017)) * np.sin(Y * 0.024 + 0.9 * np.sin(X * 0.013))) ** 0.55; fine_ = lambda X, Y: 1 - np.abs(np.sin(X * 0.067 + Y * 0.031 + np.sin(Y * 0.05)) * np.cos(Y * 0.059 - X * 0.027))
-
-        def peaks(X, Y):
-            u, v = np.clip(X, x0, x1), np.clip(Y, a0, a1); d = np.hypot(X - u, Y - v); t = np.clip(d / 130, 0, 1); t = t * t * (3 - 2 * t); gate = 1 - np.exp(-((X / 34) ** 2)) * (Y < y0) * 0.9; return H(u, v) - 0.02 * (d > 0) + t * gate * (12 + 78 * ridge(X, Y) + 15 * fine_(X, Y) * (d < 260)) - np.clip((d - 190) / 120, 0, 1) * 40
-
-        def cold(X, Y, Z):
-            s = np.clip((Z - 46 - 9 * np.sin(X * 0.09) * np.sin(Y * 0.08)) / 9, 0, 1)[..., None]; g = np.clip((40 - Z + 7 * np.sin(X * 0.05 + Y * 0.07)) / 16, 0, 1)[..., None]; c_ = np.array([0.40, 0.39, 0.38]) * (1 - g) + np.array([0.25, 0.36, 0.15]) * g; return c_ * (1 - s) + np.array([1.15, 1.20, 1.30]) * s
-        g = 19.0 if low else 11.4; xs, ys = np.arange(x0 - 26 * 11.4, x1 + 26 * 11.4 + 1, g), a0 + np.arange(-26 * 11.0, 330 + 26 * 11.0 + 1, 22.0 if low else 11.0); V, F, C = sheet(xs, ys, peaks, cold, lambda X, Y: (X < x0) | (X > x1) | (Y < a0) | (Y > a1)); land(self.site, V, F, C, 'rock', ((1.0, 0.98, 0.96, 0.4), (1.0, 0.98, 0.96, 0.4), (1.0, 0.99, 1.0, 0.4)), (), 1.0, (0.46, 0.45, 0.45))
+        x0, x1, a0, a1 = -171.0, 171.0, y0 - 9.0, y0 + 321.0; V, F, C = sheet(np.linspace(x0, x1, int(342 / step) + 1), np.linspace(a0, a1, int(330 / step) + 1), H, tone); land(self.site, V, F, C, self.ground[0], self.ground[1], (), 0.42, (0.36, 0.42, 0.22))
+        # the mountains all round (alps.py): meadow, forest, scree, bare rock in bands, snow where it holds
+        from . import alps
+        g = 11.4 if low else 5.7; e = 5.5 * g / 5.7; xs, ys = np.arange(x0 - 52 * 5.7, x1 + 52 * 5.7 + 1, g), a0 + np.arange(-54 * 5.5, 330 + 54 * 5.5 + 1, e); near = lambda X, Y: H(np.clip(X, x0, x1), np.clip(Y, a0, a1)); peaks = lambda X, Y: alps.height(X, Y, near(X, Y), (x0, a0, x1, a1))
+        V, F, C = sheet(xs, ys, peaks, alps.colour, lambda X, Y: (X < x0) | (X > x1) | (Y < a0) | (Y > a1)); alps.put(self.site, V, F, C); alps.forest(self.site, V, 900 if low else 3400, (x0, a0, x1, a1))
         # the trodden earth: the square by the well and the four trails
         rng = np.random.default_rng(9); V, F, C = [], [], []; o = 0; n = 44; a = np.arange(n) / n * math.tau
         for r, e in ((0.0, 0), (7.0, 0), (13.4, 1)):

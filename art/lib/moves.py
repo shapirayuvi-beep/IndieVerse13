@@ -88,6 +88,13 @@ def sit(t):
                 uarmL=(-22, -4, 0), farmL=(-46, 0, 14), handL=(4, 0, 0), uarmR=(-22, 4, 0), farmR=(-48, 0, -14), handR=(4, 0, 0), skirtF=(-62, 0, 0), skirtB=(8, 0, 0), tail=(18, 0, 26 + 6 * b), cape=(-2, 0, 0), cape2=(-4, 0, 0))
 
 
+def sittalk(t):
+    """tells you something while they sit across from you"""
+    a, b = pulse(t, .02, .48, .12), pulse(t, .46, .98, .12)
+    return add(sit(t), spine=(4 * a, 0, 3 * a - 3 * b), chest=(2, 0, 4 * a - 4 * b), head=(2 + 3 * sin(t, 4), 3 * sin(t, 2), -4 * a + 4 * b), jaw=9 * max(0, sin(t, 6)) * (.5 + .5 * abs(sin(t, 1.0))),
+               uarmR=(-16 * a, 12 * a, -6 * a), farmR=(-34 * a + 6 * sin(t, 4) * a, 0, -10 * a), handR=(-14 * a, 22 * a, 0), uarmL=(-16 * b, -12 * b, 6 * b), farmL=(-34 * b + 6 * sin(t, 4) * b, 0, 10 * b), handL=(-14 * b, -22 * b, 0))
+
+
 # --- one movement for each trade. The tool is in the right hand
 def job_hold(t):
     """holds a light up and looks into the dark"""
@@ -109,8 +116,27 @@ def job_salute(t):
     k = pulse(t, .2, .7, .1); return add(over(stand(t), uarmR=(-10 - 40 * k, 8 + 22 * k, -18 * k), farmR=(-22 - 84 * k, 0, -34 * k), uarmL=(-10, -10, 0), farmL=(-34, 0, 0)), spine=(5 * k, 0, 0), head=(-4 + 14 * k, 0, 0))
 
 
-BIPED = dict(idle=(idle, .22), idle2=(idle2, .1), walk=(walk, 1.15), talk=(talk, .3), wave=(wave, .55), sit=(sit, .2), hold=(job_hold, .16), hammer=(job_hammer, .75), polish=(job_polish, .45), stir=(job_stir, .4), read=(job_read, .12),
-             play=(job_play, .4), sweep=(job_sweep, .5), salute=(job_salute, .22))
+# --- sword and shield: poses the game goes over to quickly, one after the other. The blade is in the right hand (at -x)
+def fight(t, legs=1.0, **kw):
+    b = sin(t); p = stand(t, .6); q = over(p, _shift=(0, 0, -.05), hips=(4, 0, 12), spine=(6 + b, 0, 0), chest=(2, 0, 4), head=(-6, 0, -14), thighL=(-26 * legs, -8, 0), shinL=(28 * legs, 0, 0), footL=(-4, 0, 0), thighR=(10 * legs, 9, 0), shinR=(20 * legs, 0, 0), footR=(-22 * legs, 0, 0),
+        uarmL=(-46 + 2 * b, -8, 14), farmL=(-58, 0, 26), handL=(0, 0, 0), uarmR=(-24 + 2 * b, 16, -4), farmR=(-82, 0, -14), handR=(0, 0, 0)); return over(q, **kw)
+def f_guard(t): return fight(t)
+def f_block(t): return fight(t, uarmL=(-66, 4, 34), farmL=(-66, 0, 40), spine=(10, 0, 4), head=(6, 0, -10))
+def f_wind_r(t): return fight(t, uarmR=(-46, 86, 0), farmR=(-84 + 3 * sin(t, 3), 0, 0), chest=(0, 0, -34), spine=(-4, 0, -12), uarmL=(-30, -10, 10))
+def f_wind_l(t): return fight(t, uarmR=(-86, -30, 46), farmR=(-92 + 3 * sin(t, 3), 0, -36), chest=(4, 0, 34), spine=(4, 0, 12), uarmL=(-14, -34, 0))
+def f_wind_o(t): return fight(t, uarmR=(-152, 10, 0), farmR=(-54 + 3 * sin(t, 3), 0, 0), chest=(-10, 0, -8), spine=(-8, 0, 0), uarmL=(-60, -14, 0), farmL=(-30, 0, 0))
+def f_hit_r(t): return fight(t, uarmR=(-72, -22, 40), farmR=(-18, 0, -10), handR=(24, 0, 0), chest=(8, 0, 38), spine=(12, 0, 12), uarmL=(10, -26, 0), thighL=(-44, -8, 0), shinL=(40, 0, 0))
+def f_hit_l(t): return fight(t, uarmR=(-66, 62, -20), farmR=(-14, 0, 0), handR=(24, 0, 0), chest=(8, 0, -30), spine=(12, 0, -10), uarmL=(-20, -20, 0), thighL=(-44, -8, 0), shinL=(40, 0, 0))
+def f_hit_o(t): return fight(t, uarmR=(-58, 4, 4), farmR=(-12, 0, 0), handR=(30, 0, 0), chest=(16, 0, 10), spine=(18, 0, 0), uarmL=(6, -20, 0), thighL=(-48, -8, 0), shinL=(44, 0, 0))
+def f_reel(t): w = sin(t, 2); return fight(t, spine=(-16, 6 * w, 0), chest=(-10, 6 * w, 0), head=(-8, 10 * w, 0), uarmL=(-20, -62, 0), farmL=(-30, 0, 0), uarmR=(-14, 66, 0), farmR=(-30 + 10 * w, 0, 0), thighL=(6, -10, 0), thighR=(-16, 12, 0))
+def f_ride(t):
+    """in the saddle, a lance under the right arm"""
+    b = sin(t, 2); return over(sit(t), _shift=(0, 0, .02 * b), hips=(4, 0, 0), spine=(8 + 2 * b, 0, 0), chest=(2, 0, 0), head=(-8, 0, 8), thighL=(-46, -38, 0), shinL=(52, 0, 0), footL=(-10, 0, 0), thighR=(-46, 38, 0), shinR=(52, 0, 0), footR=(-10, 0, 0), uarmR=(-8, 16, 0), farmR=(-74, 0, 0), handR=(0, 0, 0), uarmL=(-40, 0, 26), farmL=(-70, 0, 36), skirtF=(-40, 0, 0))
+
+
+BIPED = dict(idle=(idle, .22), idle2=(idle2, .1), walk=(walk, 1.15), talk=(talk, .3), wave=(wave, .55), sit=(sit, .2), sittalk=(sittalk, .26), hold=(job_hold, .16), hammer=(job_hammer, .75), polish=(job_polish, .45), stir=(job_stir, .4), read=(job_read, .12),
+             play=(job_play, .4), sweep=(job_sweep, .5), salute=(job_salute, .22),
+             guard=(f_guard, .5), block=(f_block, .5), wind_r=(f_wind_r, .5), wind_l=(f_wind_l, .5), wind_o=(f_wind_o, .5), hit_r=(f_hit_r, .5), hit_l=(f_hit_l, .5), hit_o=(f_hit_o, .5), reel=(f_reel, .8), ride=(f_ride, .9))
 
 
 # ---------------------------------------------------------------- a ghost: cloth with nobody in it
@@ -158,7 +184,9 @@ JELLY = dict(idle=(j_idle, .45), idle2=(j_idle2, .16), walk=(j_walk, 1.0), talk=
 SHAPES = dict(cat=dict(h=.27, l=.34, w=.065, neck=(0, -.21, .31), head=(0, -.25, .37), tail=(0, .2, .3), tail2=(0, .38, .42), ear=(.05, -.25, .48)),
               deer=dict(h=.8, l=.72, w=.12, neck=(0, -.42, .95), head=(0, -.6, 1.3), tail=(0, .45, .95), tail2=(0, .52, .88), ear=(.08, -.56, 1.42)),
               rabbit=dict(h=.17, l=.2, w=.06, neck=(0, -.12, .21), head=(0, -.15, .28), tail=(0, .17, .17), tail2=(0, .2, .18), ear=(.035, -.12, .38)),
-              sheep=dict(h=.5, l=.5, w=.12, neck=(0, -.32, .62), head=(0, -.42, .72), tail=(0, .38, .6), tail2=(0, .42, .5), ear=(.1, -.42, .8)))
+              sheep=dict(h=.5, l=.5, w=.12, neck=(0, -.32, .62), head=(0, -.42, .72), tail=(0, .38, .6), tail2=(0, .42, .5), ear=(.1, -.42, .8)),
+              horse=dict(h=1.15, l=1.08, w=.17, neck=(0, -.56, 1.32), head=(0, -1.0, 1.95), tail=(0, .72, 1.4), tail2=(0, .86, 1.05), ear=(.07, -.96, 2.1)),
+              beast=dict(h=.58, l=.72, w=.13, neck=(0, -.4, .7), head=(0, -.58, .86), tail=(0, .46, .68), tail2=(0, .64, .55), ear=(.07, -.56, .98)))
 def four(k):
     s = SHAPES[k]; h, l, w = s['h'], s['l'], s['w']; e = s['ear']
     B = [('root', None, (0, 0, 0)), ('body', 'root', (0, l * .25, h)), ('chest', 'body', (0, -l * .1, h)), ('neck', 'chest', s['neck']), ('head', 'neck', s['head'])]
@@ -173,16 +201,16 @@ def legs4(t, off, sw=24, kn=38):
         back = k[0] == 'B'; th = -sw * sin(t, 1, f); b = 5 + kn * max(0, cos(t, 1, f + .05)) ** 1.5; o['up' + k] = (th - (b * .35 if back else 0), 0, 0); o['lo' + k] = (b if back else b, 0, 0) if back else (b, 0, 0); o['paw' + k] = (-(th + b * .65) * .5, 0, 0)
     return o
 def quad(kind):
-    big = kind in ('deer', 'sheep'); cat = kind == 'cat'; hop = kind == 'rabbit'; tl = 16 if cat else 6
+    big = kind in ('deer', 'sheep', 'horse', 'beast'); cat = kind == 'cat'; hop = kind == 'rabbit'; tl = 16 if cat else 6
     def base(t): b = sin(t); return P(body=(0, 0, 0), chest=(.8 * b, 0, 0), neck=(1.5 * b, 0, 0), head=(0, 0, 5 * sin(t)), tail=(0, 0, tl * sin(t)), tail2=(8 * cos(t) if cat else 0, 0, 1.4 * tl * sin(t, 1, -.15)), earL=(0, 10 * pulse(t, .3, .4, .04), 0), earR=(0, -10 * pulse(t, .62, .72, .04), 0))
     def i2(t):
         d = pulse(t, .1, .88, .13); n = sin(t, 6) * d
         if cat: return add(base(t), root=(0, 0, 0), chest=(4 * d, 0, 10 * d), neck=(30 * d, 0, 14 * d), head=(38 * d + 8 * n, 0, 14 * d), upFL=(-52 * d, 0, 0), loFL=(-44 * d - 8 * n, 0, 0), pawFL=(-30 * d, 0, 0))      # washes a paw
         if hop: return add(base(t), chest=(-26 * d, 0, 0), neck=(-8 * d, 0, 0), head=(14 * d + 3 * n, 0, 20 * sin(t) * d), upFL=(-20 * d, 0, 0), upFR=(-20 * d, 0, 0), loFL=(-30 * d, 0, 0), loFR=(-30 * d, 0, 0), _shift=(0, 0, .01 * d))          # sits up and sniffs
-        dn = 78 if kind == 'deer' else 46; return add(base(t), chest=(5 * d, 0, 0), neck=(dn * d, 0, 0), head=((-8 if kind == 'deer' else 6) * d + 5 * n, 0, 0), upFL=(-9 * d, 0, 0), upFR=(6 * d, 0, 0))                                      # grazes
+        dn = dict(deer=78, horse=66).get(kind, 46); return add(base(t), chest=(5 * d, 0, 0), neck=(dn * d, 0, 0), head=((-8 if kind == 'deer' else 6) * d + 5 * n, 0, 0), upFL=(-9 * d, 0, 0), upFR=(6 * d, 0, 0))                                      # grazes
     def wk(t): return {**add(base(t), chest=(0, 0, 3 * sin(t)), body=(0, 0, -3 * sin(t)), neck=(4 * cos(t, 2), 0, 0), head=(-3 * cos(t, 2, .1), 0, -3 * sin(t)), tail=(-10 if cat else 0, 0, 0)), **legs4(t, dict(BL=0, FL=.25, BR=.5, FR=.75), 22 if big else 26), '_shift': (0, 0, .012 * cos(t, 2) * (2 if big else 1))}
     def rn(t):
-        s, c = sin(t), cos(t); air = max(0.0, s); H = dict(cat=.05, deer=.16, rabbit=.14, sheep=.07)[kind]
+        s, c = sin(t), cos(t); air = max(0.0, s); H = dict(cat=.05, deer=.16, rabbit=.14, sheep=.07, horse=.2, beast=.1)[kind]
         o = add(base(t), body=(14 * c, 0, 0), chest=(-18 * c, 0, 0), neck=(6 * c, 0, 0), head=(3 * c, 0, 0), tail=(-14, 0, 0)); a = 40 * c
         for q, d in (('L', 0), ('R', .04)):
             f = cos(t, 1, d); o['upF' + q] = (-34 * f - 6, 0, 0); o['loF' + q] = (22 + 26 * max(0, sin(t, 1, d + .1)), 0, 0); o['pawF' + q] = (10, 0, 0); o['upB' + q] = (36 * f - 8, 0, 0); o['loB' + q] = (24 - 20 * f, 0, 0); o['pawB' + q] = (-14 + 14 * f, 0, 0)
@@ -191,7 +219,11 @@ def quad(kind):
         b = sin(t); a = 34 if cat else 20                                                # sits on the ground and enjoys being stroked
         return add(base(t), _shift=(0, 0, -.05 * (1 if cat else 2)), body=(-a, 0, 0), chest=(-6, 0, 0), neck=(a * .5 - 8 * abs(b), 0, 8 * b), head=(a * .6 - 6, 14 * b, 0), upBL=(-38, -8, 0), upBR=(-38, 8, 0), loBL=(80, 0, 0), loBR=(80, 0, 0), pawBL=(-10, 0, 0), pawBR=(-10, 0, 0),
                    upFL=(a + 4, 0, 0), upFR=(a + 4, 0, 0), tail=(a + 10, 0, 40 + 10 * b), tail2=(0, 0, 40 + 20 * sin(t, 1, -.1)))
-    return dict(idle=(base, .3), idle2=(i2, .12), walk=(wk, dict(cat=1.3, deer=.8, rabbit=1.8, sheep=1.1)[kind]), run=(rn, 2.1), sit=(st, .35))
+    def dw(t):                                                                        # it has lain down on its side, asleep for good
+        w = SHAPES[kind]['w']; return P(root=(0, 88, 0), _root=(0, 0, w * 1.1), neck=(10, 0, 0), head=(-8, 0, 0), upFL=(-24, 0, 0), upFR=(-10, 0, 0), loFL=(30, 0, 0), loFR=(22, 0, 0), upBL=(18, 0, 0), upBR=(6, 0, 0), loBL=(20, 0, 0), loBR=(26, 0, 0), tail=(-8, 0, 0), tail2=0, chest=0, body=0)
+    def bt(t):                                                                        # draws back, and snaps
+        a = pulse(t, .05, .42, .12); b = pulse(t, .4, .7, .07); return add(base(t), _shift=(0, .1 * a - .32 * b, .02 * b), chest=(8 * a - 12 * b, 0, 0), neck=(-16 * a + 20 * b, 0, 0), head=(-20 * a + 12 * b, 0, 0), upFL=(14 * a - 30 * b, 0, 0), upFR=(10 * a - 34 * b, 0, 0), upBL=(-10 * a + 22 * b, 0, 0), upBR=(-10 * a + 18 * b, 0, 0))
+    return dict(idle=(base, .3), idle2=(i2, .12), walk=(wk, dict(cat=1.3, deer=.8, rabbit=1.8, sheep=1.1, horse=.8, beast=1.1)[kind]), run=(rn, 1.7 if kind == 'horse' else 2.1), sit=(st, .35), down=(dw, .1), **(dict(bite=(bt, .9)) if kind == 'beast' else {}))
 
 
 # ---------------------------------------------------------------- birds

@@ -75,7 +75,8 @@ class Files(unittest.TestCase):
         info = json.loads((MODELS / 'folk_moves.json').read_text(encoding='utf8'))
         for n in sorted({m for v in folk.KINDS.values() for m in v}):
             node = NodePath(squash.read(MODELS / (n + '.bmz'))); tris = lambda k: sum(g.node().getGeom(i).getPrimitive(0).getNumPrimitives() for g in node.findAllMatches(f'**/{k}') for i in range(g.node().getNumGeoms()))
-            near = tris('lod0') + tris('veil0'); self.assertLessEqual(near, 8000, n); self.assertGreater(near, 900, n); self.assertLess(tris('lod2') + tris('veil2'), near * .2, n)
+            near = tris('lod0') + tris('veil0'); self.assertLessEqual(near, 9500 if n == 'folk_horse_saddled' else 8000, n)          # your own horse: only one is ever there, and its neck is right before your eyes
+            self.assertGreater(near, 900, n); self.assertLess(tris('lod2') + tris('veil2'), near * .2, n)
             top = node if node.hasTag('rig') else node.getChild(0); self.assertIn(top.getTag('rig'), info)
 
     def test_old_look_and_missing_files_give_nothing(self):

@@ -335,6 +335,8 @@ class Hall:
         c = self.city; self.travel_to(0.0, c.y0 + 3.5, 0); n = len(c.found())
         self.g.ui.toast(f'Welcome to {c.name}! {len(c.shrines) - n} hidden games left to find. ' + (f'New games by developers are on the big screens in the {"valley" if self.genre == "open" else "square"}.' if devgames.of_genre(self.genre) else 'Press B for the map.'), 5)
         self.g.particles.burst(self.root, Point3(0, c.y0 + 3.5, 1.5), self.col, 40, 4, 0.8, 0.2, -1)
+        if getattr(c, 'range', None) is not None:
+            c.range.arrive()
 
     def the_room(self):
         """the house with the mini-game, from inside; made at the first call"""
