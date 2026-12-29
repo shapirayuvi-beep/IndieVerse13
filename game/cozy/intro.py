@@ -203,7 +203,7 @@ class Painted:
             if name not in meta:
                 continue
             m = meta[name]
-            t = g.loader.loadTexture(f'{FILM_ART}/{pid}/{m["file"]}')
+            t = g.loader.loadTexture(f'{FILM_ART}/{pid}/{m["file"]}', f'{FILM_ART}/{pid}/{m["alpha"]}') if 'alpha' in m else g.loader.loadTexture(f'{FILM_ART}/{pid}/{m["file"]}')
             t.setMinfilter(SamplerState.FT_linear_mipmap_linear); t.setMagfilter(SamplerState.FT_linear)
             t.setWrapU(SamplerState.WM_clamp); t.setWrapV(SamplerState.WM_clamp)
             holder = self.root.attachNewNode(name)

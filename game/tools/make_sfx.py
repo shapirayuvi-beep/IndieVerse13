@@ -117,3 +117,7 @@ for start, f in ((0.7, 1318.5), (2.9, 1567.98), (4.4, 1174.66), (6.3, 1760.0)):
     m = min(len(s_), len(town) - a); town[a:a + m] += s_[:m]
 save('amb_town', town)
 print('ok', sorted(p.name for p in OUT.iterdir()))
+# the long ones ship as .ogg, a tenth of the size (game.py takes either)
+import subprocess
+for n in ('amb_wind', 'amb_night', 'amb_space', 'amb_town'):
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(OUT / f'{n}.wav'), '-c:a', 'libvorbis', '-q:a', '5', str(OUT / f'{n}.ogg')], check=True); (OUT / f'{n}.wav').unlink()
