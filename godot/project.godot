@@ -1,0 +1,54 @@
+; Engine configuration file.
+config_version=5
+
+[application]
+config/name="Hearth"
+config/description="A cozy life on a little planet. Phase G0, the proof."
+run/main_scene="res://world/world.tscn"
+config/features=PackedStringArray("4.8", "Mobile")
+boot_splash/show_image=false
+boot_splash/bg_color=Color(0.16, 0.2, 0.27, 1)
+
+[display]
+window/size/viewport_width=1600
+window/size/viewport_height=900
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[gui]
+theme/custom_font="res://art/fonts/Comfortaa-Bold.ttf"
+
+[debug]
+gdscript/warnings/untyped_declaration=1
+
+[rendering]
+renderer/rendering_method="mobile"
+anti_aliasing/quality/msaa_3d=1
+mesh_lod/lod_change/threshold_pixels=2.0
+lights_and_shadows/directional_shadow/size=2048
+lights_and_shadows/directional_shadow/size.mobile=2048
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=2
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality.mobile=2
+textures/vram_compression/import_s3tc_bptc=true
+
+[shader_globals]
+bend={
+"type": "vec4",
+"value": Vector4(24, 24, 0.0147, 0)
+}
+walker={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+haze={
+"type": "vec4",
+"value": Vector4(0.6, 0.75, 0.85, 0)
+}
+night={
+"type": "float",
+"value": 0.0
+}
+breeze={
+"type": "vec4",
+"value": Vector4(0.8, 0.6, 1, 0)
+}
