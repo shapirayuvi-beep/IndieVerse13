@@ -42,5 +42,7 @@ The first measurement of the Wildlands gave 55.9 against 21.4: the line of keys 
 
 Unit tests: 231 in 10 folders, pass.
 
+Download: 299,569,647 bytes (limit 300,000,000): nothing more fits without another saving.
+
 ## Not checked
 Speed on the charger, and on Medium, High and Ultra. The new sounds by ear. How hard the duel, the tilt and the wolves are for a person: the scripts aim better, or worse, than a hand.
