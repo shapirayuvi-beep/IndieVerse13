@@ -1,0 +1,124 @@
+{
+ "note": "What the Journal remembers.",
+ "rows": [
+  {
+   "id": "first_steps",
+   "name": "First steps",
+   "what": "Visit three planets",
+   "need": 3,
+   "points": 100
+  },
+  {
+   "id": "explorer",
+   "name": "Explorer",
+   "what": "Visit all nine planets",
+   "need": 9,
+   "points": 400
+  },
+  {
+   "id": "films",
+   "name": "Film night",
+   "what": "Watch five planet welcome films",
+   "need": 5,
+   "points": 150
+  },
+  {
+   "id": "edge",
+   "name": "Edge of everything",
+   "what": "Fly to the edge of the solar system",
+   "need": 1,
+   "points": 150
+  },
+  {
+   "id": "starlight",
+   "name": "A light in the dark",
+   "what": "Find your first Starlight in open space",
+   "need": 1,
+   "points": 100
+  },
+  {
+   "id": "starlights",
+   "name": "Lamplighter of space",
+   "what": "Find all twelve Starlights",
+   "need": 12,
+   "points": 600
+  },
+  {
+   "id": "halls",
+   "name": "Hall hopper",
+   "what": "Walk into all six genre halls",
+   "need": 6,
+   "points": 250
+  },
+  {
+   "id": "gems",
+   "name": "Gem hunter",
+   "what": "Find six hidden games in the cities",
+   "need": 6,
+   "points": 200
+  },
+  {
+   "id": "gems_all",
+   "name": "Treasure keeper",
+   "what": "Find all hidden games in the cities",
+   "need": 24,
+   "points": 600
+  },
+  {
+   "id": "listener",
+   "name": "Good listener",
+   "what": "Hear about ten games from people",
+   "need": 10,
+   "points": 150
+  },
+  {
+   "id": "friends",
+   "name": "Friend of the town",
+   "what": "Talk with people twenty times",
+   "need": 20,
+   "points": 200
+  },
+  {
+   "id": "tokens",
+   "name": "Pocketful",
+   "what": "Collect twenty things in the cities",
+   "need": 20,
+   "points": 200
+  },
+  {
+   "id": "genre",
+   "name": "Local champion",
+   "what": "Win three of the six city games",
+   "need": 3,
+   "points": 250
+  },
+  {
+   "id": "genre_all",
+   "name": "Champion of the rings",
+   "what": "Win all six city games",
+   "need": 6,
+   "points": 500
+  },
+  {
+   "id": "library",
+   "name": "Collector",
+   "what": "Own three games",
+   "need": 3,
+   "points": 150
+  },
+  {
+   "id": "wishes",
+   "name": "Wishful",
+   "what": "Put five games on your wishlist",
+   "need": 5,
+   "points": 100
+  },
+  {
+   "id": "shopper",
+   "name": "Shopper",
+   "what": "Buy three things in the Star Shop",
+   "need": 3,
+   "points": 150
+  }
+ ]
+}

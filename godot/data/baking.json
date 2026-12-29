@@ -1,0 +1,99 @@
+{
+ "note": "Bake your own game: what Poppy asks. \"tag\" is the feeling, company or length that is added.",
+ "rows": [
+  {
+   "id": "question-1",
+   "ask": "First the dough. How long shall it rise?",
+   "choices": [
+    {
+     "name": "Quick flatbread",
+     "tag": "short",
+     "means": "I play in short bites"
+    },
+    {
+     "name": "Slow sourdough",
+     "tag": "long",
+     "means": "I want many evenings"
+    },
+    {
+     "name": "Any dough",
+     "tag": null,
+     "means": "I do not mind"
+    }
+   ]
+  },
+  {
+   "id": "question-2",
+   "ask": "Now the filling. What should it taste of?",
+   "choices": [
+    {
+     "name": "Moon sugar",
+     "tag": "calm",
+     "means": "calm"
+    },
+    {
+     "name": "Midnight pepper",
+     "tag": "scary",
+     "means": "scary"
+    },
+    {
+     "name": "Popping ginger",
+     "tag": "fast",
+     "means": "fast"
+    },
+    {
+     "name": "Riddle raisins",
+     "tag": "clever",
+     "means": "clever"
+    }
+   ]
+  },
+  {
+   "id": "question-3",
+   "ask": "A spice on top. One pinch only!",
+   "choices": [
+    {
+     "name": "Giggle seeds",
+     "tag": "funny",
+     "means": "funny"
+    },
+    {
+     "name": "Story bark",
+     "tag": "story",
+     "means": "a story"
+    },
+    {
+     "name": "Wander thyme",
+     "tag": "wander",
+     "means": "a wide world"
+    },
+    {
+     "name": "No spice",
+     "tag": null,
+     "means": "plain"
+    }
+   ]
+  },
+  {
+   "id": "question-4",
+   "ask": "And who is going to eat it?",
+   "choices": [
+    {
+     "name": "One big slice",
+     "tag": "solo",
+     "means": "just me"
+    },
+    {
+     "name": "Slices for friends",
+     "tag": "friends",
+     "means": "with friends"
+    },
+    {
+     "name": "Whoever comes",
+     "tag": null,
+     "means": "either"
+    }
+   ]
+  }
+ ]
+}

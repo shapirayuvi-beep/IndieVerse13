@@ -1,0 +1,329 @@
+{
+ "note": "The nine worlds, their colours and what their hosts say when you come for the first time.",
+ "rows": [
+  {
+   "id": "hearth",
+   "name": "Hearth",
+   "role": "Home",
+   "kind": "home",
+   "genre": null,
+   "city": null,
+   "line": "Your cabin, your games, your rank.",
+   "ground": [
+    "#4b6a3c",
+    "#93a862",
+    "#7c6a58",
+    "#e8b44e"
+   ],
+   "sky": [
+    "#5683c0",
+    "#f2c28e"
+   ],
+   "air": "#a6c6ec",
+   "fog": 0.01,
+   "in_space": [0, 300, 10],
+   "film": {
+    "hosts": [
+     "pip-pip",
+     "moss",
+     "old-ember"
+    ],
+    "lines": [
+     "Welcome home, traveller! Hearth is small, but it is all yours.",
+     "Your cabin, your library and your ship pad are here. Everything you collect comes home.",
+     "From Hearth, every world in the galaxy is one short flight away."
+    ],
+    "tag": "Your cabin, your games, your rank",
+    "close": "Welcome home"
+   }
+  },
+  {
+   "id": "lumen",
+   "name": "Lumen",
+   "role": "Discovery",
+   "kind": "discovery",
+   "genre": null,
+   "city": null,
+   "line": "Game Match, the catalog and other ways to find your next favourite.",
+   "ground": [
+    "#3a376a",
+    "#6c62b2",
+    "#2e2a4c",
+    "#8ee4e0"
+   ],
+   "sky": [
+    "#2e2666",
+    "#c49ad6"
+   ],
+   "air": "#b6a8f2",
+   "fog": 0.012,
+   "in_space": [250, 170, -20],
+   "film": {
+    "hosts": [
+     "glint",
+     "nova",
+     "quasi"
+    ],
+    "lines": [
+     "Welcome to Lumen, where the games find you.",
+     "Swipe through Game Match, dig in the Hidden Gems cave, and browse every game in the catalog.",
+     "Tell us what you like, and Lumen will light the way."
+    ],
+    "tag": "Discovery: find your next favourite",
+    "close": "Let Lumen light the way"
+   }
+  },
+  {
+   "id": "bazaar",
+   "name": "Bazaar",
+   "role": "Points Shop",
+   "kind": "shop",
+   "genre": null,
+   "city": null,
+   "line": "Spend the points you earn on items made by developers.",
+   "ground": [
+    "#bf935c",
+    "#e2c288",
+    "#9a6e4a",
+    "#c4503e"
+   ],
+   "sky": [
+    "#c98a58",
+    "#fbe0b0"
+   ],
+   "air": "#f6cf98",
+   "fog": 0.009,
+   "in_space": [-260, 160, 30],
+   "film": {
+    "hosts": [
+     "tally",
+     "brass",
+     "coinwhisker"
+    ],
+    "lines": [
+     "Welcome to Bazaar, the friendliest market in the galaxy!",
+     "Visit Astra at the Star Shop: ships, paint, engine trails and treasures for your cabin.",
+     "Everything here costs points, never money. Play, explore, and spend them with us!"
+    ],
+    "tag": "The Star Shop and its treasures",
+    "close": "Spend your points with us"
+   }
+  },
+  {
+   "id": "ironpeak",
+   "name": "Ironpeak",
+   "role": "PvP World",
+   "kind": "genre",
+   "genre": "pvp",
+   "city": "ironhold",
+   "line": "Duels, arenas and friendly rivals.",
+   "ground": [
+    "#7e3a2e",
+    "#b26446",
+    "#4a302c",
+    "#e89a5e"
+   ],
+   "sky": [
+    "#5e2632",
+    "#e89a6a"
+   ],
+   "air": "#f0987a",
+   "fog": 0.011,
+   "in_space": [430, -60, 40],
+   "film": {
+    "hosts": [
+     "vexa",
+     "grom",
+     "kiri"
+    ],
+    "lines": [
+     "Welcome to Ironpeak, home of friendly rivals!",
+     "Step into Ironhold, a city of banners and arenas, and train in its Duel Hall.",
+     "Grab a sword, find a rival, and play the best duel games in the galaxy."
+    ],
+    "tag": "Duels, arenas and friendly rivals",
+    "close": "May your aim be true"
+   }
+  },
+  {
+   "id": "hollowmoon",
+   "name": "Hollowmoon",
+   "role": "Horror World",
+   "kind": "genre",
+   "genre": "horror",
+   "city": "hollow-town",
+   "line": "Lanterns, fog and things that go bump.",
+   "ground": [
+    "#26352c",
+    "#4a6250",
+    "#363640",
+    "#c8eca4"
+   ],
+   "sky": [
+    "#121e1c",
+    "#3c5c50"
+   ],
+   "air": "#86bf96",
+   "fog": 0.035,
+   "in_space": [220, -330, -30],
+   "film": {
+    "hosts": [
+     "flicker",
+     "vesper",
+     "grimsby"
+    ],
+    "lines": [
+     "Welcome... to Hollowmoon. Do not worry, we only look scary.",
+     "Walk the streets of Hollow Town, and if you are brave, visit the Abandoned House.",
+     "Light a candle, keep it close, and try the spookiest games we know."
+    ],
+    "tag": "Lanterns, fog and things that go bump",
+    "close": "Keep your lantern lit"
+   }
+  },
+  {
+   "id": "bloomfall",
+   "name": "Bloomfall",
+   "role": "Open World",
+   "kind": "genre",
+   "genre": "open",
+   "city": "wildlands",
+   "line": "Wander anywhere. Every hill hides a story.",
+   "ground": [
+    "#5a8644",
+    "#a2bc6c",
+    "#8c7c6c",
+    "#e69cc2"
+   ],
+   "sky": [
+    "#74a6d6",
+    "#fbd4de"
+   ],
+   "air": "#f6b8d6",
+   "fog": 0.008,
+   "in_space": [-150, -380, 0],
+   "film": {
+    "hosts": [
+     "bracken",
+     "sorrel",
+     "thistledown"
+    ],
+    "lines": [
+     "Welcome to Bloomfall! Every hill here hides a story.",
+     "Walk into The Wildlands, where the deer roam free, and call at the Explorer's Lodge.",
+     "Big worlds, slow walks, and games you can happily get lost in."
+    ],
+    "tag": "Wander anywhere",
+    "close": "Go and get lost"
+   }
+  },
+  {
+   "id": "kettle",
+   "name": "Kettle",
+   "role": "Cozy Worlds",
+   "kind": "genre",
+   "genre": "cozy",
+   "city": "kettleton",
+   "line": "Farms, bakeries and warm little towns.",
+   "ground": [
+    "#8a5c34",
+    "#c8924e",
+    "#6e5040",
+    "#f4d48c"
+   ],
+   "sky": [
+    "#c07a54",
+    "#f8d8a8"
+   ],
+   "air": "#f4b47a",
+   "fog": 0.012,
+   "in_space": [-440, -90, -40],
+   "film": {
+    "hosts": [
+     "biscuit",
+     "clove",
+     "little-mabel"
+    ],
+    "lines": [
+     "Welcome to Kettle! The kettle's always on.",
+     "Stroll through Kettleton for buns, cats and good company, and pop into the Tea House.",
+     "Warm games for slow evenings. Stay as long as you like."
+    ],
+    "tag": "Farms, bakeries and warm little towns",
+    "close": "The tea is ready"
+   }
+  },
+  {
+   "id": "tessera",
+   "name": "Tessera",
+   "role": "Puzzle Nebula",
+   "kind": "genre",
+   "genre": "puzzle",
+   "city": "prism-city",
+   "line": "Fold, turn and click: the satisfying kind of stuck.",
+   "ground": [
+    "#285e66",
+    "#4ea29c",
+    "#2c4a52",
+    "#eee0a6"
+   ],
+   "sky": [
+    "#1e5560",
+    "#bde4d8"
+   ],
+   "air": "#8ee0d4",
+   "fog": 0.01,
+   "in_space": [-330, 330, 60],
+   "film": {
+    "hosts": [
+     "q-3",
+     "prism",
+     "lemma"
+    ],
+    "lines": [
+     "Greetings. You have arrived on Tessera. Probability of fun: very high.",
+     "Prism City glows all night. Its floor of lights is in the Lightworks.",
+     "Every puzzle has an answer. Our favourite answers are games."
+    ],
+    "tag": "Fold, turn and click",
+    "close": "Solve something lovely"
+   }
+  },
+  {
+   "id": "skyhop",
+   "name": "Skyhop",
+   "role": "Platform Peaks",
+   "kind": "genre",
+   "genre": "platformer",
+   "city": "bounce-town",
+   "line": "Jump, dash, land it, do it again.",
+   "ground": [
+    "#46784a",
+    "#8cba6c",
+    "#706e7a",
+    "#f6cc6e"
+   ],
+   "sky": [
+    "#4a80d0",
+    "#d4e6f8"
+   ],
+   "air": "#acccf2",
+   "fog": 0.008,
+   "in_space": [360, 380, 70],
+   "film": {
+    "hosts": [
+     "boing",
+     "zippy",
+     "puff"
+    ],
+    "lines": [
+     "Boing! Welcome to Skyhop!",
+     "Bounce into Bounce Town right over the rooftops, and train at the Jump School!",
+     "Jump, dash, land it, do it again. Our favourite games do exactly that!"
+    ],
+    "tag": "Jump, dash, land it",
+    "close": "Bounce on in!"
+   }
+  }
+ ]
+}

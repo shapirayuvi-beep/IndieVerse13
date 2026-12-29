@@ -1,0 +1,487 @@
+{
+ "note": "The six cities. Ironhold, the Wildlands and Bounce Town have no districts yet: phase G8.",
+ "rows": [
+  {
+   "id": "hollow-town",
+   "name": "Hollow Town",
+   "world": "hollowmoon",
+   "genre": "horror",
+   "line": "A foggy old town of crooked houses, lanterns and quiet graves",
+   "centre": "The Old Chapel",
+   "hello": [
+    "Evening.",
+    "Mind the fog.",
+    "Lovely dark tonight.",
+    "Shh... listen.",
+    "Lantern's on, all's well.",
+    "Boo. Sorry. Habit."
+   ],
+   "collect": "ghost light",
+   "collect_colour": "#8cffa6",
+   "districts": [
+    {
+     "id": "hollow-town.square",
+     "name": "Chapel Hill",
+     "line": "The old heart of Hollow Town"
+    },
+    {
+     "id": "hollow-town.lantern",
+     "name": "The Lantern Quarter",
+     "line": "The market opens when the sun goes home"
+    },
+    {
+     "id": "hollow-town.wharf",
+     "name": "The Tallow Wharf",
+     "line": "Wax, rope and quiet water"
+    },
+    {
+     "id": "hollow-town.clock",
+     "name": "Clockmakers' Row",
+     "line": "It is always nearly midnight"
+    },
+    {
+     "id": "hollow-town.stage",
+     "name": "The Theatre District",
+     "line": "Tonight: closed. Tomorrow: closed. Listen anyway"
+    },
+    {
+     "id": "hollow-town.canal",
+     "name": "The Fog Canal",
+     "line": "Do not count the boats"
+    },
+    {
+     "id": "hollow-town.graves",
+     "name": "The Old Graveyard",
+     "line": "Everybody here is very well behaved"
+    },
+    {
+     "id": "hollow-town.raven",
+     "name": "The Raven's Rest",
+     "line": "The last inn before the dark"
+    }
+   ],
+   "calls": {
+    "lantern": [
+     "Fresh from last night!",
+     "Mind the lantern!",
+     "Pumpkins! I mean turnips!",
+     "Lovely dark today."
+    ],
+    "wharf": [
+     "Warm wax, coming through!",
+     "Hear that? The fog.",
+     "Careful, it is slippery.",
+     "Good evening. Or morning."
+    ],
+    "clock": [
+     "What time is it? Ah.",
+     "Ten past something!",
+     "Tick... wait for it...",
+     "No hurry. None at all."
+    ],
+    "stage": [
+     "Is it open yet?",
+     "I heard clapping!",
+     "Break a leg! Gently.",
+     "Bravo! For later."
+    ],
+    "canal": [
+     "Do not count the boats.",
+     "The fog says hello.",
+     "Watch the edge, dear.",
+     "Oh! I nearly floated through you."
+    ],
+    "graves": [
+     "Shh. They are listening.",
+     "Lovely stones this year.",
+     "Good evening, all of you.",
+     "Mind the carrots."
+    ],
+    "raven": [
+     "Krah. That means welcome.",
+     "Hold on to your buttons.",
+     "Room four is humming again.",
+     "Evening, traveller."
+    ],
+    "square": [
+     "Keep to the lamplight!",
+     "Good evening to you.",
+     "Oh! You gave me a start."
+    ]
+   },
+   "events": [
+    {
+     "id": "hollow-town.bell",
+     "words": "The Patient Bell strikes on the hill. The ravens answer.",
+     "seconds": 26
+    },
+    {
+     "id": "hollow-town.parade",
+     "words": "Music from the graveyard: the ghosts are coming down for their evening walk.",
+     "seconds": 88
+    },
+    {
+     "id": "hollow-town.fog",
+     "words": "The fog comes up from the canal to look around. It means no harm.",
+     "seconds": 60
+    },
+    {
+     "id": "hollow-town.boat",
+     "words": "Something long and quiet is gliding up the canal. The wax barge is here.",
+     "seconds": 95
+    }
+   ],
+   "ride": {
+    "stops": [
+     "Clockmakers' Row",
+     "The Closed Playhouse",
+     "Fog Canal",
+     "Tallow Wharf",
+     "Lantern Quarter"
+    ],
+    "on": "Climb up on the lamplighter's cart",
+    "off": "Climb down",
+    "hello": "The horse you cannot see gives a small, polite snort. Press E to climb down.",
+    "bye": "Mind the step. And thank the horse!"
+   },
+   "phase": "G7"
+  },
+  {
+   "id": "ironhold",
+   "name": "Ironhold",
+   "world": "ironpeak",
+   "genre": "pvp",
+   "line": "A fortress town of stone towers, banners and training yards",
+   "centre": "Champions' Ring",
+   "hello": [
+    "Good morrow!",
+    "Stand tall!",
+    "Training today?",
+    "Well met!",
+    "Mind the arena dust.",
+    "Fine boots!"
+   ],
+   "collect": "gold medal",
+   "collect_colour": "#ffcc59",
+   "districts": [],
+   "calls": {},
+   "events": [],
+   "ride": null,
+   "phase": "G8"
+  },
+  {
+   "id": "wildlands",
+   "name": "The Wildlands",
+   "world": "bloomfall",
+   "genre": "open",
+   "line": "Hills, forests, a lake and a frontier village, far bigger than the valley",
+   "centre": "Frontier Village",
+   "hello": [
+    "Lovely day.",
+    "Hear the birds?",
+    "Off exploring?",
+    "Mind the sheep.",
+    "Wind's from the west.",
+    "Hello, wanderer."
+   ],
+   "collect": "blue feather",
+   "collect_colour": "#80bfff",
+   "districts": [],
+   "calls": {},
+   "events": [],
+   "ride": null,
+   "phase": "G8"
+  },
+  {
+   "id": "kettleton",
+   "name": "Kettleton",
+   "world": "kettle",
+   "genre": "cozy",
+   "line": "A warm little town of cottages, cafes, gardens and string lights",
+   "centre": "Teapot Fountain",
+   "hello": [
+    "Morning, dear!",
+    "Tea's on.",
+    "Nice scarf!",
+    "Smell that bread?",
+    "Hello hello!",
+    "Lovely to see you."
+   ],
+   "collect": "sugar cube",
+   "collect_colour": "#fff2d9",
+   "districts": [
+    {
+     "id": "kettleton.square",
+     "name": "Teapot Square",
+     "line": "The old heart of Kettleton"
+    },
+    {
+     "id": "kettleton.garden",
+     "name": "The Garden Quarter",
+     "line": "Greenhouses, beehives and jam"
+    },
+    {
+     "id": "kettleton.bakers",
+     "name": "Bakers' Lane",
+     "line": "Follow your nose"
+    },
+    {
+     "id": "kettleton.craft",
+     "name": "The Craft Yards",
+     "line": "Clay, wool and sawdust"
+    },
+    {
+     "id": "kettleton.halt",
+     "name": "The Railway Halt",
+     "line": "Mind the little tram"
+    },
+    {
+     "id": "kettleton.river",
+     "name": "The River Walk",
+     "line": "Boats below, music above"
+    },
+    {
+     "id": "kettleton.steps",
+     "name": "Booksellers' Steps",
+     "line": "Every stair has a story"
+    }
+   ],
+   "calls": {
+    "garden": [
+     "Mind the bees!",
+     "Smell that? Lime blossom.",
+     "Lovely day for roots.",
+     "Hello, hello!"
+    ],
+    "bakers": [
+     "Fresh rolls!",
+     "Is it still warm?",
+     "Hot tray, hot tray!",
+     "After you!"
+    ],
+    "craft": [
+     "Careful, wet paint!",
+     "Hold this. Thanks!",
+     "It fits! It fits!",
+     "Morning!"
+    ],
+    "halt": [
+     "Is this the queue?",
+     "She is on time today.",
+     "Mind the rails!",
+     "All aboard!"
+    ],
+    "river": [
+     "Look, a fish!",
+     "What a tune!",
+     "Mind the edge.",
+     "Good evening!"
+    ],
+    "steps": [
+     "One more step...",
+     "Have you read this one?",
+     "Worth the climb!",
+     "Puff... hello!"
+    ],
+    "square": [
+     "Hello there!",
+     "Lovely afternoon!",
+     "Welcome to Kettleton!"
+    ]
+   },
+   "events": [
+    {
+     "id": "kettleton.bell",
+     "words": "The clock at the halt strikes. Market time!",
+     "seconds": 26
+    },
+    {
+     "id": "kettleton.parade",
+     "words": "Music! A little parade is coming down the avenue.",
+     "seconds": 75
+    },
+    {
+     "id": "kettleton.shower",
+     "words": "A warm shower passes over Kettleton.",
+     "seconds": 48
+    },
+    {
+     "id": "kettleton.boat",
+     "words": "A long whistle from the river. The flour boat is coming in.",
+     "seconds": 70
+    }
+   ],
+   "ride": {
+    "stops": [
+     "Craft Yards",
+     "Railway Halt",
+     "Avenue End",
+     "Bakers' Lane",
+     "Garden Gate"
+    ],
+    "on": "Ride on the roof of the little tram",
+    "off": "Get off the tram",
+    "hello": "You sit on the roof bench. Look round as you like, press E to get off.",
+    "bye": "Digby lifts his cap. Mind the step!"
+   },
+   "phase": "G6"
+  },
+  {
+   "id": "prism-city",
+   "name": "Prism City",
+   "world": "tessera",
+   "genre": "puzzle",
+   "line": "A night city of glass towers, glowing lines and a hedge maze",
+   "centre": "The Great Cube",
+   "hello": [
+    "Greetings.",
+    "Hello, solver.",
+    "Beep. Hello.",
+    "Ah, a thinker.",
+    "Mind the gears.",
+    "Puzzling day?"
+   ],
+   "collect": "prism shard",
+   "collect_colour": "#b299ff",
+   "districts": [
+    {
+     "id": "prism-city.square",
+     "name": "The Cube Plaza",
+     "line": "Everything turns round it, and it turns too"
+    },
+    {
+     "id": "prism-city.arcade",
+     "name": "The Neon Arcades",
+     "line": "It never rains under the glass"
+    },
+    {
+     "id": "prism-city.gears",
+     "name": "The Gearworks",
+     "line": "Where robots take their first step"
+    },
+    {
+     "id": "prism-city.glow",
+     "name": "The Night Gardens",
+     "line": "The dark is only where the flowers are not"
+    },
+    {
+     "id": "prism-city.under",
+     "name": "The Undercity",
+     "line": "Forty-eight steps down, and warm"
+    },
+    {
+     "id": "prism-city.heights",
+     "name": "The Glass Heights",
+     "line": "The sky comes down here to look at itself"
+    },
+    {
+     "id": "prism-city.stars",
+     "name": "The Observatory",
+     "line": "Speak softly, the stars are working"
+    }
+   ],
+   "calls": {
+    "arcade": [
+     "Next one is on me!",
+     "Insert coin. Or a smile.",
+     "Fresh noodle! The noodle!",
+     "Mind the light, it is wet."
+    ],
+    "gears": [
+     "Oil on the left!",
+     "Good morning, number ten thousand!",
+     "Tight? Tight!",
+     "Watch your scarf!"
+    ],
+    "glow": [
+     "Shh, it is opening.",
+     "Did you see that one blink?",
+     "Lovely dark tonight.",
+     "Smell the blue ones."
+    ],
+    "under": [
+     "Warm down here, eh?",
+     "Mind the pipe!",
+     "She is humming tonight.",
+     "Room by the boiler!"
+    ],
+    "heights": [
+     "Look up. No, higher.",
+     "Which one is my window?",
+     "After you, please.",
+     "I took the stairs. All of them."
+    ],
+    "stars": [
+     "There! No. There!",
+     "Breathe quietly.",
+     "That one is Bernard.",
+     "You can see my house!"
+    ],
+    "square": [
+     "It turned! Did you see?",
+     "Good evening, unit!",
+     "Beep. I mean, hello."
+    ]
+   },
+   "events": [
+    {
+     "id": "prism-city.bell",
+     "words": "The Clock Core strikes. Every robot in the city taps along.",
+     "seconds": 26
+    },
+    {
+     "id": "prism-city.parade",
+     "words": "Boots on the avenue! The robots are practising their march again.",
+     "seconds": 95
+    },
+    {
+     "id": "prism-city.shower",
+     "words": "A fine rain over Prism City. All the lights lie down in the street.",
+     "seconds": 55
+    },
+    {
+     "id": "prism-city.stars",
+     "words": "Look up! Stars are falling over the Observatory. Make a wish, make two.",
+     "seconds": 50
+    }
+   ],
+   "ride": {
+    "stops": [
+     "The Night Gardens",
+     "The Undercity",
+     "The Glass Heights",
+     "The Gearworks",
+     "The Neon Arcades"
+    ],
+    "on": "Step onto the light tram",
+    "off": "Step off",
+    "hello": "It hums. It is glad you came. Press E to step off.",
+    "bye": "The tram blinks twice. That means goodbye."
+   },
+   "phase": "G7"
+  },
+  {
+   "id": "bounce-town",
+   "name": "Bounce Town",
+   "world": "skyhop",
+   "genre": "platformer",
+   "line": "A bright town of candy towers, bounce pads and rooftop paths",
+   "centre": "The Flag Tower",
+   "hello": [
+    "Boing!",
+    "Hi! Hi!",
+    "Race you!",
+    "Watch your step!",
+    "Nice jump!",
+    "Up we go!"
+   ],
+   "collect": "star coin",
+   "collect_colour": "#ffd94c",
+   "districts": [],
+   "calls": {},
+   "events": [],
+   "ride": null,
+   "phase": "G8"
+  }
+ ]
+}

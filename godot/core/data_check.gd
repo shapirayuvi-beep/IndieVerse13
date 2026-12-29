@@ -1,0 +1,143 @@
+class_name DataCheck
+## Reads all data and says what does not fit together. An empty list is what we want. Runs with every test (tests/run.gd).
+
+const ROLES: PackedStringArray = ["resident", "host", "rival", "passenger", "pilot", "speaker"]
+const EMPTY_IS_FINE: PackedStringArray = ["place", "city", "who", "genre", "district", "tag"]
+static var wrong: PackedStringArray = []
+
+
+static func run() -> PackedStringArray:
+	wrong = []
+	for shelf: String in Shelf.FILES:
+		_shelf(shelf)
+	_games()
+	_world()
+	_people()
+	_doing()
+	_shop()
+	return wrong
+
+
+static func _need(ok: bool, what: String) -> void:
+	if not ok:
+		wrong.append(what)
+
+
+## a word that points to a row of another shelf. Nothing at all is allowed where the old game had nothing
+static func _points(shelf: String, id: Variant, from: String) -> void:
+	_need(id == null or Shelf.has(shelf, id), "%s speaks of %s, which is not in %s" % [from, id, shelf])
+
+
+static func _shelf(shelf: String) -> void:
+	var rows: Array = Shelf.rows(shelf)
+	_need(not rows.is_empty(), "%s is empty" % shelf)
+	var seen: Dictionary = {}
+	for row: Dictionary in rows:
+		_need(not seen.has(row["id"]), "%s has two of %s" % [shelf, row["id"]])
+		seen[row["id"]] = true
+		_texts(row, "%s/%s" % [shelf, row["id"]], shelf == "words")
+
+
+static func _texts(v: Variant, at: String, code: bool, key: String = "") -> void:
+	if v is String:
+		var s: String = v
+		_need(not s.strip_edges().is_empty() or key in EMPTY_IS_FINE, "%s: an empty text (%s)" % [at, key])
+		if not code:
+			_need(s == s.strip_edges(), "%s: blanks at the end of '%s'" % [at, s])
+			_need(not s.replace("{game}", "").contains("{") or at.begins_with("activities/"), "%s: a hole nobody fills in '%s'" % [at, s])
+	elif v is Array:
+		for x: Variant in v:
+			_texts(x, at, code, key)
+	elif v is Dictionary:
+		for k: String in v:
+			_texts(v[k], at, code, k)
+
+
+static func _games() -> void:
+	var f: Dictionary = Shelf.file("games")
+	for g: Dictionary in f["rows"]:
+		var at: String = "game " + g["id"]
+		_points("genres", g["genre"], at)
+		_need((g["title"] as String).length() <= 32 and (g["line"] as String).length() <= 180, at + ": too long for a card")
+		_need(not (g["feels"] as Array).is_empty() and not (g["company"] as Array).is_empty() and (g["length"] as Array).size() == 1, at + ": feelings, company or length missing")
+		for t: String in (g["feels"] as Array) + (g["company"] as Array) + (g["length"] as Array):
+			_need((f["says"] as Dictionary).has(t), "%s: nobody knows how to say '%s'" % [at, t])
+		_need(Shelf.has("letters", "letter-" + (g["id"] as String)), at + " has no letter")
+	for g: Dictionary in Shelf.rows("genres"):
+		_need((f["by_genre"] as Dictionary).has(g["id"]), "genre %s has no usual feelings" % g["id"])
+	for l: Dictionary in Shelf.rows("letters"):
+		_points("games", l["game"], l["id"])
+	for q: Dictionary in Shelf.rows("baking"):
+		for c: Dictionary in q["choices"]:
+			_need(c["tag"] == null or (f["says"] as Dictionary).has(c["tag"]), "baking: unknown feeling %s" % c["tag"])
+
+
+static func _world() -> void:
+	for w: Dictionary in Shelf.rows("worlds"):
+		_points("cities", w["city"], w["id"])
+		_points("genres", w["genre"], w["id"])
+		for h: String in w["film"]["hosts"]:
+			_points("people", h, w["id"])
+		_need((w["film"]["hosts"] as Array).size() == (w["film"]["lines"] as Array).size(), "%s: a line for every host" % w["id"])
+	var districts: Dictionary = {}
+	for c: Dictionary in Shelf.rows("cities"):
+		_points("worlds", c["world"], c["id"])
+		for d: Dictionary in c["districts"]:
+			districts[d["id"]] = true
+		for k: String in c["calls"]:
+			_need(districts.has(c["id"] + "." + k), "%s: calls in a district that is not there: %s" % [c["id"], k])
+	for p: Dictionary in Shelf.rows("places"):
+		_points("cities", p["city"], p["id"])
+		_points("worlds", p["world"], p["id"])
+		_need(p["district"] == null or districts.has(p["district"]), "%s stands in no district" % p["id"])
+
+
+static func _people() -> void:
+	var names: Dictionary = {}
+	for q: Dictionary in Shelf.rows("people"):
+		var at: String = "person " + q["id"]
+		_need(not names.has(q["name"]), at + ": two people with one name")
+		names[q["name"]] = true
+		_points("worlds", q["world"], at)
+		_points("cities", q["city"], at)
+		_points("places", q.get("place"), at)
+		_need(q["role"] in ROLES, at + ": unknown role")
+		_need(q.has("job") and not ((q["lines"] as Array).is_empty() and q["role"] in ["resident", "host", "passenger", "pilot"]), at + " has nothing to say")
+		_need(not q.has("recommends") or (q["recommends"] as String).contains("{game}"), at + " recommends nothing")
+		if q.has("place"):
+			_need(Shelf.one("places", q["place"])["world"] == q["world"], at + " works on another world")
+	for s: Dictionary in Shelf.rows("stories"):
+		_need((s["steps"] as Array).size() >= 3, "story %s is too short" % s["id"])
+		for t: Dictionary in s["steps"]:
+			_points("people", t["who"], "story " + s["id"])
+			_need(Shelf.one("people", t["who"]).get("city") == s["city"], "story %s: %s lives elsewhere" % [s["id"], t["who"]])
+	for q: Dictionary in Shelf.rows("passers"):
+		_points("cities", q["city"], q["id"])
+
+
+static func _doing() -> void:
+	var keys: Dictionary = {}
+	for a: Dictionary in Shelf.rows("activities"):
+		var at: String = "activity " + a["id"]
+		_need(a["where"] in ["space", "every-city"] or Shelf.has("cities", a["where"]) or Shelf.has("worlds", a["where"]), at + " is nowhere")
+		_points("places", a["place"], at)
+		if a["place"] != null:
+			_need(Shelf.one("places", a["place"])["city"] == a["where"], at + ": its place is in another city")
+		for r: Dictionary in a["rewards"]:
+			_need(not keys.has(r["key"]) and float(r["points"]) > 0.0, at + ": points twice or none")
+			keys[r["key"]] = true
+
+
+static func _shop() -> void:
+	var f: Dictionary = Shelf.file("shop")
+	var shelves: Array = (f["shelves"] as Array).map(func(s: Dictionary) -> String: return s["id"])
+	var stalls: Array = (f["stalls"] as Array).map(func(s: Dictionary) -> String: return s["id"])
+	for i: Dictionary in f["rows"]:
+		_need(i["shelf"] in shelves, "%s lies on no shelf" % i["id"])
+		_need(float(i["price"]) >= 0.0, "%s has no price" % i["id"])
+		_points("games", i.get("game"), i["id"])
+	for i: String in f["stall_of"]:
+		_need(f["stall_of"][i] in stalls and Shelf.has("shop", i), "%s is sold at no stall" % i)
+	for k: String in ["shop", "achievements", "quests"]:
+		for r: Dictionary in Shelf.rows(k):
+			_need(k == "shop" or (float(r["points"]) > 0.0 and float(r["need"]) >= 1.0), "%s %s cannot be reached" % [k, r["id"]])

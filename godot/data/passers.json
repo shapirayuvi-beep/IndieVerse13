@@ -1,0 +1,1488 @@
+{
+ "note": "People without a name who do something in the streets.",
+ "rows": [
+  {
+   "id": "hollow-town.0",
+   "city": "hollow-town",
+   "body": {
+    "kind": "cloak",
+    "who": "patches"
+   },
+   "tools": [
+    "basket"
+   ],
+   "clip": "talk"
+  },
+  {
+   "id": "hollow-town.1",
+   "city": "hollow-town",
+   "body": {
+    "kind": "ghost",
+    "who": "round"
+   },
+   "tools": [
+    "basket"
+   ],
+   "clip": "talk"
+  },
+  {
+   "id": "hollow-town.2",
+   "city": "hollow-town",
+   "body": {
+    "kind": "maker",
+    "who": "goose"
+   },
+   "tools": [
+    "basket"
+   ],
+   "clip": "talk"
+  },
+  {
+   "id": "hollow-town.3",
+   "city": "hollow-town",
+   "body": {
+    "kind": "cloak",
+    "who": "shawl"
+   },
+   "tools": [
+    "cup"
+   ],
+   "clip": "polish"
+  },
+  {
+   "id": "hollow-town.4",
+   "city": "hollow-town",
+   "body": {
+    "kind": "critter",
+    "who": "bear"
+   },
+   "tools": [
+    "basket"
+   ],
+   "clip": "idle"
+  },
+  {
+   "id": "hollow-town.5",
+   "city": "hollow-town",
+   "body": {
+    "kind": "ghost",
+    "who": "small"
+   },
+   "tools": [],
+   "clip": "wave"
+  },
+  {
+   "id": "hollow-town.6",
+   "city": "hollow-town",
+   "body": {
+    "kind": "cloak",
+    "who": "keeper"
+   },
+   "tools": [
+    "lute"
+   ],
+   "clip": "play"
+  },
+  {
+   "id": "hollow-town.7",
+   "city": "hollow-town",
+   "body": {
+    "kind": "traveller",
+    "who": "otter"
+   },
+   "tools": [],
+   "clip": "talk"
+  },
+  {
+   "id": "hollow-town.8",
+   "city": "hollow-town",
+   "body": {
+    "kind": "maker",
+    "who": "tortoise"
+   },
+   "tools": [
+    "basket"
+   ],
+   "clip": "idle"
+  },
+  {
+   "id": "hollow-town.9",
+   "city": "hollow-town",
+   "body": {
+    "kind": "cloak",
+    "who": "hat"
+   },
+   "tools": [
+    "basket"
+   ],
+   "clip": "idle"
+  },
+  {
+   "id": "hollow-town.10",
+   "city": "hollow-town",
+   "body": {
+    "kind": "ghost",
+    "who": "bonnet"
+   },
+   "tools": [
+    "cup"
+   ],
+   "clip": "polish"
+  },
+  {
+   "id": "hollow-town.11",
+   "city": "hollow-town",
+   "body": {
+    "kind": "maker",
+    "who": "cat"
+   },
+   "tools": [
+    "cup"
+   ],
+   "clip": "talk"
+  },
+  {
+   "id": "hollow-town.12",
+   "city": "hollow-town",
+   "body": {
+    "kind": "maker",
+    "who": "pig"
+   },
+   "tools": [
+    "spoon"
+   ],
+   "clip": "stir"
+  },
+  {
+   "id": "hollow-town.13",
+   "city": "hollow-town",
+   "body": {
+    "kind": "cloak",
+    "who": "patches"
+   },
+   "tools": [
+    "spoon"
+   ],
+   "clip": "stir"
+  },
+  {
+   "id": "hollow-town.14",
+   "city": "hollow-town",
+   "body": {
+    "kind": "critter",
+    "who": "fox"
+   },
+   "tools": [
+    "basket"
+   ],
+   "clip": "polish"
+  },
+  {
+   "id": "hollow-town.15",
+   "city": "hollow-town",
+   "body": {
+    "kind": "maker",
+    "who": "hog"
+   },
+   "tools": [
+    "hammer"
+   ],
+   "clip": "hammer"
+  },
+  {
+   "id": "hollow-town.16",
+   "city": "hollow-town",
+   "body": {
+    "kind": "traveller",
+    "who": "otter"
+   },
+   "tools": [
+    "rod"
+   ],
+   "clip": "hold"
+  },
+  {
+   "id": "hollow-town.17",
+   "city": "hollow-town",
+   "body": {
+    "kind": "cloak",
+    "who": "hat"
+   },
+   "tools": [
+    "book"
+   ],
+   "clip": "read"
+  },
+  {
+   "id": "hollow-town.18",
+   "city": "hollow-town",
+   "body": {
+    "kind": "traveller",
+    "who": "owl"
+   },
+   "tools": [
+    "cup"
+   ],
+   "clip": "polish"
+  },
+  {
+   "id": "hollow-town.19",
+   "city": "hollow-town",
+   "body": {
+    "kind": "maker",
+    "who": "squirrel"
+   },
+   "tools": [
+    "hammer"
+   ],
+   "clip": "hammer"
+  },
+  {
+   "id": "hollow-town.20",
+   "city": "hollow-town",
+   "body": {
+    "kind": "maker",
+    "who": "tortoise"
+   },
+   "tools": [
+    "hammer"
+   ],
+   "clip": "hammer"
+  },
+  {
+   "id": "hollow-town.21",
+   "city": "hollow-town",
+   "body": {
+    "kind": "cloak",
+    "who": "keeper"
+   },
+   "tools": [],
+   "clip": "talk"
+  },
+  {
+   "id": "hollow-town.22",
+   "city": "hollow-town",
+   "body": {
+    "kind": "critter",
+    "who": "mouse"
+   },
+   "tools": [],
+   "clip": "talk"
+  },
+  {
+   "id": "hollow-town.23",
+   "city": "hollow-town",
+   "body": {
+    "kind": "ghost",
+    "who": "scarf"
+   },
+   "tools": [],
+   "clip": "talk"
+  },
+  {
+   "id": "hollow-town.24",
+   "city": "hollow-town",
+   "body": {
+    "kind": "cloak",
+    "who": "shawl"
+   },
+   "tools": [],
+   "clip": "talk"
+  },
+  {
+   "id": "hollow-town.25",
+   "city": "hollow-town",
+   "body": {
+    "kind": "maker",
+    "who": "frog"
+   },
+   "tools": [
+    "lute"
+   ],
+   "clip": "play"
+  },
+  {
+   "id": "hollow-town.26",
+   "city": "hollow-town",
+   "body": {
+    "kind": "ghost",
+    "who": "round"
+   },
+   "tools": [],
+   "clip": "wave"
+  },
+  {
+   "id": "hollow-town.27",
+   "city": "hollow-town",
+   "body": {
+    "kind": "cloak",
+    "who": "hat"
+   },
+   "tools": [],
+   "clip": "idle"
+  },
+  {
+   "id": "hollow-town.28",
+   "city": "hollow-town",
+   "body": {
+    "kind": "ghost",
+    "who": "bonnet"
+   },
+   "tools": [],
+   "clip": "idle"
+  },
+  {
+   "id": "hollow-town.29",
+   "city": "hollow-town",
+   "body": {
+    "kind": "maker",
+    "who": "cat"
+   },
+   "tools": [
+    "broom"
+   ],
+   "clip": "sweep"
+  },
+  {
+   "id": "hollow-town.30",
+   "city": "hollow-town",
+   "body": {
+    "kind": "ghost",
+    "who": "round"
+   },
+   "tools": [
+    "cup"
+   ],
+   "clip": "polish"
+  },
+  {
+   "id": "hollow-town.31",
+   "city": "hollow-town",
+   "body": {
+    "kind": "ghost",
+    "who": "scarf"
+   },
+   "tools": [
+    "cup"
+   ],
+   "clip": "talk"
+  },
+  {
+   "id": "hollow-town.32",
+   "city": "hollow-town",
+   "body": {
+    "kind": "cloak",
+    "who": "keeper"
+   },
+   "tools": [
+    "rod"
+   ],
+   "clip": "hold"
+  },
+  {
+   "id": "hollow-town.33",
+   "city": "hollow-town",
+   "body": {
+    "kind": "critter",
+    "who": "bear"
+   },
+   "tools": [
+    "rod"
+   ],
+   "clip": "hold"
+  },
+  {
+   "id": "hollow-town.34",
+   "city": "hollow-town",
+   "body": {
+    "kind": "ghost",
+    "who": "small"
+   },
+   "tools": [],
+   "clip": "wave"
+  },
+  {
+   "id": "hollow-town.35",
+   "city": "hollow-town",
+   "body": {
+    "kind": "maker",
+    "who": "mole"
+   },
+   "tools": [
+    "broom"
+   ],
+   "clip": "sweep"
+  },
+  {
+   "id": "hollow-town.36",
+   "city": "hollow-town",
+   "body": {
+    "kind": "cloak",
+    "who": "patches"
+   },
+   "tools": [
+    "broom"
+   ],
+   "clip": "sweep"
+  },
+  {
+   "id": "hollow-town.37",
+   "city": "hollow-town",
+   "body": {
+    "kind": "ghost",
+    "who": "bonnet"
+   },
+   "tools": [
+    "book"
+   ],
+   "clip": "read"
+  },
+  {
+   "id": "hollow-town.38",
+   "city": "hollow-town",
+   "body": {
+    "kind": "ghost",
+    "who": "round"
+   },
+   "tools": [],
+   "clip": "talk"
+  },
+  {
+   "id": "hollow-town.39",
+   "city": "hollow-town",
+   "body": {
+    "kind": "ghost",
+    "who": "scarf"
+   },
+   "tools": [],
+   "clip": "talk"
+  },
+  {
+   "id": "hollow-town.40",
+   "city": "hollow-town",
+   "body": {
+    "kind": "cloak",
+    "who": "shawl"
+   },
+   "tools": [
+    "basket"
+   ],
+   "clip": "polish"
+  },
+  {
+   "id": "hollow-town.41",
+   "city": "hollow-town",
+   "body": {
+    "kind": "ghost",
+    "who": "small"
+   },
+   "tools": [
+    "lute"
+   ],
+   "clip": "play"
+  },
+  {
+   "id": "hollow-town.42",
+   "city": "hollow-town",
+   "body": {
+    "kind": "ghost",
+    "who": "round"
+   },
+   "tools": [],
+   "clip": "wave"
+  },
+  {
+   "id": "hollow-town.43",
+   "city": "hollow-town",
+   "body": {
+    "kind": "traveller",
+    "who": "ram"
+   },
+   "tools": [
+    "basket"
+   ],
+   "clip": "polish"
+  },
+  {
+   "id": "hollow-town.44",
+   "city": "hollow-town",
+   "body": {
+    "kind": "cloak",
+    "who": "keeper"
+   },
+   "tools": [],
+   "clip": "talk"
+  },
+  {
+   "id": "hollow-town.45",
+   "city": "hollow-town",
+   "body": {
+    "kind": "maker",
+    "who": "pig"
+   },
+   "tools": [
+    "cup"
+   ],
+   "clip": "talk"
+  },
+  {
+   "id": "hollow-town.46",
+   "city": "hollow-town",
+   "body": {
+    "kind": "traveller",
+    "who": "badger"
+   },
+   "tools": [
+    "cup"
+   ],
+   "clip": "polish"
+  },
+  {
+   "id": "hollow-town.47",
+   "city": "hollow-town",
+   "body": {
+    "kind": "critter",
+    "who": "fox"
+   },
+   "tools": [
+    "bowl"
+   ],
+   "clip": "polish"
+  },
+  {
+   "id": "hollow-town.48",
+   "city": "hollow-town",
+   "body": {
+    "kind": "cloak",
+    "who": "hat"
+   },
+   "tools": [
+    "book"
+   ],
+   "clip": "read"
+  },
+  {
+   "id": "hollow-town.49",
+   "city": "hollow-town",
+   "body": {
+    "kind": "ghost",
+    "who": "small"
+   },
+   "tools": [
+    "book"
+   ],
+   "clip": "read"
+  },
+  {
+   "id": "hollow-town.50",
+   "city": "hollow-town",
+   "body": {
+    "kind": "maker",
+    "who": "goose"
+   },
+   "tools": [
+    "basket"
+   ],
+   "clip": "idle"
+  },
+  {
+   "id": "kettleton.0",
+   "city": "kettleton",
+   "body": {
+    "kind": "maker",
+    "who": "pig"
+   },
+   "tools": [
+    "broom"
+   ],
+   "clip": "sweep"
+  },
+  {
+   "id": "kettleton.1",
+   "city": "kettleton",
+   "body": {
+    "kind": "critter",
+    "who": "fox"
+   },
+   "tools": [
+    "basket"
+   ],
+   "clip": "talk"
+  },
+  {
+   "id": "kettleton.2",
+   "city": "kettleton",
+   "body": {
+    "kind": "maker",
+    "who": "tortoise"
+   },
+   "tools": [
+    "cup"
+   ],
+   "clip": "talk"
+  },
+  {
+   "id": "kettleton.3",
+   "city": "kettleton",
+   "body": {
+    "kind": "critter",
+    "who": "bear"
+   },
+   "tools": [
+    "basket"
+   ],
+   "clip": "idle"
+  },
+  {
+   "id": "kettleton.4",
+   "city": "kettleton",
+   "body": {
+    "kind": "maker",
+    "who": "goose"
+   },
+   "tools": [
+    "basket"
+   ],
+   "clip": "idle"
+  },
+  {
+   "id": "kettleton.5",
+   "city": "kettleton",
+   "body": {
+    "kind": "traveller",
+    "who": "otter"
+   },
+   "tools": [],
+   "clip": "idle"
+  },
+  {
+   "id": "kettleton.6",
+   "city": "kettleton",
+   "body": {
+    "kind": "maker",
+    "who": "hog"
+   },
+   "tools": [
+    "hammer"
+   ],
+   "clip": "hammer"
+  },
+  {
+   "id": "kettleton.7",
+   "city": "kettleton",
+   "body": {
+    "kind": "traveller",
+    "who": "badger"
+   },
+   "tools": [
+    "hammer"
+   ],
+   "clip": "hammer"
+  },
+  {
+   "id": "kettleton.8",
+   "city": "kettleton",
+   "body": {
+    "kind": "maker",
+    "who": "squirrel"
+   },
+   "tools": [
+    "brush",
+    "bowl"
+   ],
+   "clip": "stir"
+  },
+  {
+   "id": "kettleton.9",
+   "city": "kettleton",
+   "body": {
+    "kind": "critter",
+    "who": "bear"
+   },
+   "tools": [
+    "broom"
+   ],
+   "clip": "sweep"
+  },
+  {
+   "id": "kettleton.10",
+   "city": "kettleton",
+   "body": {
+    "kind": "critter",
+    "who": "mouse"
+   },
+   "tools": [],
+   "clip": "wave"
+  },
+  {
+   "id": "kettleton.11",
+   "city": "kettleton",
+   "body": {
+    "kind": "critter",
+    "who": "rabbit"
+   },
+   "tools": [],
+   "clip": "wave"
+  },
+  {
+   "id": "kettleton.12",
+   "city": "kettleton",
+   "body": {
+    "kind": "maker",
+    "who": "frog"
+   },
+   "tools": [],
+   "clip": "wave"
+  },
+  {
+   "id": "kettleton.13",
+   "city": "kettleton",
+   "body": {
+    "kind": "critter",
+    "who": "fox"
+   },
+   "tools": [],
+   "clip": "wave"
+  },
+  {
+   "id": "kettleton.14",
+   "city": "kettleton",
+   "body": {
+    "kind": "maker",
+    "who": "mole"
+   },
+   "tools": [
+    "broom"
+   ],
+   "clip": "sweep"
+  },
+  {
+   "id": "kettleton.15",
+   "city": "kettleton",
+   "body": {
+    "kind": "traveller",
+    "who": "owl"
+   },
+   "tools": [
+    "book"
+   ],
+   "clip": "read"
+  },
+  {
+   "id": "kettleton.16",
+   "city": "kettleton",
+   "body": {
+    "kind": "critter",
+    "who": "bear"
+   },
+   "tools": [],
+   "clip": "talk"
+  },
+  {
+   "id": "kettleton.17",
+   "city": "kettleton",
+   "body": {
+    "kind": "maker",
+    "who": "tortoise"
+   },
+   "tools": [
+    "book"
+   ],
+   "clip": "read"
+  },
+  {
+   "id": "kettleton.18",
+   "city": "kettleton",
+   "body": {
+    "kind": "maker",
+    "who": "frog"
+   },
+   "tools": [
+    "lute"
+   ],
+   "clip": "play"
+  },
+  {
+   "id": "kettleton.19",
+   "city": "kettleton",
+   "body": {
+    "kind": "critter",
+    "who": "fox"
+   },
+   "tools": [
+    "lute"
+   ],
+   "clip": "play"
+  },
+  {
+   "id": "kettleton.20",
+   "city": "kettleton",
+   "body": {
+    "kind": "maker",
+    "who": "cat"
+   },
+   "tools": [],
+   "clip": "talk"
+  },
+  {
+   "id": "kettleton.21",
+   "city": "kettleton",
+   "body": {
+    "kind": "critter",
+    "who": "mouse"
+   },
+   "tools": [],
+   "clip": "wave"
+  },
+  {
+   "id": "kettleton.22",
+   "city": "kettleton",
+   "body": {
+    "kind": "maker",
+    "who": "squirrel"
+   },
+   "tools": [],
+   "clip": "wave"
+  },
+  {
+   "id": "kettleton.23",
+   "city": "kettleton",
+   "body": {
+    "kind": "traveller",
+    "who": "otter"
+   },
+   "tools": [
+    "rod"
+   ],
+   "clip": "hold"
+  },
+  {
+   "id": "kettleton.24",
+   "city": "kettleton",
+   "body": {
+    "kind": "critter",
+    "who": "bear"
+   },
+   "tools": [
+    "rod"
+   ],
+   "clip": "hold"
+  },
+  {
+   "id": "kettleton.25",
+   "city": "kettleton",
+   "body": {
+    "kind": "maker",
+    "who": "pig"
+   },
+   "tools": [
+    "basket"
+   ],
+   "clip": "talk"
+  },
+  {
+   "id": "kettleton.26",
+   "city": "kettleton",
+   "body": {
+    "kind": "critter",
+    "who": "rabbit"
+   },
+   "tools": [],
+   "clip": "talk"
+  },
+  {
+   "id": "kettleton.27",
+   "city": "kettleton",
+   "body": {
+    "kind": "traveller",
+    "who": "owl"
+   },
+   "tools": [
+    "book"
+   ],
+   "clip": "read"
+  },
+  {
+   "id": "kettleton.28",
+   "city": "kettleton",
+   "body": {
+    "kind": "maker",
+    "who": "tortoise"
+   },
+   "tools": [
+    "book"
+   ],
+   "clip": "read"
+  },
+  {
+   "id": "kettleton.29",
+   "city": "kettleton",
+   "body": {
+    "kind": "critter",
+    "who": "mouse"
+   },
+   "tools": [
+    "book"
+   ],
+   "clip": "read"
+  },
+  {
+   "id": "kettleton.30",
+   "city": "kettleton",
+   "body": {
+    "kind": "maker",
+    "who": "cat"
+   },
+   "tools": [
+    "cup"
+   ],
+   "clip": "polish"
+  },
+  {
+   "id": "kettleton.31",
+   "city": "kettleton",
+   "body": {
+    "kind": "critter",
+    "who": "fox"
+   },
+   "tools": [],
+   "clip": "wave"
+  },
+  {
+   "id": "kettleton.32",
+   "city": "kettleton",
+   "body": {
+    "kind": "traveller",
+    "who": "ram"
+   },
+   "tools": [
+    "cup"
+   ],
+   "clip": "talk"
+  },
+  {
+   "id": "kettleton.33",
+   "city": "kettleton",
+   "body": {
+    "kind": "maker",
+    "who": "goose"
+   },
+   "tools": [
+    "basket"
+   ],
+   "clip": "polish"
+  },
+  {
+   "id": "kettleton.34",
+   "city": "kettleton",
+   "body": {
+    "kind": "traveller",
+    "who": "ram"
+   },
+   "tools": [
+    "broom"
+   ],
+   "clip": "sweep"
+  },
+  {
+   "id": "kettleton.35",
+   "city": "kettleton",
+   "body": {
+    "kind": "critter",
+    "who": "rabbit"
+   },
+   "tools": [
+    "basket"
+   ],
+   "clip": "polish"
+  },
+  {
+   "id": "kettleton.36",
+   "city": "kettleton",
+   "body": {
+    "kind": "maker",
+    "who": "frog"
+   },
+   "tools": [
+    "rod"
+   ],
+   "clip": "hold"
+  },
+  {
+   "id": "prism-city.0",
+   "city": "prism-city",
+   "body": {
+    "kind": "robot",
+    "who": "round"
+   },
+   "tools": [],
+   "clip": "talk"
+  },
+  {
+   "id": "prism-city.1",
+   "city": "prism-city",
+   "body": {
+    "kind": "critter",
+    "who": "fox"
+   },
+   "tools": [
+    "cup"
+   ],
+   "clip": "talk"
+  },
+  {
+   "id": "prism-city.2",
+   "city": "prism-city",
+   "body": {
+    "kind": "traveller",
+    "who": "owl"
+   },
+   "tools": [
+    "book"
+   ],
+   "clip": "read"
+  },
+  {
+   "id": "prism-city.3",
+   "city": "prism-city",
+   "body": {
+    "kind": "maker",
+    "who": "cat"
+   },
+   "tools": [
+    "lute"
+   ],
+   "clip": "play"
+  },
+  {
+   "id": "prism-city.4",
+   "city": "prism-city",
+   "body": {
+    "kind": "robot",
+    "who": "square"
+   },
+   "tools": [],
+   "clip": "idle"
+  },
+  {
+   "id": "prism-city.5",
+   "city": "prism-city",
+   "body": {
+    "kind": "cloak",
+    "who": "patches"
+   },
+   "tools": [
+    "bowl"
+   ],
+   "clip": "polish"
+  },
+  {
+   "id": "prism-city.6",
+   "city": "prism-city",
+   "body": {
+    "kind": "robot",
+    "who": "bell"
+   },
+   "tools": [],
+   "clip": "wave"
+  },
+  {
+   "id": "prism-city.7",
+   "city": "prism-city",
+   "body": {
+    "kind": "critter",
+    "who": "bear"
+   },
+   "tools": [
+    "bowl"
+   ],
+   "clip": "polish"
+  },
+  {
+   "id": "prism-city.8",
+   "city": "prism-city",
+   "body": {
+    "kind": "maker",
+    "who": "hog"
+   },
+   "tools": [
+    "broom"
+   ],
+   "clip": "sweep"
+  },
+  {
+   "id": "prism-city.9",
+   "city": "prism-city",
+   "body": {
+    "kind": "critter",
+    "who": "mouse"
+   },
+   "tools": [],
+   "clip": "wave"
+  },
+  {
+   "id": "prism-city.10",
+   "city": "prism-city",
+   "body": {
+    "kind": "robot",
+    "who": "square"
+   },
+   "tools": [
+    "hammer"
+   ],
+   "clip": "hammer"
+  },
+  {
+   "id": "prism-city.11",
+   "city": "prism-city",
+   "body": {
+    "kind": "robot",
+    "who": "round"
+   },
+   "tools": [
+    "hammer"
+   ],
+   "clip": "hammer"
+  },
+  {
+   "id": "prism-city.12",
+   "city": "prism-city",
+   "body": {
+    "kind": "maker",
+    "who": "hog"
+   },
+   "tools": [
+    "hammer"
+   ],
+   "clip": "hammer"
+  },
+  {
+   "id": "prism-city.13",
+   "city": "prism-city",
+   "body": {
+    "kind": "robot",
+    "who": "bell"
+   },
+   "tools": [
+    "basket"
+   ],
+   "clip": "idle"
+  },
+  {
+   "id": "prism-city.14",
+   "city": "prism-city",
+   "body": {
+    "kind": "robot",
+    "who": "lamp"
+   },
+   "tools": [],
+   "clip": "talk"
+  },
+  {
+   "id": "prism-city.15",
+   "city": "prism-city",
+   "body": {
+    "kind": "traveller",
+    "who": "badger"
+   },
+   "tools": [
+    "book"
+   ],
+   "clip": "talk"
+  },
+  {
+   "id": "prism-city.16",
+   "city": "prism-city",
+   "body": {
+    "kind": "robot",
+    "who": "square"
+   },
+   "tools": [
+    "broom"
+   ],
+   "clip": "sweep"
+  },
+  {
+   "id": "prism-city.17",
+   "city": "prism-city",
+   "body": {
+    "kind": "critter",
+    "who": "rabbit"
+   },
+   "tools": [
+    "basket"
+   ],
+   "clip": "polish"
+  },
+  {
+   "id": "prism-city.18",
+   "city": "prism-city",
+   "body": {
+    "kind": "cloak",
+    "who": "shawl"
+   },
+   "tools": [
+    "book"
+   ],
+   "clip": "read"
+  },
+  {
+   "id": "prism-city.19",
+   "city": "prism-city",
+   "body": {
+    "kind": "traveller",
+    "who": "owl"
+   },
+   "tools": [
+    "lute"
+   ],
+   "clip": "play"
+  },
+  {
+   "id": "prism-city.20",
+   "city": "prism-city",
+   "body": {
+    "kind": "robot",
+    "who": "round"
+   },
+   "tools": [],
+   "clip": "wave"
+  },
+  {
+   "id": "prism-city.21",
+   "city": "prism-city",
+   "body": {
+    "kind": "cloak",
+    "who": "hat"
+   },
+   "tools": [
+    "rod"
+   ],
+   "clip": "hold"
+  },
+  {
+   "id": "prism-city.22",
+   "city": "prism-city",
+   "body": {
+    "kind": "critter",
+    "who": "fox"
+   },
+   "tools": [],
+   "clip": "talk"
+  },
+  {
+   "id": "prism-city.23",
+   "city": "prism-city",
+   "body": {
+    "kind": "maker",
+    "who": "cat"
+   },
+   "tools": [],
+   "clip": "talk"
+  },
+  {
+   "id": "prism-city.24",
+   "city": "prism-city",
+   "body": {
+    "kind": "maker",
+    "who": "mole"
+   },
+   "tools": [
+    "hammer"
+   ],
+   "clip": "hammer"
+  },
+  {
+   "id": "prism-city.25",
+   "city": "prism-city",
+   "body": {
+    "kind": "maker",
+    "who": "frog"
+   },
+   "tools": [
+    "bowl"
+   ],
+   "clip": "polish"
+  },
+  {
+   "id": "prism-city.26",
+   "city": "prism-city",
+   "body": {
+    "kind": "robot",
+    "who": "round"
+   },
+   "tools": [],
+   "clip": "talk"
+  },
+  {
+   "id": "prism-city.27",
+   "city": "prism-city",
+   "body": {
+    "kind": "traveller",
+    "who": "ram"
+   },
+   "tools": [
+    "cup"
+   ],
+   "clip": "talk"
+  },
+  {
+   "id": "prism-city.28",
+   "city": "prism-city",
+   "body": {
+    "kind": "robot",
+    "who": "lamp"
+   },
+   "tools": [
+    "book"
+   ],
+   "clip": "read"
+  },
+  {
+   "id": "prism-city.29",
+   "city": "prism-city",
+   "body": {
+    "kind": "cloak",
+    "who": "keeper"
+   },
+   "tools": [
+    "broom"
+   ],
+   "clip": "sweep"
+  },
+  {
+   "id": "prism-city.30",
+   "city": "prism-city",
+   "body": {
+    "kind": "robot",
+    "who": "lamp"
+   },
+   "tools": [
+    "broom"
+   ],
+   "clip": "sweep"
+  },
+  {
+   "id": "prism-city.31",
+   "city": "prism-city",
+   "body": {
+    "kind": "cloak",
+    "who": "shawl"
+   },
+   "tools": [],
+   "clip": "talk"
+  },
+  {
+   "id": "prism-city.32",
+   "city": "prism-city",
+   "body": {
+    "kind": "traveller",
+    "who": "otter"
+   },
+   "tools": [],
+   "clip": "talk"
+  },
+  {
+   "id": "prism-city.33",
+   "city": "prism-city",
+   "body": {
+    "kind": "critter",
+    "who": "bear"
+   },
+   "tools": [
+    "basket"
+   ],
+   "clip": "idle"
+  },
+  {
+   "id": "prism-city.34",
+   "city": "prism-city",
+   "body": {
+    "kind": "robot",
+    "who": "square"
+   },
+   "tools": [
+    "book"
+   ],
+   "clip": "read"
+  },
+  {
+   "id": "prism-city.35",
+   "city": "prism-city",
+   "body": {
+    "kind": "maker",
+    "who": "goose"
+   },
+   "tools": [
+    "basket"
+   ],
+   "clip": "idle"
+  },
+  {
+   "id": "prism-city.36",
+   "city": "prism-city",
+   "body": {
+    "kind": "traveller",
+    "who": "owl"
+   },
+   "tools": [
+    "book"
+   ],
+   "clip": "read"
+  },
+  {
+   "id": "prism-city.37",
+   "city": "prism-city",
+   "body": {
+    "kind": "cloak",
+    "who": "keeper"
+   },
+   "tools": [],
+   "clip": "idle"
+  },
+  {
+   "id": "prism-city.38",
+   "city": "prism-city",
+   "body": {
+    "kind": "critter",
+    "who": "mouse"
+   },
+   "tools": [],
+   "clip": "wave"
+  },
+  {
+   "id": "prism-city.39",
+   "city": "prism-city",
+   "body": {
+    "kind": "cloak",
+    "who": "hat"
+   },
+   "tools": [
+    "cup"
+   ],
+   "clip": "polish"
+  },
+  {
+   "id": "prism-city.40",
+   "city": "prism-city",
+   "body": {
+    "kind": "robot",
+    "who": "round"
+   },
+   "tools": [],
+   "clip": "idle"
+  },
+  {
+   "id": "prism-city.41",
+   "city": "prism-city",
+   "body": {
+    "kind": "maker",
+    "who": "tortoise"
+   },
+   "tools": [
+    "basket"
+   ],
+   "clip": "idle"
+  }
+ ]
+}

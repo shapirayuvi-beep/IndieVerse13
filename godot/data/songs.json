@@ -1,0 +1,71 @@
+{
+ "note": "The songs of the old game. The files are NOT here: their rights are not confirmed in writing yet.",
+ "rows": [
+  {
+   "id": "archive-rain",
+   "name": "Archive Rain",
+   "for_": "cabin",
+   "rights": "open"
+  },
+  {
+   "id": "snow-district",
+   "name": "Snow District",
+   "for_": "cabin",
+   "rights": "open"
+  },
+  {
+   "id": "steam-and-saucers",
+   "name": "Steam and Saucers",
+   "for_": "cozy",
+   "rights": "open"
+  },
+  {
+   "id": "dust-sheets",
+   "name": "Dust Sheets",
+   "for_": "horror",
+   "rights": "open"
+  },
+  {
+   "id": "map-of-the-hills",
+   "name": "Map of the Hills",
+   "for_": "open",
+   "rights": "open"
+  },
+  {
+   "id": "coin-garden",
+   "name": "Coin Garden",
+   "for_": "platformer",
+   "rights": "open"
+  },
+  {
+   "id": "gears-in-bloom",
+   "name": "Gears in Bloom",
+   "for_": "puzzle",
+   "rights": "open"
+  },
+  {
+   "id": "duel-at-dusk",
+   "name": "Duel at Dusk",
+   "for_": "pvp",
+   "rights": "open"
+  },
+  {
+   "id": "window-shopping",
+   "name": "Window Shopping",
+   "for_": "shop",
+   "rights": "open"
+  },
+  {
+   "id": "orbit-drift",
+   "name": "Orbit Drift",
+   "for_": "space",
+   "rights": "open"
+  },
+  {
+   "id": "starlight-harbor",
+   "name": "Starlight Harbor",
+   "for_": "space",
+   "rights": "open"
+  }
+ ]
+}

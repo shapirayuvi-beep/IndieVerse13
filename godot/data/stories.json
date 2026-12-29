@@ -1,0 +1,437 @@
+{
+ "note": "Small stories told by several people, one step after another.",
+ "rows": [
+  {
+   "id": "the-letter-without-a-name",
+   "city": "kettleton",
+   "name": "The letter without a name",
+   "steps": [
+    {
+     "who": "marjoram",
+     "words": "Look at this one. No name, no street, only a drawing of a lamp. Would you ask Hob whether it is his?"
+    },
+    {
+     "who": "hob",
+     "words": "A lamp, you say? That is the lamp by the third bridge, but I did not draw it. That is Juno's kind of line."
+    },
+    {
+     "who": "juno",
+     "words": "I drew it years ago, for whoever keeps the river company at night. I never knew the name. Try the captain."
+    },
+    {
+     "who": "captain-wade",
+     "words": "For me? In all these years nobody ever... Read it slowly. No, give it here, I will read it to the river. Thank you, friend."
+    }
+   ],
+   "points": 40
+  },
+  {
+   "id": "the-kite-with-no-tail",
+   "city": "kettleton",
+   "name": "The kite with no tail",
+   "steps": [
+    {
+     "who": "twig",
+     "words": "The kite is finished! It only flies in circles because it has no tail. Woolsey has miles of wool. Would you ask?"
+    },
+    {
+     "who": "woolsey",
+     "words": "A kite tail? Take the end of the big ball. It has been waiting for something important. But the colour should come from Bobbin."
+    },
+    {
+     "who": "bobbin",
+     "words": "For a kite? Then it must be the red. The one I do not tell. There. Now it can be seen from the Steps."
+    },
+    {
+     "who": "button",
+     "words": "It is SO long! Twig! TWIG! We need more kite!"
+    }
+   ],
+   "points": 40
+  },
+  {
+   "id": "the-fish-with-a-moustache",
+   "city": "kettleton",
+   "name": "The fish with a moustache",
+   "steps": [
+    {
+     "who": "beck",
+     "words": "He took my best hook this morning. Politely. Ask Burdock, he saw him once, before the cat."
+    },
+    {
+     "who": "burdock",
+     "words": "Saw him? I fed him. Rye crust, from the bakery. He would not touch anything else. Do not tell Beck I said fed."
+    },
+    {
+     "who": "rusk",
+     "words": "A rye crust? For a FISH? With a moustache? Take the whole heel, please, and tell me what he says."
+    },
+    {
+     "who": "beck",
+     "words": "Rye. All these years it was rye. He came up, he ate it, he looked at me. I put the rod down. We are friends now, I think."
+    }
+   ],
+   "points": 40
+  },
+  {
+   "id": "the-song-that-lost-its-end",
+   "city": "kettleton",
+   "name": "The song that lost its end",
+   "steps": [
+    {
+     "who": "reed",
+     "words": "I have a tune with no ending. It stops like a stair in the dark. Sonata might have hummed the rest of it somewhere."
+    },
+    {
+     "who": "sonata",
+     "words": "I only know the middle! I learned it from Velvet. She purrs it when she washes the cups."
+    },
+    {
+     "who": "velvet",
+     "words": "That one? My grandmother sang it on the ferry. The end goes down, like the river, and then you are home."
+    },
+    {
+     "who": "reed",
+     "words": "Down, and then home. Of course. Listen... there it is. I shall call it after you, if you do not mind."
+    }
+   ],
+   "points": 40
+  },
+  {
+   "id": "the-upside-down-moon",
+   "city": "kettleton",
+   "name": "The upside-down moon",
+   "steps": [
+    {
+     "who": "mister-flicker",
+     "words": "People keep telling me the moon over my door hangs upside down. Ask Tock which way he meant it. I would like to know. I would not like to change it."
+    },
+    {
+     "who": "tock",
+     "words": "Which way? Hm. I made it on a Tuesday, lying on my back. So it depends who is lying down. Bramley fired the glaze, he would remember."
+    },
+    {
+     "who": "bramley",
+     "words": "There is a mark on the back. My thumb, at the bottom. If the thumb is at the top, it is upside down. If you ask me, it is a very nice thumb."
+    },
+    {
+     "who": "lulu",
+     "words": "I looked. The thumb is on the side! So everybody was wrong, and the moon is only turning. I will tell him. He will be so pleased."
+    }
+   ],
+   "points": 40
+  },
+  {
+   "id": "one-jar-too-many",
+   "city": "kettleton",
+   "name": "One jar too many",
+   "steps": [
+    {
+     "who": "damson",
+     "words": "I counted the jars. There is one more than I made. It tastes of roses and I did not put roses in anything. Ask Fern, she knows roses."
+    },
+    {
+     "who": "fern",
+     "words": "Those are my night roses! They open for one hour. Somebody was here in the dark. Old Sprig does not sleep much."
+    },
+    {
+     "who": "old-sprig",
+     "words": "Caught. I made one jar, the way my wife did, and I was too shy to say so. So I put it with the others."
+    },
+    {
+     "who": "damson",
+     "words": "His? Then it goes on the top shelf, with his name on it. And tomorrow he is teaching me. Thank you for asking around."
+    }
+   ],
+   "points": 40
+  },
+  {
+   "id": "the-minute-that-went-missing",
+   "city": "hollow-town",
+   "name": "The minute that went missing",
+   "steps": [
+    {
+     "who": "tilda-hollis",
+     "words": "Every clock stopped at the same minute. So where did that minute GO? Ask Constance Cog, she sweeps the street."
+    },
+    {
+     "who": "constance-cog",
+     "words": "I swept it up, yes. It was a big one. It had a tune in it. I gave it to Sister Dong, she likes round things."
+    },
+    {
+     "who": "sister-dong",
+     "words": "Ah, that one! I hung it in the bell. That is why the bell holds its breath before it strikes. Shall we tell the girl?"
+    },
+    {
+     "who": "tilda-hollis",
+     "words": "It is in the BELL? Then the clocks are not broken. They are listening for it. I shall stop repairing them at once."
+    }
+   ],
+   "points": 40
+  },
+  {
+   "id": "row-one-seat-one",
+   "city": "hollow-town",
+   "name": "Row one, seat one",
+   "steps": [
+    {
+     "who": "esmeralda-drape",
+     "words": "My ticket is only a memory now, and Bartleby is so strict. Would you ask him whether a remembered ticket counts?"
+    },
+    {
+     "who": "bartleby",
+     "words": "Row one, seat one? I sold that to somebody with a red ribbon. The Prompter wrote down every guest. Round the back."
+    },
+    {
+     "who": "the-prompter",
+     "words": "Psst. Page one: 'Miss Drape, red ribbon, laughs in the right places.' She was not a guest. She was the leading lady. She forgot. So did we."
+    },
+    {
+     "who": "esmeralda-drape",
+     "words": "The leading... Oh. OH. Then it was never the curtain that kept me waiting. It was the other way round. Tonight, then. Truly tonight."
+    }
+   ],
+   "points": 40
+  },
+  {
+   "id": "the-horse-nobody-sees",
+   "city": "hollow-town",
+   "name": "The horse nobody sees",
+   "steps": [
+    {
+     "who": "clover",
+     "words": "I have swept after that horse for years and never seen her. Is she even real? Ask Coachman Hush, but softly."
+    },
+    {
+     "who": "coachman-hush",
+     "words": "Real? She is the realest horse there is. She hid because a boy laughed at her ears. Granny Loam knows what she likes."
+    },
+    {
+     "who": "granny-loam",
+     "words": "Big ears hear carrots growing. Tell her that, and take this moon carrot. She will know who it is from."
+    },
+    {
+     "who": "clover",
+     "words": "The carrot floated. Then it crunched. Then something very soft breathed on my hat. I am never washing this hat."
+    }
+   ],
+   "points": 40
+  },
+  {
+   "id": "mister-hems-next-page",
+   "city": "hollow-town",
+   "name": "Mister Hem's next page",
+   "steps": [
+    {
+     "who": "inkling",
+     "words": "Mister Hem's book is a hundred years late. Not that we mind the book. We only want to know whether it has a happy end. Ask him?"
+    },
+    {
+     "who": "mister-hem",
+     "words": "The end? I have never dared to look. What if it stops? Miss Hush-Hush wrote the card in it. Ask her what the last page says."
+    },
+    {
+     "who": "miss-hush-hush",
+     "words": "The last page says: 'Turn back, the first page has missed you.' It is a round book. They are very rare."
+    },
+    {
+     "who": "mister-hem",
+     "words": "Round! Then I can turn as many as I like! Lady Muslin! Cake! TWO pages today!"
+    }
+   ],
+   "points": 40
+  },
+  {
+   "id": "the-twelfth-joke",
+   "city": "hollow-town",
+   "name": "The twelfth joke",
+   "steps": [
+    {
+     "who": "stub",
+     "words": "I have eleven candle jokes. A dozen would be proper. Professor Grin keeps jokes in drawers. Would he lend me one?"
+    },
+    {
+     "who": "professor-grin",
+     "words": "A candle joke! Drawer nine. Empty! Somebody borrowed it. Berry, who borrowed the... Ask Little Oh at the puppets."
+    },
+    {
+     "who": "little-oh",
+     "words": "I took it! It was so good that I laughed it all up. But I remember how it ends: '...and THAT is why I never go out!'"
+    },
+    {
+     "who": "stub",
+     "words": "'And that is why I never go out.' Oh, that is good. Now I only need the beginning. I have all night. I am a candle person."
+    }
+   ],
+   "points": 40
+  },
+  {
+   "id": "the-lamp-that-is-not-on-the-list",
+   "city": "hollow-town",
+   "name": "The lamp that is not on the list",
+   "steps": [
+    {
+     "who": "isolde-wick",
+     "words": "I made three hundred lanterns for the town. Tobias says he lights three hundred and one. Ask the watchman, he counts at night."
+    },
+    {
+     "who": "the-night-watchman",
+     "words": "Three hundred and one, every night. The extra one moves. It goes up the graveyard hill at ten and comes down at eleven."
+    },
+    {
+     "who": "alder",
+     "words": "That is Wren's friend, the little light that never had a lamp. It comes to sit in the tree. I leave a branch free."
+    },
+    {
+     "who": "isolde-wick",
+     "words": "A light without a lamp? In MY town? Give me an evening. Something small, with a round door. It may come and go as it likes."
+    }
+   ],
+   "points": 40
+  },
+  {
+   "id": "the-other-end-of-the-noodle",
+   "city": "prism-city",
+   "name": "The other end of the noodle",
+   "steps": [
+    {
+     "who": "chef-udo",
+     "words": "One noodle, and I have never seen its other end! Slurp has an idea. He never says it in front of the soup. Ask him."
+    },
+    {
+     "who": "slurp",
+     "words": "Between us: I once smelled broth in the Undercity. From a pipe. Dredge would know. He knows all his pipes by their first names."
+    },
+    {
+     "who": "dredge",
+     "words": "Pipe nine! So THAT is what it is. I tied a bow in it, so that nobody trips. Tell the frog his noodle is in good hands."
+    },
+    {
+     "who": "chef-udo",
+     "words": "A bow? He tied a BOW in it? That is the kindest thing anybody has ever done to my noodle. Free soup for the Undercity. For ever."
+    }
+   ],
+   "points": 40
+  },
+  {
+   "id": "one-record-left",
+   "city": "prism-city",
+   "name": "One record left",
+   "steps": [
+    {
+     "who": "pixel",
+     "words": "I cannot beat HILDA. Nobody can. How does she do it? You ask her. She thinks I am asking for a friend."
+    },
+    {
+     "who": "hilda-high",
+     "words": "The secret? I stop. Everybody plays until they lose. I stopped once, while it was still lovely. Ask Snooze, he was there."
+    },
+    {
+     "who": "snooze",
+     "words": "Zzz... I was the machine... zzz... before I had legs. She said 'thank you' and went home. Nobody ever says thank you. So I kept her name up."
+    },
+    {
+     "who": "pixel",
+     "words": "You WERE the machine? And all you wanted was... Oh. Thank you, Snooze. For all of it. ... Did the board just blink? It says PIXEL. It says PIXEL!"
+    }
+   ],
+   "points": 40
+  },
+  {
+   "id": "the-kite-of-stars",
+   "city": "prism-city",
+   "name": "The kite of stars",
+   "steps": [
+    {
+     "who": "orrery-vane",
+     "words": "Three stars and a tail, like a kite. I saw it when I was nine and never again. Contour has old maps. Of the sky, too, I think."
+    },
+    {
+     "who": "contour",
+     "words": "Hm. Hm! Here. 'Kite, seen over the Gearworks, moving.' Moving? Stars do not go for a walk. Ask Foreman Brace about that year."
+    },
+    {
+     "who": "foreman-brace",
+     "words": "That year? We tested the first flying lamps. Four of them, on a string. For a birthday. Some child on the hill had turned nine."
+    },
+    {
+     "who": "orrery-vane",
+     "words": "For a birthday. On the hill. Nine. ... They flew it for ME? ... Excuse me. There is something in the great eye. And in both of mine."
+    }
+   ],
+   "points": 40
+  },
+  {
+   "id": "number-one-and-number-ten-thousand-and-one",
+   "city": "prism-city",
+   "name": "Number one and number ten thousand and one",
+   "steps": [
+    {
+     "who": "old-copper",
+     "words": "I have a present for little Bit, but my knees do not do stairs. It is a bolt. My first one. Would you ask the Doctor if it fits him?"
+    },
+    {
+     "who": "doctor-solder",
+     "words": "Number one's first bolt! It is far too big for Bit. But wait. Mainspring can make it into something small that ticks."
+    },
+    {
+     "who": "mainspring",
+     "words": "Done. A small bell, from a big bolt. When Bit runs, it will ring in the Undercity too. It is the same iron. It remembers."
+    },
+    {
+     "who": "old-copper",
+     "words": "Listen. ... There! That is him, on the plaza, running. And now he stands still. And now he is running again. Oh, that boy."
+    }
+   ],
+   "points": 40
+  },
+  {
+   "id": "why-the-third-swan-is-late",
+   "city": "prism-city",
+   "name": "Why the third swan is late",
+   "steps": [
+    {
+     "who": "swanson",
+     "words": "The third swan is late, every evening, by the same four minutes. I have oiled him, scolded him and sung to him. Ask Fern, she is out here at night."
+    },
+    {
+     "who": "fern-lightly",
+     "words": "He stops at the lilies. There is a light in the water there and he waits until it goes out. I think it is somebody's lamp from above."
+    },
+    {
+     "who": "mira-and-mirror",
+     "words": "At nine? That is my window. I read for four minutes and then I turn the lamp off. The other one of me says there is always a swan."
+    },
+    {
+     "who": "swanson",
+     "words": "He says good night to a WINDOW? ... Four minutes. Right. New timetable. All the swans wait for the third one."
+    }
+   ],
+   "points": 40
+  },
+  {
+   "id": "a-rhyme-for-prism",
+   "city": "prism-city",
+   "name": "A rhyme for prism",
+   "steps": [
+    {
+     "who": "mezzo",
+     "words": "My song is finished except for one word. Nothing rhymes with 'prism'. Therefore, at the riddle house, always knows how things end."
+    },
+    {
+     "who": "therefore",
+     "words": "'Prism.' Hm. It ends in a hum. Therefore, the rhyme is not a word. My wife would ask: who hums best in this city?"
+    },
+    {
+     "who": "auntie-ohm",
+     "words": "Who hums best? My batteries, dear! When they are happy. Here, take this one. It has been told a very good story."
+    },
+    {
+     "who": "mezzo",
+     "words": "It hums! It hums exactly where the word should be! Overtone! Switch everything off! We play it with ONE battery!"
+    }
+   ],
+   "points": 40
+  }
+ ]
+}

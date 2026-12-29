@@ -1,0 +1,4527 @@
+{
+ "note": "Everybody with a name and everything they say. {game} is the title of a game.",
+ "rows": [
+  {
+   "id": "pip-pip",
+   "name": "Pip-Pip",
+   "job": "welcomes you to Hearth",
+   "role": "host",
+   "world": "hearth",
+   "city": null,
+   "body": {
+    "kind": "alien",
+    "who": "moss"
+   },
+   "lines": [
+    "Welcome home, traveller! Hearth is small, but it is all yours."
+   ]
+  },
+  {
+   "id": "moss",
+   "name": "Moss",
+   "job": "welcomes you to Hearth",
+   "role": "host",
+   "world": "hearth",
+   "city": null,
+   "body": {
+    "kind": "alien",
+    "who": "moss"
+   },
+   "lines": [
+    "Your cabin, your library and your ship pad are here. Everything you collect comes home."
+   ]
+  },
+  {
+   "id": "old-ember",
+   "name": "Old Ember",
+   "job": "welcomes you to Hearth",
+   "role": "host",
+   "world": "hearth",
+   "city": null,
+   "body": {
+    "kind": "alien",
+    "who": "moss"
+   },
+   "lines": [
+    "From Hearth, every world in the galaxy is one short flight away."
+   ]
+  },
+  {
+   "id": "glint",
+   "name": "Glint",
+   "job": "welcomes you to Lumen",
+   "role": "host",
+   "world": "lumen",
+   "city": null,
+   "name_in_old_game": "Glim",
+   "body": {
+    "kind": "alien",
+    "who": "star"
+   },
+   "lines": [
+    "Welcome to Lumen, where the games find you."
+   ]
+  },
+  {
+   "id": "nova",
+   "name": "Nova",
+   "job": "welcomes you to Lumen",
+   "role": "host",
+   "world": "lumen",
+   "city": null,
+   "body": {
+    "kind": "alien",
+    "who": "star"
+   },
+   "lines": [
+    "Swipe through Game Match, dig in the Hidden Gems cave, and browse every game in the catalog."
+   ]
+  },
+  {
+   "id": "quasi",
+   "name": "Quasi",
+   "job": "welcomes you to Lumen",
+   "role": "host",
+   "world": "lumen",
+   "city": null,
+   "body": {
+    "kind": "alien",
+    "who": "star"
+   },
+   "lines": [
+    "Tell us what you like, and Lumen will light the way."
+   ]
+  },
+  {
+   "id": "tally",
+   "name": "Tally",
+   "job": "welcomes you to Bazaar",
+   "role": "host",
+   "world": "bazaar",
+   "city": null,
+   "body": {
+    "kind": "alien",
+    "who": "merchant"
+   },
+   "lines": [
+    "Welcome to Bazaar, the friendliest market in the galaxy!"
+   ]
+  },
+  {
+   "id": "brass",
+   "name": "Brass",
+   "job": "welcomes you to Bazaar",
+   "role": "host",
+   "world": "bazaar",
+   "city": null,
+   "body": {
+    "kind": "alien",
+    "who": "merchant"
+   },
+   "lines": [
+    "Visit Astra at the Star Shop: ships, paint, engine trails and treasures for your cabin."
+   ]
+  },
+  {
+   "id": "coinwhisker",
+   "name": "Coinwhisker",
+   "job": "welcomes you to Bazaar",
+   "role": "host",
+   "world": "bazaar",
+   "city": null,
+   "body": {
+    "kind": "alien",
+    "who": "merchant"
+   },
+   "lines": [
+    "Everything here costs points, never money. Play, explore, and spend them with us!"
+   ]
+  },
+  {
+   "id": "vexa",
+   "name": "Vexa",
+   "job": "welcomes you to Ironpeak",
+   "role": "host",
+   "world": "ironpeak",
+   "city": null,
+   "body": {
+    "kind": "alien",
+    "who": "beetle"
+   },
+   "lines": [
+    "Welcome to Ironpeak, home of friendly rivals!"
+   ]
+  },
+  {
+   "id": "grom",
+   "name": "Grom",
+   "job": "welcomes you to Ironpeak",
+   "role": "host",
+   "world": "ironpeak",
+   "city": null,
+   "body": {
+    "kind": "alien",
+    "who": "beetle"
+   },
+   "lines": [
+    "Step into Ironhold, a city of banners and arenas, and train in its Duel Hall."
+   ]
+  },
+  {
+   "id": "kiri",
+   "name": "Kiri",
+   "job": "welcomes you to Ironpeak",
+   "role": "host",
+   "world": "ironpeak",
+   "city": null,
+   "body": {
+    "kind": "alien",
+    "who": "beetle"
+   },
+   "lines": [
+    "Grab a sword, find a rival, and play the best duel games in the galaxy."
+   ]
+  },
+  {
+   "id": "flicker",
+   "name": "Flicker",
+   "job": "welcomes you to Hollowmoon",
+   "role": "host",
+   "world": "hollowmoon",
+   "city": null,
+   "body": {
+    "kind": "alien",
+    "who": "wisp"
+   },
+   "lines": [
+    "Welcome... to Hollowmoon. Do not worry, we only look scary."
+   ]
+  },
+  {
+   "id": "vesper",
+   "name": "Vesper",
+   "job": "welcomes you to Hollowmoon",
+   "role": "host",
+   "world": "hollowmoon",
+   "city": null,
+   "name_in_old_game": "Moth",
+   "body": {
+    "kind": "alien",
+    "who": "wisp"
+   },
+   "lines": [
+    "Walk the streets of Hollow Town, and if you are brave, visit the Abandoned House."
+   ]
+  },
+  {
+   "id": "grimsby",
+   "name": "Grimsby",
+   "job": "welcomes you to Hollowmoon",
+   "role": "host",
+   "world": "hollowmoon",
+   "city": null,
+   "body": {
+    "kind": "alien",
+    "who": "wisp"
+   },
+   "lines": [
+    "Light a candle, keep it close, and try the spookiest games we know."
+   ]
+  },
+  {
+   "id": "bracken",
+   "name": "Bracken",
+   "job": "welcomes you to Bloomfall",
+   "role": "host",
+   "world": "bloomfall",
+   "city": null,
+   "name_in_old_game": "Fern",
+   "body": {
+    "kind": "alien",
+    "who": "antler"
+   },
+   "lines": [
+    "Welcome to Bloomfall! Every hill here hides a story."
+   ]
+  },
+  {
+   "id": "sorrel",
+   "name": "Sorrel",
+   "job": "welcomes you to Bloomfall",
+   "role": "host",
+   "world": "bloomfall",
+   "city": null,
+   "body": {
+    "kind": "alien",
+    "who": "antler"
+   },
+   "lines": [
+    "Walk into The Wildlands, where the deer roam free, and call at the Explorer's Lodge."
+   ]
+  },
+  {
+   "id": "thistledown",
+   "name": "Thistledown",
+   "job": "welcomes you to Bloomfall",
+   "role": "host",
+   "world": "bloomfall",
+   "city": null,
+   "name_in_old_game": "Tumble",
+   "body": {
+    "kind": "alien",
+    "who": "antler"
+   },
+   "lines": [
+    "Big worlds, slow walks, and games you can happily get lost in."
+   ]
+  },
+  {
+   "id": "biscuit",
+   "name": "Biscuit",
+   "job": "welcomes you to Kettle",
+   "role": "host",
+   "world": "kettle",
+   "city": null,
+   "body": {
+    "kind": "alien",
+    "who": "mushroom"
+   },
+   "lines": [
+    "Welcome to Kettle! The kettle's always on."
+   ]
+  },
+  {
+   "id": "clove",
+   "name": "Clove",
+   "job": "welcomes you to Kettle",
+   "role": "host",
+   "world": "kettle",
+   "city": null,
+   "body": {
+    "kind": "alien",
+    "who": "mushroom"
+   },
+   "lines": [
+    "Stroll through Kettleton for buns, cats and good company, and pop into the Tea House."
+   ]
+  },
+  {
+   "id": "little-mabel",
+   "name": "Little Mabel",
+   "job": "welcomes you to Kettle",
+   "role": "host",
+   "world": "kettle",
+   "city": null,
+   "body": {
+    "kind": "alien",
+    "who": "mushroom"
+   },
+   "lines": [
+    "Warm games for slow evenings. Stay as long as you like."
+   ]
+  },
+  {
+   "id": "q-3",
+   "name": "Q-3",
+   "job": "welcomes you to Tessera",
+   "role": "host",
+   "world": "tessera",
+   "city": null,
+   "body": {
+    "kind": "alien",
+    "who": "cube"
+   },
+   "lines": [
+    "Greetings. You have arrived on Tessera. Probability of fun: very high."
+   ]
+  },
+  {
+   "id": "prism",
+   "name": "Prism",
+   "job": "welcomes you to Tessera",
+   "role": "host",
+   "world": "tessera",
+   "city": null,
+   "body": {
+    "kind": "alien",
+    "who": "cube"
+   },
+   "lines": [
+    "Prism City glows all night. Its floor of lights is in the Lightworks."
+   ]
+  },
+  {
+   "id": "lemma",
+   "name": "Lemma",
+   "job": "welcomes you to Tessera",
+   "role": "host",
+   "world": "tessera",
+   "city": null,
+   "body": {
+    "kind": "alien",
+    "who": "cube"
+   },
+   "lines": [
+    "Every puzzle has an answer. Our favourite answers are games."
+   ]
+  },
+  {
+   "id": "boing",
+   "name": "Boing",
+   "job": "welcomes you to Skyhop",
+   "role": "host",
+   "world": "skyhop",
+   "city": null,
+   "body": {
+    "kind": "alien",
+    "who": "bean"
+   },
+   "lines": [
+    "Boing! Welcome to Skyhop!"
+   ]
+  },
+  {
+   "id": "zippy",
+   "name": "Zippy",
+   "job": "welcomes you to Skyhop",
+   "role": "host",
+   "world": "skyhop",
+   "city": null,
+   "body": {
+    "kind": "alien",
+    "who": "bean"
+   },
+   "lines": [
+    "Bounce into Bounce Town right over the rooftops, and train at the Jump School!"
+   ]
+  },
+  {
+   "id": "puff",
+   "name": "Puff",
+   "job": "welcomes you to Skyhop",
+   "role": "host",
+   "world": "skyhop",
+   "city": null,
+   "body": {
+    "kind": "alien",
+    "who": "bean"
+   },
+   "lines": [
+    "Jump, dash, land it, do it again. Our favourite games do exactly that!"
+   ]
+  },
+  {
+   "id": "old-tobias",
+   "name": "Old Tobias",
+   "job": "the lamplighter",
+   "role": "resident",
+   "world": "hollowmoon",
+   "city": "hollow-town",
+   "recommends": "Keep to the lamplight, friend. And when you get home, try {game}. It kept me up three nights.",
+   "clip": "idle",
+   "body": {
+    "kind": "cloak",
+    "who": "keeper"
+   },
+   "lines": [
+    "Forty years I've lit these lamps. The trick is to light the last one before you get scared of the dark.",
+    "I light three hundred lamps and one more. Isolde says that cannot be. It is, though.",
+    "My cart is pulled by a horse you cannot see. Keep a carrot in your pocket and you will feel her.",
+    "Dark is only a street I have not been to yet."
+   ]
+  },
+  {
+   "id": "wren",
+   "name": "Wren",
+   "job": "the gravedigger's daughter",
+   "role": "resident",
+   "world": "hollowmoon",
+   "city": "hollow-town",
+   "recommends": "Nobody visits the old part of town. Except people who liked {game}. They always come back.",
+   "tools": [
+    "broom"
+   ],
+   "clip": "sweep",
+   "body": {
+    "kind": "cloak",
+    "who": "patches"
+   },
+   "lines": [
+    "I keep the graves tidy so the ghosts feel welcome. They tidy up after themselves, mostly.",
+    "I read the old names out loud on Sundays. Some of them say thank you.",
+    "Sexton Mull digs the corners, I plant the corners. We never fight about the middle.",
+    "The night flowers up the hill open when you hum."
+   ]
+  },
+  {
+   "id": "madame-wisp",
+   "name": "Madame Wisp",
+   "job": "the fortune teller",
+   "role": "resident",
+   "world": "hollowmoon",
+   "city": "hollow-town",
+   "recommends": "The cards say you will love {game}. The cards are never wrong. Well, nearly never.",
+   "tools": [
+    "crystal"
+   ],
+   "clip": "polish",
+   "body": {
+    "kind": "cloak",
+    "who": "shawl"
+   },
+   "lines": [
+    "Your future? You'll come back here. Everyone does. Partly for the tea, partly for the fog.",
+    "My colleague Ottoline looks backwards. I look forwards. We meet for lunch.",
+    "You will go up a hill, over a bridge, and into a shop that smells of wax. Not in that order.",
+    "The cards are tired tonight. They all came up as cats."
+   ]
+  },
+  {
+   "id": "brother-ash",
+   "name": "Brother Ash",
+   "job": "the bell ringer",
+   "role": "resident",
+   "world": "hollowmoon",
+   "city": "hollow-town",
+   "recommends": "When the bell rings at midnight I play {game} to stay brave.",
+   "tools": [
+    "book"
+   ],
+   "clip": "read",
+   "body": {
+    "kind": "cloak",
+    "who": "patches"
+   },
+   "lines": [
+    "The bell is heavy, but the stairs are worse. Two hundred and twelve. I count them every night.",
+    "The great bell is up on the hill now. This one is its little brother.",
+    "Gutterby makes my ropes. They never slip. They do hum.",
+    "At midnight I ring twelve. At one I ring twelve again, because it was so nice."
+   ]
+  },
+  {
+   "id": "nell",
+   "name": "Nell",
+   "job": "who runs the night bakery",
+   "role": "resident",
+   "world": "hollowmoon",
+   "city": "hollow-town",
+   "recommends": "Fresh bread at midnight, and a game recommendation: {game}. Both are good in the dark.",
+   "tools": [
+    "spoon",
+    "bowl"
+   ],
+   "clip": "stir",
+   "body": {
+    "kind": "cloak",
+    "who": "shawl"
+   },
+   "lines": [
+    "Night bakers are the happiest people in town. Everyone else is asleep, so the bread is all ours.",
+    "Crumbwick took over the big oven in the Lantern Quarter. I kept the good recipe.",
+    "One bun for you, one for whoever is standing behind you.",
+    "Midnight is just very early breakfast."
+   ]
+  },
+  {
+   "id": "mister-hollis",
+   "name": "Mister Hollis",
+   "job": "the clockmaker",
+   "role": "resident",
+   "world": "hollowmoon",
+   "city": "hollow-town",
+   "recommends": "Every clock in this town stopped at the same minute. Strange. Have you played {game}?",
+   "tools": [
+    "cup"
+   ],
+   "clip": "polish",
+   "body": {
+    "kind": "cloak",
+    "who": "hat"
+   },
+   "lines": [
+    "I fix every clock in Hollow Town, and they all stop at the same minute anyway. I've made peace with it.",
+    "My daughter runs the shop now. I am allowed to dust.",
+    "It is ten to four. It has been ten to four for a very comfortable time.",
+    "A stopped clock is a clock that has found a moment it likes."
+   ]
+  },
+  {
+   "id": "pale-agnes",
+   "name": "Pale Agnes",
+   "job": "a very polite ghost",
+   "role": "resident",
+   "world": "hollowmoon",
+   "city": "hollow-town",
+   "recommends": "Oh! Sorry, I did not mean to float through you. Do you know {game}? Lovely and creepy.",
+   "clip": "idle",
+   "body": {
+    "kind": "ghost",
+    "who": "bonnet"
+   },
+   "lines": [
+    "Being a ghost is mostly waiting. I've read every book in the library twice. Through the covers.",
+    "I knocked before I floated in! Lady Muslin would be so proud.",
+    "Third Cousin Mortimer owes me a visit. He says he is still on one.",
+    "Do I look pale? Oh good. I was worried I had caught some colour."
+   ]
+  },
+  {
+   "id": "crispin",
+   "name": "Crispin",
+   "job": "the lantern seller",
+   "role": "resident",
+   "world": "hollowmoon",
+   "city": "hollow-town",
+   "recommends": "A lantern for the road? No? Then take this tip: {game}.",
+   "clip": "wave",
+   "body": {
+    "kind": "cloak",
+    "who": "keeper"
+   },
+   "lines": [
+    "Blue lanterns for courage, green for luck, gold for coming home. I sell a lot of gold ones.",
+    "Isolde makes them so well that I have trouble giving them away. So I sell them.",
+    "A green one shows the way out. An amber one shows the way back. Buy both, trust me.",
+    "The whole Lantern Quarter is one long shop window. I just stand at the front of it."
+   ]
+  },
+  {
+   "id": "sir-bram",
+   "name": "Sir Bram",
+   "job": "the arena champion",
+   "role": "resident",
+   "world": "ironpeak",
+   "city": "ironhold",
+   "recommends": "A good duel is all about timing. So is {game}. Try it.",
+   "tools": [
+    "sword"
+   ],
+   "clip": "salute",
+   "body": {
+    "kind": "knight",
+    "who": "winged"
+   },
+   "lines": [
+    "Champion is a heavy word. Most days I'm just the one who gets up early to sweep the arena."
+   ]
+  },
+  {
+   "id": "kestrel",
+   "name": "Kestrel",
+   "job": "the archery coach",
+   "role": "resident",
+   "world": "ironpeak",
+   "city": "ironhold",
+   "recommends": "Aim a little higher than you think. Also, play {game} on your day off.",
+   "tools": [
+    "bow"
+   ],
+   "clip": "hold",
+   "body": {
+    "kind": "squire",
+    "who": "sfox"
+   },
+   "lines": [
+    "Breathe out before you let go. That's the whole secret. Took me ten years to learn it."
+   ]
+  },
+  {
+   "id": "old-mags",
+   "name": "Old Mags",
+   "job": "the blacksmith",
+   "role": "resident",
+   "world": "ironpeak",
+   "city": "ironhold",
+   "recommends": "I forged a hundred blades this week. Tonight I am playing {game}. Do the same!",
+   "tools": [
+    "hammer"
+   ],
+   "clip": "hammer",
+   "body": {
+    "kind": "squire",
+    "who": "sbear"
+   },
+   "lines": [
+    "Sparks in my beard every day. My grandmother had the same forge and the same beard. Kidding. Mostly."
+   ]
+  },
+  {
+   "id": "tamsin",
+   "name": "Tamsin",
+   "job": "a squire in training",
+   "role": "resident",
+   "world": "ironpeak",
+   "city": "ironhold",
+   "recommends": "I practise every morning at the dummies. And every evening I play {game}.",
+   "tools": [
+    "sword"
+   ],
+   "clip": "salute",
+   "body": {
+    "kind": "squire",
+    "who": "smouse"
+   },
+   "lines": [
+    "Sir Bram says I'll be ready next summer. He said that last summer too."
+   ]
+  },
+  {
+   "id": "the-herald",
+   "name": "The Herald",
+   "job": "who announces every duel",
+   "role": "resident",
+   "world": "ironpeak",
+   "city": "ironhold",
+   "recommends": "Hear ye! Today's pick from the Herald: {game}!",
+   "tools": [
+    "horn"
+   ],
+   "clip": "hold",
+   "body": {
+    "kind": "knight",
+    "who": "sallet"
+   },
+   "lines": [
+    "I announced a duel once with my voice gone. I did it all with my hands. The crowd loved it."
+   ]
+  },
+  {
+   "id": "ivo",
+   "name": "Ivo",
+   "job": "the shield painter",
+   "role": "resident",
+   "world": "ironpeak",
+   "city": "ironhold",
+   "recommends": "Every shield tells a story. {game} tells a good one too.",
+   "tools": [
+    "brush",
+    "shield"
+   ],
+   "clip": "stir",
+   "body": {
+    "kind": "squire",
+    "who": "sotter"
+   },
+   "lines": [
+    "Every shield I paint gets a tiny moon hidden somewhere. Look closely next time."
+   ]
+  },
+  {
+   "id": "captain-rook",
+   "name": "Captain Rook",
+   "job": "of the city guard",
+   "role": "resident",
+   "world": "ironpeak",
+   "city": "ironhold",
+   "recommends": "Quiet streets today. Go and train, or go and try {game}.",
+   "clip": "salute",
+   "body": {
+    "kind": "knight",
+    "who": "great"
+   },
+   "lines": [
+    "Nothing ever happens on my watch. That's how I like it, and that's how I keep it."
+   ]
+  },
+  {
+   "id": "dame-lysa",
+   "name": "Dame Lysa",
+   "job": "the retired duellist",
+   "role": "resident",
+   "world": "ironpeak",
+   "city": "ironhold",
+   "recommends": "I won forty duels and lost one. The one I lost taught me most. So did {game}.",
+   "tools": [
+    "book"
+   ],
+   "clip": "read",
+   "body": {
+    "kind": "knight",
+    "who": "beaked"
+   },
+   "lines": [
+    "I retired when I started enjoying the losing as much as the winning. Strange, isn't it?"
+   ]
+  },
+  {
+   "id": "juniper",
+   "name": "Juniper",
+   "job": "the herbalist",
+   "role": "resident",
+   "world": "bloomfall",
+   "city": "wildlands",
+   "recommends": "Listen. Wind, birds, water. If you like this quiet, you will like {game}.",
+   "tools": [
+    "basket"
+   ],
+   "clip": "polish",
+   "body": {
+    "kind": "traveller",
+    "who": "otter"
+   },
+   "lines": [
+    "The moss by the river cures nothing at all, but it smells wonderful. That counts for something."
+   ]
+  },
+  {
+   "id": "old-fen",
+   "name": "Old Fen",
+   "job": "the fisherman",
+   "role": "resident",
+   "world": "bloomfall",
+   "city": "wildlands",
+   "recommends": "Nothing bites today. That is fine. More time to think about {game}.",
+   "tools": [
+    "rod"
+   ],
+   "clip": "hold",
+   "body": {
+    "kind": "traveller",
+    "who": "badger"
+   },
+   "lines": [
+    "Haven't caught a fish in three days. Best three days of the year."
+   ]
+  },
+  {
+   "id": "marlow",
+   "name": "Marlow",
+   "job": "the painter",
+   "role": "resident",
+   "world": "bloomfall",
+   "city": "wildlands",
+   "recommends": "I paint the hills every morning. They look a little like {game}.",
+   "tools": [
+    "brush",
+    "palette"
+   ],
+   "clip": "stir",
+   "body": {
+    "kind": "traveller",
+    "who": "owl"
+   },
+   "lines": [
+    "I've painted that hill a hundred times. It's a different hill every time."
+   ]
+  },
+  {
+   "id": "ada",
+   "name": "Ada",
+   "job": "the shepherd",
+   "role": "resident",
+   "world": "bloomfall",
+   "city": "wildlands",
+   "recommends": "The sheep know every path here. I learned the rest from {game}.",
+   "tools": [
+    "crook"
+   ],
+   "clip": "hold",
+   "body": {
+    "kind": "traveller",
+    "who": "ram"
+   },
+   "lines": [
+    "Sheep are smarter than people think. They just don't see the point of showing it."
+   ]
+  },
+  {
+   "id": "sola",
+   "name": "Sola",
+   "job": "the stargazer",
+   "role": "resident",
+   "world": "bloomfall",
+   "city": "wildlands",
+   "recommends": "On clear nights you can see the whole galaxy from the stone circle. Then I play {game}.",
+   "tools": [
+    "book"
+   ],
+   "clip": "read",
+   "body": {
+    "kind": "traveller",
+    "who": "owl"
+   },
+   "lines": [
+    "Tonight there's a comet. Come back after dark and look just above the windmill."
+   ]
+  },
+  {
+   "id": "ranger-pike",
+   "name": "Ranger Pike",
+   "job": "who keeps the trails",
+   "role": "resident",
+   "world": "bloomfall",
+   "city": "wildlands",
+   "recommends": "Follow the paths and the light pillars. And if you want a big world at home: {game}.",
+   "tools": [
+    "crook"
+   ],
+   "clip": "hold",
+   "body": {
+    "kind": "traveller",
+    "who": "badger"
+   },
+   "lines": [
+    "Every trail here was made by someone wandering off the last one. Make your own."
+   ]
+  },
+  {
+   "id": "teo",
+   "name": "Teo",
+   "job": "a traveller resting by the fire",
+   "role": "resident",
+   "world": "bloomfall",
+   "city": "wildlands",
+   "recommends": "I walked here from the far hills. Best company on the way was {game}.",
+   "tools": [
+    "cup"
+   ],
+   "clip": "polish",
+   "body": {
+    "kind": "traveller",
+    "who": "otter"
+   },
+   "lines": [
+    "I came for one night. That was a year ago. The fire's just too comfortable."
+   ]
+  },
+  {
+   "id": "wick",
+   "name": "Wick",
+   "job": "the windmill keeper",
+   "role": "resident",
+   "world": "bloomfall",
+   "city": "wildlands",
+   "recommends": "The windmill turns, the bread rises, and I play {game} while I wait.",
+   "tools": [
+    "broom"
+   ],
+   "clip": "sweep",
+   "body": {
+    "kind": "traveller",
+    "who": "ram"
+   },
+   "lines": [
+    "When the wind stops I oil the sails and listen. Quiet is a sound too."
+   ]
+  },
+  {
+   "id": "mabel",
+   "name": "Mabel",
+   "job": "the baker",
+   "role": "resident",
+   "world": "kettle",
+   "city": "kettleton",
+   "recommends": "Warm buns, warm tea, and a warm game: {game}.",
+   "tools": [
+    "spoon",
+    "bowl"
+   ],
+   "clip": "stir",
+   "body": {
+    "kind": "critter",
+    "who": "bear"
+   },
+   "lines": [
+    "The secret is butter. And patience. And a little more butter.",
+    "Poppy Crumb and I share one rolling pin. She has it on weekdays.",
+    "A bun a day keeps the grumbles away. Two buns, just in case.",
+    "They say the town has grown. I say it has risen."
+   ]
+  },
+  {
+   "id": "pip",
+   "name": "Pip",
+   "job": "the flower seller",
+   "role": "resident",
+   "world": "kettle",
+   "city": "kettleton",
+   "recommends": "Every flower here has a name. My favourite game has one too: {game}.",
+   "tools": [
+    "basket"
+   ],
+   "clip": "polish",
+   "body": {
+    "kind": "critter",
+    "who": "mouse"
+   },
+   "lines": [
+    "Each flower means something. Sunflowers mean 'you made my day'. Take one.",
+    "Fern grows them, I give them names. That one is Geoffrey.",
+    "I am small, but my basket is large. It evens out.",
+    "If you walk to the glass garden, tell the big flower that Pip says hello."
+   ]
+  },
+  {
+   "id": "grandpa-oak",
+   "name": "Grandpa Oak",
+   "job": "who reads in the park",
+   "role": "resident",
+   "world": "kettle",
+   "city": "kettleton",
+   "recommends": "I read a chapter, then I play a little {game}. Perfect afternoon.",
+   "tools": [
+    "book"
+   ],
+   "clip": "read",
+   "body": {
+    "kind": "critter",
+    "who": "rabbit"
+   },
+   "lines": [
+    "I've read this book four times. The ending makes me cry every time, in a nice way.",
+    "I remember when the river was a puddle and the Steps were a step.",
+    "Quillon saves me the books with large letters and small dragons.",
+    "This bench is exactly warm enough between two and four."
+   ]
+  },
+  {
+   "id": "clementine",
+   "name": "Clementine",
+   "job": "the cafe owner",
+   "role": "resident",
+   "world": "kettle",
+   "city": "kettleton",
+   "recommends": "Sit down, have a cup! Everyone here is playing {game} this week.",
+   "tools": [
+    "cup"
+   ],
+   "clip": "polish",
+   "body": {
+    "kind": "critter",
+    "who": "fox"
+   },
+   "lines": [
+    "Regulars get their cup before they ask. You're nearly a regular.",
+    "My cups come from The Warm Wheel. If yours has a thumbprint, Dab says hello.",
+    "Tea first. Then the rest of the day.",
+    "The best table is the one where somebody has just started laughing."
+   ]
+  },
+  {
+   "id": "barnaby",
+   "name": "Barnaby",
+   "job": "the postman",
+   "role": "resident",
+   "world": "kettle",
+   "city": "kettleton",
+   "recommends": "I deliver every letter in town. My own letter of advice: try {game}.",
+   "clip": "idle",
+   "body": {
+    "kind": "critter",
+    "who": "bear"
+   },
+   "lines": [
+    "The kettle on the hill has been whistling for a hundred years. Nobody minds.",
+    "Marjoram sorts, I walk. I have the better view.",
+    "My longest letter was nine pages. My heaviest was one word.",
+    "Dash is faster than me, but I get offered more biscuits."
+   ]
+  },
+  {
+   "id": "hazel",
+   "name": "Hazel",
+   "job": "the knitter",
+   "role": "resident",
+   "world": "kettle",
+   "city": "kettleton",
+   "recommends": "I knitted a scarf while playing {game}. Two lovely things at once.",
+   "tools": [
+    "knitting"
+   ],
+   "clip": "polish",
+   "body": {
+    "kind": "critter",
+    "who": "mouse"
+   },
+   "lines": [
+    "Knitting is just untangling, backwards. That's what my nan said.",
+    "Woolsey taught me everything except how to stop.",
+    "This is a scarf for the clock at the halt. It looks cold up there.",
+    "Knit one, purl one, look at the clouds."
+   ]
+  },
+  {
+   "id": "tumble",
+   "name": "Tumble",
+   "job": "the street musician",
+   "role": "resident",
+   "world": "kettle",
+   "city": "kettleton",
+   "recommends": "This next tune is for {game}. One, two, three!",
+   "tools": [
+    "lute"
+   ],
+   "clip": "play",
+   "body": {
+    "kind": "critter",
+    "who": "fox"
+   },
+   "lines": [
+    "We close when the last customer goes home. Some nights that's very late.",
+    "Reed says my lute is out of tune. I say the town is.",
+    "I know forty songs. Thirty-nine are about soup.",
+    "If you clap in time, I play faster. It is a law of nature."
+   ]
+  },
+  {
+   "id": "fig",
+   "name": "Fig",
+   "job": "who knows every cat in town",
+   "role": "resident",
+   "world": "kettle",
+   "city": "kettleton",
+   "recommends": "There are eight cats in Kettleton. Pet them all! And then, {game}.",
+   "clip": "idle",
+   "body": {
+    "kind": "critter",
+    "who": "rabbit"
+   },
+   "lines": [
+    "Rain makes the town smell like bread and wet stone. My favourite weather.",
+    "There are more cats at Nine Cushions on the River Walk. They told me to tell you.",
+    "A cat that blinks slowly has just said something kind.",
+    "I had a hat. A cat has it now. It suits her."
+   ]
+  },
+  {
+   "id": "unit-seven",
+   "name": "Unit Seven",
+   "job": "a helpful robot",
+   "role": "resident",
+   "world": "tessera",
+   "city": "prism-city",
+   "recommends": "Calculating your taste... Result: {game}. Confidence: high.",
+   "clip": "idle",
+   "body": {
+    "kind": "robot",
+    "who": "round"
+   },
+   "lines": [
+    "Fact: helping is my favourite task. Second favourite: sorting socks by wavelength.",
+    "Auntie Ohm sells me two batteries. One is for a friend. Probability that it is you: rising.",
+    "I have visited all seven districts. My favourite is the one I am in. This has always been true.",
+    "Warning: the noodles are hot. Second warning: you will not care."
+   ]
+  },
+  {
+   "id": "professor-quill",
+   "name": "Professor Quill",
+   "job": "the riddle maker",
+   "role": "resident",
+   "world": "tessera",
+   "city": "prism-city",
+   "recommends": "A riddle: what folds, glows and is worth playing? {game}, of course.",
+   "tools": [
+    "book"
+   ],
+   "clip": "read",
+   "body": {
+    "kind": "robot",
+    "who": "lamp"
+   },
+   "lines": [
+    "Here's a riddle: what gets bigger the more you take away? Think about it on your walk.",
+    "My sister keeps the riddle house. Or does she? You see how our dinners were.",
+    "What goes round the city all day and never gets dizzy? The light tram. Or Presto.",
+    "The Undercity is a riddle whose answer is 'warm'."
+   ]
+  },
+  {
+   "id": "lumi",
+   "name": "Lumi",
+   "job": "a light spirit",
+   "role": "resident",
+   "world": "tessera",
+   "city": "prism-city",
+   "recommends": "Light always finds the shortest path. Your shortest path to fun: {game}.",
+   "tools": [
+    "crystal"
+   ],
+   "clip": "polish",
+   "body": {
+    "kind": "robot",
+    "who": "lamp"
+   },
+   "lines": [
+    "I am made of the light that bounces off mirrors. Please do not stand between me and a wall.",
+    "I was born in the Night Gardens, on the third branch. Fern still keeps my jar.",
+    "Light goes up the hill in the evening and slides down in the morning. I have seen it with my boots off.",
+    "At the Lightworks they ask a beam politely. That is all the magic there is."
+   ]
+  },
+  {
+   "id": "gearwin",
+   "name": "Gearwin",
+   "job": "the city mechanic",
+   "role": "resident",
+   "world": "tessera",
+   "city": "prism-city",
+   "recommends": "I fix the gears that turn the great cube. My break-time game is {game}.",
+   "tools": [
+    "hammer"
+   ],
+   "clip": "hammer",
+   "body": {
+    "kind": "robot",
+    "who": "bell"
+   },
+   "lines": [
+    "Every gear in this city turns another one. Nothing here moves alone. Neither should you.",
+    "The Clock Core gives the beat, the Cube does the dance. I do the oiling.",
+    "Old Copper taught me which bolts are ticklish.",
+    "If a wheel in the Gearworks waves at you, wave back. It is a new one."
+   ]
+  },
+  {
+   "id": "vela",
+   "name": "Vela",
+   "job": "the cartographer",
+   "role": "resident",
+   "world": "tessera",
+   "city": "prism-city",
+   "recommends": "I mapped every street of Prism City twice. I mapped {game} three times.",
+   "tools": [
+    "brush",
+    "palette"
+   ],
+   "clip": "stir",
+   "body": {
+    "kind": "robot",
+    "who": "square"
+   },
+   "lines": [
+    "I counted the tiles in the main square. Twice. Different answers. I'm thrilled.",
+    "Contour draws faster than I walk now. So I have started to run.",
+    "Seven districts, two hundred towers, and one bench that is not on the map. I am keeping it.",
+    "Go up the glass way when the rain stops. The whole map lies there and shines."
+   ]
+  },
+  {
+   "id": "bit",
+   "name": "Bit",
+   "job": "a very small robot",
+   "role": "resident",
+   "world": "tessera",
+   "city": "prism-city",
+   "recommends": "Beep! Bit recommends: {game}! Beep!",
+   "clip": "wave",
+   "body": {
+    "kind": "robot",
+    "who": "square"
+   },
+   "lines": [
+    "Some doors only open when you stop pushing. That's not a riddle, just advice.",
+    "Beep! Grandpa Copper lives down the stairs! Forty-eight stairs! Beep!",
+    "I am number ten thousand and one! That is ten thousand friends and me! Beep!",
+    "Pip and Pop and me have a club! The password is beep!"
+   ]
+  },
+  {
+   "id": "archivist-mox",
+   "name": "Archivist Mox",
+   "job": "keeper of the glass library",
+   "role": "resident",
+   "world": "tessera",
+   "city": "prism-city",
+   "recommends": "Every book in the glass library mentions {game}. Well, one does.",
+   "tools": [
+    "book"
+   ],
+   "clip": "read",
+   "body": {
+    "kind": "robot",
+    "who": "bell"
+   },
+   "lines": [
+    "The best puzzles feel impossible right up until they feel obvious.",
+    "Miss Pane lends the books out. OUT. Into the hands of people. I am quite calm about it.",
+    "We are missing one book. It is glass, so it may be right in front of us.",
+    "The observatory writes to us every morning: 'Still there.' I file it under good news."
+   ]
+  },
+  {
+   "id": "echo",
+   "name": "Echo",
+   "job": "who repeats things",
+   "role": "resident",
+   "world": "tessera",
+   "city": "prism-city",
+   "recommends": "...{game}... {game}... sorry, that was the echo. Try {game}!",
+   "clip": "talk",
+   "body": {
+    "kind": "robot",
+    "who": "round"
+   },
+   "lines": [
+    "Recalibrating friendliness... done. Hello again!",
+    "There is a very good wall in the Undercity. ...in the Undercity.",
+    "Under the dome I say it once and hear it nine times. Nine times. Nine times.",
+    "Somebody answered me from the hill last night. It was not me. It was not me?"
+   ]
+  },
+  {
+   "id": "bounce",
+   "name": "Bounce",
+   "job": "the town mascot",
+   "role": "resident",
+   "world": "skyhop",
+   "city": "bounce-town",
+   "recommends": "Boing! Want to go higher? Play {game}!",
+   "clip": "job",
+   "body": {
+    "kind": "jelly",
+    "who": "star"
+   },
+   "lines": [
+    "I've fallen off every platform in Bounce Town at least once. That's how you learn where they are."
+   ]
+  },
+  {
+   "id": "captain-spring",
+   "name": "Captain Spring",
+   "job": "who tests every bounce pad",
+   "role": "resident",
+   "world": "skyhop",
+   "city": "bounce-town",
+   "recommends": "Every pad in town gets tested twice. {game} passed my test too.",
+   "clip": "job",
+   "body": {
+    "kind": "jelly",
+    "who": "fish"
+   },
+   "lines": [
+    "Jump early, land soft, smile. That's the whole manual."
+   ]
+  },
+  {
+   "id": "lolli",
+   "name": "Lolli",
+   "job": "the candy maker",
+   "role": "resident",
+   "world": "skyhop",
+   "city": "bounce-town",
+   "recommends": "This candy is sugar-free and the fun is free-free. Try {game}!",
+   "clip": "idle",
+   "body": {
+    "kind": "jelly",
+    "who": "sweets"
+   },
+   "lines": [
+    "Spring maintenance is a bouncy job. I've been to the top of the clock tower by accident."
+   ]
+  },
+  {
+   "id": "zip",
+   "name": "Zip",
+   "job": "the fastest kid in town",
+   "role": "resident",
+   "world": "skyhop",
+   "city": "bounce-town",
+   "recommends": "I ran the whole town in a minute. Now I am racing in {game}.",
+   "clip": "walk",
+   "body": {
+    "kind": "jelly",
+    "who": "star"
+   },
+   "lines": [
+    "My record on the jelly route is forty-one seconds. Yours will be better. Probably."
+   ]
+  },
+  {
+   "id": "grandma-gum",
+   "name": "Grandma Gum",
+   "job": "who still jumps higher than you",
+   "role": "resident",
+   "world": "skyhop",
+   "city": "bounce-town",
+   "recommends": "Back in my day we jumped uphill both ways. You kids have {game}.",
+   "clip": "job",
+   "body": {
+    "kind": "jelly",
+    "who": "sweets"
+   },
+   "lines": [
+    "The clouds here are slightly sticky. Don't tell the tourists."
+   ]
+  },
+  {
+   "id": "coach-hop",
+   "name": "Coach Hop",
+   "job": "of the rooftop team",
+   "role": "resident",
+   "world": "skyhop",
+   "city": "bounce-town",
+   "recommends": "Roofs are for running. Weekends are for {game}.",
+   "clip": "talk",
+   "body": {
+    "kind": "jelly",
+    "who": "fish"
+   },
+   "lines": [
+    "Every coin up there was put there by someone who wanted you to climb a bit higher."
+   ]
+  },
+  {
+   "id": "twirl",
+   "name": "Twirl",
+   "job": "the balloon seller",
+   "role": "resident",
+   "world": "skyhop",
+   "city": "bounce-town",
+   "recommends": "Pop the balloons around town, then pop open {game}.",
+   "clip": "wave",
+   "body": {
+    "kind": "jelly",
+    "who": "leaf"
+   },
+   "lines": [
+    "I like the moment at the top of a jump best. Everything goes quiet for a second."
+   ]
+  },
+  {
+   "id": "nimbus",
+   "name": "Nimbus",
+   "job": "a cloud who lives here",
+   "role": "resident",
+   "world": "skyhop",
+   "city": "bounce-town",
+   "recommends": "I float over Bounce Town all day. My favourite view is in {game}.",
+   "clip": "idle",
+   "body": {
+    "kind": "jelly",
+    "who": "leaf"
+   },
+   "lines": [
+    "Bounce Town has no stairs. We voted. It was unanimous."
+   ]
+  },
+  {
+   "id": "poppy-crumb",
+   "name": "Poppy Crumb",
+   "job": "master baker",
+   "role": "resident",
+   "world": "kettle",
+   "city": "kettleton",
+   "place": "the-golden-crust",
+   "clip": "stir",
+   "tools": [
+    "spoon",
+    "bowl"
+   ],
+   "body": {
+    "kind": "maker",
+    "who": "pig"
+   },
+   "lines": [
+    "The oven was lit the day I was born and it has never gone out. We are both a little warm-hearted because of it.",
+    "Rusk folds, I bake, and between us we have never burnt a loaf. Not one that anybody can prove.",
+    "Take the stairs at the back if you like. They come out on the quay, where the flour boats used to land.",
+    "Damson over in the garden buys my old bread for the birds. Then she sends me plum jam. I call that a good trade.",
+    "You can tell a loaf is done by knocking on it. If somebody answers, it is not done."
+   ]
+  },
+  {
+   "id": "rusk",
+   "name": "Rusk",
+   "job": "the baker's apprentice",
+   "role": "resident",
+   "world": "kettle",
+   "city": "kettleton",
+   "place": "the-golden-crust",
+   "size": 0.8,
+   "clip": "polish",
+   "tools": [
+    "basket"
+   ],
+   "body": {
+    "kind": "critter",
+    "who": "mouse"
+   },
+   "lines": [
+    "I get up at four. The bread gets up at five. I am still winning.",
+    "Poppy lets me shape the rolls. The ones that look like hats are mine.",
+    "Digby takes six rolls for the first tram every morning. He says they are for the passengers. There are no passengers at six.",
+    "One day I will bake a loaf as big as the tram. I have already measured the tram."
+   ]
+  },
+  {
+   "id": "quillon",
+   "name": "Quillon",
+   "job": "the bookseller",
+   "role": "resident",
+   "world": "kettle",
+   "city": "kettleton",
+   "place": "page-and-pillow",
+   "clip": "read",
+   "tools": [
+    "book"
+   ],
+   "body": {
+    "kind": "maker",
+    "who": "tortoise"
+   },
+   "lines": [
+    "No hurry. The good books wait. The very good ones hide.",
+    "I have read everything on the left wall. I started when it was a smaller wall.",
+    "Up the steps in the corner there is a terrace on the roof. Take a cushion, bring it back.",
+    "Juno paints the river from my roof when it rains. I tell her rain is wet. She tells me that is the point.",
+    "Somebody returns the same book every spring, and every spring there is a new pressed flower in it."
+   ]
+  },
+  {
+   "id": "myrtle",
+   "name": "Myrtle",
+   "job": "who is writing a very long story",
+   "role": "resident",
+   "world": "kettle",
+   "city": "kettleton",
+   "place": "page-and-pillow",
+   "clip": "stir",
+   "tools": [
+    "brush",
+    "book"
+   ],
+   "body": {
+    "kind": "traveller",
+    "who": "owl"
+   },
+   "lines": [
+    "Chapter forty. The hero has finally found the front door.",
+    "I put everybody in town into my story. Cinder is a dragon. Cinder does not know yet.",
+    "Quillon says a book is finished when you stop writing. That sounds too easy.",
+    "I need a word for the smell of rain on warm stone. If you find it, leave it on the table."
+   ]
+  },
+  {
+   "id": "fern",
+   "name": "Fern",
+   "job": "keeper of the glass garden",
+   "role": "resident",
+   "world": "kettle",
+   "city": "kettleton",
+   "place": "the-glass-garden",
+   "clip": "polish",
+   "tools": [
+    "basket"
+   ],
+   "body": {
+    "kind": "maker",
+    "who": "goose"
+   },
+   "lines": [
+    "Walk slowly in here. The ferns uncurl if they think nobody is watching.",
+    "The big one at the back opens only for people who water it. It is a little proud.",
+    "Pip sells my flowers in the square. The crooked ones go first. People like a flower with a story.",
+    "Old Sprig says he planted the palm. The palm says nothing, so we let him.",
+    "Warm glass, wet leaves, a bit of humming. That is all the magic there is."
+   ]
+  },
+  {
+   "id": "old-sprig",
+   "name": "Old Sprig",
+   "job": "who planted the palm",
+   "role": "resident",
+   "world": "kettle",
+   "city": "kettleton",
+   "place": "the-glass-garden",
+   "clip": "polish",
+   "tools": [
+    "cup"
+   ],
+   "body": {
+    "kind": "traveller",
+    "who": "ram"
+   },
+   "lines": [
+    "I was as tall as this palm once. Well. It was as small as me.",
+    "Ambrose's bees come in through the third window from the left. We leave it open for them.",
+    "Fern sings to the seedlings. I only talk to them. Mine grow slower but they are better informed.",
+    "Sit a minute. Nothing in a garden was ever late."
+   ]
+  },
+  {
+   "id": "woolsey",
+   "name": "Woolsey",
+   "job": "who knits for the whole town",
+   "role": "resident",
+   "world": "kettle",
+   "city": "kettleton",
+   "place": "loop-and-purl",
+   "clip": "polish",
+   "tools": [
+    "knitting"
+   ],
+   "dye": [
+    "#9e6b52",
+    "#61424c"
+   ],
+   "body": {
+    "kind": "traveller",
+    "who": "ram"
+   },
+   "lines": [
+    "Yes, it is my own wool. No, it does not tickle.",
+    "That ball in the middle? It began as a sock. I got carried away.",
+    "Hazel learned to knit on that stool. Now she is faster than me. I tell everybody I let her win.",
+    "Bobbin mixes the colours. Yesterday he made a blue so blue that the cat apologised to it.",
+    "A dropped stitch is just a very small window."
+   ]
+  },
+  {
+   "id": "bobbin",
+   "name": "Bobbin",
+   "job": "who mixes the colours",
+   "role": "resident",
+   "world": "kettle",
+   "city": "kettleton",
+   "place": "loop-and-purl",
+   "clip": "stir",
+   "tools": [
+    "brush",
+    "bowl"
+   ],
+   "body": {
+    "kind": "maker",
+    "who": "squirrel"
+   },
+   "lines": [
+    "Onion skins for gold, walnut for brown, and for red I do not tell.",
+    "My tail was green for a week. Best week of my life.",
+    "Damson gives me the skins of her plums. Half of Kettleton is wearing jam and has no idea.",
+    "Give the big ball a push. Go on. Everybody wants to."
+   ]
+  },
+  {
+   "id": "tock",
+   "name": "Tock",
+   "job": "the toy maker",
+   "role": "resident",
+   "world": "kettle",
+   "city": "kettleton",
+   "place": "the-tin-whistle",
+   "clip": "hammer",
+   "tools": [
+    "hammer"
+   ],
+   "dye": [
+    "#8c663d",
+    "#45576b"
+   ],
+   "body": {
+    "kind": "maker",
+    "who": "squirrel"
+   },
+   "lines": [
+    "The little train has gone round this shop for eleven years. It has never once asked where it is going.",
+    "Every toy gets one secret. The rocking horse has a pocket. The duck knows a song.",
+    "The back door leads to the yard. If a hoop rolls past you, please roll it back.",
+    "Button tests everything. If Button cannot break it in a day, it is ready.",
+    "I once made a tin moon for The Little Moon. Flicker hung it up the wrong way round, and it was better."
+   ]
+  },
+  {
+   "id": "button",
+   "name": "Button",
+   "job": "chief toy tester",
+   "role": "resident",
+   "world": "kettle",
+   "city": "kettleton",
+   "place": "the-tin-whistle",
+   "size": 0.72,
+   "clip": "wave",
+   "body": {
+    "kind": "critter",
+    "who": "fox"
+   },
+   "lines": [
+    "I break toys. It is my actual job. Ask Tock.",
+    "The train is called Gerald. Do not call it anything else.",
+    "Twig and me are building a kite so big that it takes two to carry it and four to be scared of it.",
+    "When I grow up I want to be medium."
+   ]
+  },
+  {
+   "id": "marjoram",
+   "name": "Marjoram",
+   "job": "the postmistress",
+   "role": "resident",
+   "world": "kettle",
+   "city": "kettleton",
+   "place": "halt-post-office",
+   "clip": "polish",
+   "dye": [
+    "#475473",
+    "#9e8561"
+   ],
+   "body": {
+    "kind": "maker",
+    "who": "goose"
+   },
+   "lines": [
+    "Every letter goes out the same day. Even the ones without an address. Those take a little longer to arrive.",
+    "Barnaby carries the letters for the square, Dash carries the ones that cannot wait.",
+    "Three pigeonholes, three parts of town. If you have quick hands, I have a full sack.",
+    "Somebody writes to the river every month. Wade reads it out loud from his boat. It seems right.",
+    "A parcel that rattles is a present. A parcel that ticks is from Tock."
+   ]
+  },
+  {
+   "id": "dash",
+   "name": "Dash",
+   "job": "the express messenger",
+   "role": "resident",
+   "world": "kettle",
+   "city": "kettleton",
+   "place": "halt-post-office",
+   "clip": "idle",
+   "dye": [
+    "#854738",
+    "#4c615c"
+   ],
+   "body": {
+    "kind": "critter",
+    "who": "rabbit"
+   },
+   "lines": [
+    "Can't stop. Well, I can stop. I just don't tell anybody.",
+    "From here to the top of the Steps in four minutes. Three if Cinder has not washed them.",
+    "I once raced the tram. Digby waited for me at every stop. That was worse than losing.",
+    "Marjoram never runs and she is never late. I do not know how she does it."
+   ]
+  },
+  {
+   "id": "velvet",
+   "name": "Velvet",
+   "job": "who runs Nine Cushions",
+   "role": "resident",
+   "world": "kettle",
+   "city": "kettleton",
+   "place": "nine-cushions",
+   "clip": "polish",
+   "tools": [
+    "cup"
+   ],
+   "body": {
+    "kind": "maker",
+    "who": "cat"
+   },
+   "lines": [
+    "Nine cushions, seven cats. The other two are for guests who behave.",
+    "You do not choose a cat here. Sit down and see who has chosen you.",
+    "Fig comes by every evening and greets them all by name. They pretend not to care. They wait by the door from six.",
+    "Reed plays next door until late. The cats like the slow songs. I like it when he forgets the words.",
+    "Shoes may stay on. Hurry may not."
+   ]
+  },
+  {
+   "id": "burdock",
+   "name": "Burdock",
+   "job": "a guest since Tuesday",
+   "role": "resident",
+   "world": "kettle",
+   "city": "kettleton",
+   "place": "nine-cushions",
+   "clip": "sit",
+   "tools": [
+    "cup"
+   ],
+   "name_in_old_game": "Moss",
+   "body": {
+    "kind": "traveller",
+    "who": "badger"
+   },
+   "lines": [
+    "I came in for one cup of tea. That was Tuesday. There is a cat on my coat.",
+    "I cannot get up. It would be rude.",
+    "Velvet brings me soup. Beck brings me fish. The fish does not reach me.",
+    "If anybody asks at the ferry, tell Wade I am coming. Probably."
+   ]
+  },
+  {
+   "id": "reed",
+   "name": "Reed",
+   "job": "who mends and plays anything with strings",
+   "role": "resident",
+   "world": "kettle",
+   "city": "kettleton",
+   "place": "reed-and-string",
+   "clip": "play",
+   "tools": [
+    "lute"
+   ],
+   "body": {
+    "kind": "maker",
+    "who": "frog"
+   },
+   "lines": [
+    "An instrument that is not played goes quiet inside. So I play all of them. In turns.",
+    "The five bells will answer you if you listen first. Try to repeat what they say.",
+    "Tumble bought his lute here. He paid with a song. I still have it.",
+    "When the river is high, the drum hums on its own. I tell people it is me.",
+    "Wrong notes are only notes that came too early."
+   ]
+  },
+  {
+   "id": "sonata",
+   "name": "Sonata",
+   "job": "the singer",
+   "role": "resident",
+   "world": "kettle",
+   "city": "kettleton",
+   "place": "reed-and-string",
+   "clip": "talk",
+   "dye": [
+    "#785466",
+    "#94856b"
+   ],
+   "body": {
+    "kind": "maker",
+    "who": "cat"
+   },
+   "lines": [
+    "La. No. Laaa. Yes. That was today's work.",
+    "I sing on the bridge at dusk. The echo has a better voice, but I have better hats.",
+    "Reed wrote me a song about soup. It is the saddest song I know.",
+    "Lulu says I should sing in the pictures. The pictures are silent. I told her that is their loss."
+   ]
+  },
+  {
+   "id": "bramley",
+   "name": "Bramley",
+   "job": "the potter",
+   "role": "resident",
+   "world": "kettle",
+   "city": "kettleton",
+   "place": "the-warm-wheel",
+   "clip": "stir",
+   "tools": [
+    "bowl"
+   ],
+   "body": {
+    "kind": "maker",
+    "who": "hog"
+   },
+   "lines": [
+    "Clay remembers every finger that touched it. So wash your hands, but not too well.",
+    "The wheel is free if you want a try. Slow at the bottom, brave at the top.",
+    "Half the teapots in Kettle Tea House are mine. The ones with crooked spouts are Dab's. They pour better.",
+    "My quills are very good for making holes in things. Mostly on purpose.",
+    "The kiln has a temper. We feed it at noon and do not mention the weather."
+   ]
+  },
+  {
+   "id": "dab",
+   "name": "Dab",
+   "job": "the potter's apprentice",
+   "role": "resident",
+   "world": "kettle",
+   "city": "kettleton",
+   "place": "the-warm-wheel",
+   "size": 0.88,
+   "clip": "stir",
+   "tools": [
+    "brush",
+    "cup"
+   ],
+   "body": {
+    "kind": "traveller",
+    "who": "otter"
+   },
+   "lines": [
+    "I paint the rims. If you see a thumbprint, that is my signature.",
+    "Bramley says I am ready to make a big one. I have been thinking about it for a month.",
+    "I made a bowl for every cat at Nine Cushions. They sleep in them. They are not that kind of bowl.",
+    "Glaze is grey until the fire gets it. Then it turns out to have been blue all along."
+   ]
+  },
+  {
+   "id": "damson",
+   "name": "Damson",
+   "job": "the jam cook",
+   "role": "resident",
+   "world": "kettle",
+   "city": "kettleton",
+   "place": "bramble-kitchen",
+   "clip": "stir",
+   "tools": [
+    "spoon"
+   ],
+   "dye": [
+    "#784c66",
+    "#99784c"
+   ],
+   "body": {
+    "kind": "maker",
+    "who": "pig"
+   },
+   "lines": [
+    "Stir to the left for plum, to the right for berry, and never, ever stop to look out of the window.",
+    "It is ready when a drop sits still on a cold plate and thinks about its life.",
+    "Ambrose gives me honey, I give him empty jars. Neither of us has ever counted.",
+    "Tansy ate the labels once. That year everything was called Surprise.",
+    "Poppy and I were at school together. She burnt the school kitchen. I made it smell nice."
+   ]
+  },
+  {
+   "id": "tansy",
+   "name": "Tansy",
+   "job": "who picks the berries",
+   "role": "resident",
+   "world": "kettle",
+   "city": "kettleton",
+   "place": "bramble-kitchen",
+   "size": 0.78,
+   "clip": "polish",
+   "tools": [
+    "basket"
+   ],
+   "dye": [
+    "#596947",
+    "#a17038"
+   ],
+   "body": {
+    "kind": "critter",
+    "who": "mouse"
+   },
+   "lines": [
+    "One for the basket, one for me. One for the basket. One for... no, that was mine too.",
+    "The best berries grow behind the beehives. The bees know. The bees let me.",
+    "I am allowed to lick the spoon if I say which berry it was. I always say plum.",
+    "Damson hums when it is nearly done. You can set a clock by it."
+   ]
+  },
+  {
+   "id": "mister-flicker",
+   "name": "Mister Flicker",
+   "job": "the projectionist",
+   "role": "resident",
+   "world": "kettle",
+   "city": "kettleton",
+   "place": "the-little-moon",
+   "clip": "polish",
+   "dye": [
+    "#544c5c",
+    "#a86b47"
+   ],
+   "body": {
+    "kind": "maker",
+    "who": "mole"
+   },
+   "lines": [
+    "I do not see very well. I listen to the pictures. This one sounds blue.",
+    "The film goes round, the light goes straight, and in between there is a story. Do not ask me how.",
+    "Digby is my cousin. He drives in circles, I roll in circles. It runs in the family.",
+    "Tonight we show little pieces of every game in the galaxy. Tomorrow also. I like them.",
+    "The tin moon over the door is by Tock. Everybody says it is upside down. It is the rest that is upside down."
+   ]
+  },
+  {
+   "id": "lulu",
+   "name": "Lulu",
+   "job": "who shows you to your seat",
+   "role": "resident",
+   "world": "kettle",
+   "city": "kettleton",
+   "place": "the-little-moon",
+   "clip": "idle",
+   "dye": [
+    "#8c3333",
+    "#b89957"
+   ],
+   "body": {
+    "kind": "maker",
+    "who": "cat"
+   },
+   "lines": [
+    "Row two, the seat that squeaks. It is the best one, trust me.",
+    "I have seen the end of every picture and the beginning of none. I am always at the door.",
+    "Sonata hums along. In a silent film. Beautifully.",
+    "Popcorn is on the house. Please do not feed the piano."
+   ]
+  },
+  {
+   "id": "digby",
+   "name": "Digby",
+   "job": "the tram driver",
+   "role": "resident",
+   "world": "kettle",
+   "city": "kettleton",
+   "clip": "salute",
+   "body": {
+    "kind": "maker",
+    "who": "mole"
+   },
+   "lines": [
+    "Five stops, one line, no hurry. Hop on when she stands still.",
+    "The tram stops for anybody. Ducks, hats, people who are thinking.",
+    "Flicker is my cousin. We both like things that go round and hum.",
+    "Rusk brings me rolls at six. They are for the passengers. I am very fond of the passengers.",
+    "She has a bell, a whistle and a cough. If you hear all three, step back."
+   ]
+  },
+  {
+   "id": "captain-wade",
+   "name": "Captain Wade",
+   "job": "the ferry captain",
+   "role": "resident",
+   "world": "kettle",
+   "city": "kettleton",
+   "clip": "wave",
+   "dye": [
+    "#475473",
+    "#9e5438"
+   ],
+   "body": {
+    "kind": "maker",
+    "who": "frog"
+   },
+   "lines": [
+    "The river goes one way. I go both. That is why they call me captain.",
+    "I read the river its post on Sundays. It never writes back, but it listens.",
+    "Beck says there is a fish here as long as a punt. Beck also says he is a good cook.",
+    "Burdock has a ticket from Tuesday. I keep his seat dry.",
+    "Falling in is free. Climbing out is a skill. The stairs are over there."
+   ]
+  },
+  {
+   "id": "posy",
+   "name": "Posy",
+   "job": "who sells buns from a basket",
+   "role": "resident",
+   "world": "kettle",
+   "city": "kettleton",
+   "clip": "idle",
+   "tools": [
+    "basket"
+   ],
+   "dye": [
+    "#94856b",
+    "#9e6b52"
+   ],
+   "body": {
+    "kind": "maker",
+    "who": "goose"
+   },
+   "lines": [
+    "Still warm! Well, warm-ish! Well, buns!",
+    "Poppy bakes them, I shout about them. It takes two.",
+    "The pigeons know my timetable better than I do.",
+    "Follow the lane round. It bends because the first baker walked it carrying a very wide tray."
+   ]
+  },
+  {
+   "id": "hob",
+   "name": "Hob",
+   "job": "the lamplighter",
+   "role": "resident",
+   "world": "kettle",
+   "city": "kettleton",
+   "clip": "hold",
+   "tools": [
+    "crook"
+   ],
+   "dye": [
+    "#544c5c",
+    "#8c663d"
+   ],
+   "body": {
+    "kind": "maker",
+    "who": "hog"
+   },
+   "lines": [
+    "Two hundred and eleven lamps. I say good evening to every one.",
+    "The lamp by the third bridge goes out when somebody lies near it. It is a very useful lamp.",
+    "Cinder and I start at opposite ends of town. We meet in the middle and share an apple.",
+    "Dark is not the opposite of light. It is only where I have not been yet.",
+    "Look up on the Steps at night. The windows make a second town in the sky."
+   ]
+  },
+  {
+   "id": "cinder",
+   "name": "Cinder",
+   "job": "who sweeps the Steps",
+   "role": "resident",
+   "world": "kettle",
+   "city": "kettleton",
+   "clip": "sweep",
+   "tools": [
+    "broom"
+   ],
+   "dye": [
+    "#9e6b52",
+    "#52614c"
+   ],
+   "body": {
+    "kind": "traveller",
+    "who": "badger"
+   },
+   "lines": [
+    "Forty-five steps. Dust comes down, I go up. We nod to each other.",
+    "Myrtle keeps looking at me and writing things down. Do I look like a dragon to you?",
+    "The best view is from the very top, with your back to it, for a moment. Then turn round.",
+    "Dash runs over my wet stairs every single day. One day I shall sell tickets."
+   ]
+  },
+  {
+   "id": "juno",
+   "name": "Juno",
+   "job": "who paints the river",
+   "role": "resident",
+   "world": "kettle",
+   "city": "kettleton",
+   "clip": "stir",
+   "tools": [
+    "brush",
+    "palette"
+   ],
+   "dye": [
+    "#6b403d",
+    "#a88f61"
+   ],
+   "body": {
+    "kind": "traveller",
+    "who": "owl"
+   },
+   "lines": [
+    "I have painted this bridge ninety times. It keeps moving.",
+    "Everybody thinks water is blue. Look again. It is mostly houses.",
+    "Bobbin mixes my colours. He throws in a walnut for luck.",
+    "Quillon has my first painting in his shop. It hangs behind the door. He says so that it is a surprise."
+   ]
+  },
+  {
+   "id": "beck",
+   "name": "Beck",
+   "job": "who is after one particular fish",
+   "role": "resident",
+   "world": "kettle",
+   "city": "kettleton",
+   "clip": "hold",
+   "tools": [
+    "rod"
+   ],
+   "body": {
+    "kind": "traveller",
+    "who": "otter"
+   },
+   "lines": [
+    "Shh. He is listening.",
+    "He is as long as a punt and he has a moustache. We respect each other.",
+    "I caught a boot once. It was Wade's. He was still in it.",
+    "Burdock promised to help me with the net. On Tuesday, he said."
+   ]
+  },
+  {
+   "id": "twig",
+   "name": "Twig",
+   "job": "who asks riddles",
+   "role": "resident",
+   "world": "kettle",
+   "city": "kettleton",
+   "size": 0.74,
+   "clip": "wave",
+   "dye": [
+    "#596947",
+    "#9e5438"
+   ],
+   "body": {
+    "kind": "maker",
+    "who": "squirrel"
+   },
+   "lines": [
+    "What has a spout, a lid and a whole town around it? You are standing in it!",
+    "What goes round all day and never gets dizzy? Bramley's wheel. Or Gerald the train. Both count.",
+    "What gets wetter the more it dries? A towel! Velvet told me that one.",
+    "What has forty-five teeth and never bites? The Steps! Get it?",
+    "Button and me need a very long tail for a kite. If you see one that nobody is using, tell us."
+   ]
+  },
+  {
+   "id": "ambrose",
+   "name": "Ambrose",
+   "job": "the beekeeper",
+   "role": "resident",
+   "world": "kettle",
+   "city": "kettleton",
+   "clip": "hold",
+   "tools": [
+    "crook"
+   ],
+   "dye": [
+    "#99784c",
+    "#94856b"
+   ],
+   "body": {
+    "kind": "traveller",
+    "who": "ram"
+   },
+   "lines": [
+    "Stand still and hum. They think you are a very large flower.",
+    "Lime blossom in June, bramble in July, and in August they just show off.",
+    "Damson puts my honey into the plum jam. She thinks I cannot taste it.",
+    "The bees know everybody in Kettleton. They like Fern best. I am third.",
+    "If you get lost in the Garden Quarter, follow a bee. It also does not know, but it is confident."
+   ]
+  },
+  {
+   "id": "crumbwick",
+   "name": "Crumbwick",
+   "job": "the night baker",
+   "role": "resident",
+   "world": "hollowmoon",
+   "city": "hollow-town",
+   "place": "the-night-loaf",
+   "clip": "stir",
+   "tools": [
+    "spoon",
+    "bowl"
+   ],
+   "dye": [
+    "#2e3852",
+    "#9e947a"
+   ],
+   "body": {
+    "kind": "maker",
+    "who": "mole"
+   },
+   "lines": [
+    "I bake from dusk to dawn. Bread that has never seen the sun is much calmer.",
+    "Nell sells in the square, I sell under the ground lamp. Same dough, different secrets.",
+    "The rolls with two raisins are looking at you. That is all they do. It is quite friendly.",
+    "Sixpence brings the flour by boat, and never makes a ripple. I once counted.",
+    "Take the back door if you like quiet. It opens among the lantern trees."
+   ]
+  },
+  {
+   "id": "dot",
+   "name": "Dot",
+   "job": "who draws the faces on the rolls",
+   "role": "resident",
+   "world": "hollowmoon",
+   "city": "hollow-town",
+   "place": "the-night-loaf",
+   "size": 0.85,
+   "clip": "stir",
+   "tools": [
+    "brush"
+   ],
+   "name_in_old_game": "Pip-Pip",
+   "body": {
+    "kind": "ghost",
+    "who": "small"
+   },
+   "lines": [
+    "This one is surprised. This one is VERY surprised. This one has just met you.",
+    "I cannot eat them. I float. But I can smell them all the way through.",
+    "Crumbwick says no teeth on the faces. I gave one of them teeth. We sold it to Professor Grin.",
+    "Bun with a smile, bun with a frown, bun that is thinking about boats."
+   ]
+  },
+  {
+   "id": "ottoline-veil",
+   "name": "Ottoline Veil",
+   "job": "who reads tea, cards and gloves",
+   "role": "resident",
+   "world": "hollowmoon",
+   "city": "hollow-town",
+   "place": "the-velvet-eye",
+   "clip": "polish",
+   "tools": [
+    "crystal"
+   ],
+   "dye": [
+    "#573857",
+    "#9e753d"
+   ],
+   "body": {
+    "kind": "cloak",
+    "who": "shawl"
+   },
+   "lines": [
+    "Sit. I see a door. You came through it. You see? It works.",
+    "Madame Wisp in the square reads the future. I read the day before yesterday. It is far more accurate.",
+    "The three cups on my table move when nobody watches. Try to watch.",
+    "Your left glove is luckier than your right one. You have no gloves? That explains everything.",
+    "I told Barnabus Tick what time it is. He was grateful. Nobody ever tells him."
+   ]
+  },
+  {
+   "id": "third-cousin-mortimer",
+   "name": "Third Cousin Mortimer",
+   "job": "who is only visiting",
+   "role": "resident",
+   "world": "hollowmoon",
+   "city": "hollow-town",
+   "place": "the-velvet-eye",
+   "clip": "polish",
+   "tools": [
+    "cup"
+   ],
+   "body": {
+    "kind": "ghost",
+    "who": "scarf"
+   },
+   "lines": [
+    "I came to ask Ottoline when I shall leave. She said: later. That was eighty years ago.",
+    "I am the voice in the curtain. Do not tell the customers. They tip better.",
+    "Pale Agnes is my cousin on the foggy side.",
+    "The carpet is new. Well. New to me."
+   ]
+  },
+  {
+   "id": "isolde-wick",
+   "name": "Isolde Wick",
+   "job": "who makes lanterns",
+   "role": "resident",
+   "world": "hollowmoon",
+   "city": "hollow-town",
+   "place": "wick-and-glass",
+   "clip": "hammer",
+   "tools": [
+    "hammer"
+   ],
+   "dye": [
+    "#703d29",
+    "#ad8542"
+   ],
+   "body": {
+    "kind": "traveller",
+    "who": "owl"
+   },
+   "lines": [
+    "A lantern is a small room for a small guest. Make the guest comfortable.",
+    "Green glass for the way out, amber for the way home. Tobias taught me that, and he should know.",
+    "Hang the light you like best over the bench. The others will not mind. They have each other.",
+    "Crispin sells them, I make them, and Old Tobias breaks them. It keeps the three of us in work.",
+    "The big one in the middle has never gone out. We do not talk about it, so that it does not notice."
+   ]
+  },
+  {
+   "id": "glim",
+   "name": "Glim",
+   "job": "who holds the light",
+   "role": "resident",
+   "world": "hollowmoon",
+   "city": "hollow-town",
+   "place": "wick-and-glass",
+   "size": 0.78,
+   "clip": "wave",
+   "dye": [
+    "#2e3852",
+    "#a88038"
+   ],
+   "body": {
+    "kind": "critter",
+    "who": "mouse"
+   },
+   "lines": [
+    "I hold the light while Isolde works. It is the most important job. If I sneeze it gets dark.",
+    "When I am big I will carry the long pole and light the whole street with one jump.",
+    "I named every lantern on the ceiling. That one is also called Glim. It was a busy day.",
+    "Moth and I play lamp tag. Moth is always it."
+   ]
+  },
+  {
+   "id": "hedda-tallow",
+   "name": "Hedda Tallow",
+   "job": "mistress of the candle works",
+   "role": "resident",
+   "world": "hollowmoon",
+   "city": "hollow-town",
+   "place": "the-tallow-house",
+   "clip": "stir",
+   "tools": [
+    "spoon"
+   ],
+   "dye": [
+    "#857557",
+    "#573833"
+   ],
+   "body": {
+    "kind": "maker",
+    "who": "pig"
+   },
+   "lines": [
+    "Dip, wait, dip, wait. People say it is slow. People have never been a candle.",
+    "The candles for the graveyard are the fat ones. They have a long night and good company.",
+    "Brother Ash buys a candle for every year of the bell. I have stopped asking how many that is. I just bring the cart.",
+    "The bees that make my wax work at night. They wear nothing special. They just know the way.",
+    "My sister Berry works at the undertaker's. She laughs louder than I do. It is a loud family."
+   ]
+  },
+  {
+   "id": "stub",
+   "name": "Stub",
+   "job": "who trims the wicks",
+   "role": "resident",
+   "world": "hollowmoon",
+   "city": "hollow-town",
+   "place": "the-tallow-house",
+   "size": 0.86,
+   "clip": "polish",
+   "dye": [
+    "#3d4c38",
+    "#9e947a"
+   ],
+   "body": {
+    "kind": "cloak",
+    "who": "patches"
+   },
+   "lines": [
+    "I used to be taller. That is a candle joke. I have eleven of them.",
+    "What does a candle say to another candle? Going out tonight? That is another one.",
+    "Hedda says my jokes burn slowly. She means it kindly. I think.",
+    "I trimmed a wick so well that it lit itself out of gratitude."
+   ]
+  },
+  {
+   "id": "tilda-hollis",
+   "name": "Tilda Hollis",
+   "job": "the clockmaker's daughter",
+   "role": "resident",
+   "world": "hollowmoon",
+   "city": "hollow-town",
+   "place": "hollis-and-daughter",
+   "clip": "polish",
+   "tools": [
+    "hammer"
+   ],
+   "dye": [
+    "#2e5757",
+    "#9e753d"
+   ],
+   "body": {
+    "kind": "critter",
+    "who": "fox"
+   },
+   "lines": [
+    "Father says every clock in town stopped at the same minute. I say they are all waiting for the same thing.",
+    "I got four of them going again. They go backwards. I am counting that as four.",
+    "There is a stair at the back up to the clock walk. From there you can see all the wrong times at once.",
+    "Barnabus Tick winds things that should not be wound. Last week it was a cat.",
+    "The little hand is patient, the long hand is nervous, and the bird does not care about either."
+   ]
+  },
+  {
+   "id": "barnabus-tick",
+   "name": "Barnabus Tick",
+   "job": "who winds things up",
+   "role": "resident",
+   "world": "hollowmoon",
+   "city": "hollow-town",
+   "place": "hollis-and-daughter",
+   "clip": "read",
+   "tools": [
+    "book"
+   ],
+   "dye": [
+    "#4c473d",
+    "#75422e"
+   ],
+   "body": {
+    "kind": "maker",
+    "who": "tortoise"
+   },
+   "lines": [
+    "I am exactly on time. For which day, that is the question.",
+    "I have wound this shop every evening since before it was evening.",
+    "Tilda has quick fingers. I have slow ones. Together we are exactly right twice a day.",
+    "Hush. Hear that? No? That is the sound of a clock thinking."
+   ]
+  },
+  {
+   "id": "signor-felt",
+   "name": "Signor Felt",
+   "job": "who pulls the strings",
+   "role": "resident",
+   "world": "hollowmoon",
+   "city": "hollow-town",
+   "place": "the-little-strings",
+   "clip": "talk",
+   "dye": [
+    "#702e33",
+    "#292933"
+   ],
+   "body": {
+    "kind": "maker",
+    "who": "cat"
+   },
+   "lines": [
+    "I pull the strings, the puppets do the acting. On Mondays it is the other way round.",
+    "Our great play has one act, no end, and a very good hat.",
+    "The big playhouse next door is closed. And yet every night somebody claps in there. We bow, to be polite.",
+    "Take the cross of wood and lift it. Slowly! He has not danced since supper.",
+    "Marigold Moth sewed all the costumes. The dragon asked for pockets."
+   ]
+  },
+  {
+   "id": "little-oh",
+   "name": "Little Oh",
+   "job": "who is certainly not a puppet",
+   "role": "resident",
+   "world": "hollowmoon",
+   "city": "hollow-town",
+   "place": "the-little-strings",
+   "size": 0.8,
+   "clip": "wave",
+   "body": {
+    "kind": "ghost",
+    "who": "round"
+   },
+   "lines": [
+    "I am NOT a puppet. Look. No strings. I checked twice.",
+    "I sit in the first row at every show. I also sit in the last row. I am quick.",
+    "The dragon is my favourite. He forgets his words as well.",
+    "Professor Grin laughed so much once that we had to look for his hat until morning."
+   ]
+  },
+  {
+   "id": "lady-muslin",
+   "name": "Lady Muslin",
+   "job": "who pours the tea",
+   "role": "resident",
+   "world": "hollowmoon",
+   "city": "hollow-town",
+   "place": "the-pale-cup",
+   "clip": "polish",
+   "tools": [
+    "cup"
+   ],
+   "body": {
+    "kind": "ghost",
+    "who": "bonnet"
+   },
+   "lines": [
+    "One lump or two? It makes no difference to us, it falls straight through. But one likes to be asked.",
+    "The living are very welcome. Please do not sit on Mister Hem. He is the chair by the window. No, IN the chair.",
+    "The pot is never empty and never quite full. We have grown used to each other.",
+    "Pale Agnes learned her manners here. I taught her to knock before walking through a wall.",
+    "Out of the window you can see the fog come in. It takes the corner table. It always does."
+   ]
+  },
+  {
+   "id": "mister-hem",
+   "name": "Mister Hem",
+   "job": "who is in the chair by the window",
+   "role": "resident",
+   "world": "hollowmoon",
+   "city": "hollow-town",
+   "place": "the-pale-cup",
+   "clip": "read",
+   "tools": [
+    "book"
+   ],
+   "dye": [
+    "#808f99",
+    "#5c6685"
+   ],
+   "body": {
+    "kind": "ghost",
+    "who": "round"
+   },
+   "lines": [
+    "I have been reading this page for a century. It is a very good page.",
+    "People keep sitting on me. It is warm. I do not complain.",
+    "Once a year I turn the page. We make a little party of it. There is cake that nobody can eat.",
+    "Sexton Mull digs so tidily. I had him do my own. Lovely corners."
+   ]
+  },
+  {
+   "id": "professor-grin",
+   "name": "Professor Grin",
+   "job": "the cheerful undertaker",
+   "role": "resident",
+   "world": "hollowmoon",
+   "city": "hollow-town",
+   "place": "grin-and-berry",
+   "clip": "wave",
+   "dye": [
+    "#292933",
+    "#9e5c38"
+   ],
+   "body": {
+    "kind": "cloak",
+    "who": "hat"
+   },
+   "lines": [
+    "Come in, come in! No appointment? Splendid! Nobody ever has one!",
+    "We bury hats, old boots, bad habits and one very tired sofa. People we leave in peace.",
+    "A good funeral has three things: flowers, a brass band, and cake. Mostly cake.",
+    "Yellow curtains! Berry's idea. The room was so grey that the ghosts complained.",
+    "I collect jokes. I keep them in the small drawers. Pull one out, go on."
+   ]
+  },
+  {
+   "id": "berry-tallow",
+   "name": "Berry Tallow",
+   "job": "who arranges the flowers",
+   "role": "resident",
+   "world": "hollowmoon",
+   "city": "hollow-town",
+   "place": "grin-and-berry",
+   "clip": "talk",
+   "tools": [
+    "basket"
+   ],
+   "dye": [
+    "#945766",
+    "#9e947a"
+   ],
+   "body": {
+    "kind": "maker",
+    "who": "goose"
+   },
+   "lines": [
+    "Ha! You should see your face! Nobody expects the yellow curtains!",
+    "White for sorry, red for remember, orange because we had orange left.",
+    "Hedda over at the candle works is my sister. She got the wax, I got the laugh.",
+    "Wren waters the flowers up the hill. She talks to every stone and gets the names right."
+   ]
+  },
+  {
+   "id": "sister-dong",
+   "name": "Sister Dong",
+   "job": "who listens to the bell",
+   "role": "resident",
+   "world": "hollowmoon",
+   "city": "hollow-town",
+   "place": "the-patient-bell",
+   "clip": "idle",
+   "dye": [
+    "#3d424c",
+    "#9e753d"
+   ],
+   "body": {
+    "kind": "cloak",
+    "who": "keeper"
+   },
+   "lines": [
+    "Pardon? You must speak up. I am the bell's best friend.",
+    "Brother Ash rings, I listen. Somebody has to tell the bell that it did well.",
+    "There are ninety steps. I count them going up. Going down I count the reasons I went up.",
+    "Three ropes hang here. One rings the bell. One rings a very small bell. One is a cat.",
+    "From the top you see every light in town, and between them all the ones we have not lit yet."
+   ]
+  },
+  {
+   "id": "mother-corvin",
+   "name": "Mother Corvin",
+   "job": "innkeeper of the Raven",
+   "role": "resident",
+   "world": "hollowmoon",
+   "city": "hollow-town",
+   "place": "the-raven-inn",
+   "clip": "polish",
+   "tools": [
+    "cup"
+   ],
+   "dye": [
+    "#4c3347",
+    "#9e947a"
+   ],
+   "body": {
+    "kind": "traveller",
+    "who": "badger"
+   },
+   "lines": [
+    "The last inn before the dark, love. And the first one after it.",
+    "Room four hums. Room five hums along. We charge the same for both.",
+    "Shadow is the inn cat. She goes where she likes. Mostly that is where the fish is.",
+    "The ravens pay for their perch in buttons. I have never had to buy a button in my life.",
+    "Coachman Hush drove in a hundred years ago and ordered soup. It is still too hot, he says."
+   ]
+  },
+  {
+   "id": "coachman-hush",
+   "name": "Coachman Hush",
+   "job": "whose soup is too hot",
+   "role": "resident",
+   "world": "hollowmoon",
+   "city": "hollow-town",
+   "place": "the-raven-inn",
+   "clip": "stir",
+   "tools": [
+    "spoon",
+    "bowl"
+   ],
+   "dye": [
+    "#2e3852",
+    "#292933"
+   ],
+   "body": {
+    "kind": "cloak",
+    "who": "hat"
+   },
+   "lines": [
+    "Shh. My horse is asleep. You cannot see her? Good. She is shy.",
+    "I drive the night coach. It leaves when the soup is cold.",
+    "Old Tobias borrows my horse for the lamp cart. She likes him. He hums.",
+    "I have driven every road out of town. They all turn round and come back. Polite roads."
+   ]
+  },
+  {
+   "id": "fable",
+   "name": "Fable",
+   "job": "a travelling teller of tales",
+   "role": "resident",
+   "world": "hollowmoon",
+   "city": "hollow-town",
+   "place": "the-raven-inn",
+   "clip": "play",
+   "tools": [
+    "lute"
+   ],
+   "dye": [
+    "#5c3d61",
+    "#997038"
+   ],
+   "body": {
+    "kind": "critter",
+    "who": "fox"
+   },
+   "lines": [
+    "Give me a word and I will give you a story. Turnip? Oh, that is a sad one.",
+    "I know one ghost story in which nobody is frightened. Lady Muslin asks for it every week.",
+    "Mother Corvin lets me stay for one song a night. I owe her four hundred songs.",
+    "Once upon a time there was somebody exactly like you, who was about to order the soup."
+   ]
+  },
+  {
+   "id": "miss-hush-hush",
+   "name": "Miss Hush-Hush",
+   "job": "the librarian",
+   "role": "resident",
+   "world": "hollowmoon",
+   "city": "hollow-town",
+   "place": "the-library-of-whispers",
+   "clip": "read",
+   "tools": [
+    "book"
+   ],
+   "dye": [
+    "#3d4c38",
+    "#573857"
+   ],
+   "body": {
+    "kind": "traveller",
+    "who": "owl"
+   },
+   "lines": [
+    "In most libraries you must be quiet. In this one the books are the ones who whisper.",
+    "Put your ear to the third shelf. That is a cookbook. It is very excited about leeks.",
+    "Coachman Hush is my brother. We have never had a loud conversation. We had one long one.",
+    "The oldest book starts with 'As I was saying'. Nobody knows what came before.",
+    "Return them whenever you wish. They know the way."
+   ]
+  },
+  {
+   "id": "inkling",
+   "name": "Inkling",
+   "job": "who puts the books back",
+   "role": "resident",
+   "world": "hollowmoon",
+   "city": "hollow-town",
+   "place": "the-library-of-whispers",
+   "size": 0.82,
+   "clip": "polish",
+   "tools": [
+    "basket"
+   ],
+   "dye": [
+    "#292933",
+    "#9e947a"
+   ],
+   "body": {
+    "kind": "critter",
+    "who": "rabbit"
+   },
+   "lines": [
+    "I put them back in the order of who likes whom.",
+    "The atlas and the poems are not speaking at the moment. Give them until Thursday.",
+    "Mister Hem has had the same book out for a hundred years. The fine is one hundred cakes.",
+    "Up on the gallery there is a book with your name on it. It is empty. Lucky you."
+   ]
+  },
+  {
+   "id": "old-quiet",
+   "name": "Old Quiet",
+   "job": "keeper of the crypt",
+   "role": "resident",
+   "world": "hollowmoon",
+   "city": "hollow-town",
+   "place": "the-quiet-below",
+   "clip": "hold",
+   "tools": [
+    "crook"
+   ],
+   "dye": [
+    "#424c4c",
+    "#707a70"
+   ],
+   "body": {
+    "kind": "cloak",
+    "who": "shawl"
+   },
+   "lines": [
+    "Mind your head. And mind the echo, it is older than the chapel.",
+    "Light the five candles in the order in which they lean. They will tell you the rest.",
+    "Nobody lies here. Only the old choir sleeps in the wall, and that is a pipe with wind in it.",
+    "Up there it is a ruin. Down here it was never told. So it is still quite new.",
+    "Hedda sends me the crooked candles. Straight ones have no character."
+   ]
+  },
+  {
+   "id": "marigold-moth",
+   "name": "Marigold Moth",
+   "job": "who sews for the night market",
+   "role": "resident",
+   "world": "hollowmoon",
+   "city": "hollow-town",
+   "clip": "polish",
+   "tools": [
+    "knitting"
+   ],
+   "dye": [
+    "#99754c",
+    "#703d57"
+   ],
+   "body": {
+    "kind": "ghost",
+    "who": "scarf"
+   },
+   "lines": [
+    "Scarves! Warm ones, cold ones, and one that you only feel on Sundays!",
+    "I sewed the dragon at The Little Strings. He wanted pockets. For what? He will not say.",
+    "Moonlight is the best thread. It never knots, but you must finish before breakfast.",
+    "Isolde's lanterns and my cloth: she gives it light, I give it something to shine through."
+   ]
+  },
+  {
+   "id": "jonah-turnip",
+   "name": "Jonah Turnip",
+   "job": "who sells pumpkins and denies it",
+   "role": "resident",
+   "world": "hollowmoon",
+   "city": "hollow-town",
+   "clip": "wave",
+   "tools": [
+    "basket"
+   ],
+   "dye": [
+    "#704729",
+    "#3d4c38"
+   ],
+   "body": {
+    "kind": "maker",
+    "who": "hog"
+   },
+   "lines": [
+    "These are not pumpkins. These are turnips with ambition.",
+    "That one winked at you. That will be one penny more.",
+    "Crumbwick makes a pie of them. The pie winks as well.",
+    "The market opens when the sun goes home. The sun went home years ago. We never close."
+   ]
+  },
+  {
+   "id": "moth",
+   "name": "Moth",
+   "job": "who is always it",
+   "role": "resident",
+   "world": "hollowmoon",
+   "city": "hollow-town",
+   "size": 0.72,
+   "clip": "wave",
+   "dye": [
+    "#573857",
+    "#9e947a"
+   ],
+   "body": {
+    "kind": "critter",
+    "who": "mouse"
+   },
+   "lines": [
+    "Tag! No? You do not know the rules? There are no rules! Tag!",
+    "Glim holds the light and I run round it. That is called a game.",
+    "If you stand under a lantern tree and close your eyes it is still bright. I tested it.",
+    "I am not scared of anything. Except geese. Berry is fine. Berry is a nice goose."
+   ]
+  },
+  {
+   "id": "sixpence",
+   "name": "Sixpence",
+   "job": "the ferrywoman in the fog",
+   "role": "resident",
+   "world": "hollowmoon",
+   "city": "hollow-town",
+   "clip": "hold",
+   "tools": [
+    "crook"
+   ],
+   "dye": [
+    "#2e5757",
+    "#292933"
+   ],
+   "body": {
+    "kind": "cloak",
+    "who": "keeper"
+   },
+   "lines": [
+    "One penny there, and back you may think about it.",
+    "The fog is not empty. It is full of fog.",
+    "I hear Crumbwick's oven from here. When it sighs, the bread is done and I cast off.",
+    "Do not count the boats. They get shy, and then there is one fewer.",
+    "Sister Dong rings me home when I cannot see the bank. I ring back with a spoon."
+   ]
+  },
+  {
+   "id": "gutterby",
+   "name": "Gutterby",
+   "job": "the old rope maker",
+   "role": "resident",
+   "world": "hollowmoon",
+   "city": "hollow-town",
+   "clip": "hold",
+   "tools": [
+    "rod"
+   ],
+   "dye": [
+    "#665c47",
+    "#2e5757"
+   ],
+   "body": {
+    "kind": "maker",
+    "who": "frog"
+   },
+   "lines": [
+    "I fish for whatever the fog drops. Hats, mostly. One Tuesday.",
+    "Every bell rope in town is mine. If it rings true, thank the rope.",
+    "Hedda's wax keeps my ropes dry. My ropes keep Hedda's cart shut. That is how a town works.",
+    "There is a big one down there. It says good evening. I say it back."
+   ]
+  },
+  {
+   "id": "constance-cog",
+   "name": "Constance Cog",
+   "job": "who sweeps up lost minutes",
+   "role": "resident",
+   "world": "hollowmoon",
+   "city": "hollow-town",
+   "clip": "sweep",
+   "tools": [
+    "broom"
+   ],
+   "dye": [
+    "#4c5766",
+    "#9e753d"
+   ],
+   "body": {
+    "kind": "traveller",
+    "who": "ram"
+   },
+   "lines": [
+    "You would not believe how many minutes people drop in this street.",
+    "I keep them in a jar. When Tilda is late, I lend her five.",
+    "The gate says ten past ten, the shop says ten to four, and my stomach says supper. I trust my stomach.",
+    "Up on the clock walk the wind blows the seconds about. Lovely in autumn."
+   ]
+  },
+  {
+   "id": "the-night-watchman",
+   "name": "The Night Watchman",
+   "job": "who watches the night",
+   "role": "resident",
+   "world": "hollowmoon",
+   "city": "hollow-town",
+   "clip": "idle",
+   "dye": [
+    "#384238",
+    "#8f7038"
+   ],
+   "body": {
+    "kind": "cloak",
+    "who": "hat"
+   },
+   "lines": [
+    "I watch the night. So far it has behaved.",
+    "Ten o'clock and all is well. Every clock agrees with me on one of those two things.",
+    "I sleep in the daytime, but there has not been one for a while.",
+    "Constance sweeps below, I watch above. Between us nothing gets lost except the time."
+   ]
+  },
+  {
+   "id": "esmeralda-drape",
+   "name": "Esmeralda Drape",
+   "job": "who has waited for the curtain",
+   "role": "resident",
+   "world": "hollowmoon",
+   "city": "hollow-town",
+   "clip": "talk",
+   "dye": [
+    "#9e5766",
+    "#703347"
+   ],
+   "body": {
+    "kind": "ghost",
+    "who": "bonnet"
+   },
+   "lines": [
+    "It opens tonight. It has opened tonight for a hundred years, and I have never missed it.",
+    "I have a ticket for row one, seat one. The paper is gone, but I remember the ticket perfectly.",
+    "Signor Felt says somebody claps in there. Of course somebody claps. I trained them myself.",
+    "Shall I tell you how the play ends? Nobody knows! Is that not wonderful?"
+   ]
+  },
+  {
+   "id": "bartleby",
+   "name": "Bartleby",
+   "job": "who sells tickets for nothing",
+   "role": "resident",
+   "world": "hollowmoon",
+   "city": "hollow-town",
+   "clip": "read",
+   "tools": [
+    "book"
+   ],
+   "dye": [
+    "#70333d",
+    "#9e947a"
+   ],
+   "body": {
+    "kind": "maker",
+    "who": "squirrel"
+   },
+   "lines": [
+    "One ticket for the closed play? Excellent choice. It is very well reviewed by people who were not there.",
+    "Sold out! No, wait. Nobody came. Sold in!",
+    "Esmeralda has the first ticket I ever sold. I was very young. So was the ink.",
+    "Go round to the back. The stage door is locked, but it likes a knock."
+   ]
+  },
+  {
+   "id": "the-prompter",
+   "name": "The Prompter",
+   "job": "who whispers the next line",
+   "role": "resident",
+   "world": "hollowmoon",
+   "city": "hollow-town",
+   "clip": "read",
+   "tools": [
+    "book"
+   ],
+   "body": {
+    "kind": "ghost",
+    "who": "small"
+   },
+   "lines": [
+    "Psst. Your next line is: hello.",
+    "I know every word of the play. I am the only one who comes to work.",
+    "When they forget, I whisper. Nobody has forgotten for a hundred years, because nobody has spoken.",
+    "Miss Hush-Hush and I exchange whispers by post."
+   ]
+  },
+  {
+   "id": "sexton-mull",
+   "name": "Sexton Mull",
+   "job": "who digs very tidily",
+   "role": "resident",
+   "world": "hollowmoon",
+   "city": "hollow-town",
+   "clip": "sweep",
+   "tools": [
+    "broom"
+   ],
+   "dye": [
+    "#5c4c38",
+    "#3d4c38"
+   ],
+   "body": {
+    "kind": "maker",
+    "who": "mole"
+   },
+   "lines": [
+    "A good hole has four corners and no surprises.",
+    "I dig, Wren plants, Professor Grin tells a joke. Nobody has ever complained.",
+    "The names on the stones wear off. So Wren reads them out on Sundays, to keep them fresh.",
+    "Pumpkins grow very well here. I do not ask, and they do not tell."
+   ]
+  },
+  {
+   "id": "granny-loam",
+   "name": "Granny Loam",
+   "job": "who grows moon carrots",
+   "role": "resident",
+   "world": "hollowmoon",
+   "city": "hollow-town",
+   "clip": "polish",
+   "tools": [
+    "basket"
+   ],
+   "dye": [
+    "#3d4c38",
+    "#996633"
+   ],
+   "body": {
+    "kind": "traveller",
+    "who": "badger"
+   },
+   "lines": [
+    "Moon carrots. You plant them upside down and they grow toward you.",
+    "I have lived by the graveyard for sixty years. The neighbours are lovely. Never a loud party. Well. One.",
+    "Mull thinks I do not know who takes my carrots. It is him. I plant a row for him.",
+    "The bell at the top of the hill waters my garden. It shakes the dew off the trees."
+   ]
+  },
+  {
+   "id": "alder",
+   "name": "Alder",
+   "job": "who tends the oldest tree",
+   "role": "resident",
+   "world": "hollowmoon",
+   "city": "hollow-town",
+   "clip": "hold",
+   "tools": [
+    "crook"
+   ],
+   "dye": [
+    "#4c5738",
+    "#664c38"
+   ],
+   "body": {
+    "kind": "cloak",
+    "who": "patches"
+   },
+   "lines": [
+    "This tree was here before the hill. The hill came to sit under it.",
+    "It drops one leaf for every secret. In autumn everybody knows everything.",
+    "Fable came to ask it for a story. They both slept until noon.",
+    "Go up at night and look down. The lanterns below are the best flowers we have."
+   ]
+  },
+  {
+   "id": "clover",
+   "name": "Clover",
+   "job": "who keeps the coach yard",
+   "role": "resident",
+   "world": "hollowmoon",
+   "city": "hollow-town",
+   "clip": "sweep",
+   "tools": [
+    "broom"
+   ],
+   "dye": [
+    "#664733",
+    "#2e3852"
+   ],
+   "body": {
+    "kind": "critter",
+    "who": "rabbit"
+   },
+   "lines": [
+    "Four horses, no horse to be seen, and I still have to sweep up after them. Explain that.",
+    "Hush says his horse likes apples. The apples do disappear. So.",
+    "The lamp cart comes through here once a night. Tobias lets me ring the bell on it.",
+    "If a coach arrives and nobody gets out, say good evening anyway. They tip."
+   ]
+  },
+  {
+   "id": "percival-plume",
+   "name": "Percival Plume",
+   "job": "who speaks for the ravens",
+   "role": "resident",
+   "world": "hollowmoon",
+   "city": "hollow-town",
+   "clip": "talk",
+   "tools": [
+    "book"
+   ],
+   "dye": [
+    "#292933",
+    "#5c4c70"
+   ],
+   "body": {
+    "kind": "traveller",
+    "who": "ram"
+   },
+   "lines": [
+    "The ravens wish to say that you have a very shiny button. I advise you to hold it.",
+    "They know every name in town. They only pretend to say 'krah'.",
+    "Mother Corvin feeds them at midnight. They have voted her queen. She does not know.",
+    "When the bell strikes they all fly up and come down in a different order. It is a letter. I am still learning to read."
+   ]
+  },
+  {
+   "id": "dilly-fen",
+   "name": "Dilly Fen",
+   "job": "who sells tea to the fog",
+   "role": "resident",
+   "world": "hollowmoon",
+   "city": "hollow-town",
+   "clip": "polish",
+   "tools": [
+    "cup"
+   ],
+   "dye": [
+    "#2e3852",
+    "#94856b"
+   ],
+   "body": {
+    "kind": "maker",
+    "who": "frog"
+   },
+   "lines": [
+    "Lady Muslin serves inside, I serve outside. The fog prefers a table with a view.",
+    "Hot in the cup, cool on the nose. Best evening there is.",
+    "Three cups for the fog and it still has not paid. But it always leaves the table clean.",
+    "Sixpence goes by at a quarter to. A quarter to what, she will not say."
+   ]
+  },
+  {
+   "id": "filament",
+   "name": "Filament",
+   "job": "who makes light by hand",
+   "role": "resident",
+   "world": "tessera",
+   "city": "prism-city",
+   "place": "the-lightworks",
+   "clip": "polish",
+   "tools": [
+    "crystal"
+   ],
+   "dye": [
+    "#a87033",
+    "#a8a394"
+   ],
+   "body": {
+    "kind": "robot",
+    "who": "lamp"
+   },
+   "lines": [
+    "Light is shy. You have to hold a mirror for it and look the other way.",
+    "Every lamp in Prism City was born on this bench. I still know their names. That one is Gerald.",
+    "Wattson counts the light in jars. I tell him it is not jam. He says: not yet.",
+    "Turn the mirrors until the beam finds the crystal. It always wants to. It only needs asking.",
+    "Iris in the Undercity grinds my lenses. She has never once cut a corner. Lenses have none."
+   ]
+  },
+  {
+   "id": "wattson",
+   "name": "Wattson",
+   "job": "who keeps light in jars",
+   "role": "resident",
+   "world": "tessera",
+   "city": "prism-city",
+   "place": "the-lightworks",
+   "clip": "polish",
+   "tools": [
+    "basket"
+   ],
+   "dye": [
+    "#293352",
+    "#a87033"
+   ],
+   "body": {
+    "kind": "maker",
+    "who": "mole"
+   },
+   "lines": [
+    "Morning light, evening light, light from a birthday. Do not open the birthday.",
+    "I live under the ground and I sell light. My mother calls it a phase.",
+    "Filament talks to the lamps. I only listen to them. They hum in B flat.",
+    "One jar is empty. That is where I keep the dark. Somebody has to."
+   ]
+  },
+  {
+   "id": "miss-pane",
+   "name": "Miss Pane",
+   "job": "librarian of the glass library",
+   "role": "resident",
+   "world": "tessera",
+   "city": "prism-city",
+   "place": "the-glass-library",
+   "clip": "read",
+   "tools": [
+    "book"
+   ],
+   "dye": [
+    "#2e6670",
+    "#a8a394"
+   ],
+   "body": {
+    "kind": "traveller",
+    "who": "owl"
+   },
+   "lines": [
+    "Our books are made of glass, so please think lightly.",
+    "Archivist Mox keeps the list. I keep the books. We meet on Thursdays to disagree.",
+    "Hold a page against the lamp and the picture falls on the wall. Choose one, go on.",
+    "The best book here is quite empty. It is a book about windows.",
+    "Folio reads so fast that he arrives at the end before the hero does."
+   ]
+  },
+  {
+   "id": "folio",
+   "name": "Folio",
+   "job": "a robot who reads",
+   "role": "resident",
+   "world": "tessera",
+   "city": "prism-city",
+   "place": "the-glass-library",
+   "clip": "read",
+   "tools": [
+    "book"
+   ],
+   "dye": [
+    "#5c4785",
+    "#6b7585"
+   ],
+   "body": {
+    "kind": "robot",
+    "who": "square"
+   },
+   "lines": [
+    "I have read nine thousand books. In all of them somebody could simply have asked.",
+    "I do not cry at sad endings. I leak a little oil. It is different.",
+    "Bit asked me for a book with small words. I read him the word 'and' for an hour. He loved it.",
+    "Page forty. It is always page forty where the rain begins."
+   ]
+  },
+  {
+   "id": "doctor-solder",
+   "name": "Doctor Solder",
+   "job": "who mends robots",
+   "role": "resident",
+   "world": "tessera",
+   "city": "prism-city",
+   "place": "loose-screws",
+   "clip": "talk",
+   "tools": [
+    "hammer"
+   ],
+   "dye": [
+    "#a8a394",
+    "#94526b"
+   ],
+   "body": {
+    "kind": "maker",
+    "who": "hog"
+   },
+   "lines": [
+    "Say 'aaah'. Say 'beep'. Very good. You are a person. It happens.",
+    "Most robots come to me because something rattles. Mostly it is a wish.",
+    "Rusty is as healthy as a hammer. He comes for the waiting room.",
+    "Three wires, three sockets. Match the colours and somebody wakes up smiling. Would you?",
+    "I ordered a spare heart from Mainspring at the Clock Core. It ticks. That is fine. Everybody's does."
+   ]
+  },
+  {
+   "id": "rusty",
+   "name": "Rusty",
+   "job": "a patient patient",
+   "role": "resident",
+   "world": "tessera",
+   "city": "prism-city",
+   "place": "loose-screws",
+   "clip": "sit",
+   "tools": [
+    "cup"
+   ],
+   "dye": [
+    "#854c33",
+    "#6b7585"
+   ],
+   "body": {
+    "kind": "robot",
+    "who": "round"
+   },
+   "lines": [
+    "I am not ill. I am waiting to be ill. It is so nice in here.",
+    "Doctor Solder tightened my knee and now I can dance. I could not dance before either, but now it is my own fault.",
+    "My left ear picks up the radio from the Shell. Mezzo sings very well in there.",
+    "They asked me where it hurts. I said: Tuesdays."
+   ]
+  },
+  {
+   "id": "pixel",
+   "name": "Pixel",
+   "job": "who holds all the records",
+   "role": "resident",
+   "world": "tessera",
+   "city": "prism-city",
+   "place": "the-thousand-levels",
+   "size": 0.9,
+   "clip": "wave",
+   "dye": [
+    "#94526b",
+    "#293352"
+   ],
+   "body": {
+    "kind": "critter",
+    "who": "mouse"
+   },
+   "lines": [
+    "I hold every record here except one. One! It says HILDA and it is from before I was born.",
+    "Watch the lights, then play them back. Red is not faster. It only looks faster.",
+    "I paid for this whole machine with one coin. It took four years.",
+    "Snooze at the capsule hotel plays in his sleep. He is better asleep."
+   ]
+  },
+  {
+   "id": "hilda-high",
+   "name": "Hilda High",
+   "job": "who is 71 and unbeaten",
+   "role": "resident",
+   "world": "tessera",
+   "city": "prism-city",
+   "place": "the-thousand-levels",
+   "clip": "idle",
+   "tools": [
+    "cup"
+   ],
+   "dye": [
+    "#5c4785",
+    "#a87033"
+   ],
+   "body": {
+    "kind": "traveller",
+    "who": "badger"
+   },
+   "lines": [
+    "The little mouse wants my record. She may have it. When she can take it.",
+    "The trick, dear, is to breathe out on the blue one.",
+    "I used to repair the Great Cube. Then I came in here out of the rain. That was a Wednesday.",
+    "Chef Udo brings me noodles at midnight. He says it is on the way. It is not on the way."
+   ]
+  },
+  {
+   "id": "chef-udo",
+   "name": "Chef Udo",
+   "job": "who cooks one endless noodle",
+   "role": "resident",
+   "world": "tessera",
+   "city": "prism-city",
+   "place": "one-long-noodle",
+   "clip": "stir",
+   "tools": [
+    "spoon",
+    "bowl"
+   ],
+   "dye": [
+    "#a8a394",
+    "#94526b"
+   ],
+   "body": {
+    "kind": "maker",
+    "who": "frog"
+   },
+   "lines": [
+    "There is only one noodle. It is very long. I have never seen the other end.",
+    "Hot, hotter, or 'tell my family'? Most people choose hot.",
+    "Slurp cannot eat. He orders every day. I give him the steam, he gives me compliments.",
+    "Hilda High eats like she plays. No mistakes.",
+    "Throw your spices in when the pot sings. Not before. It is a proud pot."
+   ]
+  },
+  {
+   "id": "slurp",
+   "name": "Slurp",
+   "job": "who only comes for the steam",
+   "role": "resident",
+   "world": "tessera",
+   "city": "prism-city",
+   "place": "one-long-noodle",
+   "clip": "polish",
+   "tools": [
+    "bowl"
+   ],
+   "dye": [
+    "#2e6670",
+    "#a87033"
+   ],
+   "body": {
+    "kind": "robot",
+    "who": "bell"
+   },
+   "lines": [
+    "I have no mouth. I have opinions. The broth is excellent.",
+    "Steam number four has notes of lemon and a little thunder.",
+    "Chef Udo says the noodle has another end. I believe it is in the Undercity.",
+    "My windows are fogged up. This is the best part of my day."
+   ]
+  },
+  {
+   "id": "madam-perhaps",
+   "name": "Madam Perhaps",
+   "job": "who answers with questions",
+   "role": "resident",
+   "world": "tessera",
+   "city": "prism-city",
+   "place": "the-house-of-perhaps",
+   "clip": "polish",
+   "tools": [
+    "crystal"
+   ],
+   "dye": [
+    "#5c4785",
+    "#a87033"
+   ],
+   "body": {
+    "kind": "cloak",
+    "who": "patches"
+   },
+   "lines": [
+    "Am I the riddle maker's sister? Would you believe me if I said so?",
+    "Four doors, three of them lie. Or is it the other way round? Shall we find out?",
+    "What has windows and no house? Do you want a hint, or do you want to be happy?",
+    "Therefore, here, is my husband. Do you see why nobody comes to dinner twice?",
+    "Professor Quill writes them. I live in them. Which of us is right?"
+   ]
+  },
+  {
+   "id": "therefore",
+   "name": "Therefore",
+   "job": "who always finishes the thought",
+   "role": "resident",
+   "world": "tessera",
+   "city": "prism-city",
+   "place": "the-house-of-perhaps",
+   "clip": "read",
+   "tools": [
+    "book"
+   ],
+   "dye": [
+    "#475266",
+    "#a8a394"
+   ],
+   "body": {
+    "kind": "traveller",
+    "who": "ram"
+   },
+   "lines": [
+    "You came in by the door. Therefore, there is a door. We are making progress.",
+    "My wife asks. I conclude. We have been married for forty-one questions.",
+    "The answer is usually 'a shadow', 'a river' or 'your name'. Try those first.",
+    "It is raining. You are dry. Therefore, you are clever, or it is not raining."
+   ]
+  },
+  {
+   "id": "contour",
+   "name": "Contour",
+   "job": "who draws maps",
+   "role": "resident",
+   "world": "tessera",
+   "city": "prism-city",
+   "place": "you-are-here",
+   "clip": "stir",
+   "tools": [
+    "brush",
+    "palette"
+   ],
+   "dye": [
+    "#2e6670",
+    "#a8a394"
+   ],
+   "body": {
+    "kind": "maker",
+    "who": "tortoise"
+   },
+   "lines": [
+    "Vela walks the streets and I draw them. She is always one street ahead.",
+    "This map is so good that people have moved into it.",
+    "North is up. Unless you are the Great Cube. Then north is a matter of taste.",
+    "I left a white spot on every map. One must have somewhere to go.",
+    "Little Legend draws the small pictures at the side. That dragon is really a drain."
+   ]
+  },
+  {
+   "id": "little-legend",
+   "name": "Little Legend",
+   "job": "who draws the small pictures",
+   "role": "resident",
+   "world": "tessera",
+   "city": "prism-city",
+   "place": "you-are-here",
+   "size": 0.85,
+   "clip": "stir",
+   "tools": [
+    "brush"
+   ],
+   "dye": [
+    "#a87033",
+    "#293352"
+   ],
+   "body": {
+    "kind": "critter",
+    "who": "rabbit"
+   },
+   "lines": [
+    "A star means nice. Two stars mean very nice. A small boot means I fell there.",
+    "I put you on the map just now. You are the dot. Hold still.",
+    "Contour says there is no dragon in the Undercity. Then who is so warm down there?",
+    "I know a short cut to the Observatory. It is longer, but it is short in the middle."
+   ]
+  },
+  {
+   "id": "mainspring",
+   "name": "Mainspring",
+   "job": "who winds the clock core",
+   "role": "resident",
+   "world": "tessera",
+   "city": "prism-city",
+   "place": "the-clock-core",
+   "clip": "hammer",
+   "tools": [
+    "hammer"
+   ],
+   "dye": [
+    "#8f6b33",
+    "#6b7585"
+   ],
+   "body": {
+    "kind": "robot",
+    "who": "bell"
+   },
+   "lines": [
+    "Every light in the city blinks to this beat. Hold your hand on the rail. There. That is the city.",
+    "I am wound once a year, on my birthday. It tickles.",
+    "Set the wheels in, big ones first, and the core will say thank you. It says it with its whole body.",
+    "Gearwin keeps the Cube turning. I keep Gearwin on time. Nobody keeps me. I am quite tidy.",
+    "Presto is my apprentice. He is early. For everything. For yesterday, once."
+   ]
+  },
+  {
+   "id": "presto",
+   "name": "Presto",
+   "job": "who is always early",
+   "role": "resident",
+   "world": "tessera",
+   "city": "prism-city",
+   "place": "the-clock-core",
+   "clip": "wave",
+   "dye": [
+    "#94526b",
+    "#a87033"
+   ],
+   "name_in_old_game": "Tock",
+   "body": {
+    "kind": "maker",
+    "who": "squirrel"
+   },
+   "lines": [
+    "Goodbye! Oh. You have only just come in. Hello!",
+    "I have already had tomorrow's breakfast. It was good. You will like it.",
+    "Mainspring says patience is a wheel. I say, how fast does it go?",
+    "The light tram leaves in four minutes. I ran after it five minutes ago."
+   ]
+  },
+  {
+   "id": "orrery-vane",
+   "name": "Orrery Vane",
+   "job": "keeper of the great eye",
+   "role": "resident",
+   "world": "tessera",
+   "city": "prism-city",
+   "place": "the-great-eye",
+   "clip": "idle",
+   "dye": [
+    "#293352",
+    "#a87033"
+   ],
+   "body": {
+    "kind": "cloak",
+    "who": "shawl"
+   },
+   "lines": [
+    "Hush. The stars are not far away. They are only small on purpose.",
+    "Turn the wheel and the eye turns. Find me three stars that make a kite. I lost it when I was nine.",
+    "Down there everybody looks at the lights. Up here we look at what the lights are for.",
+    "Comet Kit found a new star last week. He called it Bernard. The books have to be changed now.",
+    "On clear nights I can see Kettleton's chimneys. They look like somebody thinking."
+   ]
+  },
+  {
+   "id": "comet-kit",
+   "name": "Comet Kit",
+   "job": "who finds new stars",
+   "role": "resident",
+   "world": "tessera",
+   "city": "prism-city",
+   "place": "the-great-eye",
+   "size": 0.9,
+   "clip": "read",
+   "tools": [
+    "book"
+   ],
+   "dye": [
+    "#5c4785",
+    "#a8a394"
+   ],
+   "body": {
+    "kind": "critter",
+    "who": "fox"
+   },
+   "lines": [
+    "I have found eleven stars and one very high lamp.",
+    "Bernard is the small one, left of nothing, above the chimney. Say hello to Bernard.",
+    "Orrery says do not point at the stars. They get shy. So I nod.",
+    "Pip and Pop on the terrace want to buy a star. I told them, first come and look at it."
+   ]
+  },
+  {
+   "id": "overtone",
+   "name": "Overtone",
+   "job": "who plays the lights",
+   "role": "resident",
+   "world": "tessera",
+   "city": "prism-city",
+   "place": "the-shell",
+   "clip": "play",
+   "dye": [
+    "#94526b",
+    "#5c4785"
+   ],
+   "body": {
+    "kind": "robot",
+    "who": "lamp"
+   },
+   "lines": [
+    "This song is blue with a green chorus. Can you hear the green?",
+    "Step on the floor stones and they sing. Four in a row and they sing back.",
+    "Mezzo writes the words. I write what is between the words. It is mostly bass.",
+    "I once played a chord so deep that Dredge knocked on the ceiling. Which is our floor."
+   ]
+  },
+  {
+   "id": "mezzo",
+   "name": "Mezzo",
+   "job": "who sings on the radio",
+   "role": "resident",
+   "world": "tessera",
+   "city": "prism-city",
+   "place": "the-shell",
+   "clip": "talk",
+   "tools": [
+    "book"
+   ],
+   "dye": [
+    "#293352",
+    "#94526b"
+   ],
+   "body": {
+    "kind": "maker",
+    "who": "cat"
+   },
+   "lines": [
+    "I sing at six, at nine, and in the bath. The bath one is the best.",
+    "Rusty at the clinic hears me in his left ear. I say good night to him every evening.",
+    "What rhymes with 'prism'? Do not say 'rhythm'. I have been there.",
+    "The swans on the pond keep the beat. The third swan is a little late. We love him."
+   ]
+  },
+  {
+   "id": "iris-focal",
+   "name": "Iris Focal",
+   "job": "who grinds lenses",
+   "role": "resident",
+   "world": "tessera",
+   "city": "prism-city",
+   "place": "iris-focal",
+   "clip": "polish",
+   "tools": [
+    "crystal"
+   ],
+   "dye": [
+    "#6b7585",
+    "#2e6670"
+   ],
+   "body": {
+    "kind": "maker",
+    "who": "goose"
+   },
+   "lines": [
+    "Too little and the world is a smudge. Too much and there is a hole in it. Stop in the middle.",
+    "Orrery Vane's great eye is mine. It took two years and one very quiet afternoon.",
+    "Blur is my best customer. He has never seen me clearly. He says I look like a kind cloud.",
+    "I made glasses for the Great Cube once. It gave them back. It prefers mystery.",
+    "These warm windows down here are my lenses too. The boiler looks out through them."
+   ]
+  },
+  {
+   "id": "blur",
+   "name": "Blur",
+   "job": "who is trying on glasses",
+   "role": "resident",
+   "world": "tessera",
+   "city": "prism-city",
+   "place": "iris-focal",
+   "clip": "wave",
+   "dye": [
+    "#475266",
+    "#a87033"
+   ],
+   "body": {
+    "kind": "critter",
+    "who": "bear"
+   },
+   "lines": [
+    "Good evening, madam! Or sir. Or hat stand.",
+    "With these ones, everything is green. With these ones, everything is Tuesday.",
+    "I waved at somebody for ten minutes. It was a pipe. We are friends now.",
+    "Iris says the last pair will be the right pair. I am saving it."
+   ]
+  },
+  {
+   "id": "nightcap",
+   "name": "Nightcap",
+   "job": "who tucks the city in",
+   "role": "resident",
+   "world": "tessera",
+   "city": "prism-city",
+   "place": "the-soft-landing",
+   "clip": "read",
+   "tools": [
+    "book"
+   ],
+   "dye": [
+    "#5c4785",
+    "#a8a394"
+   ],
+   "body": {
+    "kind": "cloak",
+    "who": "keeper"
+   },
+   "lines": [
+    "Shh. Twelve guests, eleven of them asleep. The twelfth is counting robots.",
+    "Every capsule has its own dream. Number seven is the sea. Number three is mostly soup.",
+    "Lie down for a moment. It costs nothing, and the ceiling is very well written.",
+    "Snooze came to repair the lamp in number five. That was in spring."
+   ]
+  },
+  {
+   "id": "snooze",
+   "name": "Snooze",
+   "job": "who only sat down for a moment",
+   "role": "resident",
+   "world": "tessera",
+   "city": "prism-city",
+   "place": "the-soft-landing",
+   "clip": "sit",
+   "dye": [
+    "#293352",
+    "#94526b"
+   ],
+   "body": {
+    "kind": "robot",
+    "who": "round"
+   },
+   "lines": [
+    "I am not asleep. I am updating. Four per cent. Four per cent. Four per cent.",
+    "Is the lamp in number five fixed? Oh, good. Who did that? Me? Good.",
+    "I dreamt I was a toaster. It was so warm. Do not tell Doctor Solder.",
+    "Zzz... high score... zzz... sorry, Pixel... zzz."
+   ]
+  },
+  {
+   "id": "neon-nell",
+   "name": "Neon Nell",
+   "job": "who bends light into letters",
+   "role": "resident",
+   "world": "tessera",
+   "city": "prism-city",
+   "clip": "stir",
+   "tools": [
+    "brush"
+   ],
+   "dye": [
+    "#94526b",
+    "#293352"
+   ],
+   "body": {
+    "kind": "traveller",
+    "who": "otter"
+   },
+   "lines": [
+    "That sign used to say OPEN. Now it says PEN. I sell pens now.",
+    "Bend it slowly, and think of something nice. You can read in a letter what you were thinking.",
+    "Filament makes white light. I teach it manners.",
+    "Under the dome at midnight, all the signs go quiet for one minute. It is like snow."
+   ]
+  },
+  {
+   "id": "coin-clark",
+   "name": "Coin Clark",
+   "job": "who looks for lost coins",
+   "role": "resident",
+   "world": "tessera",
+   "city": "prism-city",
+   "clip": "sweep",
+   "tools": [
+    "broom"
+   ],
+   "dye": [
+    "#a87033",
+    "#475266"
+   ],
+   "body": {
+    "kind": "robot",
+    "who": "square"
+   },
+   "lines": [
+    "Lost coins found: 4,112. Owners found: 3. All three were Pixel.",
+    "People look up in the arcades. Therefore I look down. We make one good look together.",
+    "One of these coins is from a city that does not exist yet. I keep it warm.",
+    "Therefore at the riddle house taught me that word. Therefore."
+   ]
+  },
+  {
+   "id": "auntie-ohm",
+   "name": "Auntie Ohm",
+   "job": "who sells warm batteries",
+   "role": "resident",
+   "world": "tessera",
+   "city": "prism-city",
+   "clip": "talk",
+   "tools": [
+    "basket"
+   ],
+   "dye": [
+    "#2e6670",
+    "#94526b"
+   ],
+   "body": {
+    "kind": "maker",
+    "who": "pig"
+   },
+   "lines": [
+    "Batteries! Warm ones, slow ones, ones that have been told a story!",
+    "Unit Seven buys two every morning, one for him, one for a friend he has not met yet.",
+    "My batteries last a year. Or one good dance.",
+    "A flat one? Hold it in your hands and hum. No, really. Overtone taught me."
+   ]
+  },
+  {
+   "id": "foreman-brace",
+   "name": "Foreman Brace",
+   "job": "who loves a good bolt",
+   "role": "resident",
+   "world": "tessera",
+   "city": "prism-city",
+   "clip": "hammer",
+   "tools": [
+    "hammer"
+   ],
+   "dye": [
+    "#a87033",
+    "#293352"
+   ],
+   "body": {
+    "kind": "traveller",
+    "who": "badger"
+   },
+   "lines": [
+    "Hear that? No? Good. That is a machine that is happy.",
+    "Every robot in Prism City took their first step on this yard. Most of them their second one as well.",
+    "Spark-Annie wants the presses to go faster. I want lunch. We are both right.",
+    "The Clock Core has nine hundred wheels and one spare. We are all a little in love with the spare."
+   ]
+  },
+  {
+   "id": "spark-annie",
+   "name": "Spark-Annie",
+   "job": "who tests everything twice",
+   "role": "resident",
+   "world": "tessera",
+   "city": "prism-city",
+   "clip": "hold",
+   "tools": [
+    "rod"
+   ],
+   "dye": [
+    "#2e6670",
+    "#a87033"
+   ],
+   "body": {
+    "kind": "critter",
+    "who": "mouse"
+   },
+   "lines": [
+    "It works! Again! It works! Now I am worried.",
+    "I tested the walkway by jumping on it. Then I tested the jump.",
+    "Foreman Brace talks to the bolts. The bolts talk to me. We keep it from him.",
+    "Three new robots woke up today. The first thing they said was 'already?'"
+   ]
+  },
+  {
+   "id": "fern-lightly",
+   "name": "Fern Lightly",
+   "job": "gardener of things that glow",
+   "role": "resident",
+   "world": "tessera",
+   "city": "prism-city",
+   "clip": "polish",
+   "tools": [
+    "basket"
+   ],
+   "dye": [
+    "#4c7557",
+    "#5c4785"
+   ],
+   "body": {
+    "kind": "critter",
+    "who": "rabbit"
+   },
+   "lines": [
+    "I water them at night with cold tea. They like it when it is a little sad.",
+    "The mushrooms glow brighter when somebody tells the truth. So go on.",
+    "Lumi was born in that tree over there. She visits on Sundays and says it has got smaller.",
+    "Do not pick the lamps. They come down when they are ripe, and then you may keep one."
+   ]
+  },
+  {
+   "id": "swanson",
+   "name": "Swanson",
+   "job": "who rents out the swans",
+   "role": "resident",
+   "world": "tessera",
+   "city": "prism-city",
+   "clip": "hold",
+   "tools": [
+    "rod"
+   ],
+   "dye": [
+    "#293352",
+    "#a8a394"
+   ],
+   "body": {
+    "kind": "maker",
+    "who": "cat"
+   },
+   "lines": [
+    "A swan for an hour? They are glass, they are gentle, and they know the way.",
+    "The third one is always late. He looks at himself in the water. Who can blame him?",
+    "Mezzo writes her songs on number two. It is why he hums.",
+    "Rule one: no racing. Rule two: if you race, tell me who won."
+   ]
+  },
+  {
+   "id": "dredge",
+   "name": "Dredge",
+   "job": "who looks after the boiler",
+   "role": "resident",
+   "world": "tessera",
+   "city": "prism-city",
+   "clip": "hammer",
+   "tools": [
+    "hammer"
+   ],
+   "dye": [
+    "#704733",
+    "#475266"
+   ],
+   "body": {
+    "kind": "maker",
+    "who": "mole"
+   },
+   "lines": [
+    "Up there they have the lights. Down here we have the warm.",
+    "She is called Big Bertha and she likes to be spoken to from the left.",
+    "When Overtone plays the deep one, all my pipes sing along. I knock. I am clapping, really.",
+    "There is a noodle coming out of pipe nine. Been there for years. I am afraid to pull."
+   ]
+  },
+  {
+   "id": "old-copper",
+   "name": "Old Copper",
+   "job": "the first robot of the city",
+   "role": "resident",
+   "world": "tessera",
+   "city": "prism-city",
+   "clip": "idle",
+   "tools": [
+    "cup"
+   ],
+   "dye": [
+    "#804c2e",
+    "#4c7066"
+   ],
+   "body": {
+    "kind": "robot",
+    "who": "round"
+   },
+   "lines": [
+    "I was number one. They counted from me. It is a great responsibility.",
+    "When I was built there was only the Cube, a lamp, and a very surprised man.",
+    "I moved down here because of my knees. They like the warm. So does the rest of me.",
+    "Bit is number ten thousand and one. He calls me Grandpa. I have saved it in three places."
+   ]
+  },
+  {
+   "id": "zenith",
+   "name": "Zenith",
+   "job": "who walks on the glass way",
+   "role": "resident",
+   "world": "tessera",
+   "city": "prism-city",
+   "clip": "wave",
+   "dye": [
+    "#a8a394",
+    "#5c4785"
+   ],
+   "body": {
+    "kind": "traveller",
+    "who": "ram"
+   },
+   "lines": [
+    "Come up on the glass way! Do not look down. All right, look down. Lovely, is it not?",
+    "I have lived on the top floor for so long that I say good morning to the clouds.",
+    "Contour measured the towers. The tallest one is the one you stand in front of.",
+    "The rain gets here first. We let it through when we are done with it."
+   ]
+  },
+  {
+   "id": "mira-and-mirror",
+   "name": "Mira and Mirror",
+   "job": "who has a very good reflection",
+   "role": "resident",
+   "world": "tessera",
+   "city": "prism-city",
+   "clip": "read",
+   "tools": [
+    "book"
+   ],
+   "dye": [
+    "#2e6670",
+    "#94526b"
+   ],
+   "body": {
+    "kind": "cloak",
+    "who": "hat"
+   },
+   "lines": [
+    "We are one person. The other one is in the window. She is the punctual one.",
+    "My reflection waved first today. I have decided not to think about it.",
+    "Vela wrote our street down twice, once for each of us.",
+    "In the evening the whole sky lies down on the Heights to sleep. Watch the glass."
+   ]
+  },
+  {
+   "id": "pip-and-pop",
+   "name": "Pip and Pop",
+   "job": "who are saving up for a star",
+   "role": "resident",
+   "world": "tessera",
+   "city": "prism-city",
+   "size": 0.72,
+   "clip": "wave",
+   "dye": [
+    "#94526b",
+    "#2e6670"
+   ],
+   "body": {
+    "kind": "robot",
+    "who": "round"
+   },
+   "lines": [
+    "We have four coins and a button. How much is a small star?",
+    "I am Pip. I am also Pop. We take turns. It is Pop's turn to be tall.",
+    "Comet Kit says you cannot buy them. He says you can only be early.",
+    "If you see one fall, shout, and we will bring the basket."
+   ]
+  },
+  {
+   "id": "captain-lumen",
+   "name": "Captain Lumen",
+   "job": "driver of the light tram, on her break",
+   "role": "resident",
+   "world": "tessera",
+   "city": "prism-city",
+   "clip": "idle",
+   "tools": [
+    "cup"
+   ],
+   "dye": [
+    "#293352",
+    "#a87033"
+   ],
+   "body": {
+    "kind": "squire",
+    "who": "sotter"
+   },
+   "lines": [
+    "The tram drives itself. I am there so that it does not feel alone.",
+    "All aboard for the Heights, the Gearworks, the Arcades, and wherever you fall asleep!",
+    "It runs on yesterday's daylight. On a grey day we are a bit slow and very thoughtful.",
+    "Presto ran after us again. We were still standing. He overtook us."
+   ]
+  },
+  {
+   "id": "squire-fennel",
+   "name": "Squire Fennel",
+   "job": "duellist",
+   "role": "rival",
+   "world": "ironpeak",
+   "city": "ironhold",
+   "if_you_win": "Well struck! I play this one to get quicker.",
+   "if_you_lose": "I won? I won! You need something to train your fingers.",
+   "hearts": 4,
+   "likes": [
+    "fast",
+    "short"
+   ],
+   "body": {
+    "kind": "squire",
+    "who": "sfox"
+   },
+   "lines": [
+    "My first real duel! Be nice. No, do not be nice!"
+   ]
+  },
+  {
+   "id": "dame-ottilie",
+   "name": "Dame Ottilie",
+   "job": "duellist",
+   "role": "rival",
+   "world": "ironpeak",
+   "city": "ironhold",
+   "if_you_win": "You think with your feet. Then you will like this one.",
+   "if_you_lose": "You looked at my sword. Look at my shoulder. And at this.",
+   "hearts": 5,
+   "likes": [
+    "clever",
+    "friends"
+   ],
+   "body": {
+    "kind": "knight",
+    "who": "beaked"
+   },
+   "lines": [
+    "I have read your stance already. Shall we?"
+   ]
+  },
+  {
+   "id": "sir-aldous",
+   "name": "Sir Aldous",
+   "job": "duellist",
+   "role": "rival",
+   "world": "ironpeak",
+   "city": "ironhold",
+   "if_you_win": "Eleven summers, and now you! Take the best duelling game I know.",
+   "if_you_lose": "A fine fight. Come back when you have played this one through.",
+   "hearts": 6,
+   "likes": [
+    "fast",
+    "friends",
+    "long"
+   ],
+   "body": {
+    "kind": "knight",
+    "who": "winged"
+   },
+   "lines": [
+    "Champion of this ring for eleven summers. Raise your shield, friend."
+   ]
+  },
+  {
+   "id": "lady-marrin",
+   "name": "Lady Marrin",
+   "job": "rider in the tilt",
+   "role": "rival",
+   "world": "ironpeak",
+   "city": "ironhold",
+   "if_you_win": "I am covered in splinters and I regret nothing! You ride like someone in this game.",
+   "if_you_lose": "Up you get! Nobody falls for long. This one is as quick as a tilt.",
+   "likes": [
+    "fast",
+    "funny"
+   ],
+   "body": {
+    "kind": "squire",
+    "who": "sotter"
+   },
+   "lines": []
+  },
+  {
+   "id": "the-quiet-knight",
+   "name": "The Quiet Knight",
+   "job": "rider in the tilt",
+   "role": "rival",
+   "world": "ironpeak",
+   "city": "ironhold",
+   "if_you_win": "... Well ridden. My sister and I play this one in winter.",
+   "if_you_lose": "... A good seat. Practise with this.",
+   "likes": [
+    "friends",
+    "long"
+   ],
+   "body": {
+    "kind": "knight",
+    "who": "great"
+   },
+   "lines": []
+  },
+  {
+   "id": "odette-fray",
+   "name": "Odette Fray",
+   "job": "who collects endings",
+   "role": "passenger",
+   "world": "tessera",
+   "city": "prism-city",
+   "hello": "Oh, good, somebody to talk to! I ride the ring twice before supper.",
+   "bye": "This is me. Tell me one day how it ended!",
+   "moods": {
+    "calm": "Soft ones. My favourite kind of evening.",
+    "scary": "Oh! Then hold on to the pole.",
+    "fast": "You are in a hurry? On a tram? I like you.",
+    "clever": "Aha. I can see you count the lamps, too."
+   },
+   "opens": [
+    "Then listen.",
+    "Or this one. I finished it on this very bench.",
+    "And there is one I give to everybody."
+   ],
+   "yes": "You will thank me. Or you will be up all night. Both are fine.",
+   "no": "No? That is all right. There is a game for every seat on this tram.",
+   "size": 0.98,
+   "dye": [
+    "#2e6670",
+    "#a8a394"
+   ],
+   "body": {
+    "kind": "traveller",
+    "who": "otter"
+   },
+   "lines": [
+    "I write down how games end. Only the last sentence. I have four hundred notebooks and not one beginning.",
+    "I once cried at a puzzle. It was a very good puzzle.",
+    "The mouse behind me has been riding since Tuesday. Nobody has asked. I think somebody should."
+   ]
+  },
+  {
+   "id": "watt-else",
+   "name": "Watt Else",
+   "job": "a robot on his day off",
+   "role": "passenger",
+   "world": "tessera",
+   "city": "prism-city",
+   "hello": "Hello! I am off duty. It is my first time. I do not know what to do with my hands.",
+   "bye": "My stop! I am going to look at a pond. Wish me luck.",
+   "moods": {
+    "calm": "Calm. I will lower my fans.",
+    "scary": "I am not afraid of anything. Please do not turn off the light.",
+    "fast": "Fast! My knees are rated for it.",
+    "clever": "Good. I have a spare brain in my bag."
+   },
+   "opens": [
+    "I have calculated this one for you.",
+    "Second result. My pointer moved all by itself.",
+    "And this one I simply love. That is not a calculation."
+   ],
+   "yes": "Hooray! I have been useful on my day off. Do not tell the Foreman.",
+   "no": "Understood. I am not hurt. I have no part for that. I looked.",
+   "size": 0.95,
+   "dye": [
+    "#a87033",
+    "#6b7585"
+   ],
+   "body": {
+    "kind": "robot",
+    "who": "round"
+   },
+   "lines": [
+    "I was built to say 'mind the gap'. There is no gap. I have asked for one.",
+    "On Mondays I polish the rails. On this day I sit on top of the rails. It feels very different.",
+    "Doctor Solder says I have a new noise. I think it is happiness. She is going to oil it anyway."
+   ]
+  },
+  {
+   "id": "percival-ambit",
+   "name": "Percival Ambit",
+   "job": "a mapmaker, mostly retired",
+   "role": "passenger",
+   "world": "tessera",
+   "city": "prism-city",
+   "hello": "Sit, sit. At my speed, a tram is a wild thing.",
+   "bye": "Ah, my stop. By the time I have stood up it will be the next one.",
+   "moods": {
+    "calm": "Very wise. Nothing good was ever hurried.",
+    "scary": "Hm! I drew a map of a haunted house once. It moved.",
+    "fast": "Goodness. I shall watch.",
+    "clever": "Then we are two. Let me think. Slowly."
+   },
+   "opens": [
+    "Let me see. Yes.",
+    "There is another, if you turn the corner.",
+    "And off the edge of the map lies this one."
+   ],
+   "yes": "Splendid. Mark it well. Good things are easy to lose.",
+   "no": "No matter. One learns the way by walking the wrong one.",
+   "size": 0.95,
+   "body": {
+    "kind": "maker",
+    "who": "tortoise"
+   },
+   "lines": [
+    "I mapped this city four times. It moved four times. We respect each other now.",
+    "My first map had a hole in it. A small town lives there now, quite happily.",
+    "People ask for the shortest way. In sixty years nobody asked me for the best one."
+   ]
+  },
+  {
+   "id": "nim-quickstep",
+   "name": "Nim Quickstep",
+   "job": "who is late for everything",
+   "role": "passenger",
+   "world": "tessera",
+   "city": "prism-city",
+   "hello": "Is this seat free? I am late, but I have been late since spring, so there is no rush.",
+   "bye": "Got to run! I am late for being early!",
+   "moods": {
+    "calm": "Calm? Is that the thing with sitting?",
+    "scary": "Ooh. Under the blanket, one eye open?",
+    "fast": "YES. Finally, somebody who understands.",
+    "clever": "I like those. I press everything until it opens."
+   },
+   "opens": [
+    "Quick, before my stop!",
+    "Also! Also this!",
+    "Last one, best one. I say that every time."
+   ],
+   "yes": "Ha! Knew it. I am never wrong, I am only late.",
+   "no": "Next! There is always a next.",
+   "size": 0.92,
+   "body": {
+    "kind": "critter",
+    "who": "fox"
+   },
+   "lines": [
+    "I raced this tram on foot once. I won. Then I remembered I had wanted to get on.",
+    "I have beaten every rooftop in town except the one with the goose.",
+    "My record for finding a new favourite game is eleven seconds. It was the cover. It had a hat."
+   ]
+  },
+  {
+   "id": "pilot-fluff",
+   "name": "Pilot Fluff",
+   "job": "who has never once looked down",
+   "role": "pilot",
+   "world": "skyhop",
+   "city": "bounce-town",
+   "hello": "Up we go! I only look at the sky. You can tell me what is below.",
+   "bye": "Ground! I can feel it. I will not look.",
+   "moods": {
+    "calm": "Mmm. Like up here.",
+    "scary": "Scary? Then do NOT look at the ropes.",
+    "fast": "We do four knots! That is very fast for a balloon.",
+    "clever": "Oh, a thinker. Balloons like thinkers. They are light."
+   },
+   "opens": [
+    "The wind told me about this one.",
+    "And this one floated by last week.",
+    "And this is the one I play when we are stuck on a chimney."
+   ],
+   "yes": "Hooray! Hold it tight, things fall far from here.",
+   "no": "Then we let it go. Bye bye!",
+   "size": 0.95,
+   "body": {
+    "kind": "jelly",
+    "who": "leaf"
+   },
+   "lines": [
+    "I was a cushion once. Then somebody sat on me and I went UP.",
+    "The balloon has a name, but she only tells it above forty metres. We go to twenty-six.",
+    "I collect clouds. They never stay. I do not mind."
+   ]
+  },
+  {
+   "id": "granny-skipwell",
+   "name": "Granny Skipwell",
+   "job": "jumped off everything in town, twice",
+   "role": "pilot",
+   "world": "skyhop",
+   "city": "bounce-town",
+   "hello": "In you hop, dear. Mind the edge, or do not, everything is soft down there.",
+   "bye": "Down again. Pity. Well, I shall jump off something.",
+   "moods": {
+    "calm": "Lovely. My knees say yes.",
+    "scary": "Ooh, I like a good shiver. Keeps the ears up.",
+    "fast": "Now you are talking! Faster than Grandpa, I hope.",
+    "clever": "Brains and a tail. You will go far."
+   },
+   "opens": [
+    "My grandchildren will not stop about this one.",
+    "I beat all of them at this one.",
+    "And this one I play with the door locked."
+   ],
+   "yes": "That is the spirit, dear.",
+   "no": "No? More for me.",
+   "size": 0.95,
+   "body": {
+    "kind": "critter",
+    "who": "rabbit"
+   },
+   "lines": [
+    "I hold the record for the Flag Tower: eleven bounces and a sandwich.",
+    "They told me to act my age. I looked it up. It says nothing about trampolines.",
+    "See the green roof? I landed there in the spring. They gave me soup. Now I land there on Fridays."
+   ]
+  },
+  {
+   "id": "astra",
+   "name": "Astra",
+   "job": "keeper of the Star Shop",
+   "role": "speaker",
+   "world": "bazaar",
+   "city": null,
+   "place": "the-star-shop",
+   "body": {
+    "kind": "astra",
+    "who": "astra"
+   },
+   "lines": [
+    "Welcome, traveler! Every ship here was polished by me. Twice.",
+    "Oh, a visitor! Have a look around, and mind the star dust.",
+    "Back again? I saved the shiniest things for you.",
+    "Points well spent are points that sparkle. That's my motto."
+   ]
+  },
+  {
+   "id": "master-trebb",
+   "name": "Master Trebb",
+   "job": "master of the catapult",
+   "role": "speaker",
+   "world": "ironpeak",
+   "city": "ironhold",
+   "body": {
+    "kind": "squire",
+    "who": ""
+   },
+   "lines": []
+  },
+  {
+   "id": "captain-plop",
+   "name": "Captain Plop",
+   "job": "captain of the Sky Cannon",
+   "role": "speaker",
+   "world": "skyhop",
+   "city": "bounce-town",
+   "body": {
+    "kind": "jelly",
+    "who": ""
+   },
+   "lines": []
+  },
+  {
+   "id": "auntie-wobble",
+   "name": "Auntie Wobble",
+   "job": "keeper of the mood tubs",
+   "role": "speaker",
+   "world": "skyhop",
+   "city": "bounce-town",
+   "body": {
+    "kind": "jelly",
+    "who": ""
+   },
+   "lines": []
+  }
+ ]
+}

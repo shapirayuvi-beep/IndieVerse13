@@ -1,0 +1,577 @@
+{
+ "note": "The Star Shop. Prices are points, never money. What costs nothing belongs to everybody.",
+ "shelves": [
+  {
+   "id": "ships",
+   "name": "Ships",
+   "line": "New ships to fly. Change ships any time in the hangar."
+  },
+  {
+   "id": "paints",
+   "name": "Paint jobs",
+   "line": "Paint any of your ships. Pick the paint in the hangar."
+  },
+  {
+   "id": "trails",
+   "name": "Engine trails",
+   "line": "The colour of the flame behind your ship."
+  },
+  {
+   "id": "cabin",
+   "name": "Cabin furniture",
+   "line": "Big pieces for your cabin on Hearth. They appear there as soon as you buy them."
+  },
+  {
+   "id": "moods",
+   "name": "Cabin lights",
+   "line": "Change the colour of the lights in your cabin."
+  },
+  {
+   "id": "keepsakes",
+   "name": "Keepsakes",
+   "line": "Small things from the games you love, for the collection case in your cabin."
+  }
+ ],
+ "tiers": [
+  {
+   "name": "Bronze",
+   "points": 0
+  },
+  {
+   "name": "Silver",
+   "points": 1500
+  },
+  {
+   "name": "Gold",
+   "points": 4000
+  },
+  {
+   "name": "Platinum",
+   "points": 9000
+  }
+ ],
+ "stalls": [
+  {
+   "id": "seasonal",
+   "name": "Seasonal Market",
+   "line": "Halloween and Christmas collections."
+  },
+  {
+   "id": "decor",
+   "name": "Cabin Decor",
+   "line": "Lamps, rugs and plants for your cabin."
+  },
+  {
+   "id": "wallpaper",
+   "name": "Wallpaper Gallery",
+   "line": "Paintings by the developers of games you love."
+  },
+  {
+   "id": "codes",
+   "name": "Code Vault",
+   "line": "In-game codes: skins, bonus levels and soundtracks."
+  },
+  {
+   "id": "books",
+   "name": "Art Book Library",
+   "line": "Digital art books and design notes."
+  }
+ ],
+ "stall_of": {
+  "cauldron": "seasonal",
+  "crystal": "seasonal",
+  "ghost": "seasonal",
+  "globe": "seasonal",
+  "cocoa": "seasonal",
+  "lamp": "decor",
+  "fern": "decor",
+  "rug": "decor",
+  "record": "decor",
+  "wp-isles": "wallpaper",
+  "wp-pines": "wallpaper",
+  "wp-paper": "wallpaper",
+  "code-skin": "codes",
+  "code-level": "codes",
+  "code-ost": "codes",
+  "book-lantern": "books",
+  "book-fold": "books"
+ },
+ "rows": [
+  {
+   "id": "ship:acorn",
+   "shelf": "ships",
+   "name": "Copper Acorn",
+   "price": 0,
+   "line": "The round little ship you started with. Brass ring, three legs, a lot of heart."
+  },
+  {
+   "id": "ship:manta",
+   "shelf": "ships",
+   "name": "Night Manta",
+   "price": 1400,
+   "line": "A wide, gliding wing with twin engines and wingtip lights."
+  },
+  {
+   "id": "ship:needle",
+   "shelf": "ships",
+   "name": "Comet Needle",
+   "price": 1800,
+   "line": "Long, thin and very fast-looking. Swept fins and a racing stripe."
+  },
+  {
+   "id": "ship:lantern",
+   "shelf": "ships",
+   "name": "Paper Lantern",
+   "price": 1600,
+   "line": "A floating festival lantern with glowing panels and a golden tassel.",
+   "game": "lantern"
+  },
+  {
+   "id": "ship:whale",
+   "shelf": "ships",
+   "name": "Star Whale",
+   "price": 2400,
+   "line": "A chubby cruiser with porthole windows and a lazy tail."
+  },
+  {
+   "id": "ship:saucer",
+   "shelf": "ships",
+   "name": "Moon Saucer",
+   "price": 1500,
+   "line": "A classic disc with a glass dome and a ring of lights."
+  },
+  {
+   "id": "ship:bumble",
+   "shelf": "ships",
+   "name": "Bumble Hopper",
+   "price": 1200,
+   "line": "A striped, buzzing round ship with glass wings."
+  },
+  {
+   "id": "ship:prism",
+   "shelf": "ships",
+   "name": "Prism Shard",
+   "price": 3000,
+   "line": "A ship cut from crystal, with a glowing core you can see through."
+  },
+  {
+   "id": "ship:teapot",
+   "shelf": "ships",
+   "name": "Tea Clipper",
+   "price": 2000,
+   "line": "A porcelain teapot that learned to fly. The spout is the nose."
+  },
+  {
+   "id": "paint:factory",
+   "shelf": "paints",
+   "name": "Factory finish",
+   "price": 0,
+   "line": "Each ship's own colours."
+  },
+  {
+   "id": "paint:midnight",
+   "shelf": "paints",
+   "name": "Midnight",
+   "price": 500,
+   "line": "A full paint job: hull, stripes and trim. Works on every ship.",
+   "colours": [
+    "#23263a",
+    "#3d4570",
+    "#c9b26a",
+    "#7f8cff",
+    "#12131c"
+   ]
+  },
+  {
+   "id": "paint:sakura",
+   "shelf": "paints",
+   "name": "Sakura",
+   "price": 600,
+   "line": "A full paint job: hull, stripes and trim. Works on every ship.",
+   "colours": [
+    "#f8dce4",
+    "#e88aa8",
+    "#fff6f0",
+    "#9a5a7a",
+    "#5a3040"
+   ]
+  },
+  {
+   "id": "paint:mint",
+   "shelf": "paints",
+   "name": "Mint Cream",
+   "price": 500,
+   "line": "A full paint job: hull, stripes and trim. Works on every ship.",
+   "colours": [
+    "#e8f6ee",
+    "#7fd8b0",
+    "#3a8a6a",
+    "#f6c86a",
+    "#2a4a3e"
+   ]
+  },
+  {
+   "id": "paint:ember",
+   "shelf": "paints",
+   "name": "Ember",
+   "price": 600,
+   "line": "A full paint job: hull, stripes and trim. Works on every ship.",
+   "colours": [
+    "#3a2420",
+    "#ff6a2a",
+    "#ffb84a",
+    "#ffe08a",
+    "#1e1210"
+   ]
+  },
+  {
+   "id": "paint:royal",
+   "shelf": "paints",
+   "name": "Royal Gold",
+   "price": 900,
+   "line": "A full paint job: hull, stripes and trim. Works on every ship.",
+   "colours": [
+    "#4a2a7a",
+    "#f0c04a",
+    "#fff0b8",
+    "#c88aff",
+    "#22123a"
+   ]
+  },
+  {
+   "id": "paint:aurora",
+   "shelf": "paints",
+   "name": "Aurora",
+   "price": 800,
+   "line": "A full paint job: hull, stripes and trim. Works on every ship.",
+   "colours": [
+    "#123a4a",
+    "#4af0c8",
+    "#c88aff",
+    "#ff8ad8",
+    "#0a1a22"
+   ]
+  },
+  {
+   "id": "paint:snow",
+   "shelf": "paints",
+   "name": "Snowfield",
+   "price": 500,
+   "line": "A full paint job: hull, stripes and trim. Works on every ship.",
+   "colours": [
+    "#f6f8fb",
+    "#bcd4ec",
+    "#7a90b0",
+    "#ff6a6a",
+    "#4a5a70"
+   ]
+  },
+  {
+   "id": "trail:classic",
+   "shelf": "trails",
+   "name": "Campfire flame",
+   "price": 0,
+   "line": "A new colour for your engine flame.",
+   "colours": [
+    "#ff9e40",
+    "#ffeb99"
+   ]
+  },
+  {
+   "id": "trail:ion",
+   "shelf": "trails",
+   "name": "Ion blue",
+   "price": 400,
+   "line": "A new colour for your engine flame.",
+   "colours": [
+    "#4ca6ff",
+    "#d9f7ff"
+   ]
+  },
+  {
+   "id": "trail:rose",
+   "shelf": "trails",
+   "name": "Rose petal",
+   "price": 400,
+   "line": "A new colour for your engine flame.",
+   "colours": [
+    "#ff66a6",
+    "#ffd9eb"
+   ]
+  },
+  {
+   "id": "trail:emerald",
+   "shelf": "trails",
+   "name": "Emerald",
+   "price": 400,
+   "line": "A new colour for your engine flame.",
+   "colours": [
+    "#40f280",
+    "#d9ffd9"
+   ]
+  },
+  {
+   "id": "trail:violet",
+   "shelf": "trails",
+   "name": "Nebula violet",
+   "price": 500,
+   "line": "A new colour for your engine flame.",
+   "colours": [
+    "#9e59ff",
+    "#f2d9ff"
+   ]
+  },
+  {
+   "id": "trail:gold",
+   "shelf": "trails",
+   "name": "Gold dust",
+   "price": 700,
+   "line": "A new colour for your engine flame.",
+   "colours": [
+    "#ffcc33",
+    "#ffffcc"
+   ]
+  },
+  {
+   "id": "decor:aquarium",
+   "shelf": "cabin",
+   "name": "Star Aquarium",
+   "price": 1200,
+   "line": "A glowing tank with little planet fish and a sunken rocket."
+  },
+  {
+   "id": "decor:jukebox",
+   "shelf": "cabin",
+   "name": "Neon Jukebox",
+   "price": 1100,
+   "line": "Chrome, neon tubes and a bubbling light that never stops."
+  },
+  {
+   "id": "decor:arcade",
+   "shelf": "cabin",
+   "name": "Arcade Cabinet",
+   "price": 1500,
+   "line": "A tall cabinet with a glowing screen, a stick and two big buttons."
+  },
+  {
+   "id": "decor:telescope",
+   "shelf": "cabin",
+   "name": "Brass Telescope",
+   "price": 900,
+   "line": "For looking at the stars from your own window."
+  },
+  {
+   "id": "decor:beanbag",
+   "shelf": "cabin",
+   "name": "Cloud Beanbag",
+   "price": 400,
+   "line": "A soft cloud you can sink into after a long flight."
+  },
+  {
+   "id": "decor:planetlamp",
+   "shelf": "cabin",
+   "name": "Ringed Planet Lamp",
+   "price": 600,
+   "line": "A floor lamp with a glowing planet and a golden ring."
+  },
+  {
+   "id": "decor:bonsai",
+   "shelf": "cabin",
+   "name": "Crystal Bonsai",
+   "price": 700,
+   "line": "A tiny tree that grows glowing crystals instead of leaves."
+  },
+  {
+   "id": "decor:rocket",
+   "shelf": "cabin",
+   "name": "Model Rocket",
+   "price": 800,
+   "line": "A big, shiny model of an old moon rocket on its launch stand."
+  },
+  {
+   "id": "decor:piano",
+   "shelf": "cabin",
+   "name": "Little Piano",
+   "price": 1300,
+   "line": "An upright piano with candles on top. Nobody knows who tunes it."
+  },
+  {
+   "id": "decor:startree",
+   "shelf": "cabin",
+   "name": "Starfruit Tree",
+   "price": 1000,
+   "line": "A potted tree with fruit that glows like little stars."
+  },
+  {
+   "id": "mood:warm",
+   "shelf": "moods",
+   "name": "Cozy Amber",
+   "price": 0,
+   "line": "Warm firelight and honey lights. The classic."
+  },
+  {
+   "id": "mood:aurora",
+   "shelf": "moods",
+   "name": "Aurora",
+   "price": 600,
+   "line": "Green and violet lights like the northern sky."
+  },
+  {
+   "id": "mood:sakura",
+   "shelf": "moods",
+   "name": "Cherry Blossom",
+   "price": 600,
+   "line": "Soft pink lights, like a spring evening."
+  },
+  {
+   "id": "mood:ocean",
+   "shelf": "moods",
+   "name": "Deep Ocean",
+   "price": 600,
+   "line": "Cool blue lights, like sitting under the sea."
+  },
+  {
+   "id": "mood:galaxy",
+   "shelf": "moods",
+   "name": "Galaxy Night",
+   "price": 800,
+   "line": "Purple and gold lights that twinkle like a nebula."
+  },
+  {
+   "id": "cauldron",
+   "shelf": "keepsakes",
+   "name": "Bubbling cauldron",
+   "price": 900,
+   "line": "From Hollow Pines Motel. It goes in the collection case in your cabin.",
+   "game": "hollowpines"
+  },
+  {
+   "id": "crystal",
+   "shelf": "keepsakes",
+   "name": "Crystal ball",
+   "price": 600,
+   "line": "From Whisper Engine. It goes in the collection case in your cabin.",
+   "game": "whisper"
+  },
+  {
+   "id": "ghost",
+   "shelf": "keepsakes",
+   "name": "Ghost plushie",
+   "price": 300,
+   "line": "From Night Shift at Marrow St. It goes in the collection case in your cabin.",
+   "game": "marrow"
+  },
+  {
+   "id": "globe",
+   "shelf": "keepsakes",
+   "name": "Snow globe",
+   "price": 450,
+   "line": "From Snowdrop Inn. It goes in the collection case in your cabin.",
+   "game": "snowdrop"
+  },
+  {
+   "id": "cocoa",
+   "shelf": "keepsakes",
+   "name": "Hot cocoa set",
+   "price": 150,
+   "line": "From Teacup Harbor. It goes in the collection case in your cabin.",
+   "game": "teacup"
+  },
+  {
+   "id": "lamp",
+   "shelf": "keepsakes",
+   "name": "Moon lamp",
+   "price": 350,
+   "line": "From Pip & the Paper Moon. It goes in the collection case in your cabin.",
+   "game": "pipmoon"
+  },
+  {
+   "id": "fern",
+   "shelf": "keepsakes",
+   "name": "Window fern",
+   "price": 200,
+   "line": "From Wildroot Wander. It goes in the collection case in your cabin.",
+   "game": "wildroot"
+  },
+  {
+   "id": "rug",
+   "shelf": "keepsakes",
+   "name": "Ringed-planet rug",
+   "price": 500,
+   "line": "From Little Bakery on Ring 9. It goes in the collection case in your cabin.",
+   "game": "ring9"
+  },
+  {
+   "id": "record",
+   "shelf": "keepsakes",
+   "name": "Lo-fi record player",
+   "price": 700,
+   "line": "From Skyline Sprint. It goes in the collection case in your cabin.",
+   "game": "skyline"
+  },
+  {
+   "id": "wp-isles",
+   "shelf": "keepsakes",
+   "name": "Saltwind sunset",
+   "price": 180,
+   "line": "From Saltwind Isles. It goes in the collection case in your cabin.",
+   "game": "saltwind"
+  },
+  {
+   "id": "wp-pines",
+   "shelf": "keepsakes",
+   "name": "Hollow Pines at night",
+   "price": 180,
+   "line": "From Hollow Pines Motel. It goes in the collection case in your cabin.",
+   "game": "hollowpines"
+  },
+  {
+   "id": "wp-paper",
+   "shelf": "keepsakes",
+   "name": "Paper sky",
+   "price": 220,
+   "line": "From Under Paper Skies. It goes in the collection case in your cabin.",
+   "game": "paperskies"
+  },
+  {
+   "id": "code-skin",
+   "shelf": "keepsakes",
+   "name": "Golden armour skin",
+   "price": 400,
+   "line": "From Ironbloom Arena. It goes in the collection case in your cabin.",
+   "game": "ironbloom"
+  },
+  {
+   "id": "code-level",
+   "shelf": "keepsakes",
+   "name": "Bonus level: Ring 10",
+   "price": 350,
+   "line": "From Little Bakery on Ring 9. It goes in the collection case in your cabin.",
+   "game": "ring9"
+  },
+  {
+   "id": "code-ost",
+   "shelf": "keepsakes",
+   "name": "Soundtrack download",
+   "price": 300,
+   "line": "From Teacup Harbor. It goes in the collection case in your cabin.",
+   "game": "teacup"
+  },
+  {
+   "id": "book-lantern",
+   "shelf": "keepsakes",
+   "name": "The Lantern Keeper art book",
+   "price": 650,
+   "line": "From The Lantern Keeper. It goes in the collection case in your cabin.",
+   "game": "lantern"
+  },
+  {
+   "id": "book-fold",
+   "shelf": "keepsakes",
+   "name": "Folding notes (design PDF)",
+   "price": 400,
+   "line": "From Fold the Lighthouse. It goes in the collection case in your cabin.",
+   "game": "foldlight"
+  }
+ ]
+}

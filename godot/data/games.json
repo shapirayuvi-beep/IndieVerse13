@@ -1,0 +1,548 @@
+{
+ "note": "Made-up sample games. Real games of developers stand beside them and later replace them.",
+ "says": {
+  "calm": "it is gentle",
+  "scary": "it gives you the shivers",
+  "fast": "it moves fast",
+  "clever": "it makes you think",
+  "wander": "there is a whole world to wander in",
+  "story": "it has a story to tell",
+  "funny": "it is funny",
+  "solo": "it is lovely to play alone",
+  "friends": "you can play it with a friend",
+  "short": "you can play it in short bites",
+  "long": "it lasts for many evenings"
+ },
+ "by_genre": {
+  "pvp": [
+   "fast",
+   "friends"
+  ],
+  "horror": [
+   "scary",
+   "story"
+  ],
+  "open": [
+   "wander",
+   "story"
+  ],
+  "cozy": [
+   "calm"
+  ],
+  "puzzle": [
+   "clever"
+  ],
+  "platformer": [
+   "fast",
+   "funny"
+  ]
+ },
+ "rows": [
+  {
+   "id": "ironbloom",
+   "title": "Ironbloom Arena",
+   "studio": "Two Anvils",
+   "genre": "pvp",
+   "price": 14.99,
+   "rating": 4.6,
+   "line": "Grow armour out of flowers, then duel your friends in a greenhouse arena.",
+   "feels": [
+    "fast"
+   ],
+   "company": [
+    "friends"
+   ],
+   "length": [
+    "long"
+   ],
+   "hidden_gem": false,
+   "source": "sample"
+  },
+  {
+   "id": "lowtide",
+   "title": "Duel at Low Tide",
+   "studio": "Brine Games",
+   "genre": "pvp",
+   "price": 7.99,
+   "rating": 4.3,
+   "line": "Fencing on sandbars that vanish when the tide comes in.",
+   "feels": [
+    "fast"
+   ],
+   "company": [
+    "friends"
+   ],
+   "length": [
+    "short"
+   ],
+   "hidden_gem": false,
+   "source": "sample"
+  },
+  {
+   "id": "shardball",
+   "title": "Shardball",
+   "studio": "Glasshouse",
+   "genre": "pvp",
+   "price": 0.0,
+   "rating": 4.1,
+   "line": "Three-a-side football with a crystal ball that splits when you kick it too hard.",
+   "feels": [
+    "fast",
+    "funny"
+   ],
+   "company": [
+    "friends"
+   ],
+   "length": [
+    "short"
+   ],
+   "hidden_gem": true,
+   "source": "sample"
+  },
+  {
+   "id": "rookruin",
+   "title": "Rook & Ruin",
+   "studio": "Quiet Castle",
+   "genre": "pvp",
+   "price": 11.99,
+   "rating": 4.7,
+   "line": "A tactics duel where every capture crumbles a piece of the board.",
+   "feels": [
+    "clever",
+    "calm"
+   ],
+   "company": [
+    "friends"
+   ],
+   "length": [
+    "long"
+   ],
+   "hidden_gem": true,
+   "source": "sample"
+  },
+  {
+   "id": "lantern",
+   "title": "The Lantern Keeper",
+   "studio": "Moth Lamp",
+   "genre": "horror",
+   "price": 12.99,
+   "rating": 4.8,
+   "line": "Keep one lantern lit through a long night at a lighthouse that is not quite empty.",
+   "feels": [
+    "scary",
+    "story"
+   ],
+   "company": [
+    "solo"
+   ],
+   "length": [
+    "long"
+   ],
+   "hidden_gem": true,
+   "source": "sample"
+  },
+  {
+   "id": "hollowpines",
+   "title": "Hollow Pines Motel",
+   "studio": "Room 9",
+   "genre": "horror",
+   "price": 9.99,
+   "rating": 4.4,
+   "line": "Check guests in, keep the books, and never open room 9.",
+   "feels": [
+    "scary",
+    "story",
+    "funny"
+   ],
+   "company": [
+    "solo"
+   ],
+   "length": [
+    "long"
+   ],
+   "hidden_gem": false,
+   "source": "sample"
+  },
+  {
+   "id": "whisper",
+   "title": "Whisper Engine",
+   "studio": "Static Owl",
+   "genre": "horror",
+   "price": 16.99,
+   "rating": 4.2,
+   "line": "Fix an old radio that picks up voices from the house you are standing in.",
+   "feels": [
+    "scary",
+    "clever",
+    "story"
+   ],
+   "company": [
+    "solo"
+   ],
+   "length": [
+    "long"
+   ],
+   "hidden_gem": false,
+   "source": "sample"
+  },
+  {
+   "id": "marrow",
+   "title": "Night Shift at Marrow St.",
+   "studio": "Bonelight",
+   "genre": "horror",
+   "price": 5.99,
+   "rating": 4.0,
+   "line": "A corner shop, a ringing bell and customers who should not exist.",
+   "feels": [
+    "scary",
+    "funny"
+   ],
+   "company": [
+    "solo"
+   ],
+   "length": [
+    "short"
+   ],
+   "hidden_gem": true,
+   "source": "sample"
+  },
+  {
+   "id": "wildroot",
+   "title": "Wildroot Wander",
+   "studio": "Fern & Fox",
+   "genre": "open",
+   "price": 19.99,
+   "rating": 4.7,
+   "line": "An island with no map markers. Follow birdsong, find ruins, plant a garden.",
+   "feels": [
+    "calm",
+    "wander"
+   ],
+   "company": [
+    "solo"
+   ],
+   "length": [
+    "long"
+   ],
+   "hidden_gem": false,
+   "source": "sample"
+  },
+  {
+   "id": "saltwind",
+   "title": "Saltwind Isles",
+   "studio": "Paper Boat",
+   "genre": "open",
+   "price": 17.99,
+   "rating": 4.5,
+   "line": "Sail between floating islands and chart the sea yourself.",
+   "feels": [
+    "wander",
+    "calm"
+   ],
+   "company": [
+    "friends"
+   ],
+   "length": [
+    "long"
+   ],
+   "hidden_gem": true,
+   "source": "sample"
+  },
+  {
+   "id": "paperskies",
+   "title": "Under Paper Skies",
+   "studio": "Inkwell",
+   "genre": "open",
+   "price": 13.99,
+   "rating": 4.6,
+   "line": "An open world drawn in pencil. Erase a wall to walk through it.",
+   "feels": [
+    "wander",
+    "clever",
+    "story"
+   ],
+   "company": [
+    "solo"
+   ],
+   "length": [
+    "long"
+   ],
+   "hidden_gem": true,
+   "source": "sample"
+  },
+  {
+   "id": "moths",
+   "title": "Caravan of Moths",
+   "studio": "Dusk Road",
+   "genre": "open",
+   "price": 8.99,
+   "rating": 4.2,
+   "line": "Lead a night caravan across a desert that only exists after sunset.",
+   "feels": [
+    "wander",
+    "story"
+   ],
+   "company": [
+    "solo"
+   ],
+   "length": [
+    "long"
+   ],
+   "hidden_gem": false,
+   "source": "sample"
+  },
+  {
+   "id": "teacup",
+   "title": "Teacup Harbor",
+   "studio": "Kettle Club",
+   "genre": "cozy",
+   "price": 14.99,
+   "rating": 4.8,
+   "line": "Run a tiny tea shop on a harbour where boats bring new leaves every morning.",
+   "feels": [
+    "calm"
+   ],
+   "company": [
+    "solo"
+   ],
+   "length": [
+    "long"
+   ],
+   "hidden_gem": false,
+   "source": "sample"
+  },
+  {
+   "id": "mossymail",
+   "title": "Mossy Mail Co.",
+   "studio": "Snail Post",
+   "genre": "cozy",
+   "price": 6.99,
+   "rating": 4.5,
+   "line": "Deliver letters across a forest village on a slow, determined snail.",
+   "feels": [
+    "calm",
+    "funny",
+    "story"
+   ],
+   "company": [
+    "solo"
+   ],
+   "length": [
+    "short"
+   ],
+   "hidden_gem": true,
+   "source": "sample"
+  },
+  {
+   "id": "ring9",
+   "title": "Little Bakery on Ring 9",
+   "studio": "Orbit Oven",
+   "genre": "cozy",
+   "price": 12.99,
+   "rating": 4.6,
+   "line": "Bake bread for a space station crew. Every planet brings new flour.",
+   "feels": [
+    "calm",
+    "funny"
+   ],
+   "company": [
+    "friends"
+   ],
+   "length": [
+    "long"
+   ],
+   "hidden_gem": true,
+   "source": "sample"
+  },
+  {
+   "id": "snowdrop",
+   "title": "Snowdrop Inn",
+   "studio": "Woolly Hat",
+   "genre": "cozy",
+   "price": 9.99,
+   "rating": 4.4,
+   "line": "Keep a mountain inn warm through winter. Knit, cook, listen.",
+   "feels": [
+    "calm",
+    "story"
+   ],
+   "company": [
+    "solo"
+   ],
+   "length": [
+    "long"
+   ],
+   "hidden_gem": false,
+   "source": "sample"
+  },
+  {
+   "id": "foldlight",
+   "title": "Fold the Lighthouse",
+   "studio": "Crease",
+   "genre": "puzzle",
+   "price": 7.99,
+   "rating": 4.7,
+   "line": "Fold the paper world in half to line up light beams.",
+   "feels": [
+    "clever",
+    "calm"
+   ],
+   "company": [
+    "solo"
+   ],
+   "length": [
+    "short"
+   ],
+   "hidden_gem": true,
+   "source": "sample"
+  },
+  {
+   "id": "tangram",
+   "title": "Tangram Tides",
+   "studio": "Seven Pieces",
+   "genre": "puzzle",
+   "price": 4.99,
+   "rating": 4.3,
+   "line": "Build boats out of seven shapes and see if they float.",
+   "feels": [
+    "clever",
+    "calm",
+    "funny"
+   ],
+   "company": [
+    "friends"
+   ],
+   "length": [
+    "short"
+   ],
+   "hidden_gem": false,
+   "source": "sample"
+  },
+  {
+   "id": "clockgarden",
+   "title": "Clockwork Garden",
+   "studio": "Brass Bee",
+   "genre": "puzzle",
+   "price": 11.99,
+   "rating": 4.6,
+   "line": "Wind up mechanical flowers so they bloom in the right order.",
+   "feels": [
+    "clever",
+    "calm"
+   ],
+   "company": [
+    "solo"
+   ],
+   "length": [
+    "long"
+   ],
+   "hidden_gem": false,
+   "source": "sample"
+  },
+  {
+   "id": "mirrorlane",
+   "title": "Mirrorlane",
+   "studio": "Two Sides",
+   "genre": "puzzle",
+   "price": 9.99,
+   "rating": 4.5,
+   "line": "Guide two characters through a street and its reflection at once.",
+   "feels": [
+    "clever",
+    "story"
+   ],
+   "company": [
+    "friends"
+   ],
+   "length": [
+    "short"
+   ],
+   "hidden_gem": true,
+   "source": "sample"
+  },
+  {
+   "id": "pipmoon",
+   "title": "Pip & the Paper Moon",
+   "studio": "Small Lantern",
+   "genre": "platformer",
+   "price": 12.99,
+   "rating": 4.8,
+   "line": "A tiny paper hero climbs to a moon made of folded paper.",
+   "feels": [
+    "fast",
+    "story"
+   ],
+   "company": [
+    "solo"
+   ],
+   "length": [
+    "long"
+   ],
+   "hidden_gem": true,
+   "source": "sample"
+  },
+  {
+   "id": "hopcomet",
+   "title": "Hop Hop Comet",
+   "studio": "Bounce House",
+   "genre": "platformer",
+   "price": 5.99,
+   "rating": 4.2,
+   "line": "Ride comets between planets. Miss one and you orbit forever.",
+   "feels": [
+    "fast",
+    "funny"
+   ],
+   "company": [
+    "friends"
+   ],
+   "length": [
+    "short"
+   ],
+   "hidden_gem": false,
+   "source": "sample"
+  },
+  {
+   "id": "skyline",
+   "title": "Skyline Sprint",
+   "studio": "Rooftop",
+   "genre": "platformer",
+   "price": 10.99,
+   "rating": 4.4,
+   "line": "A speedrun across a city at sunrise. Every level is one breath long.",
+   "feels": [
+    "fast"
+   ],
+   "company": [
+    "solo"
+   ],
+   "length": [
+    "short"
+   ],
+   "hidden_gem": false,
+   "source": "sample"
+  },
+  {
+   "id": "rabbit",
+   "title": "Rooftop Rabbit",
+   "studio": "Carrot Cloud",
+   "genre": "platformer",
+   "price": 0.0,
+   "rating": 4.1,
+   "line": "A rabbit delivers carrots by jumping between chimneys.",
+   "feels": [
+    "fast",
+    "funny",
+    "calm"
+   ],
+   "company": [
+    "solo"
+   ],
+   "length": [
+    "short"
+   ],
+   "hidden_gem": true,
+   "source": "sample"
+  }
+ ]
+}

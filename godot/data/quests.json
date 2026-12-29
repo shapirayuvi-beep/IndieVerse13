@@ -1,0 +1,29 @@
+{
+ "note": "The first tasks at the campfire.",
+ "rows": [
+  {
+   "id": "swipe5",
+   "what": "Swipe 5 games in Game Match",
+   "points": 50,
+   "need": 5
+  },
+  {
+   "id": "visit4",
+   "what": "Visit 4 planets",
+   "points": 40,
+   "need": 4
+  },
+  {
+   "id": "firstgame",
+   "what": "Add your first game to the library",
+   "points": 100,
+   "need": 1
+  },
+  {
+   "id": "firstitem",
+   "what": "Buy an item in the Points Shop",
+   "points": 60,
+   "need": 1
+  }
+ ]
+}

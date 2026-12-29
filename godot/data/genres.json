@@ -1,0 +1,35 @@
+{
+ "note": "The six kinds of games.",
+ "rows": [
+  {
+   "id": "pvp",
+   "name": "PvP",
+   "line": "Duels, arenas and friendly rivals."
+  },
+  {
+   "id": "horror",
+   "name": "Horror",
+   "line": "Lanterns, fog and things that go bump."
+  },
+  {
+   "id": "open",
+   "name": "Open world",
+   "line": "Wander anywhere. Every hill hides a story."
+  },
+  {
+   "id": "cozy",
+   "name": "Cozy",
+   "line": "Farms, bakeries and warm little towns."
+  },
+  {
+   "id": "puzzle",
+   "name": "Puzzle",
+   "line": "Fold, turn and click: the satisfying kind of stuck."
+  },
+  {
+   "id": "platformer",
+   "name": "Platformer",
+   "line": "Jump, dash, land it, do it again."
+  }
+ ]
+}

@@ -1,0 +1,149 @@
+{
+ "note": "One letter for every sample game.",
+ "rows": [
+  {
+   "id": "letter-ironbloom",
+   "game": "ironbloom",
+   "sender": "Thistle, a gardener with a sword",
+   "words": "My roses have grown shoulder plates. I blame this game. Come and duel me between the tomatoes, I water at six."
+  },
+  {
+   "id": "letter-lowtide",
+   "game": "lowtide",
+   "sender": "Captain Wade",
+   "words": "We fenced on the sandbar until the sea took the floor away. I lost my hat and my temper, and I want to go again."
+  },
+  {
+   "id": "letter-shardball",
+   "game": "shardball",
+   "sender": "The children of the hoop yard",
+   "words": "We need one more player!! The ball breaks but that is ALLOWED."
+  },
+  {
+   "id": "letter-rookruin",
+   "game": "rookruin",
+   "sender": "An old friend of Quillon",
+   "words": "I took his castle and the board fell apart under it. I have not stopped thinking about that move for a week."
+  },
+  {
+   "id": "letter-lantern",
+   "game": "lantern",
+   "sender": "Somebody at a lighthouse",
+   "words": "I am writing this by one lantern. I counted the stairs again tonight. There was one more than yesterday."
+  },
+  {
+   "id": "letter-hollowpines",
+   "game": "hollowpines",
+   "sender": "The night clerk",
+   "words": "Room 9 has rung for towels. We do not have a room 9. Would you take my shift?"
+  },
+  {
+   "id": "letter-whisper",
+   "game": "whisper",
+   "sender": "Reed, of Reed and String",
+   "words": "I repaired a radio and it said my name, from the kitchen. I live alone and I have no kitchen."
+  },
+  {
+   "id": "letter-marrow",
+   "game": "marrow",
+   "sender": "Your corner shop",
+   "words": "We are open all night. One customer pays in teeth. Otherwise the work is easy and there is tea."
+  },
+  {
+   "id": "letter-wildroot",
+   "game": "wildroot",
+   "sender": "Fern",
+   "words": "I followed a blackbird for an hour and found a ruin with a door in it. No arrow told me to. That was the best part."
+  },
+  {
+   "id": "letter-saltwind",
+   "game": "saltwind",
+   "sender": "Beck, end of the quay",
+   "words": "I drew my own map of the sea. Half of it is wrong. I love it more than any right one."
+  },
+  {
+   "id": "letter-paperskies",
+   "game": "paperskies",
+   "sender": "Juno, the painter",
+   "words": "They drew a whole world in pencil and gave me an eraser. I walked through a wall today. Tell nobody."
+  },
+  {
+   "id": "letter-moths",
+   "game": "moths",
+   "sender": "A traveller without an address",
+   "words": "We only move at night. By morning the desert is gone and we drink coffee where it was."
+  },
+  {
+   "id": "letter-teacup",
+   "game": "teacup",
+   "sender": "Mira, by the harbour",
+   "words": "A boat came in this morning with leaves that smell like rain. I saved you a cup. Do hurry, it is a small cup."
+  },
+  {
+   "id": "letter-mossymail",
+   "game": "mossymail",
+   "sender": "A colleague of Marjoram",
+   "words": "My snail is slow, but nobody in the forest is ever angry with a snail. I recommend this line of work."
+  },
+  {
+   "id": "letter-ring9",
+   "game": "ring9",
+   "sender": "Poppy Crumb",
+   "words": "They bake in space! The dough floats! I have written to them twice about the crumbs."
+  },
+  {
+   "id": "letter-snowdrop",
+   "game": "snowdrop",
+   "sender": "Woolsey",
+   "words": "Outside it snows, inside somebody tells a story, and I turn the heel of a sock. If that is your kind of evening, this is your kind of game."
+  },
+  {
+   "id": "letter-foldlight",
+   "game": "foldlight",
+   "sender": "Bramley",
+   "words": "I folded a lighthouse in half. On purpose, this time. The light came out on the other side."
+  },
+  {
+   "id": "letter-tangram",
+   "game": "tangram",
+   "sender": "Twig",
+   "words": "I made a boat out of seven bits and it FLOATED. Then I made a better one and it did not."
+  },
+  {
+   "id": "letter-clockgarden",
+   "game": "clockgarden",
+   "sender": "Tock, of The Tin Whistle",
+   "words": "Every flower has a key in its back. Wind them in the wrong order and the bees are cross. I was up until two."
+  },
+  {
+   "id": "letter-mirrorlane",
+   "game": "mirrorlane",
+   "sender": "Two sisters",
+   "words": "I go left, she goes right, and we are the same person. It is the only thing we have agreed about in years."
+  },
+  {
+   "id": "letter-pipmoon",
+   "game": "pipmoon",
+   "sender": "A paper hero",
+   "words": "I am nine centimetres tall and I am going to the moon. It is folded, so it is nearer than it looks."
+  },
+  {
+   "id": "letter-hopcomet",
+   "game": "hopcomet",
+   "sender": "Digby, the tram driver",
+   "words": "I drive a tram all day. In the evening I ride comets. I missed one, so this letter comes from orbit."
+  },
+  {
+   "id": "letter-skyline",
+   "game": "skyline",
+   "sender": "A runner",
+   "words": "Every roof is one breath long. I have run it forty times. The sun has come up forty times."
+  },
+  {
+   "id": "letter-rabbit",
+   "game": "rabbit",
+   "sender": "Cinder",
+   "words": "There is a rabbit on the chimneys. It carries carrots. I will not say more, I am a cat and this is painful for me."
+  }
+ ]
+}

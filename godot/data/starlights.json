@@ -1,0 +1,65 @@
+{
+ "note": "Notes of the twelve lanterns in open space.",
+ "rows": [
+  {
+   "id": "starlight-1",
+   "words": "Hearth's campfire has never gone out. Someone always comes back to it.",
+   "points": 120
+  },
+  {
+   "id": "starlight-2",
+   "words": "The Lantern Ring was built by people who wanted to read at night without waking anyone.",
+   "points": 120
+  },
+  {
+   "id": "starlight-3",
+   "words": "On Kettle the tea is never too hot. The planet waits for you to be ready.",
+   "points": 120
+  },
+  {
+   "id": "starlight-4",
+   "words": "Ironpeak's duellists bow before every match, and again after, whoever wins.",
+   "points": 120
+  },
+  {
+   "id": "starlight-5",
+   "words": "Hollowmoon's ghosts are mostly shy. They only want someone to finish their stories.",
+   "points": 120
+  },
+  {
+   "id": "starlight-6",
+   "words": "Bloomfall grows a new flower for every place nobody has walked yet.",
+   "points": 120
+  },
+  {
+   "id": "starlight-7",
+   "words": "Tessera's cubes fold themselves at night, practising puzzles for the morning.",
+   "points": 120
+  },
+  {
+   "id": "starlight-8",
+   "words": "Skyhop's platforms drift a little closer whenever someone is about to give up.",
+   "points": 120
+  },
+  {
+   "id": "starlight-9",
+   "words": "Lumen keeps a telescope pointed at games nobody has found yet.",
+   "points": 120
+  },
+  {
+   "id": "starlight-10",
+   "words": "Astra at the Bazaar remembers every ship she ever painted.",
+   "points": 120
+  },
+  {
+   "id": "starlight-11",
+   "words": "The edge of the solar system is soft on purpose. Nobody here gets lost for long.",
+   "points": 120
+  },
+  {
+   "id": "starlight-12",
+   "words": "Every indie game started as one person thinking: what if it felt like this?",
+   "points": 120
+  }
+ ]
+}

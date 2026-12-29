@@ -1,0 +1,65 @@
+{
+ "note": "Links for developers, at the campfire of Lumen.",
+ "rows": [
+  {
+   "id": "dev-campfire",
+   "name": "Dev Campfire",
+   "line": "Real advice and talks from devs who shipped.",
+   "link": "https://cozyrings.com/wisdom.html"
+  },
+  {
+   "id": "creator-academy",
+   "name": "Creator Academy",
+   "line": "Skill paths for 12 disciplines.",
+   "link": "https://cozyrings.com/academy.html"
+  },
+  {
+   "id": "engine-hub",
+   "name": "Engine Hub",
+   "line": "14 engines compared, plus a quiz.",
+   "link": "https://cozyrings.com/engines.html"
+  },
+  {
+   "id": "dev-treasury",
+   "name": "Dev Treasury",
+   "line": "Grants, investors and budget calculators.",
+   "link": "https://cozyrings.com/finance.html"
+  },
+  {
+   "id": "asset-library",
+   "name": "Asset Library",
+   "line": "Free characters, tiles and backgrounds.",
+   "link": "https://cozyrings.com/assets.html"
+  },
+  {
+   "id": "soundtrack-arcade",
+   "name": "Soundtrack Arcade",
+   "line": "Free loop-ready music and sound effects.",
+   "link": "https://cozyrings.com/music.html"
+  },
+  {
+   "id": "inspiration-room",
+   "name": "Inspiration Room",
+   "line": "Pull the lever for a game idea.",
+   "link": "https://cozyrings.com/inspiration.html"
+  },
+  {
+   "id": "juice-lab",
+   "name": "Juice Lab",
+   "line": "Game-feel recipes with live demos.",
+   "link": "https://cozyrings.com/juice.html"
+  },
+  {
+   "id": "indieverse-studio",
+   "name": "IndieVerse Studio",
+   "line": "Launch your game and see what players do.",
+   "link": "https://cozyrings.com/app.html"
+  },
+  {
+   "id": "dev-discord",
+   "name": "Dev Discord",
+   "line": "Share projects and get feedback.",
+   "link": "https://discord.gg/CTx39WaHh"
+  }
+ ]
+}

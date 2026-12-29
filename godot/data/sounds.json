@@ -1,0 +1,395 @@
+{
+ "note": "Sounds of the old game, all made by our own scripts. \"here\" is true when the new game has it already.",
+ "rows": [
+  {
+   "id": "amb_night",
+   "file": "amb_night.ogg",
+   "here": true
+  },
+  {
+   "id": "amb_space",
+   "file": "amb_space.ogg",
+   "here": false
+  },
+  {
+   "id": "amb_town",
+   "file": "amb_town.ogg",
+   "here": false
+  },
+  {
+   "id": "amb_wind",
+   "file": "amb_wind.ogg",
+   "here": true
+  },
+  {
+   "id": "boing",
+   "file": "boing.wav",
+   "here": false
+  },
+  {
+   "id": "boom",
+   "file": "boom.wav",
+   "here": false
+  },
+  {
+   "id": "cheer",
+   "file": "cheer.ogg",
+   "here": false
+  },
+  {
+   "id": "chime0",
+   "file": "chime0.wav",
+   "here": false
+  },
+  {
+   "id": "chime1",
+   "file": "chime1.wav",
+   "here": false
+  },
+  {
+   "id": "chime2",
+   "file": "chime2.wav",
+   "here": false
+  },
+  {
+   "id": "chime3",
+   "file": "chime3.wav",
+   "here": false
+  },
+  {
+   "id": "chime4",
+   "file": "chime4.wav",
+   "here": false
+  },
+  {
+   "id": "chime5",
+   "file": "chime5.wav",
+   "here": false
+  },
+  {
+   "id": "clang",
+   "file": "clang.wav",
+   "here": false
+  },
+  {
+   "id": "clockbell",
+   "file": "clockbell.ogg",
+   "here": false
+  },
+  {
+   "id": "crack",
+   "file": "crack.wav",
+   "here": false
+  },
+  {
+   "id": "creak",
+   "file": "creak.wav",
+   "here": false
+  },
+  {
+   "id": "engine",
+   "file": "engine.wav",
+   "here": false
+  },
+  {
+   "id": "fail",
+   "file": "fail.wav",
+   "here": false
+  },
+  {
+   "id": "ghost",
+   "file": "ghost.wav",
+   "here": false
+  },
+  {
+   "id": "ghostwaltz",
+   "file": "ghostwaltz.ogg",
+   "here": false
+  },
+  {
+   "id": "glasstram",
+   "file": "glasstram.ogg",
+   "here": false
+  },
+  {
+   "id": "growl",
+   "file": "growl.wav",
+   "here": false
+  },
+  {
+   "id": "hoof0",
+   "file": "hoof0.wav",
+   "here": false
+  },
+  {
+   "id": "hoof1",
+   "file": "hoof1.wav",
+   "here": false
+  },
+  {
+   "id": "hoof2",
+   "file": "hoof2.wav",
+   "here": false
+  },
+  {
+   "id": "howl",
+   "file": "howl.ogg",
+   "here": false
+  },
+  {
+   "id": "land",
+   "file": "land.wav",
+   "here": false
+  },
+  {
+   "id": "loc_arcade",
+   "file": "loc_arcade.ogg",
+   "here": false
+  },
+  {
+   "id": "loc_bakers",
+   "file": "loc_bakers.ogg",
+   "here": false
+  },
+  {
+   "id": "loc_boil",
+   "file": "loc_boil.ogg",
+   "here": false
+  },
+  {
+   "id": "loc_choir",
+   "file": "loc_choir.ogg",
+   "here": false
+  },
+  {
+   "id": "loc_clock",
+   "file": "loc_clock.ogg",
+   "here": false
+  },
+  {
+   "id": "loc_craft",
+   "file": "loc_craft.ogg",
+   "here": false
+  },
+  {
+   "id": "loc_film",
+   "file": "loc_film.ogg",
+   "here": false
+  },
+  {
+   "id": "loc_fire",
+   "file": "loc_fire.ogg",
+   "here": true
+  },
+  {
+   "id": "loc_fog",
+   "file": "loc_fog.ogg",
+   "here": false
+  },
+  {
+   "id": "loc_garden",
+   "file": "loc_garden.ogg",
+   "here": false
+  },
+  {
+   "id": "loc_gears",
+   "file": "loc_gears.ogg",
+   "here": false
+  },
+  {
+   "id": "loc_glow",
+   "file": "loc_glow.ogg",
+   "here": false
+  },
+  {
+   "id": "loc_graves",
+   "file": "loc_graves.ogg",
+   "here": false
+  },
+  {
+   "id": "loc_halt",
+   "file": "loc_halt.ogg",
+   "here": false
+  },
+  {
+   "id": "loc_high",
+   "file": "loc_high.ogg",
+   "here": false
+  },
+  {
+   "id": "loc_lantern",
+   "file": "loc_lantern.ogg",
+   "here": false
+  },
+  {
+   "id": "loc_ravens",
+   "file": "loc_ravens.ogg",
+   "here": false
+  },
+  {
+   "id": "loc_river",
+   "file": "loc_river.ogg",
+   "here": true
+  },
+  {
+   "id": "loc_stage",
+   "file": "loc_stage.ogg",
+   "here": false
+  },
+  {
+   "id": "loc_stars",
+   "file": "loc_stars.ogg",
+   "here": false
+  },
+  {
+   "id": "loc_steps",
+   "file": "loc_steps.ogg",
+   "here": false
+  },
+  {
+   "id": "loc_strings",
+   "file": "loc_strings.ogg",
+   "here": false
+  },
+  {
+   "id": "loc_synth",
+   "file": "loc_synth.ogg",
+   "here": false
+  },
+  {
+   "id": "loc_under",
+   "file": "loc_under.ogg",
+   "here": false
+  },
+  {
+   "id": "loc_wheel",
+   "file": "loc_wheel.ogg",
+   "here": false
+  },
+  {
+   "id": "loc_whisper",
+   "file": "loc_whisper.ogg",
+   "here": false
+  },
+  {
+   "id": "pickup",
+   "file": "pickup.wav",
+   "here": false
+  },
+  {
+   "id": "pop",
+   "file": "pop.wav",
+   "here": true
+  },
+  {
+   "id": "purr",
+   "file": "purr.ogg",
+   "here": false
+  },
+  {
+   "id": "robotmarch",
+   "file": "robotmarch.ogg",
+   "here": false
+  },
+  {
+   "id": "shopbell",
+   "file": "shopbell.ogg",
+   "here": false
+  },
+  {
+   "id": "shutter",
+   "file": "shutter.wav",
+   "here": false
+  },
+  {
+   "id": "snort",
+   "file": "snort.ogg",
+   "here": false
+  },
+  {
+   "id": "splash",
+   "file": "splash.ogg",
+   "here": false
+  },
+  {
+   "id": "step_hard0",
+   "file": "step_hard0.wav",
+   "here": true
+  },
+  {
+   "id": "step_hard1",
+   "file": "step_hard1.wav",
+   "here": true
+  },
+  {
+   "id": "step_hard2",
+   "file": "step_hard2.wav",
+   "here": true
+  },
+  {
+   "id": "step_soft0",
+   "file": "step_soft0.wav",
+   "here": true
+  },
+  {
+   "id": "step_soft1",
+   "file": "step_soft1.wav",
+   "here": true
+  },
+  {
+   "id": "step_soft2",
+   "file": "step_soft2.wav",
+   "here": true
+  },
+  {
+   "id": "tag",
+   "file": "tag.wav",
+   "here": false
+  },
+  {
+   "id": "thunk",
+   "file": "thunk.wav",
+   "here": false
+  },
+  {
+   "id": "trambell",
+   "file": "trambell.ogg",
+   "here": false
+  },
+  {
+   "id": "tramwhistle",
+   "file": "tramwhistle.ogg",
+   "here": false
+  },
+  {
+   "id": "tune",
+   "file": "tune.ogg",
+   "here": false
+  },
+  {
+   "id": "twang",
+   "file": "twang.wav",
+   "here": false
+  },
+  {
+   "id": "whinny",
+   "file": "whinny.wav",
+   "here": false
+  },
+  {
+   "id": "whistle",
+   "file": "whistle.wav",
+   "here": false
+  },
+  {
+   "id": "whoosh",
+   "file": "whoosh.wav",
+   "here": false
+  },
+  {
+   "id": "win",
+   "file": "win.wav",
+   "here": false
+  }
+ ]
+}

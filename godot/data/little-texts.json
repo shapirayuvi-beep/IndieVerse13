@@ -1,0 +1,236 @@
+{
+ "note": "Small lists used by one activity each.",
+ "rows": [
+  {
+   "id": "book-pages",
+   "words": [
+    "\"...and when the lamp had been lit, the dark was rather offended, and moved next door.\"",
+    "\"The ship had no captain, so they took turns being wrong.\"",
+    "\"Chapter One. Nothing happened, but it happened beautifully.\"",
+    "\"She put the mountain back where she had found it, and wiped her hands.\"",
+    "\"Never trust a map that is proud of itself.\"",
+    "\"There were nine doors. The tenth was more of a suggestion.\"",
+    "\"The moon was late again and blamed the traffic.\""
+   ]
+  },
+  {
+   "id": "clock-hints",
+   "hours": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+   "words": [
+    "one, like the moon",
+    "as many as your boots",
+    "as many as the wishes in a story",
+    "as many as the legs of a cat",
+    "as many as the points of a star",
+    "as many as the legs of a moth",
+    "as many as the days in a week",
+    "as many as the legs of a spider",
+    "as many as the lives of a cat",
+    "as many as your fingers",
+    "one before midnight",
+    "midnight"
+   ]
+  },
+  {
+   "id": "tea-guests",
+   "words": [
+    "Russet the fox",
+    "Burr the bear",
+    "Thimble the rabbit"
+   ]
+  },
+  {
+   "id": "teas",
+   "teas": [
+    {
+     "name": "Mint green tea",
+     "needs": [
+      "Green leaf",
+      "Mint"
+     ]
+    },
+    {
+     "name": "Honey black tea",
+     "needs": [
+      "Black leaf",
+      "Honey"
+     ]
+    },
+    {
+     "name": "Jasmine green tea",
+     "needs": [
+      "Green leaf",
+      "Jasmine"
+     ]
+    },
+    {
+     "name": "Lemon black tea",
+     "needs": [
+      "Black leaf",
+      "Lemon"
+     ]
+    },
+    {
+     "name": "Honey mint tisane",
+     "needs": [
+      "Mint",
+      "Honey"
+     ]
+    },
+    {
+     "name": "Jasmine lemon tea",
+     "needs": [
+      "Jasmine",
+      "Lemon"
+     ]
+    }
+   ],
+   "words": [
+    "(tea), please!",
+    "Could I have a (tea)?",
+    "One (tea) for me, please!"
+   ]
+  },
+  {
+   "id": "post-addresses",
+   "walls": [
+    [
+     [
+      "Captain Wade",
+      "the ferry"
+     ],
+     [
+      "Reed",
+      "Reed and String"
+     ],
+     [
+      "Velvet",
+      "Nine Cushions"
+     ],
+     [
+      "Juno",
+      "by the second bridge"
+     ],
+     [
+      "Beck",
+      "end of the quay"
+     ]
+    ],
+    [
+     [
+      "Bramley",
+      "The Warm Wheel"
+     ],
+     [
+      "Woolsey",
+      "Loop and Purl"
+     ],
+     [
+      "Tock",
+      "The Tin Whistle"
+     ],
+     [
+      "Dab",
+      "behind the kiln"
+     ],
+     [
+      "Twig",
+      "the yard with the hoop"
+     ]
+    ],
+    [
+     [
+      "Fern",
+      "The Glass Garden"
+     ],
+     [
+      "Damson",
+      "Bramble Kitchen"
+     ],
+     [
+      "Ambrose",
+      "the beehives"
+     ],
+     [
+      "Old Sprig",
+      "under the palm"
+     ],
+     [
+      "Tansy",
+      "among the brambles"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "back-doors",
+   "words": [
+    "Down the cellar stairs to the quay",
+    "Up to the reading terrace",
+    "Out of the back door into the yard",
+    "Out at the back, to the beehives",
+    "Out of the back door, to the lantern trees",
+    "Up the narrow stair to the clock walk",
+    "Along the old passage, to the graveyard",
+    "Out through the stable door",
+    "Out through the linen room, under the glass",
+    "Up the ladder and over, to the glass way",
+    "Out through the oil room, into the yard",
+    "By the warm passage, to the boiler"
+   ]
+  },
+  {
+   "id": "bazaar-fronts",
+   "words": [
+    "Walk into your hangar",
+    "Walk into the paint workshop",
+    "Walk into the furniture boutique",
+    "Walk into the engine trail stall"
+   ]
+  },
+  {
+   "id": "hollowfolk-words",
+   "words": [
+    "Splash! Somebody in the fog says \"bless you\". You climb out, dripping."
+   ]
+  },
+  {
+   "id": "prismfolk-words",
+   "words": [
+    "Splash! A glass swan looks at you, then politely looks away."
+   ]
+  },
+  {
+   "id": "ridetalk-moods",
+   "words": [
+    "Something calm",
+    "Something scary",
+    "Something fast",
+    "Something clever"
+   ]
+  },
+  {
+   "id": "ridetalk-company",
+   "words": [
+    "Just me",
+    "With a friend",
+    "Either is fine"
+   ]
+  },
+  {
+   "id": "minimap-place",
+   "words": [
+    "Your cabin",
+    "Game Match and the Gems cave"
+   ]
+  },
+  {
+   "id": "stages-themes",
+   "words": [
+    "Hall of Every Game",
+    "Hidden Gems Cave",
+    "Taste Telescope"
+   ]
+  }
+ ]
+}

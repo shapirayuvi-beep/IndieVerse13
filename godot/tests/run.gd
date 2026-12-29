@@ -21,6 +21,9 @@ func _initialize() -> void:
 	_day()
 	_planet()
 	_art()
+	_data()
+	_finds_like_the_old_game()
+	_finds_by_the_new_rules()
 	print("%d checks fine, %d wrong" % [good, bad])
 	quit(1 if bad > 0 else 0)
 
@@ -169,3 +172,86 @@ func _art() -> void:
 		n.free()
 	for t: Array in JSON.parse_string(FileAccess.get_file_as_string("res://data/maps/corner.json")) as Array:
 		check(ResourceLoader.exists(Art.MODELS % t[0]), "model %s is there" % t[0])
+
+
+## the content that came along. How many there must be was counted in the old code by tests/count_words.py
+func _data() -> void:
+	var wrong: PackedStringArray = DataCheck.run()
+	for w: String in wrong:
+		check(false, "data: " + w)
+	check(wrong.is_empty(), "all data fits together")
+	var many: Dictionary = {"worlds": 9, "genres": 6, "games": 24, "cities": 6, "shop": 55, "achievements": 17, "starlights": 12, "hunts": 4, "stories": 18, "letters": 24, "dev-links": 10, "people": 197, "activities": 99}
+	for k: String in many:
+		check(Shelf.rows(k).size() == many[k], "%d %s: %d" % [many[k], k, Shelf.rows(k).size()])
+	check(Shelf.one("people", "nobody").is_empty() and Shelf.one("people", "mabel")["name"] == "Mabel", "looking somebody up")
+
+
+func _finds_like_the_old_game() -> void:
+	var f: Finder = Finder.new(GameCatalog.samples())
+	var cases: Array = JSON.parse_string(FileAccess.get_file_as_string("res://tests/data/ranking.json"))
+	check(cases.size() == 400, "400 answers of the old game")
+	for c: Dictionary in cases:
+		for k: String in c["save"]:
+			f.memory[k] = c["save"][k]
+		var got: Array[String] = f.rank(c["wants"], c["genre"], c["skip"], 0.0)
+		check(Array(got) == c["order"], "ranked like the old game: %s and not %s" % [got, c["order"]])
+		check([0, 1, 2].map(func(i: int) -> String: return f.why(got[i], c["wants"])) == c["why"], "says why like the old game: %s" % [c["why"]])
+
+
+func _finds_by_the_new_rules() -> void:
+	var f: Finder = Finder.new(GameCatalog.samples())
+	f.dice.seed = 3
+	var seen: Array = []
+	for n: int in 60:
+		var o: Dictionary = f.offer(n * 700.0)
+		check(o["id"] not in seen.slice(-16), "not again within sixteen offers: " + o["id"])
+		check("scary" not in f.catalog.tags(o["id"]), "scary only by consent: " + o["id"])
+		check(not (o["why"] as String).is_empty(), "a reason for " + o["id"])
+		seen.append(o["id"])
+	check(Finder.new(GameCatalog.samples()).offer(0.0, ["scary"])["why"].contains("shivers"), "who asks for shivers gets them")
+	check(not f.may_offer(59 * 700.0 + 599.0) and f.may_offer(59 * 700.0 + 599.0, true) and f.may_offer(59 * 700.0 + 600.0), "ten minutes between two offers, except where one came to choose")
+	# a clear taste: four offers fit it better than one in five, which says that it is a surprise
+	f = Finder.new(GameCatalog.samples(), {"taste": {"cozy": 5.0}})
+	var surprises: int = 0
+	for n: int in 50:
+		var o: Dictionary = f.offer(n)
+		surprises += int(o["surprise"])
+		check(not o["surprise"] or f.catalog.games[o["id"]]["genre"] != "cozy", "a surprise is something unusual")
+	check(surprises == 10, "one of five is a surprise: %d of 50" % surprises)
+	check(f.catalog.games[Finder.new(f.catalog, {"taste": {"cozy": 5.0}}).offer(0.0)["id"]]["genre"] == "cozy", "taste counts")
+	# answers
+	f = Finder.new(GameCatalog.samples())
+	f.answer("teacup", "later")
+	check(f.memory["taste"].is_empty() and f.memory["heard"].is_empty(), "not now teaches nothing")
+	f.answer("teacup", "wish")
+	check(f.memory["wish"] == ["teacup"] and f.memory["taste"]["cozy"] == 0.5, "a wish")
+	f.answer("teacup", "wish")
+	check(f.memory["wish"] == ["teacup"] and f.memory["taste"]["cozy"] == 0.5, "a wish counts once")
+	f.answer("skyline", "no")
+	f.answer("skyline", "no")
+	check(f.memory["passed"] == ["skyline"] and is_equal_approx(f.memory["taste"]["platformer"], -0.2), "a no counts once")
+	f.swipe("rookruin", true)
+	f.swipe("lowtide", false)
+	check("rookruin" in f.memory["wish"] and "lowtide" in f.memory["passed"] and f.memory["taste"]["pvp"] == 0.5, "Game Match as in the old game")
+	# a genre switched off, everything owned, nothing left
+	f = Finder.new(GameCatalog.samples(), {"genres_off": ["cozy", "horror", "open", "pvp", "puzzle"]})
+	for n: int in 12:
+		check(f.catalog.games[f.offer(n)["id"]]["genre"] == "platformer", "genres that are off stay off")
+	check(Finder.new(f.catalog, {"owned": f.catalog.games.keys()}).offer(0.0).is_empty(), "who owns everything is offered nothing")
+	# fair: over a long time every game that may be shown is shown about as often as the others
+	f = Finder.new(GameCatalog.samples(), {"scary_ok": true})
+	f.dice.seed = 8
+	for n: int in 480:
+		f.offer(n)
+	var times: Array = f.catalog.games.keys().map(func(id: String) -> int: return int(f.memory["times"].get(id, 0)))
+	check(times.min() >= 12 and times.max() <= 28, "fair to all: between %d and %d of 480" % [times.min(), times.max()])
+	# a developer's game without stars and feelings has the same chance
+	var c: GameCatalog = GameCatalog.samples()
+	c.add({"id": "my-tea", "title": "Tea", "studio": "Me", "genre": "cozy", "price": 0.0, "rating": 0.0, "line": "A small game about tea."})
+	f = Finder.new(c)
+	for n: int in 40:
+		f.offer(n, ["calm"])
+	check(int(f.memory["times"].get("my-tea", 0)) >= 1 and f.why("my-tea", ["calm"]) == "It is gentle.", "a new game of a developer is shown too")
+	# what is remembered can go into a save and come back
+	var back: Dictionary = JSON.parse_string(JSON.stringify(f.memory))
+	check(Finder.new(c, back).rank([], "", [], 0.0) == f.rank([], "", [], 0.0), "memory survives saving")

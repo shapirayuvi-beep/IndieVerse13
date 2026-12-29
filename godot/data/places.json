@@ -1,0 +1,843 @@
+{
+ "note": "Every place with a name. kind \"sight\" is out of doors, \"hidden game\" is where a hidden game stands.",
+ "rows": [
+  {
+   "id": "the-star-shop",
+   "name": "The Star Shop",
+   "kind": "shop",
+   "city": null,
+   "world": "bazaar",
+   "district": null,
+   "line": "Astra's shop of ships, cabin treasures and shiny things",
+   "phase": "G5"
+  },
+  {
+   "id": "the-abandoned-house",
+   "name": "The Abandoned House",
+   "kind": "hall",
+   "district": null,
+   "line": "Creaky floors, candlelight and dust sheets",
+   "city": "hollow-town",
+   "world": "hollowmoon",
+   "phase": "G7"
+  },
+  {
+   "id": "the-night-loaf",
+   "name": "The Night Loaf",
+   "kind": "Night bakery",
+   "district": "hollow-town.lantern",
+   "city": "hollow-town",
+   "world": "hollowmoon",
+   "phase": "G7"
+  },
+  {
+   "id": "the-velvet-eye",
+   "name": "The Velvet Eye",
+   "kind": "Fortune parlour",
+   "district": "hollow-town.lantern",
+   "city": "hollow-town",
+   "world": "hollowmoon",
+   "phase": "G7"
+  },
+  {
+   "id": "wick-and-glass",
+   "name": "Wick and Glass",
+   "kind": "Lantern workshop",
+   "district": "hollow-town.lantern",
+   "city": "hollow-town",
+   "world": "hollowmoon",
+   "phase": "G7"
+  },
+  {
+   "id": "the-tallow-house",
+   "name": "The Tallow House",
+   "kind": "Candle works",
+   "district": "hollow-town.wharf",
+   "city": "hollow-town",
+   "world": "hollowmoon",
+   "phase": "G7"
+  },
+  {
+   "id": "hollis-and-daughter",
+   "name": "Hollis and Daughter",
+   "kind": "Clockmaker",
+   "district": "hollow-town.clock",
+   "city": "hollow-town",
+   "world": "hollowmoon",
+   "phase": "G7"
+  },
+  {
+   "id": "the-little-strings",
+   "name": "The Little Strings",
+   "kind": "Puppet theatre",
+   "district": "hollow-town.stage",
+   "city": "hollow-town",
+   "world": "hollowmoon",
+   "phase": "G7"
+  },
+  {
+   "id": "the-pale-cup",
+   "name": "The Pale Cup",
+   "kind": "Ghosts' tea room",
+   "district": "hollow-town.canal",
+   "city": "hollow-town",
+   "world": "hollowmoon",
+   "phase": "G7"
+  },
+  {
+   "id": "grin-and-berry",
+   "name": "Grin and Berry",
+   "kind": "Cheerful undertakers",
+   "district": "hollow-town.graves",
+   "city": "hollow-town",
+   "world": "hollowmoon",
+   "phase": "G7"
+  },
+  {
+   "id": "the-patient-bell",
+   "name": "The Patient Bell",
+   "kind": "Bell tower",
+   "district": "hollow-town.graves",
+   "city": "hollow-town",
+   "world": "hollowmoon",
+   "phase": "G7"
+  },
+  {
+   "id": "the-raven-inn",
+   "name": "The Raven Inn",
+   "kind": "Inn",
+   "district": "hollow-town.raven",
+   "city": "hollow-town",
+   "world": "hollowmoon",
+   "phase": "G7"
+  },
+  {
+   "id": "the-library-of-whispers",
+   "name": "The Library of Whispers",
+   "kind": "Library",
+   "district": "hollow-town.raven",
+   "city": "hollow-town",
+   "world": "hollowmoon",
+   "phase": "G7"
+  },
+  {
+   "id": "the-quiet-below",
+   "name": "The Quiet Below",
+   "kind": "Under the Old Chapel",
+   "district": "hollow-town.square",
+   "city": "hollow-town",
+   "world": "hollowmoon",
+   "phase": "G7"
+  },
+  {
+   "id": "the-old-chapel",
+   "name": "The Old Chapel",
+   "kind": "sight",
+   "district": null,
+   "city": "hollow-town",
+   "world": "hollowmoon",
+   "phase": "G7"
+  },
+  {
+   "id": "raven-square",
+   "name": "Raven Square",
+   "kind": "sight",
+   "district": null,
+   "city": "hollow-town",
+   "world": "hollowmoon",
+   "phase": "G7"
+  },
+  {
+   "id": "the-graveyard",
+   "name": "The Graveyard",
+   "kind": "sight",
+   "district": null,
+   "city": "hollow-town",
+   "world": "hollowmoon",
+   "phase": "G7"
+  },
+  {
+   "id": "lantern-lane",
+   "name": "Lantern Lane",
+   "kind": "sight",
+   "district": null,
+   "city": "hollow-town",
+   "world": "hollowmoon",
+   "phase": "G7"
+  },
+  {
+   "id": "mill-pond",
+   "name": "Mill Pond",
+   "kind": "sight",
+   "district": null,
+   "city": "hollow-town",
+   "world": "hollowmoon",
+   "phase": "G7"
+  },
+  {
+   "id": "the-crooked-well",
+   "name": "The Crooked Well",
+   "kind": "hidden game",
+   "district": null,
+   "city": "hollow-town",
+   "world": "hollowmoon",
+   "phase": "G7"
+  },
+  {
+   "id": "the-bell-tower",
+   "name": "The Bell Tower",
+   "kind": "hidden game",
+   "district": null,
+   "city": "hollow-town",
+   "world": "hollowmoon",
+   "phase": "G7"
+  },
+  {
+   "id": "the-willow-graves",
+   "name": "The Willow Graves",
+   "kind": "hidden game",
+   "district": null,
+   "city": "hollow-town",
+   "world": "hollowmoon",
+   "phase": "G7"
+  },
+  {
+   "id": "the-shuttered-shop",
+   "name": "The Shuttered Shop",
+   "kind": "hidden game",
+   "district": null,
+   "city": "hollow-town",
+   "world": "hollowmoon",
+   "phase": "G7"
+  },
+  {
+   "id": "the-duel-hall",
+   "name": "The Duel Hall",
+   "kind": "hall",
+   "district": null,
+   "line": "Braziers, banners and a sword in the stone",
+   "city": "ironhold",
+   "world": "ironpeak",
+   "phase": "G8"
+  },
+  {
+   "id": "champions-ring",
+   "name": "Champions' Ring",
+   "kind": "sight",
+   "district": null,
+   "city": "ironhold",
+   "world": "ironpeak",
+   "phase": "G8"
+  },
+  {
+   "id": "smithy-square",
+   "name": "Smithy Square",
+   "kind": "sight",
+   "district": null,
+   "city": "ironhold",
+   "world": "ironpeak",
+   "phase": "G8"
+  },
+  {
+   "id": "archers-yard",
+   "name": "Archers' Yard",
+   "kind": "sight",
+   "district": null,
+   "city": "ironhold",
+   "world": "ironpeak",
+   "phase": "G8"
+  },
+  {
+   "id": "the-keep",
+   "name": "The Keep",
+   "kind": "sight",
+   "district": null,
+   "city": "ironhold",
+   "world": "ironpeak",
+   "phase": "G8"
+  },
+  {
+   "id": "shield-gate",
+   "name": "Shield Gate",
+   "kind": "sight",
+   "district": null,
+   "city": "ironhold",
+   "world": "ironpeak",
+   "phase": "G8"
+  },
+  {
+   "id": "the-anvil-tower",
+   "name": "The Anvil Tower",
+   "kind": "hidden game",
+   "district": null,
+   "city": "ironhold",
+   "world": "ironpeak",
+   "phase": "G8"
+  },
+  {
+   "id": "the-banner-hall",
+   "name": "The Banner Hall",
+   "kind": "hidden game",
+   "district": null,
+   "city": "ironhold",
+   "world": "ironpeak",
+   "phase": "G8"
+  },
+  {
+   "id": "the-lion-fountain",
+   "name": "The Lion Fountain",
+   "kind": "hidden game",
+   "district": null,
+   "city": "ironhold",
+   "world": "ironpeak",
+   "phase": "G8"
+  },
+  {
+   "id": "the-old-barracks",
+   "name": "The Old Barracks",
+   "kind": "hidden game",
+   "district": null,
+   "city": "ironhold",
+   "world": "ironpeak",
+   "phase": "G8"
+  },
+  {
+   "id": "the-explorers-lodge",
+   "name": "The Explorer's Lodge",
+   "kind": "hall",
+   "district": null,
+   "line": "Maps, a globe and a window on the hills",
+   "city": "wildlands",
+   "world": "bloomfall",
+   "phase": "G8"
+  },
+  {
+   "id": "frontier-village",
+   "name": "Frontier Village",
+   "kind": "sight",
+   "district": null,
+   "city": "wildlands",
+   "world": "bloomfall",
+   "phase": "G8"
+  },
+  {
+   "id": "mirror-lake",
+   "name": "Mirror Lake",
+   "kind": "sight",
+   "district": null,
+   "city": "wildlands",
+   "world": "bloomfall",
+   "phase": "G8"
+  },
+  {
+   "id": "the-stone-circle",
+   "name": "The Stone Circle",
+   "kind": "sight",
+   "district": null,
+   "city": "wildlands",
+   "world": "bloomfall",
+   "phase": "G8",
+   "also": "hidden game"
+  },
+  {
+   "id": "the-great-tree",
+   "name": "The Great Tree",
+   "kind": "sight",
+   "district": null,
+   "city": "wildlands",
+   "world": "bloomfall",
+   "phase": "G8",
+   "also": "hidden game"
+  },
+  {
+   "id": "windmill-hill",
+   "name": "Windmill Hill",
+   "kind": "sight",
+   "district": null,
+   "city": "wildlands",
+   "world": "bloomfall",
+   "phase": "G8"
+  },
+  {
+   "id": "the-lake-pier",
+   "name": "The Lake Pier",
+   "kind": "hidden game",
+   "district": null,
+   "city": "wildlands",
+   "world": "bloomfall",
+   "phase": "G8"
+  },
+  {
+   "id": "the-lookout",
+   "name": "The Lookout",
+   "kind": "hidden game",
+   "district": null,
+   "city": "wildlands",
+   "world": "bloomfall",
+   "phase": "G8"
+  },
+  {
+   "id": "the-kettle-tea-house",
+   "name": "The Kettle Tea House",
+   "kind": "hall",
+   "district": null,
+   "line": "Tea, jars of leaves and string lights",
+   "city": "kettleton",
+   "world": "kettle",
+   "phase": "G6"
+  },
+  {
+   "id": "the-golden-crust",
+   "name": "The Golden Crust",
+   "kind": "Bakery",
+   "district": "kettleton.bakers",
+   "city": "kettleton",
+   "world": "kettle",
+   "phase": "G6"
+  },
+  {
+   "id": "page-and-pillow",
+   "name": "Page and Pillow",
+   "kind": "Book cafe",
+   "district": "kettleton.steps",
+   "city": "kettleton",
+   "world": "kettle",
+   "phase": "G6"
+  },
+  {
+   "id": "the-glass-garden",
+   "name": "The Glass Garden",
+   "kind": "Flower house",
+   "district": "kettleton.garden",
+   "city": "kettleton",
+   "world": "kettle",
+   "phase": "G6"
+  },
+  {
+   "id": "loop-and-purl",
+   "name": "Loop and Purl",
+   "kind": "Knitting shop",
+   "district": "kettleton.craft",
+   "city": "kettleton",
+   "world": "kettle",
+   "phase": "G6"
+  },
+  {
+   "id": "the-tin-whistle",
+   "name": "The Tin Whistle",
+   "kind": "Toy maker",
+   "district": "kettleton.craft",
+   "city": "kettleton",
+   "world": "kettle",
+   "phase": "G6"
+  },
+  {
+   "id": "halt-post-office",
+   "name": "Halt Post Office",
+   "kind": "Post office",
+   "district": "kettleton.halt",
+   "city": "kettleton",
+   "world": "kettle",
+   "phase": "G6"
+  },
+  {
+   "id": "nine-cushions",
+   "name": "Nine Cushions",
+   "kind": "Cat cafe",
+   "district": "kettleton.river",
+   "city": "kettleton",
+   "world": "kettle",
+   "phase": "G6"
+  },
+  {
+   "id": "reed-and-string",
+   "name": "Reed and String",
+   "kind": "Music shop",
+   "district": "kettleton.river",
+   "city": "kettleton",
+   "world": "kettle",
+   "phase": "G6"
+  },
+  {
+   "id": "the-warm-wheel",
+   "name": "The Warm Wheel",
+   "kind": "Potter's studio",
+   "district": "kettleton.craft",
+   "city": "kettleton",
+   "world": "kettle",
+   "phase": "G6"
+  },
+  {
+   "id": "bramble-kitchen",
+   "name": "Bramble Kitchen",
+   "kind": "Jam kitchen",
+   "district": "kettleton.garden",
+   "city": "kettleton",
+   "world": "kettle",
+   "phase": "G6"
+  },
+  {
+   "id": "the-little-moon",
+   "name": "The Little Moon",
+   "kind": "Cinema",
+   "district": "kettleton.halt",
+   "city": "kettleton",
+   "world": "kettle",
+   "phase": "G6"
+  },
+  {
+   "id": "teapot-fountain",
+   "name": "Teapot Fountain",
+   "kind": "sight",
+   "district": null,
+   "city": "kettleton",
+   "world": "kettle",
+   "phase": "G6"
+  },
+  {
+   "id": "bakery-corner",
+   "name": "Bakery Corner",
+   "kind": "sight",
+   "district": null,
+   "city": "kettleton",
+   "world": "kettle",
+   "phase": "G6"
+  },
+  {
+   "id": "flower-gardens",
+   "name": "Flower Gardens",
+   "kind": "sight",
+   "district": null,
+   "city": "kettleton",
+   "world": "kettle",
+   "phase": "G6"
+  },
+  {
+   "id": "windmill-green",
+   "name": "Windmill Green",
+   "kind": "sight",
+   "district": null,
+   "city": "kettleton",
+   "world": "kettle",
+   "phase": "G6"
+  },
+  {
+   "id": "cafe-row",
+   "name": "Cafe Row",
+   "kind": "sight",
+   "district": null,
+   "city": "kettleton",
+   "world": "kettle",
+   "phase": "G6"
+  },
+  {
+   "id": "the-book-cafe",
+   "name": "The Book Cafe",
+   "kind": "hidden game",
+   "district": null,
+   "city": "kettleton",
+   "world": "kettle",
+   "phase": "G6"
+  },
+  {
+   "id": "the-rose-garden",
+   "name": "The Rose Garden",
+   "kind": "hidden game",
+   "district": null,
+   "city": "kettleton",
+   "world": "kettle",
+   "phase": "G6"
+  },
+  {
+   "id": "the-old-windmill",
+   "name": "The Old Windmill",
+   "kind": "hidden game",
+   "district": null,
+   "city": "kettleton",
+   "world": "kettle",
+   "phase": "G6"
+  },
+  {
+   "id": "the-toy-shop",
+   "name": "The Toy Shop",
+   "kind": "hidden game",
+   "district": null,
+   "city": "kettleton",
+   "world": "kettle",
+   "phase": "G6"
+  },
+  {
+   "id": "the-lightworks",
+   "name": "The Lightworks",
+   "kind": "Light, made by hand",
+   "district": "prism-city.gears",
+   "line": "Gears, stars and a cube that never sits still",
+   "city": "prism-city",
+   "world": "tessera",
+   "phase": "G7"
+  },
+  {
+   "id": "the-thousand-levels",
+   "name": "The Thousand Levels",
+   "kind": "Arcade",
+   "district": "prism-city.arcade",
+   "city": "prism-city",
+   "world": "tessera",
+   "phase": "G7"
+  },
+  {
+   "id": "one-long-noodle",
+   "name": "One Long Noodle",
+   "kind": "Noodle bar",
+   "district": "prism-city.arcade",
+   "city": "prism-city",
+   "world": "tessera",
+   "phase": "G7"
+  },
+  {
+   "id": "the-soft-landing",
+   "name": "The Soft Landing",
+   "kind": "Capsule hotel",
+   "district": "prism-city.arcade",
+   "city": "prism-city",
+   "world": "tessera",
+   "phase": "G7"
+  },
+  {
+   "id": "the-clock-core",
+   "name": "The Clock Core",
+   "kind": "Heartbeat of the city",
+   "district": "prism-city.gears",
+   "city": "prism-city",
+   "world": "tessera",
+   "phase": "G7"
+  },
+  {
+   "id": "loose-screws",
+   "name": "Loose Screws",
+   "kind": "Robot clinic",
+   "district": "prism-city.gears",
+   "city": "prism-city",
+   "world": "tessera",
+   "phase": "G7"
+  },
+  {
+   "id": "the-glass-library",
+   "name": "The Glass Library",
+   "kind": "Please think lightly",
+   "district": "prism-city.glow",
+   "city": "prism-city",
+   "world": "tessera",
+   "phase": "G7"
+  },
+  {
+   "id": "the-shell",
+   "name": "The Shell",
+   "kind": "Music laboratory",
+   "district": "prism-city.glow",
+   "city": "prism-city",
+   "world": "tessera",
+   "phase": "G7"
+  },
+  {
+   "id": "the-house-of-perhaps",
+   "name": "The House of Perhaps",
+   "kind": "Riddles?",
+   "district": "prism-city.under",
+   "city": "prism-city",
+   "world": "tessera",
+   "phase": "G7"
+  },
+  {
+   "id": "iris-focal",
+   "name": "Iris Focal",
+   "kind": "Lens grinder",
+   "district": "prism-city.under",
+   "city": "prism-city",
+   "world": "tessera",
+   "phase": "G7"
+  },
+  {
+   "id": "you-are-here",
+   "name": "You Are Here",
+   "kind": "Maps and white spots",
+   "district": "prism-city.heights",
+   "city": "prism-city",
+   "world": "tessera",
+   "phase": "G7"
+  },
+  {
+   "id": "the-great-eye",
+   "name": "The Great Eye",
+   "kind": "Observatory",
+   "district": "prism-city.stars",
+   "city": "prism-city",
+   "world": "tessera",
+   "phase": "G7"
+  },
+  {
+   "id": "the-great-cube",
+   "name": "The Great Cube",
+   "kind": "sight",
+   "district": null,
+   "city": "prism-city",
+   "world": "tessera",
+   "phase": "G7"
+  },
+  {
+   "id": "the-hedge-maze",
+   "name": "The Hedge Maze",
+   "kind": "sight",
+   "district": null,
+   "city": "prism-city",
+   "world": "tessera",
+   "phase": "G7"
+  },
+  {
+   "id": "pyramid-park",
+   "name": "Pyramid Park",
+   "kind": "sight",
+   "district": null,
+   "city": "prism-city",
+   "world": "tessera",
+   "phase": "G7"
+  },
+  {
+   "id": "neon-square",
+   "name": "Neon Square",
+   "kind": "sight",
+   "district": null,
+   "city": "prism-city",
+   "world": "tessera",
+   "phase": "G7"
+  },
+  {
+   "id": "the-gearworks",
+   "name": "The Gearworks",
+   "kind": "sight",
+   "district": null,
+   "city": "prism-city",
+   "world": "tessera",
+   "phase": "G7",
+   "also": "hidden game"
+  },
+  {
+   "id": "the-maze-heart",
+   "name": "The Maze Heart",
+   "kind": "hidden game",
+   "district": null,
+   "city": "prism-city",
+   "world": "tessera",
+   "phase": "G7"
+  },
+  {
+   "id": "the-glass-spire",
+   "name": "The Glass Spire",
+   "kind": "hidden game",
+   "district": null,
+   "city": "prism-city",
+   "world": "tessera",
+   "phase": "G7"
+  },
+  {
+   "id": "the-pyramid",
+   "name": "The Pyramid",
+   "kind": "hidden game",
+   "district": null,
+   "city": "prism-city",
+   "world": "tessera",
+   "phase": "G7"
+  },
+  {
+   "id": "the-jump-school",
+   "name": "The Jump School",
+   "kind": "hall",
+   "district": null,
+   "line": "Floating platforms, springs and coins",
+   "city": "bounce-town",
+   "world": "skyhop",
+   "phase": "G8"
+  },
+  {
+   "id": "the-flag-tower",
+   "name": "The Flag Tower",
+   "kind": "sight",
+   "district": null,
+   "city": "bounce-town",
+   "world": "skyhop",
+   "phase": "G8"
+  },
+  {
+   "id": "spring-square",
+   "name": "Spring Square",
+   "kind": "sight",
+   "district": null,
+   "city": "bounce-town",
+   "world": "skyhop",
+   "phase": "G8"
+  },
+  {
+   "id": "mushroom-park",
+   "name": "Mushroom Park",
+   "kind": "sight",
+   "district": null,
+   "city": "bounce-town",
+   "world": "skyhop",
+   "phase": "G8"
+  },
+  {
+   "id": "cloud-steps",
+   "name": "Cloud Steps",
+   "kind": "sight",
+   "district": null,
+   "city": "bounce-town",
+   "world": "skyhop",
+   "phase": "G8"
+  },
+  {
+   "id": "bubble-plaza",
+   "name": "Bubble Plaza",
+   "kind": "sight",
+   "district": null,
+   "city": "bounce-town",
+   "world": "skyhop",
+   "phase": "G8"
+  },
+  {
+   "id": "the-spring-park",
+   "name": "The Spring Park",
+   "kind": "hidden game",
+   "district": null,
+   "city": "bounce-town",
+   "world": "skyhop",
+   "phase": "G8"
+  },
+  {
+   "id": "the-candy-tower",
+   "name": "The Candy Tower",
+   "kind": "hidden game",
+   "district": null,
+   "city": "bounce-town",
+   "world": "skyhop",
+   "phase": "G8"
+  },
+  {
+   "id": "the-mushroom-grove",
+   "name": "The Mushroom Grove",
+   "kind": "hidden game",
+   "district": null,
+   "city": "bounce-town",
+   "world": "skyhop",
+   "phase": "G8"
+  },
+  {
+   "id": "the-cloud-steps",
+   "name": "The Cloud Steps",
+   "kind": "hidden game",
+   "district": null,
+   "city": "bounce-town",
+   "world": "skyhop",
+   "phase": "G8"
+  }
+ ]
+}

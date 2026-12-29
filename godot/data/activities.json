@@ -1,0 +1,1840 @@
+{
+ "note": "Everything there is to do. Rules are the numbers of the old game.",
+ "rows": [
+  {
+   "id": "game-match",
+   "name": "Game Match",
+   "where": "lumen",
+   "place": null,
+   "what": "Swing the sword at cards of games: right is yes, left is not for me",
+   "rules": {},
+   "rewards": [],
+   "old_code": "game.py swipe, stages.py MatchArena",
+   "chapter": "14.1",
+   "phase": "G5"
+  },
+  {
+   "id": "catalogue",
+   "name": "The catalogue monolith",
+   "where": "lumen",
+   "place": null,
+   "what": "Browse and search every game",
+   "rules": {},
+   "rewards": [],
+   "old_code": "game.py, stages.py",
+   "chapter": "14.1",
+   "phase": "G5"
+  },
+  {
+   "id": "gems-cave",
+   "name": "The hidden gems cave",
+   "where": "lumen",
+   "place": null,
+   "what": "Games that few people have found yet",
+   "rules": {},
+   "rewards": [],
+   "old_code": "game.py HIDDEN_GEMS",
+   "chapter": "14.1",
+   "phase": "G5"
+  },
+  {
+   "id": "taste-telescope",
+   "name": "The taste telescope",
+   "where": "lumen",
+   "place": null,
+   "what": "Look at the sky of your taste",
+   "rules": {},
+   "rewards": [],
+   "old_code": "game.py telescope",
+   "chapter": "14.1",
+   "phase": "G5"
+  },
+  {
+   "id": "mystery-comet",
+   "name": "The mystery comet",
+   "where": "lumen",
+   "place": null,
+   "what": "A comet falls near you with one game",
+   "rules": {},
+   "rewards": [],
+   "old_code": "game.py mystery_comet, stages.py Comet",
+   "chapter": "14.1",
+   "phase": "G5"
+  },
+  {
+   "id": "free-flight",
+   "name": "Free flight",
+   "where": "space",
+   "place": null,
+   "what": "Fly between the worlds yourself, with autopilot, the rock belt and the edge",
+   "rules": {
+    "edge_at": 700
+   },
+   "rewards": [],
+   "old_code": "flight.py, nav.py",
+   "chapter": "5.4",
+   "phase": "G5"
+  },
+  {
+   "id": "starlights",
+   "name": "The twelve Starlights",
+   "where": "space",
+   "place": null,
+   "what": "Fly through the little lanterns in open space and read their notes",
+   "rules": {
+    "count": 12,
+    "points_each": 120
+   },
+   "rewards": [],
+   "old_code": "discover.py",
+   "chapter": "5.4",
+   "phase": "G5"
+  },
+  {
+   "id": "welcome-films",
+   "name": "The welcome films",
+   "where": "space",
+   "place": null,
+   "what": "Three hosts show their world on the first visit",
+   "rules": {
+    "count": 9
+   },
+   "rewards": [],
+   "old_code": "intro.py",
+   "chapter": "5.4",
+   "phase": "G5"
+  },
+  {
+   "id": "campfire-quests",
+   "name": "Quests at the campfire",
+   "where": "hearth",
+   "place": null,
+   "what": "Four first tasks with points",
+   "rules": {},
+   "rewards": [],
+   "old_code": "game.py QUESTS",
+   "chapter": "9.1",
+   "phase": "G2"
+  },
+  {
+   "id": "house-cat",
+   "name": "The cat by the fire",
+   "where": "hearth",
+   "place": null,
+   "what": "Stroke the cat that is not yours",
+   "rules": {},
+   "rewards": [],
+   "old_code": "home.py",
+   "chapter": "9.2",
+   "phase": "G3"
+  },
+  {
+   "id": "star-shop",
+   "name": "The Star Shop",
+   "where": "bazaar",
+   "place": null,
+   "what": "Buy ships, paint, trails, furniture, light and keepsakes with points",
+   "rules": {},
+   "rewards": [],
+   "old_code": "shophall.py, bazaar.py",
+   "chapter": "13",
+   "phase": "G5"
+  },
+  {
+   "id": "hangar",
+   "name": "The hangar",
+   "where": "bazaar",
+   "place": null,
+   "what": "Change your ship, its paint and its flame",
+   "rules": {},
+   "rewards": [],
+   "old_code": "shophall.py",
+   "chapter": "13",
+   "phase": "G5"
+  },
+  {
+   "id": "city-gems",
+   "name": "Hidden games of a city",
+   "where": "every-city",
+   "place": null,
+   "what": "Four hidden places in each city hold a game",
+   "rules": {
+    "count": 4,
+    "points_each": 25
+   },
+   "rewards": [
+    {
+     "key": "city-",
+     "points": 150,
+     "words": "Found every game in {self.name}"
+    }
+   ],
+   "old_code": "cities.py",
+   "chapter": "14.8",
+   "phase": "G6"
+  },
+  {
+   "id": "city-tokens",
+   "name": "Small things to collect",
+   "where": "every-city",
+   "place": null,
+   "what": "Collect every small thing lying about in a city",
+   "rules": {},
+   "rewards": [
+    {
+     "key": "tokens-",
+     "points": 100,
+     "words": "Collected every {name} in {c.name}"
+    }
+   ],
+   "old_code": "citylife.py",
+   "chapter": "14.8",
+   "phase": "G6"
+  },
+  {
+   "id": "perfect-cup",
+   "name": "Perfect Cup",
+   "where": "kettleton",
+   "place": "the-kettle-tea-house",
+   "what": "Brew the tea each guest orders",
+   "rules": {
+    "guests": 3,
+    "stars": 9,
+    "win": 7
+   },
+   "rewards": [
+    {
+     "key": "cozy",
+     "points": 60,
+     "words": "Perfect Cup master"
+    }
+   ],
+   "old_code": "halls.py PerfectCup",
+   "chapter": "14.2",
+   "phase": "G6"
+  },
+  {
+   "id": "tea-round",
+   "name": "The Tea Round",
+   "where": "kettleton",
+   "place": null,
+   "what": "Bring tea to five people while it is warm",
+   "rules": {
+    "people": 5,
+    "seconds": 210
+   },
+   "rewards": [
+    {
+     "key": "play-cozy",
+     "points": 50,
+     "words": "The Tea Round in Kettleton"
+    }
+   ],
+   "old_code": "citygames.py TeaRound",
+   "chapter": "14.2",
+   "phase": "G6"
+  },
+  {
+   "id": "delivery-dash",
+   "name": "Delivery Dash",
+   "where": "kettleton",
+   "place": null,
+   "what": "Deliver warm buns through ten hoops",
+   "sign": "Deliver warm buns through the ten bakery hoops",
+   "rules": {
+    "gates": 10,
+    "seconds": 150
+   },
+   "rewards": [
+    {
+     "key": "ring-cozy",
+     "points": 50,
+     "words": "Delivery Dash finished"
+    }
+   ],
+   "old_code": "cities.py RingRun",
+   "chapter": "14.2",
+   "phase": "G6"
+  },
+  {
+   "id": "runaway-teapot",
+   "name": "The Runaway Teapot",
+   "where": "kettleton",
+   "place": null,
+   "what": "Find the teapot that hopped off the counter",
+   "sign": "A little teapot hopped off the cafe counter. Find it",
+   "rules": {},
+   "rewards": [
+    {
+     "key": "seek-cozy",
+     "points": 40,
+     "words": "The Runaway Teapot found"
+    }
+   ],
+   "old_code": "cities.py SeekFind",
+   "chapter": "14.2",
+   "phase": "G6"
+  },
+  {
+   "id": "kettle-cats",
+   "name": "The cats of Kettleton",
+   "where": "kettleton",
+   "place": null,
+   "what": "Stroke all eight cats",
+   "sign": "Eight cats to pet",
+   "rules": {
+    "cats": 8
+   },
+   "rewards": [
+    {
+     "key": "cats",
+     "points": 50,
+     "words": "Petted every cat in Kettleton"
+    }
+   ],
+   "old_code": "citylife.py",
+   "chapter": "14.2",
+   "phase": "G6"
+  },
+  {
+   "id": "cinema",
+   "name": "Trailers at The Little Moon",
+   "where": "kettleton",
+   "place": "the-little-moon",
+   "what": "Watch a trailer, say whether you wish for the game, watch the next",
+   "rules": {},
+   "rewards": [
+    {
+     "key": "cinema",
+     "points": 20,
+     "words": "Saw a picture at The Little Moon"
+    }
+   ],
+   "old_code": "townrooms.py Pictures, reel.py",
+   "chapter": "14.2",
+   "phase": "G6"
+  },
+  {
+   "id": "post-letter",
+   "name": "A letter with a game",
+   "where": "kettleton",
+   "place": "halt-post-office",
+   "what": "Read a letter about a game and stamp it to your rack at home",
+   "rules": {
+    "letters": 3
+   },
+   "rewards": [
+    {
+     "key": "letters",
+     "points": 20,
+     "words": "Read a letter at the Tramway Post Halt"
+    },
+    {
+     "key": "letters3",
+     "points": 35,
+     "words": "Three letters sent home"
+    }
+   ],
+   "old_code": "kettleplay.py Post",
+   "chapter": "14.2",
+   "phase": "G6"
+  },
+  {
+   "id": "sort-post",
+   "name": "Sorting the post",
+   "where": "kettleton",
+   "place": "halt-post-office",
+   "what": "Put nine letters at the right wall before the tram leaves",
+   "rules": {
+    "letters": 9,
+    "seconds": 60
+   },
+   "rewards": [
+    {
+     "key": "sort",
+     "points": 35,
+     "words": "Sorted the post at the halt"
+    }
+   ],
+   "old_code": "townrooms.py Sort",
+   "chapter": "14.2",
+   "phase": "G6"
+  },
+  {
+   "id": "bake-game",
+   "name": "Bake your own game",
+   "where": "kettleton",
+   "place": "the-golden-crust",
+   "what": "Choose dough, filling, spice and guests, knead, bake: the game that suits it comes out",
+   "rules": {
+    "questions": 4,
+    "kneads": 3
+   },
+   "rewards": [
+    {
+     "key": "gamebake",
+     "points": 45,
+     "words": "Baked your own game at The Golden Crust"
+    }
+   ],
+   "old_code": "kettleplay.py GameBake",
+   "chapter": "14.2",
+   "phase": "G6"
+  },
+  {
+   "id": "bake-bread",
+   "name": "Bake bread with Poppy",
+   "where": "kettleton",
+   "place": "the-golden-crust",
+   "what": "Take three loaves out when they are golden",
+   "rules": {
+    "loaves": 3,
+    "marks": 6
+   },
+   "rewards": [
+    {
+     "key": "bake",
+     "points": 35,
+     "words": "Baked with Poppy at The Golden Crust"
+    }
+   ],
+   "old_code": "townrooms.py Bake",
+   "chapter": "14.2",
+   "phase": "G6"
+  },
+  {
+   "id": "nine-cushions",
+   "name": "Nine Cushions",
+   "where": "kettleton",
+   "place": "nine-cushions",
+   "what": "Stroke every cat of the cafe",
+   "rules": {},
+   "rewards": [
+    {
+     "key": "clowder",
+     "points": 40,
+     "words": "Every cat at Nine Cushions has purred"
+    }
+   ],
+   "old_code": "townrooms.py Clowder",
+   "chapter": "14.2",
+   "phase": "G6"
+  },
+  {
+   "id": "great-flower",
+   "name": "The great flower",
+   "where": "kettleton",
+   "place": "the-glass-garden",
+   "what": "Water it and it opens",
+   "rules": {
+    "open_seconds": 24
+   },
+   "rewards": [
+    {
+     "key": "great-flower",
+     "points": 25,
+     "words": "Woke the great flower of the Glass Garden"
+    }
+   ],
+   "old_code": "townrooms.py giant_flower",
+   "chapter": "14.2",
+   "phase": "G6"
+  },
+  {
+   "id": "great-ball",
+   "name": "The giant ball of yarn",
+   "where": "kettleton",
+   "place": "loop-and-purl",
+   "what": "Push it through the shop",
+   "rules": {},
+   "rewards": [],
+   "old_code": "townrooms.py Ball",
+   "chapter": "14.2",
+   "phase": "G6"
+  },
+  {
+   "id": "gerald",
+   "name": "Gerald the train",
+   "where": "kettleton",
+   "place": "the-tin-whistle",
+   "what": "Whistle for the little train, rock the horse",
+   "rules": {},
+   "rewards": [],
+   "old_code": "townrooms.py Train",
+   "chapter": "14.2",
+   "phase": "G6"
+  },
+  {
+   "id": "five-bells",
+   "name": "The five bells",
+   "where": "kettleton",
+   "place": "reed-and-string",
+   "what": "The bells play, you answer",
+   "rules": {
+    "bells": 5,
+    "notes": 7
+   },
+   "rewards": [
+    {
+     "key": "bells",
+     "points": 45,
+     "words": "Answered the five bells at Reed and String"
+    }
+   ],
+   "old_code": "townrooms.py Bells",
+   "chapter": "14.2",
+   "phase": "G6"
+  },
+  {
+   "id": "vase",
+   "name": "A vase on the wheel",
+   "where": "kettleton",
+   "place": "the-warm-wheel",
+   "what": "Centre it, pull it up, shape the neck",
+   "rules": {
+    "steps": 3
+   },
+   "rewards": [
+    {
+     "key": "throw",
+     "points": 35,
+     "words": "Threw a vase at The Warm Wheel"
+    }
+   ],
+   "old_code": "townrooms.py Throw",
+   "chapter": "14.2",
+   "phase": "G6"
+  },
+  {
+   "id": "great-pot",
+   "name": "Stir the great pot",
+   "where": "kettleton",
+   "place": "bramble-kitchen",
+   "what": "Stir, taste and read the labels",
+   "rules": {},
+   "rewards": [
+    {
+     "key": "jam-stir",
+     "points": 20,
+     "words": "Stirred the great pot at Bramble Kitchen"
+    }
+   ],
+   "old_code": "townrooms.py stir",
+   "chapter": "14.2",
+   "phase": "G6"
+  },
+  {
+   "id": "read-page",
+   "name": "A page from the middle",
+   "where": "kettleton",
+   "place": "page-and-pillow",
+   "what": "Read a page, look behind the curtain of books",
+   "rules": {},
+   "rewards": [],
+   "old_code": "townrooms.py read_page",
+   "chapter": "14.2",
+   "phase": "G6"
+  },
+  {
+   "id": "kettle-tram",
+   "name": "The little tram",
+   "where": "kettleton",
+   "place": null,
+   "what": "Ride on the roof bench",
+   "rules": {},
+   "rewards": [],
+   "old_code": "kettleton.py RIDE",
+   "chapter": "14.2",
+   "phase": "G6"
+  },
+  {
+   "id": "candle-run",
+   "name": "Candle Run",
+   "where": "hollow-town",
+   "place": "the-abandoned-house",
+   "what": "Light six candles before the ghost gets you",
+   "rules": {
+    "candles": 6,
+    "seconds": 150
+   },
+   "rewards": [
+    {
+     "key": "horror",
+     "points": 60,
+     "words": "Candle Run cleared"
+    }
+   ],
+   "old_code": "halls.py CandleRun",
+   "chapter": "14.3",
+   "phase": "G7"
+  },
+  {
+   "id": "candle-night",
+   "name": "Candle Night",
+   "where": "hollow-town",
+   "place": "the-graveyard",
+   "what": "Light ten candles in the dark, ghosts blow your lantern down",
+   "rules": {
+    "candles": 10
+   },
+   "rewards": [
+    {
+     "key": "play-horror",
+     "points": 50,
+     "words": "Candle Night in Hollow Town"
+    }
+   ],
+   "old_code": "citygames.py CandleNight",
+   "chapter": "14.3",
+   "phase": "G7"
+  },
+  {
+   "id": "lantern-dash",
+   "name": "Lantern Dash",
+   "where": "hollow-town",
+   "place": null,
+   "what": "Run through ten ghost lights",
+   "sign": "Run through the ten ghost lights before the clock runs out",
+   "rules": {
+    "gates": 10,
+    "seconds": 150
+   },
+   "rewards": [
+    {
+     "key": "ring-horror",
+     "points": 50,
+     "words": "Lantern Dash finished"
+    }
+   ],
+   "old_code": "cities.py RingRun",
+   "chapter": "14.3",
+   "phase": "G7"
+  },
+  {
+   "id": "lost-black-cat",
+   "name": "The Lost Black Cat",
+   "where": "hollow-town",
+   "place": null,
+   "what": "Find Shadow, the inn cat",
+   "sign": "Shadow, the inn cat, ran off into town. Find her",
+   "rules": {},
+   "rewards": [
+    {
+     "key": "seek-horror",
+     "points": 40,
+     "words": "The Lost Black Cat found"
+    }
+   ],
+   "old_code": "cities.py SeekFind",
+   "chapter": "14.3",
+   "phase": "G7"
+  },
+  {
+   "id": "fortune",
+   "name": "Your fortune",
+   "where": "hollow-town",
+   "place": null,
+   "what": "Madame Wisp reads the cards and a game falls out",
+   "sign": "Madame Wisp's tent",
+   "rules": {},
+   "rewards": [],
+   "old_code": "citylife.py talk",
+   "chapter": "14.3",
+   "phase": "G7"
+  },
+  {
+   "id": "leaning-candles",
+   "name": "The five leaning candles",
+   "where": "hollow-town",
+   "place": "the-quiet-below",
+   "what": "Light them in the order of how they lean, and the choir of pipes hums",
+   "rules": {
+    "candles": 5
+   },
+   "rewards": [
+    {
+     "key": "choir",
+     "points": 45,
+     "words": "Woke the old choir in The Quiet Below"
+    }
+   ],
+   "old_code": "hollowrooms.py Choir",
+   "chapter": "14.3",
+   "phase": "G7"
+  },
+  {
+   "id": "bean-cups",
+   "name": "The bean under three cups",
+   "where": "hollow-town",
+   "place": "the-velvet-eye",
+   "what": "Keep an eye on the bean",
+   "rules": {
+    "rounds": 3
+   },
+   "rewards": [
+    {
+     "key": "cups",
+     "points": 35,
+     "words": "Kept an eye on the bean at The Velvet Eye"
+    }
+   ],
+   "old_code": "hollowrooms.py Cups",
+   "chapter": "14.3",
+   "phase": "G7"
+  },
+  {
+   "id": "three-clocks",
+   "name": "Three clocks and a riddle",
+   "where": "hollow-town",
+   "place": "hollis-and-daughter",
+   "what": "Turn three clocks to the hours of the riddle",
+   "rules": {
+    "clocks": 3
+   },
+   "rewards": [
+    {
+     "key": "hours",
+     "points": 35,
+     "words": "Made three clocks agree at Hollis and Daughter"
+    }
+   ],
+   "old_code": "hollowrooms.py Hours",
+   "chapter": "14.3",
+   "phase": "G7"
+  },
+  {
+   "id": "dip-candle",
+   "name": "Dip a candle",
+   "where": "hollow-town",
+   "place": "the-tallow-house",
+   "what": "Dip the wick five times when the wax is right",
+   "rules": {
+    "dips": 5,
+    "marks": 10
+   },
+   "rewards": [
+    {
+     "key": "dip",
+     "points": 35,
+     "words": "Dipped a candle at The Tallow House"
+    }
+   ],
+   "old_code": "hollowrooms.py Dip",
+   "chapter": "14.3",
+   "phase": "G7"
+  },
+  {
+   "id": "patient-bell",
+   "name": "The three ropes",
+   "where": "hollow-town",
+   "place": "the-patient-bell",
+   "what": "Pull a long rope, a short one, and one that is a cat",
+   "rules": {
+    "ropes": 3
+   },
+   "rewards": [
+    {
+     "key": "greatbell",
+     "points": 30,
+     "words": "Rang The Patient Bell"
+    }
+   ],
+   "old_code": "hollowrooms.py Ringer",
+   "chapter": "14.3",
+   "phase": "G7"
+  },
+  {
+   "id": "bell-tower",
+   "name": "Up The Patient Bell",
+   "where": "hollow-town",
+   "place": "the-patient-bell",
+   "what": "Climb up and look down over the town",
+   "rules": {},
+   "rewards": [
+    {
+     "key": "tower",
+     "points": 25,
+     "words": "Climbed The Patient Bell"
+    }
+   ],
+   "old_code": "hollowrooms.py belltower",
+   "chapter": "14.3",
+   "phase": "G7"
+  },
+  {
+   "id": "puppets",
+   "name": "The puppet that dances",
+   "where": "hollow-town",
+   "place": "the-little-strings",
+   "what": "Make the puppet dance and sit down for the great play",
+   "rules": {},
+   "rewards": [
+    {
+     "key": "puppets",
+     "points": 30,
+     "words": "Saw the great play at The Little Strings"
+    }
+   ],
+   "old_code": "hollowrooms.py Show",
+   "chapter": "14.3",
+   "phase": "G7"
+  },
+  {
+   "id": "hang-lights",
+   "name": "The great lamp",
+   "where": "hollow-town",
+   "place": "wick-and-glass",
+   "what": "Turn its colours and hang up five lights of your own",
+   "rules": {
+    "lights": 5
+   },
+   "rewards": [
+    {
+     "key": "lanterns",
+     "points": 25,
+     "words": "Hung five lights at Wick and Glass"
+    }
+   ],
+   "old_code": "hollowrooms.py _hang, _tint",
+   "chapter": "14.3",
+   "phase": "G7"
+  },
+  {
+   "id": "drawers",
+   "name": "Drawers of jokes",
+   "where": "hollow-town",
+   "place": "grin-and-berry",
+   "what": "Pull out drawers, try the softest box",
+   "rules": {
+    "drawers": 36,
+    "jokes": 5
+   },
+   "rewards": [
+    {
+     "key": "jokes",
+     "points": 25,
+     "words": "Five jokes from the drawers of Grin and Berry"
+    }
+   ],
+   "old_code": "hollowrooms.py under",
+   "chapter": "14.3",
+   "phase": "G7"
+  },
+  {
+   "id": "pale-cup",
+   "name": "Cups that pour themselves",
+   "where": "hollow-town",
+   "place": "the-pale-cup",
+   "what": "Hold out a cup three times, look at the fog",
+   "rules": {
+    "cups": 3
+   },
+   "rewards": [
+    {
+     "key": "ghosttea",
+     "points": 25,
+     "words": "Three cups at The Pale Cup"
+    }
+   ],
+   "old_code": "hollowrooms.py Cupboard",
+   "chapter": "14.3",
+   "phase": "G7"
+  },
+  {
+   "id": "whispers",
+   "name": "Books that fly and whisper",
+   "where": "hollow-town",
+   "place": "the-library-of-whispers",
+   "what": "Put your ear to the horn, open the book with your name",
+   "rules": {
+    "books": 3
+   },
+   "rewards": [
+    {
+     "key": "whispers",
+     "points": 25,
+     "words": "Listened to three books at once"
+    }
+   ],
+   "old_code": "hollowrooms.py whispers",
+   "chapter": "14.3",
+   "phase": "G7"
+  },
+  {
+   "id": "moon-oven",
+   "name": "The oven that is the moon",
+   "where": "hollow-town",
+   "place": "the-night-loaf",
+   "what": "Choose a roll and say good evening",
+   "rules": {},
+   "rewards": [
+    {
+     "key": "moon",
+     "points": 20,
+     "words": "Said good evening to the moon at The Night Loa"
+    }
+   ],
+   "old_code": "hollowrooms.py nbakery",
+   "chapter": "14.3",
+   "phase": "G7"
+  },
+  {
+   "id": "raven-waltz",
+   "name": "A waltz with room four",
+   "where": "hollow-town",
+   "place": "the-raven-inn",
+   "what": "Play one note, somebody upstairs plays the next",
+   "rules": {},
+   "rewards": [
+    {
+     "key": "raven",
+     "points": 25,
+     "words": "Played a waltz with room four"
+    }
+   ],
+   "old_code": "hollowrooms.py raven",
+   "chapter": "14.3",
+   "phase": "G7"
+  },
+  {
+   "id": "lamp-cart",
+   "name": "The lamplighter's cart",
+   "where": "hollow-town",
+   "place": null,
+   "what": "Ride behind the horse nobody sees",
+   "rules": {},
+   "rewards": [],
+   "old_code": "hollowfolk.py RIDE",
+   "chapter": "14.3",
+   "phase": "G7"
+  },
+  {
+   "id": "light-floor",
+   "name": "Light the Floor",
+   "where": "prism-city",
+   "place": "the-lightworks",
+   "what": "Step on tiles until all sixteen are lit",
+   "rules": {
+    "tiles": 16
+   },
+   "rewards": [
+    {
+     "key": "puzzle",
+     "points": 60,
+     "words": "Light the Floor solved"
+    }
+   ],
+   "old_code": "halls.py LightFloor",
+   "chapter": "14.4",
+   "phase": "G7"
+  },
+  {
+   "id": "memory-chimes",
+   "name": "Memory Chimes",
+   "where": "prism-city",
+   "place": null,
+   "what": "Walk back the tune of the pads",
+   "rules": {
+    "rounds": 6,
+    "win": 4
+   },
+   "rewards": [
+    {
+     "key": "play-puzzle",
+     "points": 50,
+     "words": "Memory Chimes in Prism City"
+    }
+   ],
+   "old_code": "citygames.py MemoryChimes",
+   "chapter": "14.4",
+   "phase": "G7"
+  },
+  {
+   "id": "rune-run",
+   "name": "Rune Run",
+   "where": "prism-city",
+   "place": null,
+   "what": "Pass ten glowing runes in order",
+   "sign": "Pass through the ten glowing runes in order",
+   "rules": {
+    "gates": 10,
+    "seconds": 150
+   },
+   "rewards": [
+    {
+     "key": "ring-puzzle",
+     "points": 50,
+     "words": "Rune Run finished"
+    }
+   ],
+   "old_code": "cities.py RingRun",
+   "chapter": "14.4",
+   "phase": "G7"
+  },
+  {
+   "id": "missing-gear",
+   "name": "The Missing Gear",
+   "where": "prism-city",
+   "place": null,
+   "what": "Find the golden gear of the city clock",
+   "sign": "The city clock lost its golden gear. Find it",
+   "rules": {},
+   "rewards": [
+    {
+     "key": "seek-puzzle",
+     "points": 40,
+     "words": "The Missing Gear found"
+    }
+   ],
+   "old_code": "cities.py SeekFind",
+   "chapter": "14.4",
+   "phase": "G7"
+  },
+  {
+   "id": "glyphs",
+   "name": "The glyph pillars",
+   "where": "prism-city",
+   "place": null,
+   "what": "Turn four pillars until they match the ring round the cube",
+   "sign": "The glyph pillars",
+   "rules": {
+    "pillars": 4
+   },
+   "rewards": [
+    {
+     "key": "glyphs",
+     "points": 60,
+     "words": "Solved the glyph pillars of Prism City"
+    }
+   ],
+   "old_code": "citylife.py",
+   "chapter": "14.4",
+   "phase": "G7"
+  },
+  {
+   "id": "hedge-maze",
+   "name": "The hedge maze",
+   "where": "prism-city",
+   "place": "the-hedge-maze",
+   "what": "Find the heart of the maze",
+   "rules": {},
+   "rewards": [],
+   "old_code": "cities.py",
+   "chapter": "14.4",
+   "phase": "G7"
+  },
+  {
+   "id": "light-tram",
+   "name": "The light tram",
+   "where": "prism-city",
+   "place": null,
+   "what": "A traveller asks what you feel like and tells you about games",
+   "rules": {
+    "travellers": 4,
+    "travellers_wanted": 12
+   },
+   "rewards": [
+    {
+     "key": "tramtalk",
+     "points": 30,
+     "words": "Talked about games on the light tram"
+    }
+   ],
+   "old_code": "ridetalk.py, prismfolk.py MATES",
+   "chapter": "14.4",
+   "phase": "G7"
+  },
+  {
+   "id": "glass-library",
+   "name": "Books of glass",
+   "where": "prism-city",
+   "place": "the-glass-library",
+   "what": "Take out a book, it opens in the air and plays its trailer",
+   "rules": {
+    "books": 3
+   },
+   "rewards": [
+    {
+     "key": "glasslib",
+     "points": 25,
+     "words": "Read three books of glass"
+    }
+   ],
+   "old_code": "prismrooms.py GlassBooks",
+   "chapter": "14.4",
+   "phase": "G7"
+  },
+  {
+   "id": "glass-library-all",
+   "name": "Every book of glass",
+   "where": "prism-city",
+   "place": "the-glass-library",
+   "what": "Read every book there is",
+   "rules": {},
+   "rewards": [
+    {
+     "key": "glasslib-all",
+     "points": 120,
+     "words": "Read every book in the glass library"
+    }
+   ],
+   "old_code": "prismrooms.py GlassBooks",
+   "chapter": "14.4",
+   "phase": "G7"
+  },
+  {
+   "id": "lost-books",
+   "name": "Miss Pane's lost books",
+   "where": "prism-city",
+   "place": "the-glass-library",
+   "what": "Find three books from what she remembers",
+   "rules": {
+    "books": 3
+   },
+   "rewards": [
+    {
+     "key": "panebooks",
+     "points": 40,
+     "words": "Found the lost books of the glass library"
+    }
+   ],
+   "old_code": "prismrooms.py GlassBooks",
+   "chapter": "14.4",
+   "phase": "G7"
+  },
+  {
+   "id": "mirror-beam",
+   "name": "Mirrors and a beam",
+   "where": "prism-city",
+   "place": "the-lightworks",
+   "what": "Turn mirrors until the light finds the crystal",
+   "rules": {},
+   "rewards": [
+    {
+     "key": "beam",
+     "points": 40,
+     "words": "Led the light home at The Lightworks"
+    }
+   ],
+   "old_code": "prismrooms.py Beam",
+   "chapter": "14.4",
+   "phase": "G7"
+  },
+  {
+   "id": "three-wires",
+   "name": "Wake a robot",
+   "where": "prism-city",
+   "place": "loose-screws",
+   "what": "Plug the right wire five times",
+   "rules": {
+    "wires": 3,
+    "times": 5
+   },
+   "rewards": [
+    {
+     "key": "wires",
+     "points": 35,
+     "words": "Woke somebody up at Loose Screws"
+    }
+   ],
+   "old_code": "prismrooms.py Wires",
+   "chapter": "14.4",
+   "phase": "G7"
+  },
+  {
+   "id": "arcade-lights",
+   "name": "The row of lights",
+   "where": "prism-city",
+   "place": "the-thousand-levels",
+   "what": "Watch the lights and play them back",
+   "rules": {
+    "lights": 4,
+    "win": 6
+   },
+   "rewards": [
+    {
+     "key": "echoes",
+     "points": 45,
+     "words": "Six lights at The Thousand Levels"
+    }
+   ],
+   "old_code": "prismrooms.py Echoes",
+   "chapter": "14.4",
+   "phase": "G7"
+  },
+  {
+   "id": "noodle-spice",
+   "name": "Four pinches of spice",
+   "where": "prism-city",
+   "place": "one-long-noodle",
+   "what": "Throw it in when the pot sings",
+   "rules": {
+    "pinches": 4,
+    "marks": 8
+   },
+   "rewards": [
+    {
+     "key": "spice",
+     "points": 35,
+     "words": "Made the pot sing at One Long Noodle"
+    }
+   ],
+   "old_code": "prismrooms.py Spice",
+   "chapter": "14.4",
+   "phase": "G7"
+  },
+  {
+   "id": "four-doors",
+   "name": "Doors that lie",
+   "where": "prism-city",
+   "place": "the-house-of-perhaps",
+   "what": "Only one door tells the truth",
+   "rules": {
+    "riddles": 3
+   },
+   "rewards": [
+    {
+     "key": "doors",
+     "points": 45,
+     "words": "Three true doors at The House of Perhaps"
+    }
+   ],
+   "old_code": "prismrooms.py Doors",
+   "chapter": "14.4",
+   "phase": "G7"
+  },
+  {
+   "id": "clock-wheels",
+   "name": "The clock's heart",
+   "where": "prism-city",
+   "place": "the-clock-core",
+   "what": "Set three wheels on their pegs",
+   "rules": {
+    "wheels": 3
+   },
+   "rewards": [
+    {
+     "key": "wheels",
+     "points": 40,
+     "words": "Set three wheels in The Clock Core"
+    }
+   ],
+   "old_code": "prismrooms.py Wheels",
+   "chapter": "14.4",
+   "phase": "G7"
+  },
+  {
+   "id": "singing-stones",
+   "name": "Five singing stones",
+   "where": "prism-city",
+   "place": "the-shell",
+   "what": "Step on four different ones in a row",
+   "rules": {
+    "stones": 5,
+    "win": 4
+   },
+   "rewards": [
+    {
+     "key": "stones",
+     "points": 35,
+     "words": "Sang with the floor of The Shell"
+    }
+   ],
+   "old_code": "prismrooms.py Stones",
+   "chapter": "14.4",
+   "phase": "G7"
+  },
+  {
+   "id": "grind-lens",
+   "name": "Three lenses",
+   "where": "prism-city",
+   "place": "iris-focal",
+   "what": "Stop the wheel before the glass gets too thin",
+   "rules": {
+    "lenses": 3,
+    "marks": 6
+   },
+   "rewards": [
+    {
+     "key": "grind",
+     "points": 35,
+     "words": "Ground three lenses with Iris Focal"
+    }
+   ],
+   "old_code": "prismrooms.py Grind",
+   "chapter": "14.4",
+   "phase": "G7"
+  },
+  {
+   "id": "soft-landing",
+   "name": "A bed in The Soft Landing",
+   "where": "prism-city",
+   "place": "the-soft-landing",
+   "what": "Lie down and dream",
+   "rules": {
+    "dreams": 3
+   },
+   "rewards": [
+    {
+     "key": "capsule",
+     "points": 25,
+     "words": "Three dreams at The Soft Landing"
+    }
+   ],
+   "old_code": "prismrooms.py capsule",
+   "chapter": "14.4",
+   "phase": "G7"
+  },
+  {
+   "id": "city-model",
+   "name": "The model with you in it",
+   "where": "prism-city",
+   "place": "you-are-here",
+   "what": "Find yourself, draw on the white spot",
+   "rules": {},
+   "rewards": [
+    {
+     "key": "carto",
+     "points": 25,
+     "words": "Drew something on the white spot at You Are Here"
+    }
+   ],
+   "old_code": "prismrooms.py Here, carto",
+   "chapter": "14.4",
+   "phase": "G7"
+  },
+  {
+   "id": "kite-of-stars",
+   "name": "The kite of stars",
+   "where": "prism-city",
+   "place": "the-great-eye",
+   "what": "Turn the great eye until you find it",
+   "rules": {},
+   "rewards": [
+    {
+     "key": "kite",
+     "points": 40,
+     "words": "Found the kite of stars from The Great Eye"
+    }
+   ],
+   "old_code": "prismrooms.py Sky",
+   "chapter": "14.4",
+   "phase": "G7"
+  },
+  {
+   "id": "bernard",
+   "name": "Bernard, a star",
+   "where": "prism-city",
+   "place": "the-great-eye",
+   "what": "Say hello to a very small star",
+   "rules": {},
+   "rewards": [
+    {
+     "key": "bernard",
+     "points": 15,
+     "words": "Said hello to Bernard"
+    }
+   ],
+   "old_code": "prismrooms.py Sky",
+   "chapter": "14.4",
+   "phase": "G7"
+  },
+  {
+   "id": "horse",
+   "name": "The horse",
+   "where": "wildlands",
+   "place": null,
+   "what": "You arrive at a gallop; whistle and it comes",
+   "rules": {},
+   "rewards": [],
+   "old_code": "wildrange.py Range",
+   "chapter": "14.5",
+   "phase": "G8"
+  },
+  {
+   "id": "pike-list",
+   "name": "Ranger Pike's list",
+   "where": "wildlands",
+   "place": null,
+   "what": "Bow and arrow out on the meadow, four entries",
+   "rules": {
+    "entries": 4
+   },
+   "rewards": [],
+   "old_code": "wildrange.py",
+   "chapter": "14.5",
+   "phase": "G8"
+  },
+  {
+   "id": "photo-safari",
+   "name": "Photo Safari",
+   "where": "wildlands",
+   "place": null,
+   "what": "Photograph eight wild things",
+   "rules": {
+    "photos": 8
+   },
+   "rewards": [
+    {
+     "key": "play-open",
+     "points": 60,
+     "words": "Photo Safari in The Wildlands"
+    }
+   ],
+   "old_code": "citygames.py PhotoSafari",
+   "chapter": "14.5",
+   "phase": "G8"
+  },
+  {
+   "id": "trail-run",
+   "name": "Trail Run",
+   "where": "wildlands",
+   "place": null,
+   "what": "Run the ten trail markers",
+   "sign": "Run the ten trail markers across the wild lands",
+   "rules": {
+    "gates": 10,
+    "seconds": 150
+   },
+   "rewards": [
+    {
+     "key": "ring-open",
+     "points": 50,
+     "words": "Trail Run finished"
+    }
+   ],
+   "old_code": "cities.py RingRun",
+   "chapter": "14.5",
+   "phase": "G8"
+  },
+  {
+   "id": "lost-explorer",
+   "name": "The Lost Explorer",
+   "where": "wildlands",
+   "place": null,
+   "what": "Find Juniper, who went looking for herbs",
+   "sign": "Old Juniper went looking for herbs and did not come back. Find her",
+   "rules": {},
+   "rewards": [
+    {
+     "key": "seek-open",
+     "points": 40,
+     "words": "The Lost Explorer found"
+    }
+   ],
+   "old_code": "cities.py SeekFind",
+   "chapter": "14.5",
+   "phase": "G8"
+  },
+  {
+   "id": "relic-hunt",
+   "name": "Relic Hunt",
+   "where": "wildlands",
+   "place": "the-explorers-lodge",
+   "what": "Find eight relics, warmer and colder",
+   "rules": {
+    "relics": 8
+   },
+   "rewards": [
+    {
+     "key": "open",
+     "points": 60,
+     "words": "Relic Hunt complete"
+    }
+   ],
+   "old_code": "halls.py RelicHunt",
+   "chapter": "14.5",
+   "phase": "G8"
+  },
+  {
+   "id": "quiet-views",
+   "name": "Five quiet viewpoints",
+   "where": "wildlands",
+   "place": null,
+   "what": "Sit on five benches and look",
+   "sign": "Five quiet viewpoints",
+   "rules": {
+    "views": 5
+   },
+   "rewards": [
+    {
+     "key": "vistas",
+     "points": 60,
+     "words": "Saw every view in The Wildlands"
+    }
+   ],
+   "old_code": "citylife.py",
+   "chapter": "14.5",
+   "phase": "G8"
+  },
+  {
+   "id": "duel",
+   "name": "The duel in the Champions' Ring",
+   "where": "ironhold",
+   "place": null,
+   "what": "Watch the shoulder, raise the shield, answer",
+   "rules": {
+    "champions": 3,
+    "your_hearts": 5
+   },
+   "rewards": [
+    {
+     "key": "duel-",
+     "points": 40,
+     "words": "Won a duel with {q[0]}"
+    },
+    {
+     "key": "duel-all",
+     "points": 100,
+     "words": "Champion of the Champions' Ring"
+    }
+   ],
+   "old_code": "duels.py Duel",
+   "chapter": "14.6",
+   "phase": "G8"
+  },
+  {
+   "id": "tilt",
+   "name": "The tilt",
+   "where": "ironhold",
+   "place": null,
+   "what": "Three rides with a lance at the shield",
+   "rules": {
+    "rides": 3,
+    "riders": 2
+   },
+   "rewards": [
+    {
+     "key": "tilt",
+     "points": 60,
+     "words": "Won the tilt of Ironhold"
+    }
+   ],
+   "old_code": "duels.py Joust",
+   "chapter": "14.6",
+   "phase": "G8"
+  },
+  {
+   "id": "siege",
+   "name": "The siege yard",
+   "where": "ironhold",
+   "place": null,
+   "what": "Six pumpkins from the catapult at a wall",
+   "rules": {
+    "pumpkins": 6,
+    "blocks": 18,
+    "win": 10
+   },
+   "rewards": [
+    {
+     "key": "siege",
+     "points": 50,
+     "words": "Knocked down the wall of the siege yard"
+    }
+   ],
+   "old_code": "duels.py Siege",
+   "chapter": "14.6",
+   "phase": "G8"
+  },
+  {
+   "id": "archery",
+   "name": "The Archery Range",
+   "where": "ironhold",
+   "place": null,
+   "what": "Hit targets: gold 10, red 6, blue 3",
+   "rules": {
+    "seconds": 45,
+    "win": 60,
+    "gold": 10,
+    "red": 6,
+    "blue": 3
+   },
+   "rewards": [
+    {
+     "key": "play-pvp",
+     "points": 50,
+     "words": "The Archery Range in Ironhold"
+    }
+   ],
+   "old_code": "citygames.py Archery",
+   "chapter": "14.6",
+   "phase": "G8"
+  },
+  {
+   "id": "target-duel",
+   "name": "Target Duel",
+   "where": "ironhold",
+   "place": "the-duel-hall",
+   "what": "Hit the most targets",
+   "rules": {
+    "seconds": 30,
+    "win": 12
+   },
+   "rewards": [
+    {
+     "key": "pvp",
+     "points": 60,
+     "words": "Target Duel champion"
+    }
+   ],
+   "old_code": "halls.py TargetDuel",
+   "chapter": "14.6",
+   "phase": "G8"
+  },
+  {
+   "id": "banner-run",
+   "name": "Banner Run",
+   "where": "ironhold",
+   "place": null,
+   "what": "Sprint through ten banner gates",
+   "sign": "Sprint through the ten banner gates around the fortress",
+   "rules": {
+    "gates": 10,
+    "seconds": 150
+   },
+   "rewards": [
+    {
+     "key": "ring-pvp",
+     "points": 50,
+     "words": "Banner Run finished"
+    }
+   ],
+   "old_code": "cities.py RingRun",
+   "chapter": "14.6",
+   "phase": "G8"
+  },
+  {
+   "id": "champions-helmet",
+   "name": "The Champion's Helmet",
+   "where": "ironhold",
+   "place": null,
+   "what": "Find the golden helmet",
+   "sign": "Someone hid the champion's golden helmet. Find it",
+   "rules": {},
+   "rewards": [
+    {
+     "key": "seek-pvp",
+     "points": 40,
+     "words": "The Champion's Helmet found"
+    }
+   ],
+   "old_code": "cities.py SeekFind",
+   "chapter": "14.6",
+   "phase": "G8"
+  },
+  {
+   "id": "training-dummies",
+   "name": "The training yard",
+   "where": "ironhold",
+   "place": null,
+   "what": "Thirty strikes at the dummies",
+   "sign": "The training yard",
+   "rules": {
+    "strikes": 30
+   },
+   "rewards": [
+    {
+     "key": "dummies",
+     "points": 40,
+     "words": "Training badge from Ironhold"
+    }
+   ],
+   "old_code": "citylife.py",
+   "chapter": "14.6",
+   "phase": "G8"
+  },
+  {
+   "id": "sky-cannon",
+   "name": "The Sky Cannon",
+   "where": "bounce-town",
+   "place": null,
+   "what": "Fly through bubbles with games in them to a cushion",
+   "rules": {
+    "cushions": 3,
+    "bubbles": 4
+   },
+   "rewards": [
+    {
+     "key": "cannon",
+     "points": 50,
+     "words": "Flew over the roofs of Bounce Town"
+    }
+   ],
+   "old_code": "fair.py Cannon",
+   "chapter": "14.7",
+   "phase": "G8"
+  },
+  {
+   "id": "bop-mood",
+   "name": "Bop a Mood",
+   "where": "bounce-town",
+   "place": null,
+   "what": "Bop the jellies whose colour is what you feel like",
+   "rules": {
+    "seconds": 40,
+    "win": 12
+   },
+   "rewards": [
+    {
+     "key": "bop",
+     "points": 50,
+     "words": "Bopped a dozen moods at the fair"
+    }
+   ],
+   "old_code": "fair.py Bop",
+   "chapter": "14.7",
+   "phase": "G8"
+  },
+  {
+   "id": "balloon",
+   "name": "The balloon",
+   "where": "bounce-town",
+   "place": null,
+   "what": "Go round the town and talk about games",
+   "rules": {
+    "seconds": 150
+   },
+   "rewards": [
+    {
+     "key": "balloon",
+     "points": 40,
+     "words": "Went round Bounce Town in the balloon"
+    }
+   ],
+   "old_code": "fair.py Balloon",
+   "chapter": "14.7",
+   "phase": "G8"
+  },
+  {
+   "id": "balloon-leap",
+   "name": "Out of the balloon",
+   "where": "bounce-town",
+   "place": null,
+   "what": "Everybody does that",
+   "rules": {},
+   "rewards": [
+    {
+     "key": "leap",
+     "points": 30,
+     "words": "Jumped out of a balloon"
+    }
+   ],
+   "old_code": "fair.py Balloon",
+   "chapter": "14.7",
+   "phase": "G8"
+  },
+  {
+   "id": "sky-course",
+   "name": "Sky Course",
+   "where": "bounce-town",
+   "place": "the-jump-school",
+   "what": "Jump to the flag and take the coins",
+   "rules": {},
+   "rewards": [
+    {
+     "key": "platformer",
+     "points": 60,
+     "words": "Sky Course cleared"
+    }
+   ],
+   "old_code": "halls.py SkyCourse",
+   "chapter": "14.7",
+   "phase": "G8"
+  },
+  {
+   "id": "jelly-tag",
+   "name": "Jelly Tag",
+   "where": "bounce-town",
+   "place": null,
+   "what": "Tag eight jellies in a minute",
+   "rules": {
+    "jellies": 8,
+    "seconds": 60
+   },
+   "rewards": [
+    {
+     "key": "play-platformer",
+     "points": 50,
+     "words": "Jelly Tag in Bounce Town"
+    }
+   ],
+   "old_code": "citygames.py JellyTag",
+   "chapter": "14.7",
+   "phase": "G8"
+  },
+  {
+   "id": "coin-rush",
+   "name": "Coin Rush",
+   "where": "bounce-town",
+   "place": null,
+   "what": "Ten giant coins, some on the roofs",
+   "sign": "Grab the ten giant coins, some are up on the roofs",
+   "rules": {
+    "gates": 10,
+    "seconds": 150
+   },
+   "rewards": [
+    {
+     "key": "ring-platformer",
+     "points": 50,
+     "words": "Coin Rush finished"
+    }
+   ],
+   "old_code": "cities.py RingRun",
+   "chapter": "14.7",
+   "phase": "G8"
+  },
+  {
+   "id": "lost-bunny",
+   "name": "The Lost Bunny",
+   "where": "bounce-town",
+   "place": null,
+   "what": "Find Hoppy",
+   "sign": "Hoppy jumped off somewhere in town. Find the bunny",
+   "rules": {},
+   "rewards": [
+    {
+     "key": "seek-platformer",
+     "points": 40,
+     "words": "The Lost Bunny found"
+    }
+   ],
+   "old_code": "cities.py SeekFind",
+   "chapter": "14.7",
+   "phase": "G8"
+  },
+  {
+   "id": "balloon-pop",
+   "name": "Twelve balloons to pop",
+   "where": "bounce-town",
+   "place": null,
+   "what": "Jump up to every balloon",
+   "sign": "Twelve balloons to pop",
+   "rules": {
+    "balloons": 12
+   },
+   "rewards": [
+    {
+     "key": "balloons",
+     "points": 60,
+     "words": "Popped every balloon in Bounce Town"
+    }
+   ],
+   "old_code": "citylife.py",
+   "chapter": "14.7",
+   "phase": "G8"
+  },
+  {
+   "id": "bounce-pads",
+   "name": "Bounce pads",
+   "where": "bounce-town",
+   "place": null,
+   "what": "A town with no stairs: they voted",
+   "rules": {},
+   "rewards": [],
+   "old_code": "cities_more.py",
+   "chapter": "14.7",
+   "phase": "G8"
+  }
+ ]
+}

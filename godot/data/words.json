@@ -1,0 +1,3788 @@
+{
+ "note": "Every sentence that stood inside the code of the old game, by file and function. {…} was filled in by the code. The activities take theirs from here.",
+ "rows": [
+  {
+   "id": "bazaar.star_shop",
+   "city": null,
+   "words": [
+    "STAR SHOP"
+   ]
+  },
+  {
+   "id": "bigscreens.Screen.__init__",
+   "city": null,
+   "words": [
+    "by {m['studio']}  ·  {devgames.price(m['price'])}  ·  New",
+    "Look at {m['title']}"
+   ]
+  },
+  {
+   "id": "bigscreens.Viewer.show",
+   "city": null,
+   "words": [
+    "Picture {self.i + (0 if self.m['trailer'] else 1)} of {len(self.m['shots'])}",
+    "This trailer cannot be played"
+   ]
+  },
+  {
+   "id": "bigscreens._listen",
+   "city": null,
+   "words": [
+    "This game was taken away by its maker.",
+    "{m['title']} is on a big screen in {CITIES[m['genre']]['name']} now.",
+    "{m['title']} was changed."
+   ]
+  },
+  {
+   "id": "bigscreens.open_form",
+   "city": null,
+   "words": [
+    "Add your game",
+    "The form could not be opened on this computer.",
+    "The form is open in your browser",
+    "Open it again",
+    "Fill in the name, a link, a cover and pictures, and a trailer if you have one. Your game then gets a big screen in the city of its kind.\n\nThis is a trial: the game stays on this computer, and nothing is sent to the internet.",
+    "\n\nAdded so far: {n} {'game' if n == 1 else 'games'}."
+   ]
+  },
+  {
+   "id": "bigscreens.game_page",
+   "city": null,
+   "words": [
+    "{m['blurb']}\n\nThe link opens {host} in your browser.\n\nAdded on this computer. IndieVerse has not checked this game.",
+    "Open its page"
+   ]
+  },
+  {
+   "id": "bigtown.Big.rows",
+   "city": null,
+   "words": [
+    "Go into {q['name']}"
+   ]
+  },
+  {
+   "id": "bigtown.Big.sights",
+   "city": null,
+   "words": [
+    "Go into The Glass Garden"
+   ]
+  },
+  {
+   "id": "boards.profile_board",
+   "city": null,
+   "words": [
+    "TRAVELER PROFILE",
+    "Top rank reached"
+   ]
+  },
+  {
+   "id": "boards.taste_board",
+   "city": null,
+   "words": [
+    "YOUR TASTE",
+    "Swipe in Game Match on Lumen and this map learns"
+   ]
+  },
+  {
+   "id": "boards.rank_strip",
+   "city": null,
+   "words": [
+    "Top rank reached"
+   ]
+  },
+  {
+   "id": "cities.City.shrine",
+   "city": null,
+   "words": [
+    "Look at {gm[1]}"
+   ]
+  },
+  {
+   "id": "cities.City.board",
+   "city": null,
+   "words": [
+    ". Press E to start",
+    "Play {title}"
+   ]
+  },
+  {
+   "id": "cities.City._market",
+   "city": null,
+   "words": [
+    "Old Maps",
+    "Night Bread",
+    "Tea Leaves",
+    "Ice Cream"
+   ]
+  },
+  {
+   "id": "cities.City._town",
+   "city": null,
+   "words": [
+    "City gate"
+   ]
+  },
+  {
+   "id": "cities.City._gate",
+   "city": null,
+   "words": [
+    "{I['sub']}  ·  4 hidden games to find",
+    "Leave {self.name}"
+   ]
+  },
+  {
+   "id": "cities.City._landmark_big",
+   "city": null,
+   "words": [
+    "Top of the Flag Tower"
+   ]
+  },
+  {
+   "id": "cities.City._wild",
+   "city": null,
+   "words": [
+    "{I['sub']}  ·  4 hidden games to find",
+    "Leave {self.name}"
+   ]
+  },
+  {
+   "id": "cities.City.update",
+   "city": null,
+   "words": [
+    "You found {s['name']}!  {len(mine)} of {len(self.shrines)} games found in {self.name}",
+    "Found a game in {self.name}",
+    "Found every game in {self.name}",
+    "All games of {self.name} found",
+    "You found every hidden game in this city. Here are more you might like, from this planet and next door."
+   ]
+  },
+  {
+   "id": "cities.RingRun.start",
+   "city": null,
+   "words": [
+    "{self.title}! Run through the golden rings in order. Follow the light pillar."
+   ]
+  },
+  {
+   "id": "cities.RingRun.update",
+   "city": null,
+   "words": [
+    "{self.title}  ·  ring {self.next + 1} of {len(self.route)}  ·  {int(left // 60)}:{int(left % 60)}",
+    "Next ring is about {int(d)} m away. Look for the golden light pillar.",
+    "{self.title} done in {int(self.clock // 60)}:{int(self.clock % 60)}!",
+    "Best {int(b // 60)}:{int(b % 60)}{'  ·  new best' if better else ''}",
+    "{self.title} finished",
+    "Well run: {self.title}",
+    "Runners who finish the ring route also love these games from this planet.",
+    "Done in {int(self.clock // 60)}:{int(self.clock % 60)}",
+    "Time is up! You passed {self.next} of {len(self.route)} rings.",
+    "Press E at the board to try again."
+   ]
+  },
+  {
+   "id": "cities.SeekFind.start",
+   "city": null,
+   "words": [
+    "{self.title}: {self.c.info['seek_sub']}. The hint tells you warmer or colder."
+   ]
+  },
+  {
+   "id": "cities.SeekFind.update",
+   "city": null,
+   "words": [
+    "Burning hot!",
+    "Very warm",
+    "You are getting {trend}  ·  {int(self.clock // 60)}:{int(self.clock % 60)}",
+    "Keep looking  ·  {int(self.clock // 60)}:{int(self.clock % 60)}",
+    "Found! {int(self.clock // 60)}:{int(self.clock % 60)}",
+    "Best {int(b // 60)}:{int(b % 60)}{'  ·  new best' if better else ''}",
+    "{self.title} found",
+    "Found it: {self.title}",
+    "Good eyes! People who find it fast also love these games.",
+    "Found in {int(self.clock // 60)}:{int(self.clock % 60)}"
+   ]
+  },
+  {
+   "id": "citygames.GenreGame.done",
+   "city": null,
+   "words": [
+    "{self.title} in {self.c.name}",
+    "{'Well played' if won else 'Nice try'}: {self.title}"
+   ]
+  },
+  {
+   "id": "citygames.CandleNight",
+   "city": null,
+   "words": [
+    "Candle Night",
+    "Light ten candles in the dark"
+   ]
+  },
+  {
+   "id": "citygames.CandleNight.start",
+   "city": null,
+   "words": [
+    "Candle Night: walk up to each candle to light it. Ghosts blow your lantern down, so keep away from them."
+   ]
+  },
+  {
+   "id": "citygames.CandleNight.update",
+   "city": null,
+   "words": [
+    "Old Tobias, the lamplighter",
+    "Nicely lit! Games that light up the dark, like this one:",
+    "Whooo! A ghost blew your lantern down. Light candles to fill it again.",
+    "Candle Night  ·  {self.lit} of {len(self.candles)} candles  ·  lantern {mmss(self.fuel)}",
+    "Walk up to an unlit candle. Keep away from the ghosts.",
+    "Every candle is lit, in {mmss(self.clock)}!",
+    "Best {mmss(b)}{'  ·  new best' if better else ''}",
+    "People who light every candle in Hollow Town also love these spooky games.",
+    "Your lantern went out. {self.lit} of {len(self.candles)} candles lit.",
+    "Press E at the sign to try again.",
+    "The night is long. While you rest, here are some spooky games to try."
+   ]
+  },
+  {
+   "id": "citygames.Archery",
+   "city": null,
+   "words": [
+    "The Archery Range",
+    "Hit targets for 45 seconds"
+   ]
+  },
+  {
+   "id": "citygames.Archery.start",
+   "city": null,
+   "words": [
+    "The Archery Range: point at a target and click (or press E) to shoot. The gold middle is worth 10."
+   ]
+  },
+  {
+   "id": "citygames.Archery.update",
+   "city": null,
+   "words": [
+    "The Archery Range  ·  {self.score} points  ·  {mmss(left)}",
+    "{self.hits} hits from {self.shots} arrows ({acc}%). Gold middle 10, red 6, blue 3.",
+    "Kestrel, the archery coach",
+    "Good aim! If you like this, try:",
+    "{self.score} points from {self.shots} arrows!",
+    "Best {b}{'  ·  new best' if better else ''}",
+    "Archers in Ironhold also love these games of skill and duels."
+   ]
+  },
+  {
+   "id": "citygames.PhotoSafari",
+   "city": null,
+   "words": [
+    "Photo Safari",
+    "Photograph eight wild things"
+   ]
+  },
+  {
+   "id": "citygames.PhotoSafari.start",
+   "city": null,
+   "words": [
+    "Photo Safari: point the camera and click (or press E) to take a photo. Get close to animals. Take your time."
+   ]
+  },
+  {
+   "id": "citygames.PhotoSafari.click",
+   "city": null,
+   "words": [
+    "Click! A lovely photo of... the sky. Point the middle of the frame at an animal or a sight.",
+    "Another photo of {nm}. Your album already has one.",
+    "A nice photo of {nm}.",
+    "Snap! {nm.capitalize()} goes in the album. {len(self.got)} of {len(self.NEED)}.",
+    "Sola, the stargazer",
+    "That photo of {nm} reminds me of a game you would like:",
+    "Your album is full, in {mmss(self.clock)}!",
+    "Best {mmss(b)}{'  ·  new best' if better else ''}",
+    "Explorers who fill the Wildlands album also love these big open worlds."
+   ]
+  },
+  {
+   "id": "citygames.PhotoSafari.update",
+   "city": null,
+   "words": [
+    "Photo Safari  ·  {len(self.got)} of {len(self.NEED)} photos  ·  {mmss(self.clock)}",
+    "Still to find: "
+   ]
+  },
+  {
+   "id": "citygames.TeaRound",
+   "city": null,
+   "words": [
+    "The Tea Round",
+    "Bring tea to five townsfolk"
+   ]
+  },
+  {
+   "id": "citygames.TeaRound.start",
+   "city": null,
+   "words": [
+    "The Tea Round: five people are waiting for tea. Follow the warm light to each one."
+   ]
+  },
+  {
+   "id": "citygames.TeaRound.update",
+   "city": null,
+   "words": [
+    "The Tea Round  ·  {self.served} of 5 served  ·  {mmss(left)}",
+    "{t['name']} is waiting, about {int(d)} m away. Follow the warm light.",
+    "Thank you, dear! Here is a game to go with your tea:",
+    "All five cups served in {mmss(self.clock)}!  ",
+    "Best {mmss(b)}{'  ·  new best' if better else ''}",
+    "Everyone in Kettleton who does the tea round loves these cosy games.",
+    "The tea went cold. {self.served} of 5 cups served.",
+    "Press E at the sign to brew a new pot.",
+    "Put the kettle on and have a look at these cosy games."
+   ]
+  },
+  {
+   "id": "citygames.MemoryChimes",
+   "city": null,
+   "words": [
+    "Memory Chimes",
+    "Walk back the tune of the pads"
+   ]
+  },
+  {
+   "id": "citygames.MemoryChimes.start",
+   "city": null,
+   "words": [
+    "Memory Chimes: watch and listen, then walk over the pads in the same order."
+   ]
+  },
+  {
+   "id": "citygames.MemoryChimes.update",
+   "city": null,
+   "words": [
+    "Memory Chimes  ·  round {self.round + 1} of {self.ROUNDS}  ·  {L} notes",
+    "Watch and listen...",
+    "Professor Quill, the riddle maker",
+    "What a memory! Your brain would enjoy this one:",
+    "You sang back all {self.ROUNDS} tunes!",
+    "Time {mmss(self.clock)}  ·  best {mmss(b)}{'  ·  new best' if better else ''}",
+    "Minds that remember every chime in Prism City love these puzzle games.",
+    "Right! Round {self.round + 1}: one more note.",
+    "Oops, wrong pad. You finished {self.round} of {self.ROUNDS} rounds.",
+    "Best {b} rounds{'  ·  new best' if better else ''}  ·  four rounds wins the badge",
+    "Every great puzzler slips sometimes. Here are puzzle games to sharpen your memory.",
+    "Memory Chimes  ·  round {self.round + 1} of {self.ROUNDS}  ·  note {self.inp + 1} of {L}",
+    "Walk over the pads in the order they sang."
+   ]
+  },
+  {
+   "id": "citygames.JellyTag",
+   "city": null,
+   "words": [
+    "Jelly Tag",
+    "Tag eight jellies in a minute"
+   ]
+  },
+  {
+   "id": "citygames.JellyTag.start",
+   "city": null,
+   "words": [
+    "Jelly Tag: run into the jellies to tag them. They are quick, so corner them against the fence."
+   ]
+  },
+  {
+   "id": "citygames.JellyTag.update",
+   "city": null,
+   "words": [
+    "Coach Hop, of the rooftop team",
+    "Quick feet! You would be great at:",
+    "Jelly Tag  ·  {self.tags} of {len(self.jellies)} tagged  ·  {mmss(left)}",
+    "Run into a jelly to tag it. Corner them against the fence.",
+    "All eight jellies tagged in {mmss(self.clock)}!",
+    "Best {mmss(b)}{'  ·  new best' if better else ''}",
+    "Players who tag every jelly in Bounce Town love these jump-and-run games.",
+    "Time! You tagged {self.tags} of {len(self.jellies)} jellies.",
+    "Press E at the sign to play again.",
+    "Warm up your jumping legs with these platform games."
+   ]
+  },
+  {
+   "id": "citylife.Life._posters",
+   "city": null,
+   "words": [
+    "Look at the poster: {gm[1]}"
+   ]
+  },
+  {
+   "id": "citylife.Life._notice_board",
+   "city": null,
+   "words": [
+    "Look at the notice: {gm[1]}",
+    "NOTICE BOARD",
+    "Games the travellers recommend"
+   ]
+  },
+  {
+   "id": "citylife.Life._stall_covers",
+   "city": null,
+   "words": [
+    "Today's game pick: {gm[1][:22]}"
+   ]
+  },
+  {
+   "id": "citylife.Life._static_vistas",
+   "city": null,
+   "words": [
+    "Sit on the bench and take in the view"
+   ]
+  },
+  {
+   "id": "citylife.Life._static_glyphs",
+   "city": null,
+   "words": [
+    "Turn the glyph pillar"
+   ]
+  },
+  {
+   "id": "citylife.Life._talk_spots",
+   "city": null,
+   "words": [
+    "The Lake Pier"
+   ]
+  },
+  {
+   "id": "citylife.Life._talkers",
+   "city": null,
+   "words": [
+    "Pale Agnes",
+    "Madame Wisp",
+    "Talk to {name}, {role}"
+   ]
+  },
+  {
+   "id": "citylife.Life._moving_dummies",
+   "city": null,
+   "words": [
+    "Strike the training dummy"
+   ]
+  },
+  {
+   "id": "citylife.Life._moving_cats",
+   "city": null,
+   "words": [
+    "Pet the cat"
+   ]
+  },
+  {
+   "id": "citylife.Life.action",
+   "city": null,
+   "words": [
+    "Whack! {n} strikes. Thirty earns the training badge.",
+    "Sir Bram, the arena champion",
+    "Strong arm! Take that energy into",
+    "Training badge from Ironhold",
+    "Training badge earned",
+    "Thirty strikes! Fighters who train here also love these games.",
+    "The dummies need a rest.",
+    "You sit for a while: {line}.  {len(seen)} of {len(self.vista_spots)} views",
+    "Saw every view in The Wildlands",
+    "Every view seen",
+    "You found all five quiet places. People who love the view also love these games.",
+    "The Wildlands look good from every bench.",
+    "Marlow, the painter",
+    "A view like this is the start of a good story. For a big world at home, try",
+    "You sit for a while: {line}.",
+    "Purr... {len(petted)} of {len(self.animals)} Kettleton cats petted.",
+    "Petted every cat in Kettleton",
+    "Every cat petted",
+    "All eight cats of Kettleton are purring. Cat lovers here also love these games.",
+    "Fig says you are now an honorary cat person.",
+    "Fig, who knows every cat in town",
+    "This one likes you! Something as warm as a purring cat:",
+    "Purr... this one already knows you.",
+    "The glyphs already shine together. The cube hums happily.",
+    "The pillar clicks to a new colour. Make all four match the ring around the cube.",
+    "Solved the glyph pillars of Prism City",
+    "The glyphs shine together",
+    "You solved the pillars of Prism City. Puzzlers who solve it also love these games.",
+    "The great cube hums happily."
+   ]
+  },
+  {
+   "id": "citylife.Life.talk",
+   "city": null,
+   "words": [
+    "Madame Wisp",
+    "{chat}  And since you came back: try {gm[1]}.",
+    "\"{line}\"\n\n{gm[1]}  ·  {genre}  ·  by {gm[2]}\n{gm[6]}\n\nYou have heard about {len(heard)} of {len(GAMES)} games from the people of the galaxy.",
+    "Look at {gm[1][:18]}"
+   ]
+  },
+  {
+   "id": "citylife.Life.suggest",
+   "city": null,
+   "words": [
+    "{line} {gm[1]}, {GENRES[gm[3]][0].lower()} by {gm[2]}."
+   ]
+  },
+  {
+   "id": "citylife.Life.recommend",
+   "city": null,
+   "words": [
+    "Keep exploring",
+    "Play again"
+   ]
+  },
+  {
+   "id": "citylife.Life.update",
+   "city": null,
+   "words": [
+    "+5 points  ·  {name} {len(got)} of {len(self.tokens)}",
+    "Collected every {name} in {c.name}",
+    "Every {name} found",
+    "You collected all {len(self.tokens)} in {c.name}. Collectors here also love these games.",
+    "A tip for you",
+    "{len(got)} found! While you look for the rest, try",
+    "Pop! {len(got_b)} of {len(self.balloons)} balloons.",
+    "Popped every balloon in Bounce Town",
+    "Every balloon popped",
+    "Twelve pops! Jumpers who reach every balloon also love these games.",
+    "Twirl will need to blow up some more.",
+    "Twirl, the balloon seller",
+    "Pop! If you like getting up high, try"
+   ]
+  },
+  {
+   "id": "cityrooms.Door.__init__",
+   "city": null,
+   "words": [
+    "{GAME_OF[hall.genre]}  ·  come in",
+    "Go into {hall.name}"
+   ]
+  },
+  {
+   "id": "devform.probe_trailer",
+   "city": null,
+   "words": [
+    "The game cannot play this video. An MP4 file (H.264) works best.",
+    "This video is {c.sizeX()} by {c.sizeY()}. At most 1920 by 1080, please.",
+    "At most three minutes, please."
+   ]
+  },
+  {
+   "id": "devform.Form.save",
+   "city": null,
+   "words": [
+    "This game is not here any more.",
+    "Only add a game that is yours, or that you may show.",
+    "A cover picture, please.",
+    "One to {devgames.MAX_SHOTS} pictures from the game, please.",
+    "The files could not be saved. Is the disk full?"
+   ]
+  },
+  {
+   "id": "devform._Handler.do_GET",
+   "city": null,
+   "words": [
+    "Not here."
+   ]
+  },
+  {
+   "id": "devform._Handler.do_POST",
+   "city": null,
+   "words": [
+    "Not allowed.",
+    "How long is it?",
+    "This file is too big. At most {most >> 20} MB.",
+    "No such game.",
+    "This game is not here any more.",
+    "The page sent something odd. Please try again.",
+    "The file could not be saved.",
+    "Not here."
+   ]
+  },
+  {
+   "id": "devform._Handler._take",
+   "city": null,
+   "words": [
+    "The file did not arrive whole.",
+    "This is not a picture the game can show.",
+    "The trailer must be an MP4 or WebM file."
+   ]
+  },
+  {
+   "id": "devgames.check",
+   "city": null,
+   "words": [
+    "Between {lo} and {hi} letters, please.",
+    "The game cannot draw some of these letters yet (Hebrew, Arabic and emoji are missing). Please write it in English.",
+    "Choose the kind of game.",
+    "A price between 0 and 999 dollars. 0 is free.",
+    "A full address that starts with https://"
+   ]
+  },
+  {
+   "id": "discover.Starlights.collect",
+   "city": null,
+   "words": [
+    "Starlight {have} of {total}",
+    "Starlight {have} of {total}:  \"{NOTES[it['i']]}\""
+   ]
+  },
+  {
+   "id": "duels.Sport.quit",
+   "city": null,
+   "words": [
+    "You step out of the game. Come back whenever you like."
+   ]
+  },
+  {
+   "id": "duels.Sport.hints",
+   "city": null,
+   "words": [
+    "Mouse look   R stop"
+   ]
+  },
+  {
+   "id": "duels.Sport.prize",
+   "city": null,
+   "words": [
+    "{line} {m['title']}: {m['blurb']} {finds.why(gid, wants)}",
+    "Once more!"
+   ]
+  },
+  {
+   "id": "duels.Duel.__init__",
+   "city": null,
+   "words": [
+    "The Duel",
+    "Duel with {q[0]}"
+   ]
+  },
+  {
+   "id": "duels.Duel.hints",
+   "city": null,
+   "words": [
+    "WASD step   Click strike   Right button hold the shield up\nWatch which side the blow comes from   R stop"
+   ]
+  },
+  {
+   "id": "duels.Duel._strike",
+   "city": null,
+   "words": [
+    "Right into the opening! That counts twice."
+   ]
+  },
+  {
+   "id": "duels.Duel._blow",
+   "city": null,
+   "words": [
+    "Caught! Now they are open: strike!"
+   ]
+  },
+  {
+   "id": "duels.Duel.update",
+   "city": null,
+   "words": [
+    "The blow comes from your left!",
+    "The blow comes from your right!",
+    "The blow comes from above!",
+    "They are open. Strike!",
+    "Hold the right button to raise your shield. Click to strike.",
+    "You and {q[0]}",
+    "Won a duel with {q[0]}",
+    "Champion of the Champions' Ring"
+   ]
+  },
+  {
+   "id": "duels.Joust.__init__",
+   "city": null,
+   "words": [
+    "The Tilt",
+    "Ride in the tilt"
+   ]
+  },
+  {
+   "id": "duels.Joust.start",
+   "city": null,
+   "words": [
+    "Three rides. Aim for the shield, and keep your heels down."
+   ]
+  },
+  {
+   "id": "duels.Joust.hints",
+   "city": null,
+   "words": [
+    "W spur your horse   Mouse aim the lance at the shield\nR stop"
+   ]
+  },
+  {
+   "id": "duels.Joust._meet",
+   "city": null,
+   "words": [
+    "Right on the shield! Your lance bursts into splinters.",
+    "A touch! It counts.",
+    "Past them. Aim for the shield."
+   ]
+  },
+  {
+   "id": "duels.Joust.update",
+   "city": null,
+   "words": [
+    "Ride {self.run} of 3  ·  you {self.score[0]}, {self.q[0]} {self.score[1]}",
+    "Ready... {n}",
+    "Hold W to spur your horse, and point the lance at the shield",
+    "Easy now, easy",
+    "Won the tilt of Ironhold"
+   ]
+  },
+  {
+   "id": "duels.Siege.__init__",
+   "city": null,
+   "words": [
+    "The Siege Yard",
+    "Throw pumpkins with the catapult"
+   ]
+  },
+  {
+   "id": "duels.Siege.start",
+   "city": null,
+   "words": [
+    "Master Trebb",
+    "Six pumpkins and one wall. The straw gentlemen on top are paid for this. Hold, aim, let go!"
+   ]
+  },
+  {
+   "id": "duels.Siege.hints",
+   "city": null,
+   "words": [
+    "Mouse aim   Click hold to wind the arm, let go to throw\nR stop"
+   ]
+  },
+  {
+   "id": "duels.Siege.update",
+   "city": null,
+   "words": [
+    "Splat. A little to the side, or a little more pull.",
+    "{n} down with one pumpkin!",
+    "{self.down} of {len(self.bits)} down  ·  {self.left} pumpkins left",
+    "Pull: {round(self.wind * 100)}%",
+    "Hold the button to wind the arm down",
+    "Master Trebb",
+    "{k} of {len(self.bits)}! {'The wall is firewood. I am so proud.' if won else 'The straw gentlemen thank you for your mercy.'} You like to think before you throw, so:",
+    "You missed a wall. A whole wall! I admire that. Here is a gentler target.",
+    "Knocked down the wall of the siege yard"
+   ]
+  },
+  {
+   "id": "fair.Cannon.__init__",
+   "city": null,
+   "words": [
+    "The Sky Cannon",
+    "Climb into the Sky Cannon"
+   ]
+  },
+  {
+   "id": "fair.Cannon.start",
+   "city": null,
+   "words": [
+    "Three cushions, four bubbles. Point the cannon and click to fly!"
+   ]
+  },
+  {
+   "id": "fair.Cannon.hints",
+   "city": null,
+   "words": [
+    "Mouse aim   Click fire!   R stop",
+    "WASD steer in the air   Mouse look"
+   ]
+  },
+  {
+   "id": "fair.Cannon._land",
+   "city": null,
+   "words": [
+    "On the cushion! +{pad[2]}"
+   ]
+  },
+  {
+   "id": "fair.Cannon.update",
+   "city": null,
+   "words": [
+    "Caught {finds.GAME[b['gid']]['title']}!",
+    "The Sky Cannon",
+    "{self.stars_got} stars  ·  {len(self.caught)} games caught",
+    "Point at a bubble, a little higher, and click",
+    "Hold on!",
+    "Steer to the bubbles, then down to a cushion"
+   ]
+  },
+  {
+   "id": "fair.Cannon._done",
+   "city": null,
+   "words": [
+    "Flew over the roofs of Bounce Town",
+    "{pts} points{', your best yet' if better else ''}! ",
+    "Captain Plop",
+    "{head}You missed the bubbles, but this one followed you down. {m['title']}: {m['blurb']}",
+    "Fire me again!"
+   ]
+  },
+  {
+   "id": "fair._done.show",
+   "city": null,
+   "words": [
+    "Captain Plop",
+    "Another flight? The cannon is still warm.",
+    "Fire me again!",
+    "Not now",
+    "{first}{'You flew right through this one' if k == 0 else 'And through this one'}. {m['title']}: {m['blurb']}"
+   ]
+  },
+  {
+   "id": "fair.Bop.__init__",
+   "city": null,
+   "words": [
+    "Bop a Mood",
+    "Bop a mood: a game for how you feel"
+   ]
+  },
+  {
+   "id": "fair.Bop.start",
+   "city": null,
+   "words": [
+    "Red is fast, blue is calm, yellow is funny, green is clever, violet tells a story. Bop what you feel like!"
+   ]
+  },
+  {
+   "id": "fair.Bop.hints",
+   "city": null,
+   "words": [
+    "Mouse aim   Click bop!   R stop"
+   ]
+  },
+  {
+   "id": "fair.Bop.update",
+   "city": null,
+   "words": [
+    "{self.n} bopped  ·  {max(0, int(left) + 1)} s",
+    "{next((c for m, c, _ in MOODS if m == t))} {t} {n}",
+    "Auntie Wobble",
+    "{self.n} bops! And I see it now: you feel like {feel}.",
+    "Bopped a dozen moods at the fair"
+   ]
+  },
+  {
+   "id": "fair.Balloon.__init__",
+   "city": null,
+   "words": [
+    "The Balloon",
+    "Go up in the balloon",
+    "Talked about games high over Bounce Town"
+   ]
+  },
+  {
+   "id": "fair.Balloon._out",
+   "city": null,
+   "words": [
+    "Everybody does that. Wheee!"
+   ]
+  },
+  {
+   "id": "fair.Balloon.hints",
+   "city": null,
+   "words": [
+    "Mouse look   Space jump out   1 to 4 answer"
+   ]
+  },
+  {
+   "id": "fair.Balloon.move",
+   "city": null,
+   "words": [
+    "Jumped out of a balloon"
+   ]
+  },
+  {
+   "id": "fair.Balloon.update",
+   "city": null,
+   "words": [
+    "Went round Bounce Town in the balloon",
+    "Down again, soft as a feather."
+   ]
+  },
+  {
+   "id": "finds.wish",
+   "city": null,
+   "words": [
+    "{GAME[gid]['title']} is on your wishlist.",
+    "{GAME[gid]['title']} is yours already.",
+    "{GAME[gid]['title']} was on your wishlist already."
+   ]
+  },
+  {
+   "id": "finds.offer",
+   "city": null,
+   "words": [
+    "Not for me",
+    "Add to my wishlist",
+    "Open its page"
+   ]
+  },
+  {
+   "id": "flight.Flight.wheel",
+   "city": null,
+   "words": [
+    "Cruise throttle {int(self.cruise * 100)}%"
+   ]
+  },
+  {
+   "id": "flight.Flight.toggle_assist",
+   "city": null,
+   "words": [
+    "Flight assist on: the ship goes where it points",
+    "Flight assist off: pure space physics, you keep every bit of momentum"
+   ]
+  },
+  {
+   "id": "flight.Flight._step",
+   "city": null,
+   "words": [
+    "Pull up!",
+    "Landed on {p.d['name']}. Press F to step outside."
+   ]
+  },
+  {
+   "id": "fourworlds.teapot",
+   "city": null,
+   "words": [
+    "TEA HOUSE"
+   ]
+  },
+  {
+   "id": "fourworlds.tower",
+   "city": null,
+   "words": [
+    "SKY GYM"
+   ]
+  },
+  {
+   "id": "game.Game.__init__",
+   "city": null,
+   "words": [
+    "Graphics card without GLSL 1.50: using the simple look",
+    "Drawing the galaxy..."
+   ]
+  },
+  {
+   "id": "game.__init__.progress",
+   "city": null,
+   "words": [
+    "Drawing the galaxy...  {name}  ({i + 1}/{n})"
+   ]
+  },
+  {
+   "id": "game.Game._title",
+   "city": null,
+   "words": [
+    "Welcome to IndieVerse. Press B for the galaxy map, H for help."
+   ]
+  },
+  {
+   "id": "game.Game._begin",
+   "city": null,
+   "words": [
+    "Welcome home. Press B for the galaxy map, H for help."
+   ]
+  },
+  {
+   "id": "game.Game.toggle_fancy",
+   "city": null,
+   "words": [
+    "This computer uses the simple look.",
+    "Graphics: Low, faster on slower computers. F9 switches back, Esc > Settings has more."
+   ]
+  },
+  {
+   "id": "game.Game._foot",
+   "city": null,
+   "words": [
+    "[F]  Board your ship",
+    "WASD walk   Shift run   Space jump / jetpack\nE use   F ship   T teleport   B map   Tab star list   H help"
+   ]
+  },
+  {
+   "id": "game.Game._ship",
+   "city": null,
+   "words": [
+    "cruise {int(F.cruise * 100)}%",
+    "engine {int(min(1.0, max(0.0, F.spool)) * 100)}%"
+   ]
+  },
+  {
+   "id": "game.Game._ship_prompt",
+   "city": null,
+   "words": [
+    "[F]  Step outside",
+    "Slow down near the ground to land",
+    "W/S thrust   A/D slide   Space/Ctrl up/down   Mouse steer   Q/E roll   Shift boost   Wheel cruise\nX brake   V flight assist   R lock target   J autopilot   B map   F step out"
+   ]
+  },
+  {
+   "id": "game.Game._on_f",
+   "city": null,
+   "words": [
+    "Land on a planet first",
+    "Slow down and land first"
+   ]
+  },
+  {
+   "id": "game.Game.travel",
+   "city": null,
+   "words": [
+    "Autopilot: flying to {target.d['name']} ({target.d['title']})"
+   ]
+  },
+  {
+   "id": "game.Game._autopilot",
+   "city": null,
+   "words": [
+    "Landed at the village on {A['target'].d['name']}. F steps outside, Space or W takes off again.",
+    "Landed on {A['target'].d['name']}. Press F to step outside.",
+    "Landing by itself at the village on {A['target'].d['name']}.\nSit back, or press any flight key to fly yourself.",
+    "Autopilot is flying. Sit back, or press any flight key (or J) to take the controls."
+   ]
+  },
+  {
+   "id": "game.Game.auto_land",
+   "city": null,
+   "words": [
+    "Entering the air of {p.d['name']}. Landing you at the village. Any flight key lets you fly yourself."
+   ]
+  },
+  {
+   "id": "game.Game._environment",
+   "city": null,
+   "words": [
+    "You have {self.save['points']} points. Talk to Astra at the counter.",
+    "{len(c.found())} of {len(c.shrines)} hidden games found. Press B for the map.",
+    "{GENRES[hp.genre][0]} games. Walk up to a frame and press E.",
+    "Hearth  ·  Your cabin",
+    "Day outside.",
+    "Night outside. The fire is warm.",
+    "Game Match",
+    "Deep space",
+    "Press B for the galaxy map"
+   ]
+  },
+  {
+   "id": "game.Game.teleport_menu",
+   "city": null,
+   "words": [
+    "You are here",
+    "Teleport gate",
+    "Step through to any world. Your ship follows you. (T opens this anywhere on foot.)"
+   ]
+  },
+  {
+   "id": "game.teleport.arrive",
+   "city": null,
+   "words": [
+    "Welcome to {target.d['name']}  ·  {target.d['title']}"
+   ]
+  },
+  {
+   "id": "game.Game._watch_fps",
+   "city": null,
+   "words": [
+    "Graphics set to {nq.title()} to keep the game smooth. Esc > Settings to change it."
+   ]
+  },
+  {
+   "id": "game.Game.act",
+   "city": null,
+   "words": [
+    " Games marked New were added on this computer.",
+    " Every game here was checked by a real person.",
+    "Hall of Every Game",
+    "Every game in the galaxy. Sample games for this prototype.",
+    "Hidden Gems Cave",
+    "Small games with big hearts that deserve more players.",
+    "Swipe a few games in Game Match on Lumen first.",
+    "Your taste map",
+    "What Game Match learned about you",
+    "Purrr... the cat stretches and goes back to sleep.",
+    "You nap for a bit. The fire crackles, the cat purrs.",
+    "Games you liked. You would hear when one drops in price.",
+    "Empty for now. Swipe right in Game Match on Lumen.",
+    "Developers' Moon",
+    "\n\nThis opens the current page on the website (cozyrings.com) in your browser. Every tool there is free.",
+    "Open in browser",
+    "IndieVerse Studio",
+    "Add your game here"
+   ]
+  },
+  {
+   "id": "game.Game.game_panel",
+   "city": null,
+   "words": [
+    "This game is not here any more.",
+    "{g['blurb']}\n\n{g['rating']} / 5 from players.  Checked by a real person.",
+    "\n\nIn the Star Shop on Bazaar: {', '.join((it[1] for it in items))}",
+    "\n\nPrototype: buying adds the game to your library, no payment is taken.",
+    "Launching {g['title']}... (the store would start it here)",
+    "Get it free",
+    "Buy  {price}",
+    "On your wishlist",
+    "Add to wishlist",
+    "In your library"
+   ]
+  },
+  {
+   "id": "game.Game.play_intro",
+   "city": null,
+   "words": [
+    "Land first, then the film can play.",
+    "Step outside onto a planet to watch the films."
+   ]
+  },
+  {
+   "id": "game.Game.films_panel",
+   "city": null,
+   "words": [
+    "Hosted by ",
+    "Land on this planet to unlock its film",
+    "Planet films",
+    "The welcome film of every planet you have visited. Space skips a film."
+   ]
+  },
+  {
+   "id": "game.Game._shop_tag",
+   "city": null,
+   "words": [
+    "Using it",
+    "In your cabin"
+   ]
+  },
+  {
+   "id": "game.Game.shop_astra",
+   "city": null,
+   "words": [
+    "Astra's pick: {it['name']}",
+    "Astra's Star Shop",
+    "\"{random.choice(GREETINGS)}\"   You have {self.save['points']} points."
+   ]
+  },
+  {
+   "id": "game.Game.shop_cat",
+   "city": null,
+   "words": [
+    "{note}  You have {self.save['points']} points."
+   ]
+  },
+  {
+   "id": "game.Game.shop_item",
+   "city": null,
+   "words": [
+    "You are using it",
+    "Change ships any time at the console in your hangar, at the back of the shop.",
+    "Paint jobs work on every ship you own. Pick one here or in the hangar.",
+    "You will see it every time you fire the engine.",
+    "It appears in your cabin on Hearth as soon as you buy it.",
+    "It changes the string lights and the chandelier in your cabin.",
+    "It goes in the collection case in your cabin.",
+    "\n\nYou need {short} more points. Clear the mini-games in the big buildings and finish quests to earn more.",
+    "Buy  {it['price']} points",
+    "You need {short} more points for the {it['name']}.",
+    "Use it",
+    "Back to {cat[1]}",
+    "Astra says: \"",
+    "Ooh, good eye.",
+    "One of my favourites.",
+    "Polished it this morning.",
+    "That one sparkles, doesn't it?"
+   ]
+  },
+  {
+   "id": "game.Game.shop_buy",
+   "city": null,
+   "words": [
+    " It is in your cabin on Hearth now.",
+    " It is in your collection case now.",
+    "You bought the {it['name']}!{where}"
+   ]
+  },
+  {
+   "id": "game.Game.shop_equip",
+   "city": null,
+   "words": [
+    "Now using: {it['name']}"
+   ]
+  },
+  {
+   "id": "game.Game.hangar_panel",
+   "city": null,
+   "words": [
+    "Using it",
+    "Press to use",
+    "Flying the {ships.DESIGN[s][1]} with {ships.PAINT[p][1].lower()} paint and a {ships.TRAIL[t][1].lower()} flame.",
+    "Paint jobs",
+    "Engine trails",
+    "Shop for {n_more} more",
+    "Your hangar"
+   ]
+  },
+  {
+   "id": "game.Game.stall",
+   "city": null,
+   "words": [
+    "{pts} points  ·  from {GAME[frm]['title']}",
+    "In your cabin",
+    "Buy  {pts}",
+    "{note}  You have {self.save['points']} points. Points are earned, never bought."
+   ]
+  },
+  {
+   "id": "game.Game.buy_item",
+   "city": null,
+   "words": [
+    "{name} is now in your cabin on Hearth"
+   ]
+  },
+  {
+   "id": "game.Game.room",
+   "city": null,
+   "words": [
+    "Night outside: the stove is warm and the cat is asleep.",
+    "Daylight through the window, a cat asleep on the rug.",
+    "\n\nOn the shelf: {', '.join(games) if games else 'nothing yet. Games you get go here.'}",
+    "\n\nAround the cabin: {', '.join(items) if items else 'nothing yet. Things from the Star Shop on Bazaar go here.'}",
+    "My cabin",
+    "Your cozy room. Day and night follow your clock."
+   ]
+  },
+  {
+   "id": "game.Game.library",
+   "city": null,
+   "words": [
+    "Your games. Open one to play it.",
+    "No games yet. Fly to a genre planet and pick one up."
+   ]
+  },
+  {
+   "id": "game.Game.profile",
+   "city": null,
+   "words": [
+    "By the campfire",
+    "Quests and your rank"
+   ]
+  },
+  {
+   "id": "game.Game.profile_data",
+   "city": null,
+   "words": [
+    "Games owned",
+    "Worlds visited",
+    "Shop items"
+   ]
+  },
+  {
+   "id": "game.Game.telescope",
+   "city": null,
+   "words": [
+    "{GENRES[g][0]} {'#' * max(0, int(v * 2))}{'' if v > 0 else '-'}",
+    "Swipe a few games in Game Match first.",
+    "Because you liked {GAME[last]['title']}",
+    "Picked from your taste",
+    "Taste Telescope",
+    "The brightest stars right now. Swipe in Game Match and it learns your taste."
+   ]
+  },
+  {
+   "id": "game.Game.open_map",
+   "city": null,
+   "words": [
+    "You are here",
+    "Fly there",
+    "Star map",
+    "Pick a planet and the ship flies you there."
+   ]
+  },
+  {
+   "id": "game.Game",
+   "city": null,
+   "words": [
+    "On foot",
+    "WASD walk  ·  Shift run  ·  Space jump, hold it in the air for the jetpack  ·  E use what you look at  ·  F board your ship when you stand next to it",
+    "In the ship",
+    "Mouse steer  ·  W / S thrust  ·  A / D slide  ·  Space / Ctrl up and down  ·  Q / E roll  ·  Shift boost  ·  mouse wheel sets a cruise speed  ·  X brake  ·  V flight assist on or off. Fly into a planet's air and the ship lands itself at the village (any flight key lets you fly yourself). Space or W takes off again, F steps out.",
+    "Getting around",
+    "Aim at a planet and press R to lock it: a gold arrow shows the way, J flies you there (any flight key takes over again). B opens the galaxy map, Tab the star list. The solar system has an edge that gently turns you back. Twelve Starlights drift in open space: fly through one to collect it.",
+    "Hearth is home: your cabin and the campfire quests. Lumen is Discovery. Bazaar has the Star Shop and your hangar. On the six genre planets, walk into the big building and you are in its city: hidden games, people to talk to, things to collect, a genre game, and a house on the square with a game of its own.",
+    "Keys anywhere",
+    "Esc pause and settings  ·  L journal and achievements  ·  H this page  ·  M mute  ·  - / + volume  ·  N next track  ·  G look at a game tip  ·  F9 quick graphics  ·  F11 full screen"
+   ]
+  },
+  {
+   "id": "game.Game.open_help",
+   "city": null,
+   "words": [
+    "How to play",
+    "IndieVerse is a little solar system. Every planet is part of the store.",
+    "Galaxy map",
+    "Star map",
+    "Planet films",
+    "Quit game"
+   ]
+  },
+  {
+   "id": "game._wait_dark.look_again",
+   "city": null,
+   "words": [
+    "Opening the door"
+   ]
+  },
+  {
+   "id": "game.Game.swipe",
+   "city": null,
+   "words": [
+    "{g['title']} added to your wishlist!",
+    "Not for me",
+    "Quest done: swipe 5 games. Claim it at the campfire on Hearth."
+   ]
+  },
+  {
+   "id": "game.mystery_comet.brought",
+   "city": null,
+   "words": [
+    "The mystery comet brought you this one."
+   ]
+  },
+  {
+   "id": "game.enter_home.go",
+   "city": null,
+   "words": [
+    "Home sweet home. Walk around, the cat is asleep by the fire."
+   ]
+  },
+  {
+   "id": "game.enter_hall.go",
+   "city": null,
+   "words": [
+    "The Star Shop. Talk to Astra at the counter. Your hangar is through the doors at the back."
+   ]
+  },
+  {
+   "id": "game.Game.enter_room",
+   "city": null,
+   "words": [
+    "{room.name}. Find the {GAME_OF[room.genre]} board to play."
+   ]
+  },
+  {
+   "id": "game.leave_hall.go",
+   "city": null,
+   "words": [
+    "Back outside. Press E at the door to go in again."
+   ]
+  },
+  {
+   "id": "game.Game._switch_to",
+   "city": null,
+   "words": [
+    "Now playing: {self._track_name(f)}"
+   ]
+  },
+  {
+   "id": "game.Game.music_mute",
+   "city": null,
+   "words": [
+    "Music on",
+    "Music muted"
+   ]
+  },
+  {
+   "id": "game.Game.music_volume",
+   "city": null,
+   "words": [
+    "Volume {int(v * 100)}%"
+   ]
+  },
+  {
+   "id": "game.Game._music_hud",
+   "city": null,
+   "words": [
+    "No music",
+    "vol {int(self.save['music_vol'] * 100)}%",
+    "{name}  ·  {state}   M mute   -/+ volume   N next"
+   ]
+  },
+  {
+   "id": "game.Game.music_panel",
+   "city": null,
+   "words": [
+    "Original IndieVerse music, made for the cabin",
+    "Original IndieVerse music, made for {hall}",
+    "Original IndieVerse space music, for flying and exploring",
+    "Your song",
+    "In the cabin",
+    "In {hall}",
+    "Out in space",
+    "{place}  ·  volume {vol}%{'  ·  muted' if not self.save['music_on'] else ''}",
+    "Next track",
+    "Cabin music",
+    "Space music"
+   ]
+  },
+  {
+   "id": "game.Game._home",
+   "city": null,
+   "words": [
+    "Splash! You climb out on the quay, dripping.",
+    "WASD walk   Shift faster   Space jump   Mouse look\nE use   T teleport   B map   H help",
+    "WASD walk   Shift faster   Mouse look\nE use   T teleport   B map   H help",
+    "WASD ride   Shift gallop   Space jump   Mouse look\nClick hold, let go to shoot   R get off   T teleport   B map",
+    "WASD walk   Shift faster   Space jump   Mouse look\nClick hold, let go to shoot   R whistle for your horse   E use   B map"
+   ]
+  },
+  {
+   "id": "game.main",
+   "city": null,
+   "words": [
+    "window-title IndieVerse",
+    "model-path $MAIN_DIR",
+    "\n\nThis usually means the graphics driver is missing or too old. Updating the graphics driver often fixes it.",
+    "IndieVerse could not start.\n\n{last}{hint}\n\nDetails were saved to:\n{log}"
+   ]
+  },
+  {
+   "id": "halls.Hall.poster",
+   "city": null,
+   "words": [
+    "Look at {gm[1]}"
+   ]
+  },
+  {
+   "id": "halls.Hall.all_games_board",
+   "city": null,
+   "words": [
+    "All {GENRES[self.genre][0]} games",
+    "{n} games  ·  press E to browse them all",
+    "Browse all {GENRES[self.genre][0]} games"
+   ]
+  },
+  {
+   "id": "halls.Hall.mg_board",
+   "city": null,
+   "words": [
+    "Play {title}"
+   ]
+  },
+  {
+   "id": "halls.Hall.door_out",
+   "city": null,
+   "words": [
+    "Go back outside"
+   ]
+  },
+  {
+   "id": "halls.Hall.arrive",
+   "city": null,
+   "words": [
+    "Welcome to {c.name}! {len(c.shrines) - n} hidden games left to find. ",
+    "New games by developers are on the big screens in the {'valley' if self.genre == 'open' else 'square'}.",
+    "Press B for the map."
+   ]
+  },
+  {
+   "id": "halls.Hall._build_horror",
+   "city": null,
+   "words": [
+    "Horror games  ·  {self.sub}",
+    "Candle Run",
+    "Light six candles before the ghost gets you",
+    "DINING ROOM"
+   ]
+  },
+  {
+   "id": "halls.Hall._build_pvp",
+   "city": null,
+   "words": [
+    "PvP games  ·  {self.sub}",
+    "THE ARENA",
+    "Duels, rivals and glory",
+    "Target Duel",
+    "Hit the most targets in 30 seconds"
+   ]
+  },
+  {
+   "id": "halls.Hall._build_open",
+   "city": null,
+   "words": [
+    "Open world games  ·  {self.sub}",
+    "Relic Hunt",
+    "Find the eight relics hidden in the valley"
+   ]
+  },
+  {
+   "id": "halls.Hall._build_cozy",
+   "city": null,
+   "words": [
+    "Cozy games  ·  {self.sub}",
+    "THE TEA BAR",
+    "Brew a perfect cup for each guest",
+    "Green leaf",
+    "Black leaf",
+    "Add {nm} to the cup",
+    "Steep the tea at the kettle",
+    "Perfect Cup",
+    "Brew the tea each guest orders. Press E",
+    "Play Perfect Cup (tea game)"
+   ]
+  },
+  {
+   "id": "halls.Hall._build_puzzle",
+   "city": null,
+   "words": [
+    "Puzzle games  ·  {self.sub}",
+    "Light the Floor",
+    "Step on tiles to light all sixteen"
+   ]
+  },
+  {
+   "id": "halls.Hall._build_platformer",
+   "city": null,
+   "words": [
+    "Platformer games  ·  {self.sub}",
+    "Sky Course",
+    "Jump to the flag and grab the coins"
+   ]
+  },
+  {
+   "id": "halls.CandleRun.start",
+   "city": null,
+   "words": [
+    "Candle Run: find and light all six candles. Keep away from the ghost!"
+   ]
+  },
+  {
+   "id": "halls.CandleRun.update",
+   "city": null,
+   "words": [
+    "Candle lit  ·  {sum(self.lit)} of {len(self.spots)}",
+    "The house is lit!  {fmt_time(self.clock)}",
+    "Best {fmt_time(best)}{'  ·  new best' if better else ''}",
+    "All six candles burn. The ghost fades away... for now.",
+    "Candle Run cleared",
+    "The ghost caught you!",
+    "Time is up, the candles went out...",
+    "Go back to the lectern in the hall to try again",
+    "Candle Run  ·  {n} of {len(self.spots)} candles  ·  {fmt_time(left)}",
+    "The ghost is {d} m away"
+   ]
+  },
+  {
+   "id": "halls.TargetDuel.start",
+   "city": null,
+   "words": [
+    "Target Duel: aim with the dot, click or press E to hit!"
+   ]
+  },
+  {
+   "id": "halls.TargetDuel.update",
+   "city": null,
+   "words": [
+    "Time! You hit {self.score} targets",
+    "Best {best}{'  ·  new best' if better else ''}  ·  hit 12 for a reward",
+    "Target Duel champion",
+    "Target Duel  ·  {self.score} hits  ·  {left}s",
+    "Aim with the dot in the middle, click or press E"
+   ]
+  },
+  {
+   "id": "halls.RelicHunt.start",
+   "city": null,
+   "words": [
+    "Relic Hunt: eight relics are hidden in the valley. Off you go!"
+   ]
+  },
+  {
+   "id": "halls.RelicHunt.update",
+   "city": null,
+   "words": [
+    "Relic found  ·  {sum(self.found)} of {len(self.spots)}",
+    "All eight relics found in {fmt_time(self.clock)}!",
+    "Best {fmt_time(b)}{'  ·  new best' if better else ''}",
+    "Relic Hunt complete",
+    "Burning hot!",
+    "Relic Hunt  ·  {n} of {len(self.spots)} found  ·  {fmt_time(self.clock)}",
+    "Nearest relic: {d} m {where}  ·  {warm}"
+   ]
+  },
+  {
+   "id": "halls.PerfectCup",
+   "city": null,
+   "words": [
+    "Mint green tea",
+    "Green leaf",
+    "Honey black tea",
+    "Black leaf",
+    "Jasmine green tea",
+    "Lemon black tea",
+    "Honey mint tisane",
+    "Jasmine lemon tea",
+    "Russet the fox",
+    "Burr the bear",
+    "Thimble the rabbit",
+    "{t}, please!",
+    "Could I have a {t}?",
+    "One {t} for me, please!"
+   ]
+  },
+  {
+   "id": "halls.PerfectCup.start",
+   "city": null,
+   "words": [
+    "You are already brewing. Follow the golden arrow!",
+    "Perfect Cup",
+    "Three guests are waiting at the tea bar. Brew each one the tea they ordered.",
+    "1.  Read the order on your recipe card (left of the screen) or in the guest's speech bubble.\n\n2.  Walk to the jars behind the bar and press E on the two right ones. The golden arrow shows you which.\n\n3.  Go to the kettle and press E to steep the tea.\n\n4.  Press E again when the moving needle is in the green part. Green = perfect, 3 stars.\n\nThree cups, up to 9 stars. Get 7 or more for a bonus.",
+    "Start brewing!",
+    "Not now"
+   ]
+  },
+  {
+   "id": "halls.PerfectCup._new_order",
+   "city": null,
+   "words": [
+    "{self.GUESTS[self.order]} would like a {name.lower()}."
+   ]
+  },
+  {
+   "id": "halls.PerfectCup._make_card",
+   "city": null,
+   "words": [
+    "PERFECT CUP  ·  RECIPE CARD",
+    "Press E when the needle is in the green!"
+   ]
+  },
+  {
+   "id": "halls.PerfectCup._refresh_card",
+   "city": null,
+   "words": [
+    "Order {self.order + 1} of 3  ·  for {self.GUESTS[self.order]}",
+    "Step 3:  press E when the needle is in the green part of the meter.",
+    "Step 1:  walk to the {missing[0]} jar behind the bar (follow the golden arrow) and press E.",
+    "Step 2:  both are in! Walk to the kettle (golden arrow) and press E to steep.",
+    "Stars: {self.stars} of 9{got}"
+   ]
+  },
+  {
+   "id": "halls.PerfectCup.action",
+   "city": null,
+   "words": [
+    "Press E at the Perfect Cup board (or the cup on the bar) to start the tea game.",
+    "{nm} is already in the cup.",
+    "{self.GUESTS[self.order].split()[0]} didn't order {nm}. Look at the recipe card on the left.",
+    "Both are in the cup! Now steep it at the kettle.",
+    "{nm} is in. Now the {[n for n in need if n not in self.cup][0]}.",
+    "The cup is ready. Take it to the kettle and press E.",
+    "Add {missing[0]} first. Follow the golden arrow to the jar."
+   ]
+  },
+  {
+   "id": "halls.PerfectCup.click",
+   "city": null,
+   "words": [
+    "A bit {'weak' if x < 0.66 else 'strong'}, but {guest} drinks it anyway.  1 star",
+    "Lovely! {guest} smiles.  2 stars",
+    "PERFECT CUP! {guest} is delighted!  3 stars"
+   ]
+  },
+  {
+   "id": "halls.PerfectCup._finish",
+   "city": null,
+   "words": [
+    "All three guests are happy!  {self.stars} of 9 stars",
+    "Best {b} stars{'  ·  new best' if better else ''}  ·  7 stars or more earns a reward",
+    "Perfect Cup master",
+    "Tea master! The guests will be back tomorrow.",
+    "The guests are happy. Get 7 stars or more for the bonus.",
+    "Perfect Cup",
+    "You served all three guests: {self.stars} of 9 stars.",
+    "\n\nYour best: {b} stars.",
+    "Play again"
+   ]
+  },
+  {
+   "id": "halls.PerfectCup.update",
+   "city": null,
+   "words": [
+    "Steeping the {name.lower()}...",
+    "Press E when the needle is in the green",
+    "Perfect Cup  ·  order {self.order + 1} of 3: {name}",
+    "Follow the golden arrow  ·  the recipe card on the left shows each step"
+   ]
+  },
+  {
+   "id": "halls.LightFloor.start",
+   "city": null,
+   "words": [
+    "Light the Floor: step on tiles to flip them and their neighbours."
+   ]
+  },
+  {
+   "id": "halls.LightFloor.update",
+   "city": null,
+   "words": [
+    "The floor is lit!  {self.moves} steps",
+    "Best {b} steps{'  ·  new best' if better else ''}",
+    "Light the Floor solved",
+    "Light the Floor  ·  {lit} of {self.N * self.N} lit  ·  {self.moves} steps",
+    "Each tile you step on flips itself and its neighbours"
+   ]
+  },
+  {
+   "id": "halls.SkyCourse.start",
+   "city": null,
+   "words": [
+    "Sky Course: climb to the flag! Space to jump."
+   ]
+  },
+  {
+   "id": "halls.SkyCourse.update",
+   "city": null,
+   "words": [
+    "You reached the flag in {fmt_time(self.clock)} with {self.got} coins!",
+    "Best {fmt_time(b)}{'  ·  new best' if better else ''}",
+    "Sky Course cleared",
+    "Sky Course  ·  {fmt_time(self.clock)}  ·  {self.got} of {len(self.coins)} coins",
+    "Height {p.z} m of {ft} m  ·  Space to jump"
+   ]
+  },
+  {
+   "id": "hollowrooms.nbakery",
+   "city": "hollow-town",
+   "words": [
+    "Choose a roll",
+    "Say good evening to the moon",
+    "This one smiles. It is still smiling now that you have bitten it.",
+    "This one looks worried. You promise it nothing.",
+    "This one winked. You are nearly sure.",
+    "This one looks exactly like you before breakfast.",
+    "This one is asleep. You eat it very quietly.",
+    "It opens one eye. \"Mmmmh,\" says the oven.",
+    "It blows a small, warm ring of smoke at you. That means yes.",
+    "\"Still baking,\" it says. \"Always baking.\"",
+    "Said good evening to the moon at The Night Loaf"
+   ]
+  },
+  {
+   "id": "hollowrooms.fortune",
+   "city": "hollow-town",
+   "words": [
+    "Watch the three cups",
+    "The {('left', 'middle', 'right')[i]} cup"
+   ]
+  },
+  {
+   "id": "hollowrooms.lanterns",
+   "city": "hollow-town",
+   "words": [
+    "Turn the glass of the great lamp",
+    "Hang up a light of your own"
+   ]
+  },
+  {
+   "id": "hollowrooms.wax",
+   "city": "hollow-town",
+   "words": [
+    "Dip a candle with Hedda"
+   ]
+  },
+  {
+   "id": "hollowrooms.clocks",
+   "city": "hollow-town",
+   "words": [
+    "Help Tilda with the three clocks",
+    "Turn the {('left', 'middle', 'right')[i]} clock"
+   ]
+  },
+  {
+   "id": "hollowrooms.puppets",
+   "city": "hollow-town",
+   "words": [
+    "Take the cross of wood and lift",
+    "Sit down for the great play"
+   ]
+  },
+  {
+   "id": "hollowrooms.ghosttea",
+   "city": "hollow-town",
+   "words": [
+    "Hold out a cup",
+    "Look out at the fog",
+    "The fog looks back. You both nod.",
+    "Somebody has written \"hello\" on the pane. From the other side.",
+    "A lantern goes by, quite low. It is carrying a boat."
+   ]
+  },
+  {
+   "id": "hollowrooms.under",
+   "city": "hollow-town",
+   "words": [
+    "Pull out a drawer",
+    "Try the sofa",
+    "\"Why did the ghost take the stairs?\" ... \"To raise its spirits.\"",
+    "\"What do bells do on holiday?\" ... \"They ring home.\"",
+    "\"My grandfather clock is ill.\" ... \"It is only winding down.\"",
+    "\"What does a candle wear to a party?\" ... \"Something light.\"",
+    "This drawer is empty. A note says: \"You had to be there.\"",
+    "\"Why is the graveyard so popular?\" ... \"People are dying to... no. No, that one is not allowed.\"",
+    "\"Knock knock.\" ... \"Who is there?\" ... \"Nobody. That is my name. I am very old.\"",
+    "\"What is a raven's favourite hour?\" ... \"A quarter past krah.\"",
+    "A very small brass band plays one very small note.",
+    "Five jokes from the drawers of Grin and Berry",
+    "It is the most comfortable box you have ever sat in.",
+    "The cushions sigh. So do you.",
+    "\"Take your time,\" says Grin. \"Everybody does!\""
+   ]
+  },
+  {
+   "id": "hollowrooms.belltower",
+   "city": "hollow-town",
+   "words": [
+    "Pull the long rope",
+    "Pull the short rope",
+    "Pull the third rope",
+    "Look down over the town",
+    "Through the slit you see every light in town. You count them. The bell counts with you.",
+    "Climbed The Patient Bell"
+   ]
+  },
+  {
+   "id": "hollowrooms.raven",
+   "city": "hollow-town",
+   "words": [
+    "Listen at the keys",
+    "Play one note on the piano",
+    "Key four hums. It is a cheerful tune.",
+    "Key five hums along, a little lower.",
+    "All the keys stop. They were not talking about you. Definitely not.",
+    "Somebody upstairs plays the next one.",
+    "And the next. You have started something.",
+    "Now it is a waltz. Room four is delighted.",
+    "Played a waltz with room four"
+   ]
+  },
+  {
+   "id": "hollowrooms.whispers",
+   "city": "hollow-town",
+   "words": [
+    "Put your ear to the horn",
+    "Open the book with your name on it",
+    "Whisper something back",
+    "\"...turnips. I said TURNIPS. Third chapter...\"",
+    "\"...she never finished me, you know. Left me face down on a chair...\"",
+    "\"...shh, somebody is listening. Everybody look like an atlas...\"",
+    "\"...and they lived happily ever after. Again. Every single time...\"",
+    "\"...I am a book of maps, and I am lost...\"",
+    "\"...whoever folded my corner: I remember...\"",
+    "Listened to three books at once",
+    "Your book",
+    "The first page",
+    "It is empty.\n\nIn pencil, very small, in the corner:\n\"Take your time. We will wait.\"",
+    "Close it gently",
+    "The whole wall goes quiet. Then it giggles.",
+    "Your whisper travels round the room and comes back with an answer: \"Us too.\"",
+    "Three books fly up to see who said that."
+   ]
+  },
+  {
+   "id": "hollowrooms._hang",
+   "city": "hollow-town",
+   "words": [
+    "It hangs a little crooked. Isolde leaves it exactly so.",
+    "Another one! Glim already gave it a name.",
+    "The others move over to make room.",
+    "This one likes you. It leans.",
+    "That is five. The ceiling says thank you.",
+    "The ceiling is full. Isolde lights yours again, one by one.",
+    "Hung five lights at Wick and Glass"
+   ]
+  },
+  {
+   "id": "hollowrooms._tint",
+   "city": "hollow-town",
+   "words": [
+    "Amber: the way home.",
+    "Green: the way out.",
+    "Blue: for people who cannot decide.",
+    "Rose: only on birthdays. It is always somebody's birthday."
+   ]
+  },
+  {
+   "id": "hollowrooms.Dip.start",
+   "city": "hollow-town",
+   "words": [
+    "Press E when the wax is just right: not too hot, not too cold."
+   ]
+  },
+  {
+   "id": "hollowrooms.Dip._next",
+   "city": "hollow-town",
+   "words": [
+    "DIP {self.n + 1} OF 5",
+    "E: dip the wick"
+   ]
+  },
+  {
+   "id": "hollowrooms.Dip.click",
+   "city": "hollow-town",
+   "words": [
+    "Lumpy. Lumps have character.",
+    "Good. A little wobbly at the hip.",
+    "Smooth as moonlight!",
+    "A candle! {n} of 10 marks. Best: {best}.  ",
+    "Hedda puts it in the window.",
+    "Stub names it after himself.",
+    "It will burn a whole night.",
+    "Dipped a candle at The Tallow House"
+   ]
+  },
+  {
+   "id": "hollowrooms.Dip.update",
+   "city": "hollow-town",
+   "words": [
+    "Hedda hangs your wick over the stove. No hurry."
+   ]
+  },
+  {
+   "id": "hollowrooms.Cups.start",
+   "city": "hollow-town",
+   "words": [
+    "\"Watch the bean,\" says Ottoline. \"It would like to be watched.\""
+   ]
+  },
+  {
+   "id": "hollowrooms.Cups._begin",
+   "city": "hollow-town",
+   "words": [
+    "ROUND {self.round + 1} OF 3"
+   ]
+  },
+  {
+   "id": "hollowrooms.Cups.pick",
+   "city": "hollow-town",
+   "words": [
+    "Empty. Or shy. Ask for a round.",
+    "There it is! It waves.",
+    "Not there. The bean is very pleased with itself."
+   ]
+  },
+  {
+   "id": "hollowrooms.Cups.update",
+   "city": "hollow-town",
+   "words": [
+    "The cups go on without you for a while.",
+    "WHERE IS IT?",
+    "left, middle or right: look at a cup and press E",
+    "{n} of 3.  ",
+    "Ottoline looks at the cups. The cups look away.",
+    "\"I saw that coming,\" says Ottoline. \"The day before yesterday.\"",
+    "Kept an eye on the bean at The Velvet Eye"
+   ]
+  },
+  {
+   "id": "hollowrooms.Hours._say",
+   "city": "hollow-town",
+   "words": [
+    "\"The left one: {self.words[0]}. The middle one: {self.words[1]}. The right one: {self.words[2]}.\"",
+    "THREE CLOCKS"
+   ]
+  },
+  {
+   "id": "hollowrooms.Hours.turn",
+   "city": "hollow-town",
+   "words": [
+    "All three strike together, in {t} seconds! Tilda hugs the middle one. Then they disagree again.",
+    "Made three clocks agree at Hollis and Daughter"
+   ]
+  },
+  {
+   "id": "hollowrooms.Hours.update",
+   "city": "hollow-town",
+   "words": [
+    "THREE CLOCKS",
+    "The clocks do not mind. They have time."
+   ]
+  },
+  {
+   "id": "hollowrooms.Choir.__init__",
+   "city": "hollow-town",
+   "words": [
+    "Light this candle",
+    "Look at how they lean"
+   ]
+  },
+  {
+   "id": "hollowrooms.Choir.action",
+   "city": "hollow-town",
+   "words": [
+    "Five candles, and none of them straight. One is NEARLY straight. Begin with that one."
+   ]
+  },
+  {
+   "id": "hollowrooms.Choir.light",
+   "city": "hollow-town",
+   "words": [
+    "It is burning already. It looks proud.",
+    "A small cold wind goes round. All out. Somebody in the pipes says \"oops\".",
+    "The pipes take a breath... and the old choir hums, very softly, just for you.",
+    "Woke the old choir in The Quiet Below"
+   ]
+  },
+  {
+   "id": "hollowrooms.Show.dance",
+   "city": "hollow-town",
+   "words": [
+    "He dances! You are quite good at this. Or he is.",
+    "A bow, a hop, and a small mistake that he pretends was planned.",
+    "Little Oh claps in the first row. And in the last row."
+   ]
+  },
+  {
+   "id": "hollowrooms.Show",
+   "city": "hollow-town",
+   "words": [
+    "\"Halt!\" says the small one. \"Who goes there?\"",
+    "\"A dragon,\" says the dragon. \"I think. Line, please?\"",
+    "\"You have come to eat the town,\" whispers Signor Felt.",
+    "\"I have come to eat the... is that a very good hat?\"",
+    "\"It is,\" says the small one. \"You may try it on.\"",
+    "The end. Everybody bows, and the hat bows last."
+   ]
+  },
+  {
+   "id": "hollowrooms.Show.play",
+   "city": "hollow-town",
+   "words": [
+    "The little lamps go up..."
+   ]
+  },
+  {
+   "id": "hollowrooms.Show.update",
+   "city": "hollow-town",
+   "words": [
+    "Saw the great play at The Little Strings"
+   ]
+  },
+  {
+   "id": "hollowrooms.Cupboard.pour",
+   "city": "hollow-town",
+   "words": [
+    "The pot comes over by itself. \"One lump?\" asks nobody.",
+    "It tastes of rain on a warm roof.",
+    "It tastes of somebody else's birthday. A good one.",
+    "Your cup is full again. You did not see who.",
+    "Three cups at The Pale Cup"
+   ]
+  },
+  {
+   "id": "hollowrooms.Ringer.great",
+   "city": "hollow-town",
+   "words": [
+    "The bell holds its breath...",
+    "Down in the town somebody looks up and smiles.",
+    "Sister Dong nods. \"Well done,\" she says. Not to you.",
+    "Rang The Patient Bell"
+   ]
+  },
+  {
+   "id": "hollowrooms.Ringer.small",
+   "city": "hollow-town",
+   "words": [
+    "Ting! That is all it does. It is very proud of it.",
+    "Ting. The great bell pretends not to have heard."
+   ]
+  },
+  {
+   "id": "hollowrooms.Ringer.cat",
+   "city": "hollow-town",
+   "words": [
+    "\"Mrrow,\" says the third rope, and pulls itself up.",
+    "That is a tail. You let go. You apologise."
+   ]
+  },
+  {
+   "id": "hollowrooms.Cat.__init__",
+   "city": "hollow-town",
+   "words": [
+    "Stroke {name}"
+   ]
+  },
+  {
+   "id": "hollowrooms.Cat.stroke",
+   "city": "hollow-town",
+   "words": [
+    "{self.name} allows it.",
+    "{self.name} purrs in the same key as room four."
+   ]
+  },
+  {
+   "id": "home.Home._letters",
+   "city": null,
+   "words": [
+    "Read your letters"
+   ]
+  },
+  {
+   "id": "home.Home._shell",
+   "city": null,
+   "words": [
+    "Go outside"
+   ]
+  },
+  {
+   "id": "home.Home._fireplace",
+   "city": null,
+   "words": [
+    "Warm up by the fire (rank and quests)"
+   ]
+  },
+  {
+   "id": "home.Home._lounge",
+   "city": null,
+   "words": [
+    "Pet the cat"
+   ]
+  },
+  {
+   "id": "home.Home._library",
+   "city": null,
+   "words": [
+    "{n} game{'s' if n != 1 else ''} on the shelf",
+    "Games you get show up here",
+    "Open your game library"
+   ]
+  },
+  {
+   "id": "home.Home._profile",
+   "city": null,
+   "words": [
+    "Look at your Traveler Profile (rank and quests)",
+    "Cabin music (gramophone)"
+   ]
+  },
+  {
+   "id": "home.Home._trophies",
+   "city": null,
+   "words": [
+    "Look at your trophies (quests to claim)"
+   ]
+  },
+  {
+   "id": "home.Home._wishlist",
+   "city": null,
+   "words": [
+    "{GENRES[gm['genre']][0]}  ·  {'Free' if gm['price'] == 0 else '$%.2f' % gm['price']}",
+    "Look at {gm['title']}",
+    "{n} game{'s' if n != 1 else ''} you liked",
+    "Swipe right in Game Match on Lumen",
+    "Open your wishlist"
+   ]
+  },
+  {
+   "id": "home.Home._collection",
+   "city": null,
+   "words": [
+    "{n} item{'s' if n != 1 else ''} from the Points Shop",
+    "Buy items on Bazaar and they show up here",
+    "Look at your collection"
+   ]
+  },
+  {
+   "id": "home.Home._taste_and_desk",
+   "city": null,
+   "words": [
+    "Look at your taste map",
+    "Check your wishlist on the computer"
+   ]
+  },
+  {
+   "id": "home.Home._galaxy_table",
+   "city": null,
+   "words": [
+    "GALAXY MAP",
+    "{len(visited)} of {len(PLANETS)} worlds visited",
+    "Look at your galaxy map (star map)"
+   ]
+  },
+  {
+   "id": "home.Home._bed_and_tv",
+   "city": null,
+   "words": [
+    "Take a nap",
+    "Play a game on the TV"
+   ]
+  },
+  {
+   "id": "home.Home._decor",
+   "city": null,
+   "words": [
+    "Play a little tune on the piano",
+    "Pick a song on the jukebox",
+    "Play your games on the arcade cabinet"
+   ]
+  },
+  {
+   "id": "intro.PlanetIntro._overlay",
+   "city": null,
+   "words": [
+    "W E L C O M E   T O",
+    "Space  skip",
+    "A welcome film from the people of {self.p.d['name']}"
+   ]
+  },
+  {
+   "id": "intro.PlanetIntro._film_title",
+   "city": null,
+   "words": [
+    "W E L C O M E   T O"
+   ]
+  },
+  {
+   "id": "intro.PlanetIntro._enter",
+   "city": null,
+   "words": [
+    "{f['hosts'][0]} of {self.p.d['name']}"
+   ]
+  },
+  {
+   "id": "journal.check",
+   "city": null,
+   "words": [
+    "Achievement: {title}  ·  +{sum((p for _, _, p in new))} points{more}"
+   ]
+  },
+  {
+   "id": "journal.summary",
+   "city": null,
+   "words": [
+    "{got} of {len(ACH)} achievements  ·  planets {_n(sv.get('visited'))}/{len(PLANETS)}  ·  Starlights {sl[0]}/{sl[1]}  ·  hidden games {_n(sv.get('found_games'))}/24  ·  heard of {_n(sv.get('heard'))}/{len(GAMES)} games"
+   ]
+  },
+  {
+   "id": "kettleplay.letter_of",
+   "city": "kettleton",
+   "words": [
+    "We made this with our own hands: {m['blurb']} We would love to know what you think of it."
+   ]
+  },
+  {
+   "id": "kettleplay.read_all",
+   "city": "kettleton",
+   "words": [
+    "Your letters",
+    "The rack is still empty",
+    "Letters about games wait for you at the Tramway Post Halt in Kettleton. The ones you like are sent here.",
+    "{len(q)} {'letter' if len(q) == 1 else 'letters'} about games, sent on from Kettleton"
+   ]
+  },
+  {
+   "id": "kettleplay.read",
+   "city": "kettleton",
+   "words": [
+    "A letter from {who}",
+    "About {m['title']}",
+    "See the game",
+    "On your wishlist",
+    "Add to wishlist",
+    "Throw it away"
+   ]
+  },
+  {
+   "id": "kettleplay.Post.letter",
+   "city": "kettleton",
+   "words": [
+    "First the sack. Then the post for you."
+   ]
+  },
+  {
+   "id": "kettleplay.Post._open",
+   "city": "kettleton",
+   "words": [
+    "Read a letter at the Tramway Post Halt",
+    "A letter from {who}",
+    "Send it to my cabin",
+    "Give me another",
+    "Open the game",
+    "No more post today"
+   ]
+  },
+  {
+   "id": "kettleplay.Post.home",
+   "city": "kettleton",
+   "words": [
+    "Stamped! The letter about {GAME[self.gid]['title']} is on its way to your cabin on Hearth.",
+    "That one is in your rack already.",
+    "Three letters sent home"
+   ]
+  },
+  {
+   "id": "kettleplay.GameBake.start",
+   "city": "kettleton",
+   "words": [
+    "BAKE YOUR OWN GAME",
+    "Poppy asks, you choose"
+   ]
+  },
+  {
+   "id": "kettleplay.GameBake._ask",
+   "city": "kettleton",
+   "words": [
+    "Poppy Crumb"
+   ]
+  },
+  {
+   "id": "kettleplay.GameBake._into",
+   "city": "kettleton",
+   "words": [
+    "BAKE YOUR OWN GAME"
+   ]
+  },
+  {
+   "id": "kettleplay.GameBake.click",
+   "city": "kettleton",
+   "words": [
+    "KNEAD {self.turns + 1} OF 3",
+    "E in the green",
+    "Into the oven with it!",
+    "Golden! Poppy claps, once, with flour.",
+    "Good crust. A little shy of golden.",
+    "Still pale. It will do.",
+    "Dark, but honest."
+   ]
+  },
+  {
+   "id": "kettleplay.GameBake.update",
+   "city": "kettleton",
+   "words": [
+    "Poppy puts a cloth over the bowl. It will wait for you.",
+    "E in the green",
+    "IN THE OVEN",
+    "E: take it out when it is golden"
+   ]
+  },
+  {
+   "id": "kettleplay.GameBake._reveal",
+   "city": "kettleton",
+   "words": [
+    "{'Your game is ready' if k == 0 else 'The second slice'}: {m['title']}! {m['blurb']} ",
+    " That is {len(hit)} of the {len(self.wants)} things you put in.",
+    "YOUR GAME",
+    "Poppy Crumb",
+    "Another slice",
+    "Not this time",
+    "Baked your own game at The Golden Crust"
+   ]
+  },
+  {
+   "id": "menus.apply_quality",
+   "city": null,
+   "words": [
+    "Graphics: Low. Fastest, softer picture, simple light.",
+    "Graphics: Medium. Glow and shadows, a slightly softer picture.",
+    "Graphics: High. Every effect on.",
+    "Graphics: Ultra. Sharper shadows start the next time you open the game."
+   ]
+  },
+  {
+   "id": "menus.PauseMenu.main",
+   "city": null,
+   "words": [
+    "Deep space",
+    "How to play",
+    "Planet films",
+    "Add your game",
+    "Galaxy map",
+    "Quit game",
+    "Up/Down choose   Enter pick   Esc back to the game"
+   ]
+  },
+  {
+   "id": "menus.PauseMenu.settings",
+   "city": null,
+   "words": [
+    "Changes take effect at once and are saved.\nLeft and Right change a value.",
+    "Graphics quality",
+    "Full screen",
+    "Mouse sensitivity",
+    "Invert mouse",
+    "Music volume",
+    "Effects volume",
+    "Show frame rate",
+    "Automatic landing",
+    "Calm menus",
+    "Up/Down choose   Left/Right change   Esc back"
+   ]
+  },
+  {
+   "id": "menus.settings.q_val",
+   "city": null,
+   "words": [
+    "Simple (this card)"
+   ]
+  },
+  {
+   "id": "minimap.MiniMap.__init__",
+   "city": null,
+   "words": [
+    "B   Big map"
+   ]
+  },
+  {
+   "id": "minimap.MiniMap.hall_loc",
+   "city": null,
+   "words": [
+    "{c.name}  ·  {len(c.found())} of {len(c.shrines)} games found",
+    "{d['name'] if d else c.name}  ·  {len(c.found())} of {len(c.shrines)} games found"
+   ]
+  },
+  {
+   "id": "minimap.MiniMap.locate",
+   "city": null,
+   "words": [
+    "Inside your cabin on Hearth",
+    "Inside {ins.name}  ·  {CITY_NAMES[ins.genre]}",
+    "Inside {HALLS[ins.genre][0]}",
+    " in {CITY_NAMES[ins.genre]}",
+    "On Lumen  ·  Discovery",
+    "Autopilot to {g.auto['target'].d['name']}",
+    "On {pl.d['name']}  ·  {pl.d['title']}",
+    "Flying near {pl.d['name']}",
+    "In space  ·  nearest: {near.d['name']}"
+   ]
+  },
+  {
+   "id": "minimap.MiniMap.update",
+   "city": null,
+   "words": [
+    "You are here:  "
+   ]
+  },
+  {
+   "id": "minimap.MiniMap.toggle_big",
+   "city": null,
+   "words": [
+    "GALAXY MAP",
+    "You. The arrow points the way you face.",
+    "The sun, in the middle of everything.",
+    "Thin rings are the planets' orbits.",
+    "Click a planet and your ship flies you there (R locks a target in flight, J flies to it).",
+    "B or Esc closes the map. Tab opens the star list.",
+    "Planet films",
+    "Close map  (B)"
+   ]
+  },
+  {
+   "id": "minimap.MiniMap._show_world",
+   "city": null,
+   "words": [
+    "Click to fly there"
+   ]
+  },
+  {
+   "id": "minimap.MiniMap._open_big_hall",
+   "city": null,
+   "words": [
+    "HIDDEN GAMES  ·  {len(c.found())} of {len(c.shrines)} found",
+    "A hidden game near {sh['title']}",
+    "Gold rings are games you have not found.",
+    "TRAVEL TO",
+    "{len([q for q in folk if q in met])} of {len(folk)} people met  ·  {min(n, len([k for k in been if k in c.big.doors or k == 'tea']))} of {n} places visited",
+    "Dark names: walk there once, then you can travel.",
+    "Close map  (B)"
+   ]
+  },
+  {
+   "id": "minimap.MiniMap._travel",
+   "city": null,
+   "words": [
+    "Off you go!"
+   ]
+  },
+  {
+   "id": "minimap.MiniMap._go",
+   "city": null,
+   "words": [
+    "The autopilot is already flying. Wait until you land.",
+    "You are already on {here.d['name']}."
+   ]
+  },
+  {
+   "id": "nav.Nav.lock",
+   "city": null,
+   "words": [
+    "Target: {aimed.d['name']} ({aimed.d['title']}). Follow the gold arrow, or press J for autopilot."
+   ]
+  },
+  {
+   "id": "nav.Nav.jump",
+   "city": null,
+   "words": [
+    "Pick a target first: point at a planet and press R (or click one on the B map)."
+   ]
+  },
+  {
+   "id": "nav.Nav.cancel_autopilot",
+   "city": null,
+   "words": [
+    "Autopilot off. You have the controls. J to hand them back."
+   ]
+  },
+  {
+   "id": "nav.Nav.update",
+   "city": null,
+   "words": [
+    "Edge of the solar system: turning you back toward the Sun",
+    "You are near the edge of the solar system",
+    "J autopilot",
+    "R lock target",
+    "{show.d['title']}  ·  {dist} m  ·  {hint}",
+    "{show.d['title']}  ·  {dist} m",
+    "{show.d['name']}  {dist} m",
+    "Approach assist: slowing down for {show.d['name']}. Come down gently to land, or press J."
+   ]
+  },
+  {
+   "id": "prismrooms.lightworks",
+   "city": "prism-city",
+   "words": [
+    "Open the jar with nothing in it"
+   ]
+  },
+  {
+   "id": "prismrooms.glasslib",
+   "city": "prism-city",
+   "words": [
+    "Put a glass page in the reader",
+    "Help Miss Pane find a lost book"
+   ]
+  },
+  {
+   "id": "prismrooms.clinic",
+   "city": "prism-city",
+   "words": [
+    "Say good morning to the sleeping robots",
+    "Listen to the spare heart"
+   ]
+  },
+  {
+   "id": "prismrooms.arcade",
+   "city": "prism-city",
+   "words": [
+    "Play one round on an old machine",
+    "Look at the prizes"
+   ]
+  },
+  {
+   "id": "prismrooms.noodle",
+   "city": "prism-city",
+   "words": [
+    "Cook with Chef Udo",
+    "Pull the noodle"
+   ]
+  },
+  {
+   "id": "prismrooms.riddle",
+   "city": "prism-city",
+   "words": [
+    "Ask the question mark",
+    "Wave at whoever lives on the ceiling"
+   ]
+  },
+  {
+   "id": "prismrooms.carto",
+   "city": "prism-city",
+   "words": [
+    "Find yourself on the model",
+    "Turn the globe",
+    "Look at the white spot",
+    "It stops at a sea called \"Later\".",
+    "It stops at an island in the shape of a yawn.",
+    "It stops exactly here. It always does, on the fourth try. This was the third.",
+    "It stops exactly here. \"Told you,\" says Contour.",
+    "Nothing is drawn there. In the corner, very small: \"Please go and look.\"",
+    "You look longer. It is not empty. It is snow.",
+    "Little Legend hands you a pencil. You draw a small boot. It is the best boot on the map.",
+    "Drew something on the white spot at You Are Here"
+   ]
+  },
+  {
+   "id": "prismrooms.clockcore",
+   "city": "prism-city",
+   "words": [
+    "Hold your hand to the beat"
+   ]
+  },
+  {
+   "id": "prismrooms.observatory",
+   "city": "prism-city",
+   "words": [
+    "Turn the great eye",
+    "Look through it"
+   ]
+  },
+  {
+   "id": "prismrooms.musiclab",
+   "city": "prism-city",
+   "words": [
+    "Play the organ of light",
+    "Speak into the horn",
+    "It plays green. You did not know that you knew green.",
+    "A deep one. Somewhere under the floor, somebody knocks. In time.",
+    "Mezzo hums along and writes something down. Then she crosses it out. Then she kisses the paper.",
+    "You say hello. It comes out as a cello.",
+    "You say your name. It comes out in three parts, with a small drum.",
+    "You say nothing. It is the best one so far."
+   ]
+  },
+  {
+   "id": "prismrooms.lens",
+   "city": "prism-city",
+   "words": [
+    "Grind a lens with Iris",
+    "Look through the tall lens",
+    "Try on a pair of glasses"
+   ]
+  },
+  {
+   "id": "prismrooms.capsule",
+   "city": "prism-city",
+   "words": [
+    "Lie down for a moment",
+    "Listen at capsule seven",
+    "Borrow a pair of slippers",
+    "The ceiling is written full, very small: \"Once there was a city that never slept. It was very tired.\"",
+    "You dream that you are a lamp. Somebody reads by you. It is a good book.",
+    "You dream of soup. This must be number three.",
+    "You dream that you are awake, in a round bed, in a glass street. You are. Good morning!",
+    "Three dreams at The Soft Landing",
+    "Waves. And, quite far off, somebody selling ice cream.",
+    "A gull. It is asleep, too.",
+    "A voice says: \"Close the door, you are letting the tide out.\"",
+    "They are two left ones. They are the softest two left ones in the world.",
+    "These ones hum. Snooze says that is a feature.",
+    "They fit. They have always been yours. You bring them back every time."
+   ]
+  },
+  {
+   "id": "prismrooms.Beam.__init__",
+   "city": "prism-city",
+   "words": [
+    "Turn the mirror"
+   ]
+  },
+  {
+   "id": "prismrooms.Beam.action",
+   "city": "prism-city",
+   "words": [
+    "There! The crystal wakes and the whole room turns blue. \"It only needed asking,\" says Filament.",
+    "Led the light home at The Lightworks",
+    "It is not empty. A little dark comes out, looks round, and goes back in.",
+    "You whisper into it. It keeps the whisper.",
+    "Wattson gently puts the lid on. \"It gets shy,\" he says."
+   ]
+  },
+  {
+   "id": "prismrooms.Pages",
+   "city": "prism-city",
+   "words": [
+    "A ship of blue light sails over the floor, and over your boots.",
+    "A forest. The trees wave. You wave back, to be polite.",
+    "A great wheel, going nowhere, very beautifully.",
+    "A house with one lit window. Somebody is reading in it. It is you."
+   ]
+  },
+  {
+   "id": "prismrooms.GlassBooks.__init__",
+   "city": "prism-city",
+   "words": [
+    "Take out {GAME[gid]['title']}"
+   ]
+  },
+  {
+   "id": "prismrooms.GlassBooks.take",
+   "city": "prism-city",
+   "words": [
+    "Read three books of glass",
+    "Read every book in the glass library"
+   ]
+  },
+  {
+   "id": "prismrooms.GlassBooks._offer",
+   "city": "prism-city",
+   "words": [
+    "Put it back"
+   ]
+  },
+  {
+   "id": "prismrooms.GlassBooks.ask",
+   "city": "prism-city",
+   "words": [
+    "LOST BOOK {w['i'] + 1} OF 3",
+    "Miss Pane",
+    "\"I remember every word of it, only not where I put it. {b} Would you look for me?\"",
+    "I will find it",
+    "Not now"
+   ]
+  },
+  {
+   "id": "prismrooms.GlassBooks._found",
+   "city": "prism-city",
+   "words": [
+    "Miss Pane shakes her head. That one is {q['title']}.",
+    "\"That is it! Have a look, you have earned it.\"",
+    "LOST BOOK {w['i'] + 1} OF 3",
+    "All three! ",
+    "Not one wrong book. Miss Pane polishes her glasses, twice.",
+    "{m} wrong book{'s' if m > 1 else ''} on the way. Best: {best}.",
+    "Found the lost books of the glass library"
+   ]
+  },
+  {
+   "id": "prismrooms.Wires.__init__",
+   "city": "prism-city",
+   "words": [
+    "Wake a robot with Doctor Solder"
+   ]
+  },
+  {
+   "id": "prismrooms.Wires.action",
+   "city": "prism-city",
+   "words": [
+    "\"Five more minutes,\" says the first one. The second one says \"zzz\" in capitals.",
+    "One of them smiles in its sleep. A small lamp goes on, thinks, and goes off.",
+    "\"Is it Tuesday?\" No. \"Then no.\"",
+    "Tick. Tick. Tick. ...Tick. It noticed you.",
+    "It ticks a little faster now. So do you.",
+    "You breathe slowly. It slows down with you. \"That is all medicine is,\" says the doctor."
+   ]
+  },
+  {
+   "id": "prismrooms.Wires.start",
+   "city": "prism-city",
+   "words": [
+    "The {self.NAMES[i]} wire"
+   ]
+  },
+  {
+   "id": "prismrooms.Wires._ask",
+   "city": "prism-city",
+   "words": [
+    "WIRE {self.n + 1} OF 5",
+    "the lamp asks for: {self._riddle()}"
+   ]
+  },
+  {
+   "id": "prismrooms.Wires.plug",
+   "city": "prism-city",
+   "words": [
+    "Bzzt. It hiccups. \"That tickles,\" says the robot, asleep.",
+    "\"Oh,\" says the robot. \"Hello. Is it always this bright? I LIKE it.\"",
+    "Woke somebody up at Loose Screws"
+   ]
+  },
+  {
+   "id": "prismrooms.Wires.update",
+   "city": "prism-city",
+   "words": [
+    "The robot turns over and sleeps on. It does not mind."
+   ]
+  },
+  {
+   "id": "prismrooms.Echoes.__init__",
+   "city": "prism-city",
+   "words": [
+    "The {('blue', 'pink', 'yellow', 'green')[i]} light",
+    "Put in a coin (it gives it back)"
+   ]
+  },
+  {
+   "id": "prismrooms.Echoes.action",
+   "city": "prism-city",
+   "words": [
+    "You are a square. You avoid a circle. The circle says sorry.",
+    "Level one. Level one. Level one. It is a very good level.",
+    "GAME OVER, it says. And under it: \"but not for you.\"",
+    "You find a secret room. There is a small square in it, reading.",
+    "Bears, cogs and cups. The smallest bear costs a million points. He is worth it.",
+    "One of the bears winks. Pixel says they are not supposed to do that before noon.",
+    "There is a cup with your name on it. Nobody knows since when."
+   ]
+  },
+  {
+   "id": "prismrooms.Echoes.start",
+   "city": "prism-city",
+   "words": [
+    "Watch the lights. Then play them back."
+   ]
+  },
+  {
+   "id": "prismrooms.Echoes.press",
+   "city": "prism-city",
+   "words": [
+    "So close! {n} lights. Best: {best}. HILDA is still up there, smiling.",
+    "Six lights at The Thousand Levels",
+    "Six! Pixel has stopped chewing. Go on!",
+    "TEN! The board thinks for a long time. Then it writes your name, one place under HILDA.",
+    "YOUR TURN",
+    "{self.at} of {len(self.tune)}"
+   ]
+  },
+  {
+   "id": "prismrooms.Echoes.update",
+   "city": "prism-city",
+   "words": [
+    "YOUR TURN",
+    "0 of {len(self.tune)}",
+    "The great machine waits. It has waited since a Wednesday."
+   ]
+  },
+  {
+   "id": "prismrooms.Spice.action",
+   "city": "prism-city",
+   "words": [
+    "You pull. It comes. It comes. It comes. You stop. It would have gone on.",
+    "Somewhere far below, somebody pulls back. Gently.",
+    "Chef Udo shakes his head. \"Many have tried,\" he says. \"They were all very full.\""
+   ]
+  },
+  {
+   "id": "prismrooms.Spice.start",
+   "city": "prism-city",
+   "words": [
+    "Press E when the pot sings."
+   ]
+  },
+  {
+   "id": "prismrooms.Spice._next",
+   "city": "prism-city",
+   "words": [
+    "STAR ANISE",
+    "A PINCH OF NOBODY KNOWS",
+    "E: throw it in"
+   ]
+  },
+  {
+   "id": "prismrooms.Spice.click",
+   "city": "prism-city",
+   "words": [
+    "The pot sniffs. \"Hm,\" says the pot.",
+    "Good! It hums the second voice.",
+    "Perfect! The pot hits the high note!",
+    "{n} of 8. Best: {best}.  ",
+    "Slurp puts down his bowl. \"Lemon, thunder, and a WALTZ,\" he says.",
+    "Udo tastes it and looks out of the window for a while. That is good.",
+    "\"Brave,\" says Chef Udo.",
+    "Made the pot sing at One Long Noodle"
+   ]
+  },
+  {
+   "id": "prismrooms.Spice.update",
+   "city": "prism-city",
+   "words": [
+    "The pot sings on alone, a little flat."
+   ]
+  },
+  {
+   "id": "prismrooms.Doors.__init__",
+   "city": "prism-city",
+   "words": [
+    "Open the {self.NAMES[i]} door"
+   ]
+  },
+  {
+   "id": "prismrooms.Doors.action",
+   "city": "prism-city",
+   "words": [
+    "The armchair on the ceiling creaks. Somebody has got up to wave back.",
+    "\"Mind your head!\" calls a voice. \"I mean mine! I mean, whose is it?\"",
+    "A newspaper is turned over, up there. Then, politely, the right way up for you."
+   ]
+  },
+  {
+   "id": "prismrooms.Doors._ask",
+   "city": "prism-city",
+   "words": [
+    "{N[i].capitalize()}: \"It is ",
+    "Only ONE door tells the truth. Which one leads on?   ",
+    "RIDDLE {self.n + 1} OF 3"
+   ]
+  },
+  {
+   "id": "prismrooms.Doors.pick",
+   "city": "prism-city",
+   "words": [
+    "Behind it: the wall. The wall says \"Occupied.\"",
+    "Behind it: another door, painted on. It is a good painting.",
+    "Behind it: your own back, going through a door.",
+    "\"Three out of three? Do you know what that makes you?\" asks Madam Perhaps. \"Therefore,\" says Therefore, and shakes your hand.",
+    "Three true doors at The House of Perhaps",
+    "Yes! It leads on. To another riddle, of course.",
+    "A wall. It looks sorry. \"Are you sure?\" asks Madam Perhaps. \"Were you?\""
+   ]
+  },
+  {
+   "id": "prismrooms.Doors.update",
+   "city": "prism-city",
+   "words": [
+    "\"Are you leaving, or is the room?\""
+   ]
+  },
+  {
+   "id": "prismrooms.Here.find",
+   "city": "prism-city",
+   "words": [
+    "There you are! The dot in the Glass Heights. You wave. The dot waves.",
+    "You lean closer. In the tiny house there is a tiny table with a tiny model on it. You decide not to lean closer.",
+    "\"Hold still,\" says Little Legend, and dusts you."
+   ]
+  },
+  {
+   "id": "prismrooms.Wheels.__init__",
+   "city": "prism-city",
+   "words": [
+    "Pick up the {self.WORDS[i]} wheel",
+    "The {('left', 'middle', 'right')[j]} peg"
+   ]
+  },
+  {
+   "id": "prismrooms.Wheels.action",
+   "city": "prism-city",
+   "words": [
+    "It goes through your hand, your arm, your knees. The lamps outside breathe with it.",
+    "You tap along. It taps along with you. Nobody knows who began.",
+    "Mainspring nods. \"Now you are the city, too,\" he says.",
+    "That one has found its place.",
+    "Heavy! It is warm, too.",
+    "It hums a little.",
+    "It wants to roll away. You talk to it.",
+    "An empty peg. It looks at you hopefully.",
+    "It turns. Let it.",
+    "It does not fit. The wheels next to it cough politely.",
+    "They catch, they turn... and the core says thank you. You feel it in your teeth.",
+    "Set three wheels in The Clock Core"
+   ]
+  },
+  {
+   "id": "prismrooms.Sky",
+   "city": "prism-city",
+   "words": [
+    "Kettleton, very small, with smoke coming out of the chimneys like somebody thinking.",
+    "Three stars in a row. The middle one is late.",
+    "Bernard! Left of nothing. He is smaller than you had thought, and very friendly.",
+    "A lamp on a high roof. Somebody up there is looking at you through a telescope.",
+    "Four small lights on a string, in the shape of a kite. You blink. Still there."
+   ]
+  },
+  {
+   "id": "prismrooms.Sky.turn",
+   "city": "prism-city",
+   "words": [
+    "The great eye turns, slowly, like somebody who has all night."
+   ]
+  },
+  {
+   "id": "prismrooms.Sky.look",
+   "city": "prism-city",
+   "words": [
+    "Found the kite of stars from The Great Eye",
+    "Said hello to Bernard"
+   ]
+  },
+  {
+   "id": "prismrooms.Stones.update",
+   "city": "prism-city",
+   "words": [
+    "Four different ones in a row! The floor sings it back to you.",
+    "Sang with the floor of The Shell",
+    "\"Again!\" says Overtone.",
+    "Mezzo writes that one down.",
+    "A swan outside joins in, a little late."
+   ]
+  },
+  {
+   "id": "prismrooms.Grind.action",
+   "city": "prism-city",
+   "words": [
+    "In the lens you are eight feet tall, and very kind.",
+    "You turn round. Now you are small, and carrying a lamp. You had not noticed the lamp.",
+    "Blur waves at you through the other side. He is enormous. He is waving at the pipe.",
+    "Everything is green. It suits everything.",
+    "With these you see only what people meant to say.",
+    "With these it is this afternoon. It was nice.",
+    "With these you see yourself, from behind, trying on glasses."
+   ]
+  },
+  {
+   "id": "prismrooms.Grind.start",
+   "city": "prism-city",
+   "words": [
+    "It gets clearer, and clearer... press E before it gets too thin."
+   ]
+  },
+  {
+   "id": "prismrooms.Grind._next",
+   "city": "prism-city",
+   "words": [
+    "LENS {self.n + 1} OF 3",
+    "E: stop the wheel"
+   ]
+  },
+  {
+   "id": "prismrooms.Grind._cut",
+   "city": "prism-city",
+   "words": [
+    "A smudge. Some days are smudges.",
+    "Good! You can read a clock with it. Not which one.",
+    "Clear as a bell! Iris holds it up and says nothing at all."
+   ]
+  },
+  {
+   "id": "prismrooms.Grind.update",
+   "city": "prism-city",
+   "words": [
+    "The wheel runs down by itself, humming.",
+    "{n} of 6. Best: {best}.  ",
+    "Blur tries it on and says: \"Oh! You have a FACE!\"",
+    "Iris puts them with the others. \"For foggy days,\" she says.",
+    "Ground three lenses with Iris Focal"
+   ]
+  },
+  {
+   "id": "ridetalk.RideTalk.stop",
+   "city": "prism-city",
+   "words": [
+    "{name}! {self.mate['bye']}"
+   ]
+  },
+  {
+   "id": "ridetalk.RideTalk.hello",
+   "city": "prism-city",
+   "words": [
+    " What do you feel like playing?"
+   ]
+  },
+  {
+   "id": "ridetalk.RideTalk.company",
+   "city": "prism-city",
+   "words": [
+    " And who is playing?"
+   ]
+  },
+  {
+   "id": "ridetalk.RideTalk.offer",
+   "city": "prism-city",
+   "words": [
+    "{opening} {m['blurb']} {finds.why(gid, self.wants)}",
+    "What else do you have?",
+    "Talked about games on the light tram"
+   ]
+  },
+  {
+   "id": "ridetalk.RideTalk.more",
+   "city": "prism-city",
+   "words": [
+    "We have a little time until the next stop.",
+    "Another game, please",
+    "I want something else",
+    "Tell me about yourself",
+    "Just look outside"
+   ]
+  },
+  {
+   "id": "ridetalk.RideTalk.quiet",
+   "city": "prism-city",
+   "words": [
+    "Good idea. The city is prettiest from here."
+   ]
+  },
+  {
+   "id": "shophall.ShopHall._build_shop",
+   "city": null,
+   "words": [
+    "THE STAR SHOP",
+    "Ships, cabin treasures and shiny things"
+   ]
+  },
+  {
+   "id": "shophall.ShopHall._arcades",
+   "city": null,
+   "words": [
+    "PAINT WORKSHOP",
+    "Paint any ship you own",
+    "ENGINE TRAIL ROOM",
+    "A new colour for your flame"
+   ]
+  },
+  {
+   "id": "shophall.ShopHall._counter",
+   "city": null,
+   "words": [
+    "ASTRA'S STAR SHOP",
+    "Talk to Astra: press E at the counter",
+    "Talk to Astra (shop)"
+   ]
+  },
+  {
+   "id": "shophall.ShopHall._ships",
+   "city": null,
+   "words": [
+    "Look at the {d[1]}",
+    "New ships to fly. Swap them in the hangar",
+    "Browse all ships"
+   ]
+  },
+  {
+   "id": "shophall.ShopHall._decor",
+   "city": null,
+   "words": [
+    "Look at the {d[1]}",
+    "FOR YOUR CABIN",
+    "Furniture that appears in your cabin on Hearth",
+    "Browse all cabin furniture"
+   ]
+  },
+  {
+   "id": "shophall.ShopHall._back_wall",
+   "city": null,
+   "words": [
+    "Browse paint jobs",
+    "Browse engine trails",
+    "YOUR HANGAR",
+    "Swap your ship, its paint and its flame"
+   ]
+  },
+  {
+   "id": "shophall.ShopHall._corners",
+   "city": null,
+   "words": [
+    "CABIN LIGHTS",
+    "Light moods for your cabin",
+    "Browse cabin lights",
+    "Little things from the games you love",
+    "Browse keepsakes"
+   ]
+  },
+  {
+   "id": "shophall.ShopHall._hangar",
+   "city": null,
+   "words": [
+    "Press E at the console to change your ship",
+    "Change your ship (hangar)"
+   ]
+  },
+  {
+   "id": "signature.sword",
+   "city": null,
+   "words": [
+    "PVP WORLD"
+   ]
+  },
+  {
+   "id": "stages.Stage",
+   "city": null,
+   "words": [
+    "Esc leave"
+   ]
+  },
+  {
+   "id": "stages.MatchArena",
+   "city": null,
+   "words": [
+    "Swing the sword: right to wishlist, left to pass\nMouse swing   A/D swing   Esc leave"
+   ]
+  },
+  {
+   "id": "stages.MatchArena.enter",
+   "city": null,
+   "words": [
+    "Your taste"
+   ]
+  },
+  {
+   "id": "stages.MatchArena.next_card",
+   "city": null,
+   "words": [
+    "{GENRES[gm['genre']][0]}   ·   {gm['studio']}   ·   {'Free' if gm['price'] == 0 else '$%.2f' % gm['price']}   ·   {stars}"
+   ]
+  },
+  {
+   "id": "stages.Showcase",
+   "city": null,
+   "words": [
+    "A/D browse   E/Enter open the game   Esc leave"
+   ]
+  },
+  {
+   "id": "stages.Showcase.build_gems",
+   "city": null,
+   "words": [
+    "HIDDEN GEMS"
+   ]
+  },
+  {
+   "id": "stages.Showcase._focus",
+   "city": null,
+   "words": [
+    "{GENRES[gm['genre']][0]}   ·   {gm['studio']}   ·   {'Free' if gm['price'] == 0 else '$%.2f' % gm['price']}   ·   {devgames.stars(gm['rating'], True)}   ·   {self.sel + 1} / {len(self.games)}"
+   ]
+  },
+  {
+   "id": "stages.Comet.__init__",
+   "city": null,
+   "words": [
+    "Look up! A comet is coming in..."
+   ]
+  },
+  {
+   "id": "starkeeper.TableScreen._logo",
+   "city": null,
+   "words": [
+    "A LITTLE SOLAR SYSTEM OF INDIE GAMES"
+   ]
+  },
+  {
+   "id": "starkeeper.TableScreen._menu",
+   "city": null,
+   "words": [
+    "Continue your journey",
+    "Start exploring",
+    "Galaxy map",
+    "How to play",
+    "{sv['points']} points   ·   {g.tier()} supporter   ·   {len(sv['owned'])} games   ·   {found} hidden finds"
+   ]
+  },
+  {
+   "id": "titlescreen.TitleScreen._logo",
+   "city": null,
+   "words": [
+    "A LITTLE SOLAR SYSTEM OF INDIE GAMES"
+   ]
+  },
+  {
+   "id": "titlescreen.TitleScreen._menu",
+   "city": null,
+   "words": [
+    "Continue your journey",
+    "Start exploring",
+    "Galaxy map",
+    "How to play",
+    "{sv['points']} points   ·   {g.tier()} supporter   ·   {len(sv['owned'])} games   ·   {found} hidden finds"
+   ]
+  },
+  {
+   "id": "townrooms.Place.shell",
+   "city": "kettleton",
+   "words": [
+    "Go back outside"
+   ]
+  },
+  {
+   "id": "townrooms.bakery",
+   "city": "kettleton",
+   "words": [
+    "Bake your own game",
+    "Bake bread with Poppy"
+   ]
+  },
+  {
+   "id": "townrooms.books",
+   "city": "kettleton",
+   "words": [
+    "Read a page",
+    "Look behind the curtain of books",
+    "A pressed flower falls out. Somebody wrote on it: \"Back in spring.\"",
+    "A very small door. Behind it, a very small bookshop. The lights are on.",
+    "Between two atlases sleeps a mouse in a paper hat. Better not."
+   ]
+  },
+  {
+   "id": "townrooms.flowers",
+   "city": "kettleton",
+   "words": [
+    "Water the great flower"
+   ]
+  },
+  {
+   "id": "townrooms.knit",
+   "city": "kettleton",
+   "words": [
+    "Push the great ball"
+   ]
+  },
+  {
+   "id": "townrooms.toys",
+   "city": "kettleton",
+   "words": [
+    "Blow the whistle for Gerald",
+    "Rock the horse",
+    "It nods. Then it nods again.",
+    "There is a pocket under the saddle. In it: one button, one biscuit.",
+    "Giddy up! You have travelled zero metres."
+   ]
+  },
+  {
+   "id": "townrooms.post",
+   "city": "kettleton",
+   "words": [
+    "Put it with the River Walk",
+    "Put it with the Craft Yards",
+    "Put it with the Garden Quarter",
+    "River Walk",
+    "Craft Yards",
+    "Garden Quarter",
+    "Sort a sack of letters",
+    "Ask Marjoram for a letter"
+   ]
+  },
+  {
+   "id": "townrooms.music",
+   "city": "kettleton",
+   "words": [
+    "Listen to the five bells, and answer",
+    "Ring the {('first', 'second', 'third', 'fourth', 'fifth')[i]} bell"
+   ]
+  },
+  {
+   "id": "townrooms.pottery",
+   "city": "kettleton",
+   "words": [
+    "Try the wheel"
+   ]
+  },
+  {
+   "id": "townrooms.jam",
+   "city": "kettleton",
+   "words": [
+    "Plum. Definitely plum. And something that remembers summer.",
+    "Bramble, with a little lightning in it.",
+    "Rose hip! It tastes like a letter from somebody.",
+    "Quince. Your ears are warm now.",
+    "Nobody knows what this one is. It is the best one.",
+    "Stir the great pot",
+    "Taste a spoonful",
+    "Read the labels",
+    "Plum, for Mondays\nBramble, behind the beehives\nHoney and pear, do not tell Ambrose\nSurprise\nSurprise\nSurprise\nRose, only one jar, ask first",
+    "The top shelf",
+    "In Damson's handwriting",
+    "Put them back"
+   ]
+  },
+  {
+   "id": "townrooms.cinema",
+   "city": "kettleton",
+   "words": [
+    "Sit down and watch",
+    "Change the reel"
+   ]
+  },
+  {
+   "id": "townrooms.read_page",
+   "city": "kettleton",
+   "words": [
+    "A page from the middle",
+    "Page and Pillow",
+    "Close the book"
+   ]
+  },
+  {
+   "id": "townrooms.stir",
+   "city": "kettleton",
+   "words": [
+    "Left for plum, right for berry. It smells of both.",
+    "Slowly... slower... Damson nods.",
+    "It hums. It is nearly ready.",
+    "Perfect. You may lick the spoon.",
+    "Stirred the great pot at Bramble Kitchen"
+   ]
+  },
+  {
+   "id": "townrooms.giant_flower.__call__",
+   "city": "kettleton",
+   "words": [
+    "It takes a long breath... and opens.",
+    "It is wide awake. It seems to like you.",
+    "Woke the great flower of the Glass Garden"
+   ]
+  },
+  {
+   "id": "townrooms.Ball.push",
+   "city": "kettleton",
+   "words": [
+    "It rolls! Woolsey does not even look up."
+   ]
+  },
+  {
+   "id": "townrooms.Train.whistle",
+   "city": "kettleton",
+   "words": [
+    "Gerald is in a hurry now.",
+    "Toot! Gerald has places to be. All of them are here.",
+    "Gerald. GERALD."
+   ]
+  },
+  {
+   "id": "townrooms.Clowder.__init__",
+   "city": "kettleton",
+   "words": [
+    "Mrs. Gray",
+    "Stroke {names[i]}"
+   ]
+  },
+  {
+   "id": "townrooms.Clowder.stroke",
+   "city": "kettleton",
+   "words": [
+    "{c['name']} purrs. {len(seen)} of {len(self.cats)} cats at Nine Cushions.",
+    "Every cat at Nine Cushions has purred",
+    "{c['name']} remembers you."
+   ]
+  },
+  {
+   "id": "townrooms.Pictures.sit",
+   "city": "kettleton",
+   "words": [
+    "The lights go down. Walk away whenever you like."
+   ]
+  },
+  {
+   "id": "townrooms.Pictures.ask",
+   "city": "kettleton",
+   "words": [
+    "Saw a picture at The Little Moon",
+    "The Little Moon",
+    "That was {m['title']}. Would you like it on your wishlist?",
+    "Yes, add it",
+    "No, next trailer",
+    "Open its page",
+    "That is enough"
+   ]
+  },
+  {
+   "id": "townrooms.Pictures.up",
+   "city": "kettleton",
+   "words": [
+    "{self.seen} trailer{'s' if self.seen != 1 else ''}, {self.liked} on your wishlist. Good night from The Little Moon.",
+    "The seats stay warm for you."
+   ]
+  },
+  {
+   "id": "townrooms.Bake.start",
+   "city": "kettleton",
+   "words": [
+    "Three loaves. Press E when the crust is golden."
+   ]
+  },
+  {
+   "id": "townrooms.Bake._load",
+   "city": "kettleton",
+   "words": [
+    "LOAF {self.n + 1} OF 3",
+    "E: take it out"
+   ]
+  },
+  {
+   "id": "townrooms.Bake.click",
+   "city": "kettleton",
+   "words": [
+    "Golden! Knock on it: it sounds perfect.",
+    "Good bread. A little shy of golden.",
+    "Still pale. The ducks will love it.",
+    "Rather brown. We call that rustic."
+   ]
+  },
+  {
+   "id": "townrooms.Bake.update",
+   "city": "kettleton",
+   "words": [
+    "Poppy looks after the oven for you."
+   ]
+  },
+  {
+   "id": "townrooms.Bake._done",
+   "city": "kettleton",
+   "words": [
+    "Three loaves, {n} of 6 marks. Best: {best}.  ",
+    "Poppy hangs up an apron with your name.",
+    "Rusk has already eaten one.",
+    "Baked with Poppy at The Golden Crust"
+   ]
+  },
+  {
+   "id": "townrooms.Throw.start",
+   "city": "kettleton",
+   "words": [
+    "Hands wet, elbows in. Press E in the green to pull the clay up."
+   ]
+  },
+  {
+   "id": "townrooms.Throw._next",
+   "city": "kettleton",
+   "words": [
+    "CENTRE IT",
+    "OPEN IT",
+    "PULL IT UP",
+    "SHAPE THE NECK",
+    "E when the needle is in the green"
+   ]
+  },
+  {
+   "id": "townrooms.Throw.click",
+   "city": "kettleton",
+   "words": [
+    "A vase! ",
+    "Not one wobble. Bramley is quiet for a moment.",
+    "It leans a little. Dab says that is style. ({self.miss} wobble{'s' if self.miss > 1 else ''})",
+    "Threw a vase at The Warm Wheel",
+    "Wobble! Slowly..."
+   ]
+  },
+  {
+   "id": "townrooms.Throw.update",
+   "city": "kettleton",
+   "words": [
+    "The wheel slows down. It will wait."
+   ]
+  },
+  {
+   "id": "townrooms.Sort.start",
+   "city": "kettleton",
+   "words": [
+    "Read the address, then press E at the right wall."
+   ]
+  },
+  {
+   "id": "townrooms.Sort.put",
+   "city": "kettleton",
+   "words": [
+    "Everything here is in its place. Marjoram has a full sack at the counter.",
+    "{a[1]} lives in {('the River Walk', 'the Craft Yards', 'the Garden Quarter')[a[0]]}. Marjoram moves it without a word."
+   ]
+  },
+  {
+   "id": "townrooms.Sort.update",
+   "city": "kettleton",
+   "words": [
+    "To {a[1]}, {a[2]}",
+    "{len(self.sack)} letters left  ·  {max(0, self.LONG - self.clock)} s"
+   ]
+  },
+  {
+   "id": "townrooms.Sort._done",
+   "city": "kettleton",
+   "words": [
+    "{n} of 9 letters in {t} seconds.  ",
+    "Marjoram stamps your hand. It is an honour.",
+    "The tram waits. It always does.",
+    "Sorted the post at the halt"
+   ]
+  },
+  {
+   "id": "townrooms.Bells.start",
+   "city": "kettleton",
+   "words": [
+    "Listen first. Then ring the same bells."
+   ]
+  },
+  {
+   "id": "townrooms.Bells.bell",
+   "city": "kettleton",
+   "words": [
+    "Reed shakes his head kindly. {max(0, n) if n > 2 else 0} notes remembered. Best: {best}.",
+    "All seven! Reed writes it down. It is a song now.",
+    "Answered the five bells at Reed and String",
+    "Yes! One more.",
+    "YOUR TURN",
+    "{self.at} of {len(self.tune)}"
+   ]
+  },
+  {
+   "id": "townrooms.Bells.update",
+   "city": "kettleton",
+   "words": [
+    "YOUR TURN",
+    "0 of {len(self.tune)}",
+    "The bells wait for you."
+   ]
+  },
+  {
+   "id": "townsfolk.speak",
+   "city": null,
+   "words": [
+    "\n\n{t['name']}  ·  {k + 1} of {len(t['steps'])}\nNext: {who}, {place_of(plan, who)}.",
+    "\n\n{t['name']}  ·  the end.",
+    "{t['name']}: a story of {getattr(plan, 'TOWN', 'Kettleton')}",
+    "Tell me more",
+    "A game tip?"
+   ]
+  },
+  {
+   "id": "townsfolk.Company.__init__",
+   "city": null,
+   "words": [
+    "Talk to {q['name']}, {q['job']}"
+   ]
+  },
+  {
+   "id": "townsfolk.Streets.__init__",
+   "city": null,
+   "words": [
+    "Talk to {q['name']}, {q['job']}"
+   ]
+  },
+  {
+   "id": "ui.UI.suggest",
+   "city": null,
+   "words": [
+    "A tip for you",
+    "Press G to look at it"
+   ]
+  },
+  {
+   "id": "ui.UI.show",
+   "city": null,
+   "words": [
+    "You are here",
+    "In your cabin",
+    "On your wishlist"
+   ]
+  },
+  {
+   "id": "wildrange.Range.__init__",
+   "city": null,
+   "words": [
+    "Get on your horse",
+    "Read Ranger Pike's hunting list"
+   ]
+  },
+  {
+   "id": "wildrange.Range.key",
+   "city": null,
+   "words": [
+    "You whistle. Your horse comes."
+   ]
+  },
+  {
+   "id": "wildrange.Range.press",
+   "city": null,
+   "words": [
+    "No arrows in the village. Out on the meadow you may draw."
+   ]
+  },
+  {
+   "id": "wildrange.Range._hit",
+   "city": null,
+   "words": [
+    "Hit! It is still on its feet.",
+    "Hit! The bear takes {b['hp']} more."
+   ]
+  },
+  {
+   "id": "wildrange.Range._count",
+   "city": null,
+   "words": [
+    "{'A clean shot. ' if clean else ''}You brought down {KINDS[kind][8]}",
+    "Ranger Pike's list",
+    ", {k} of {w[1]} for Ranger Pike"
+   ]
+  },
+  {
+   "id": "wildrange.Range._thanks",
+   "city": null,
+   "words": [
+    " Next on my list: {LIST[n][2]}",
+    "Ranger Pike",
+    "Well shot. When the lamps are lit I play {m['title']}. {m['blurb']} {finds.why(gid, wants)}",
+    "Ranger Pike:"
+   ]
+  },
+  {
+   "id": "wildrange.Range.read_list",
+   "city": null,
+   "words": [
+    "{n + 1} of {len(LIST)}: {w[2]} So far {sv.get('hunt_now', 0)} of {w[1]}.",
+    "All done, and {got} animals in all. The valley is in balance. Every sixth one still earns you a tip from me.",
+    "Ranger Pike's list",
+    "I will see to it",
+    "How do I shoot?",
+    "Out on the meadow: hold the mouse button until the bow is drawn, let go to shoot. Aim a little high when it is far."
+   ]
+  },
+  {
+   "id": "wildrange.Range._rouse",
+   "city": null,
+   "words": [
+    "Wolves! Hold the mouse button to draw your bow, or gallop away: they stay out of the village.",
+    "The wolves have your scent."
+   ]
+  },
+  {
+   "id": "wildrange.bite.wake",
+   "city": null,
+   "words": [
+    "Ranger Pike found you and brought you back to the village. Your horse is here too. Rest a moment, then try again."
+   ]
+  },
+  {
+   "id": "wildrange.Range._pack",
+   "city": null,
+   "words": [
+    "The pack has had enough. The last one turns tail."
+   ]
+  },
+  {
+   "id": "wildrange.Range._live",
+   "city": null,
+   "words": [
+    "The old bear has seen you. Ride back slowly, or aim well: it takes many arrows."
+   ]
+  },
+  {
+   "id": "world.World.cover_tex",
+   "city": null,
+   "words": [
+    "assets/covers/{'teacup' if gid.startswith('my-') else gid}.png"
+   ]
+  },
+  {
+   "id": "world.World._village",
+   "city": null,
+   "words": [
+    "Look at {g[1]}",
+    "Browse all {p.d['title']} games",
+    "All {p.d['title']} games",
+    "Go into your cabin",
+    "My cabin",
+    "Open your library",
+    "Sit by the campfire (rank and quests)",
+    "Open your wishlist",
+    "Draw the sword: play Game Match",
+    "Game Match",
+    "Look through the telescope (picks for you)",
+    "Taste Telescope",
+    "Catch a mystery comet",
+    "Mystery Comet",
+    "Enter the Hidden Gems cave",
+    "Hidden Gems",
+    "Open the full catalog",
+    "Open {name}",
+    "Use the teleport gate"
+   ]
+  },
+  {
+   "id": "world.World._hall_door",
+   "city": null,
+   "words": [
+    "Enter {name}"
+   ]
+  }
+ ]
+}

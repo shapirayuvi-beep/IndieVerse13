@@ -1,0 +1,45 @@
+{
+ "note": "Ranger Pike's list. With the setting 'gentle wilds' it is a list of photographs.",
+ "rows": [
+  {
+   "id": "deer",
+   "count": 3,
+   "words": "Three deer for the lodge. The herds have grown too large for the meadow.",
+   "likes": [
+    "wander",
+    "calm"
+   ],
+   "points": 30
+  },
+  {
+   "id": "wolf",
+   "count": 3,
+   "words": "Wolves come down to the sheep. Drive a pack off: three will do.",
+   "likes": [
+    "fast",
+    "scary"
+   ],
+   "points": 45
+  },
+  {
+   "id": "boar",
+   "count": 2,
+   "words": "Two boars. They have dug up the graveyard of old wagons, and they charge.",
+   "likes": [
+    "fast",
+    "funny"
+   ],
+   "points": 45
+  },
+  {
+   "id": "bear",
+   "count": 1,
+   "words": "The old bear by the great tree has taken to eating canoes. Stay in the saddle.",
+   "likes": [
+    "scary",
+    "story"
+   ],
+   "points": 80
+  }
+ ]
+}
