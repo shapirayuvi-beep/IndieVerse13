@@ -2293,10 +2293,11 @@ class Game(ShowBase):
                     from .world import Interactable
                     self.focus = Interactable(wp, prompt, action, None, r)
         self.ui.prompt.setText(f'[E]  {self.focus.prompt}' if self.focus else '')
-        self.ui.hints.setText('WASD walk   Shift faster   Space jump   Mouse look\nE use   T teleport   B map   H help' if isinstance(self.inside, Hall)
+        tips = ('WASD walk   Shift faster   Space jump   Mouse look\nE use   T teleport   B map   H help' if isinstance(self.inside, Hall)
                               else 'WASD walk   Shift faster   Mouse look\nE use   T teleport   B map   H help')
         if rd is not None:
-            self.ui.hints.setText(('WASD ride   Shift gallop   Space jump   Mouse look\nClick hold, let go to shoot   R get off   T teleport   B map' if riding else 'WASD walk   Shift faster   Space jump   Mouse look\nClick hold, let go to shoot   R whistle for your horse   E use   B map'))
+            tips = (('WASD ride   Shift gallop   Space jump   Mouse look\nClick hold, let go to shoot   R get off   T teleport   B map' if riding else 'WASD walk   Shift faster   Space jump   Mouse look\nClick hold, let go to shoot   R whistle for your horse   E use   B map'))
+        self.ui.hints.setText(tips)                                  # once: every new text is drawn anew
         self.ui.speed.setText('')
 
 

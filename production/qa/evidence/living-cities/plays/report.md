@@ -25,3 +25,22 @@ What Yuval asked for on 2026-12-28, point by point. Checked by playing the real 
 
 ## Good to know
 - The sample games have no films. Their trailers are made in the game from the cover and the words; a game added by its maker plays its own film.
+
+## Speed
+Low, 1600 x 900, hidden window with the graphics card waited for, ON BATTERY, the same walk, the code before stage C3 (9ad8a78) and today's in turns. Median ms per picture / 95% under.
+
+| | Old | New |
+|---|---|---|
+| The Wildlands, pair 1 | 23.9 / 31.8 | 26.1 / 35.2 |
+| The Wildlands, pair 2 | 25.1 / 32.2 | 28.2 / 42.5 (unit tests may have run at the same time) |
+| Bounce Town, two rounds | 24.3, 23.9 / 31.7, 31.5 | 25.7, 24.9 / 42.2, 36.5 |
+| Ironhold, two rounds | 24.7, 23.6 / 35.4, 29.5 | 22.8, 23.3 / 33.2, 30.9 |
+
+So the Wildlands are 9 to 12% slower: at the 10% limit, not safely under it.
+
+The first measurement of the Wildlands gave 55.9 against 21.4: the line of keys at the bottom was written twice in each picture, and each new text is drawn anew. Written once now.
+
+Unit tests: 231 in 10 folders, pass.
+
+## Not checked
+Speed on the charger, and on Medium, High and Ultra. The new sounds by ear. How hard the duel, the tilt and the wolves are for a person: the scripts aim better, or worse, than a hand.

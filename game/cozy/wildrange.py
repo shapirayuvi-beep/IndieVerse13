@@ -381,7 +381,7 @@ class Range:
                 hd['move'] = random.uniform(25, 60); hd['at'] = [hd['home'][0] + random.uniform(-20, 20), hd['home'][1] + random.uniform(-18, 18)]
         for i, b in enumerate(self.beasts):
             far = abs(b['pos'][0] - px) + abs(b['pos'][1] - py); b['late'] += dt
-            if (i + self.life.beat) % (1 if far < 70 else 3 if far < 130 else 10):
+            if (i + self.life.beat) % (1 if far < (40 if self.g.save.get('quality') == 'low' else 70) or b['state'] not in ('graze', 'down') and far < 70 else 3 if far < 130 else 10):
                 continue
             step, b['late'] = b['late'], 0.0; self._live(b, min(step, 0.4), px, py, p.z, safe, far)
         if self.shake > 0:
@@ -484,9 +484,12 @@ class Range:
                 if b['held'] > 0.12:
                     b['way'] = -b.get('way', 1) if b.get('round', 0) > 0 or not b.get('way') else b['way']; b['round'] = 0.8; b['held'] = -0.5
             b['pos'][0], b['pos'][1] = x, y = nx, ny
-        n = b['node']; h = math.radians(b['h']); s = 0.5 * b['s']; z = self.c.gz(x, y); n.setPos(x, y, z); n.setH(b['h'])
+        n = b['node']; here = (x, y, b['h'], far < 90)
+        if b.get('here') != here:                                   # one that grazes on the spot stands as it stood
+            b['here'] = here; h = math.radians(b['h']); s = 0.5 * b['s']; z = self.c.gz(x, y); n.setPos(x, y, z); n.setH(b['h'])
+            if far < 90:
+                n.setP(-math.degrees(math.atan2(self.c.gz(x + math.sin(h) * s, y - math.cos(h) * s) - self.c.gz(x - math.sin(h) * s, y + math.cos(h) * s), 2 * s)))
         if far < 90:
-            n.setP(-math.degrees(math.atan2(self.c.gz(x + math.sin(h) * s, y - math.cos(h) * s) - self.c.gz(x - math.sin(h) * s, y + math.cos(h) * s), 2 * s)))
             if f.clip != 'bite' or b['state'] in ('circle', 'flee', 'charge') and b['t'] < (0.6 if st == 'back' else 99):
                 f.walk(max(0.3, b['v'] / b['s']), 'run' if b['v'] > 2.6 else 'walk') if b['v'] > 0.25 else f.rest(self.t)
             f.look_at(px, py, pz, dt, 26.0 if kind in ('wolf', 'bear') else 14.0)
