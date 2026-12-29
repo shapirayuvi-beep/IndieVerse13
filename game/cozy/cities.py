@@ -253,8 +253,11 @@ class City:
         self.games['seek'] = SeekFind(self.h, self, self.info['seek'], self.seek_spots)
         self.games['play'] = play
         if self.art and self.genre in ('pvp', 'platformer') and not os.environ.get('COZY_SMALL_CITY'):
-            import importlib
-            importlib.import_module('.duels' if self.genre == 'pvp' else '.fair', __package__).add(self)
+            if self.genre == 'pvp':
+                from .duels import add
+            else:
+                from .fair import add
+            add(self)
         del self.b, self.gl, self.k
 
     def _join(self):

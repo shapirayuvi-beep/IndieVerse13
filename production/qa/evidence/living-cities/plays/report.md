@@ -40,7 +40,7 @@ So the Wildlands are 9 to 12% slower: at the 10% limit, not safely under it.
 
 The first measurement of the Wildlands gave 55.9 against 21.4: the line of keys at the bottom was written twice in each picture, and each new text is drawn anew. Written once now.
 
-Unit tests: 231 in 10 folders, pass.
+Unit tests: 233 in 10 folders, pass.
 
 Download: 299,569,647 bytes (limit 300,000,000): nothing more fits without another saving.
 
