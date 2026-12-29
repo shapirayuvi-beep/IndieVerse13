@@ -633,7 +633,7 @@ class Life:
         if self.genre == 'open':
             y0 = c.y0
             pier = next((s for s in c.shrines if s['title'] == 'The Lake Pier'), None)
-            spots = [(-14.0, y0 + 30, 0), (pier['x'] - 6, pier['y'] + 4, 0) if pier else (-30.0, y0 + 110, 0), (62.0, y0 + 112, 0), (8.0, y0 + 52, 180),
+            spots = [(-14.0, y0 + 30, 0), (-45.0, y0 + 121.6, 125) if pier else (-30.0, y0 + 110, 0), (62.0, y0 + 112, 0), (8.0, y0 + 52, 180),
                      (74.0, y0 + 222, 0), (6.0, y0 + 10, 0), (32.0, y0 + 84, 0), (-60.0, y0 + 205, 0)]
             return spots
         spots = [(5.0, c.y0 + 9, 0)]

@@ -16,7 +16,7 @@ PEOPLE = (
         "Take the stairs at the back if you like. They come out on the quay, where the flour boats used to land.",
         "Damson over in the garden buys my old bread for the birds. Then she sends me plum jam. I call that a good trade.",
         "You can tell a loaf is done by knocking on it. If somebody answers, it is not done.")),
-    dict(name='Rusk', job="the baker's apprentice", fig=('critter', 'mouse'), size=.8, tools='basket', clip='polish', **{'in': 'bakery'}, spot=(-2.4, 4.0, -20), lines=(
+    dict(name='Rusk', job="the baker's apprentice", fig=('critter', 'mouse'), size=.8, tools='basket', clip='polish', **{'in': 'bakery'}, spot=(0.85, 3.9, -12), lines=(
         "I get up at four. The bread gets up at five. I am still winning.",
         "Poppy lets me shape the rolls. The ones that look like hats are mine.",
         "Digby takes six rolls for the first tram every morning. He says they are for the passengers. There are no passengers at six.",

@@ -1157,8 +1157,6 @@ class Game(ShowBase):
         elif kind == 'mg':
             if self.mode == 'home' and isinstance(self.inside, Hall):
                 self.inside.action(action[1:])
-        elif kind == 'room':
-            self.enter_room()
         elif kind == 'place':
             self.enter_place(action[1])
         elif kind == 'leave_by':                       # another way out of a place in a city: the back door, the stairs, the cellar
@@ -1178,8 +1176,10 @@ class Game(ShowBase):
             self.start_match()
         elif kind == 'stall':
             self.stall(action[1])
-        elif kind == 'room':
-            if self.mode == 'home':
+        elif kind == 'room':                           # the cabin on Hearth from outside, its own page inside, or the room with the mini-game in a city
+            if self.mode == 'home' and isinstance(self.inside, Hall):
+                self.enter_room()
+            elif self.mode == 'home':
                 self.room()
             else:
                 self.enter_home()

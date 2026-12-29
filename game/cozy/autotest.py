@@ -1642,6 +1642,11 @@ def run(g):
         map_tour(); at(0.5, g.userExit)
         os.environ['COZY_HALLS_ONLY'] = '1'; os.environ['COZY_HALL'] = '__none__'
 
+    if os.environ.get('COZY_SCRIPT'):
+        # a list of steps kept outside the game (tests/integration/play/*.py): it gets at(), shot(), walk() and the game itself
+        exec(compile(open(os.environ['COZY_SCRIPT'], encoding='utf8').read(), os.environ['COZY_SCRIPT'], 'exec'), dict(g=g, at=at, shot=shot, walk=walk, look=look, t=t, os=os, math=math, Vec3=Vec3))
+        at(0.5, g.userExit); os.environ['COZY_HALLS_ONLY'] = '1'; os.environ['COZY_MAP_ONLY'] = '1'
+
     if os.environ.get('COZY_HALLS_ONLY'):
         if not os.environ.get('COZY_MAP_ONLY'):
             hall_tour(); at(0.5, g.userExit)
