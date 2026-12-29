@@ -42,7 +42,9 @@ The first measurement of the Wildlands gave 55.9 against 21.4: the line of keys 
 
 Unit tests: 233 in 10 folders, pass.
 
-Download: 299,569,647 bytes (limit 300,000,000): nothing more fits without another saving.
+Download: 299,629,853 bytes (limit 300,000,000): nothing more fits without another saving.
+
+The built game was played with a copy of an older save: the Wildlands, Bounce Town, Ironhold, Prism City and Kettleton ran to the end, and Hollow Town opened. The first build fell over in Ironhold and Bounce Town (two modules were missing from it); `tests/unit/look/test_imports.py` now watches for that.
 
 ## Not checked
 Speed on the charger, and on Medium, High and Ultra. The new sounds by ear. How hard the duel, the tilt and the wolves are for a person: the scripts aim better, or worse, than a hand.
