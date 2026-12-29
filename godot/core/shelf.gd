@@ -1,7 +1,7 @@
 class_name Shelf
 ## All content, read once from data/*.json. A shelf is one file: rows with an id, and sometimes a few lists beside them.
 
-const FILES: PackedStringArray = ["genres", "games", "worlds", "cities", "places", "people", "passers", "stories", "activities", "shop", "achievements", "quests", "starlights", "hunts", "letters", "little-texts", "baking", "dev-links", "words", "songs", "sounds"]
+const FILES: PackedStringArray = ["genres", "games", "worlds", "cities", "places", "people", "passers", "stories", "activities", "shop", "achievements", "quests", "starlights", "hunts", "letters", "little-texts", "baking", "dev-links", "words", "songs", "sounds", "items"]
 static var _files: Dictionary[String, Dictionary] = {}
 static var _by_id: Dictionary[String, Dictionary] = {}
 

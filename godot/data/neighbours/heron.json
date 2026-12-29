@@ -1,0 +1,74 @@
+{"id": "heron", "name": "Heron", "kind": "otter", "coat": "2f6fa3", "scarf": "e2604a", "hum": "kalimba", "pitch": 1.0, "birthday": "04-12",
+"manner": "organiser and tinkerer; short sentences, lists, everything can be repaired",
+"about": "An otter. Her parents were hoping for a bird.",
+"knows": ["Lives on a boat that came down in the pond and stayed.", "Makes a list for everything, and a list of the lists.", "Has not caught a fish yet. The fish are very nice about it."],
+"loves": ["probe_screw", "cabin_nail", "button_minnow"], "likes": ["branch", "shell", "stone", "slow_perch", "boot"], "dislikes": ["feather"],
+"home": [28.9, 21.4],
+"day": [[7, "pond", "wait"], [10, "ship", "look"], [12, "bench", "sit"], [14, "pond", "wait"], [17, "beach", "look"], [18.5, "fire", "sit"], [22.5, "home", "in"]],
+"rain": [[7, "pond", "wait"], [12, "home", "in"], [15, "pond", "wait"], [18.5, "fire", "sit"], [22.5, "home", "in"]],
+"hello": {"dawn": ["You are up! Good. I am on item two already."], "morning": ["Morning. Item one: hello.", "Good morning! The kettle is on the list."], "midday": ["Hello! I am on my break. It is planned."], "afternoon": ["There you are. I had you down for about now.", "Hello, hello. Mind the rope."], "evening": ["Evening! Everything on the list is done, so I made a new list.", "Come and sit. Item one is sitting."], "night": ["Still up? Me too. I am counting ropes."]},
+"chat": {
+"any": [
+"My parents were hoping for a bird. They had already painted the room.",
+"I have three lists. One is for things to do. One is for things I did. One is just for the feeling of ticking.",
+"A boat is a house that has not made up its mind.",
+"I do not catch fish. I give them time.",
+"If something squeaks, it wants to be asked how it is. Then it wants oil.",
+"I found a rope this morning that was tied to itself. We have all had such weeks.",
+"There is a leak in the kitchen. It is a very small one, so I gave it a name. It is called Trickle.",
+"I can repair anything that is broken in one place. Broken in two places is a conversation.",
+"I measured the pond. It is exactly as wide as it needs to be.",
+"Do you know what I like about a screw? It goes in one direction and it means it.",
+"I once built a chair with five legs, so that one could rest.",
+"The boat was in the air for nine minutes. The teapot was in the air for ten.",
+"I keep the instructions for everything. I have never read them, but they feel looked after.",
+"Everyone says 'watertight' as if water were the only thing that gets in. What about crumbs?",
+"My grandmother could tie forty knots. She could untie forty-one. Nobody knows what the last one was.",
+"When I cannot sleep I sort the nails by length. When I still cannot sleep I sort them by character."],
+"morning": [
+"The morning is the best time to begin something. The afternoon is the best time to notice that it was the wrong end.",
+"I had breakfast with a duck. We did not say much. It was very good company.",
+"Today I will catch one. I say this so that the fish hear it and have time to prepare."],
+"midday": [
+"Lunch is on the list at twelve. At eleven I moved the list closer.",
+"I sit on this bench to look at my boat. From the boat you cannot see it. That is the trouble with boats."],
+"afternoon": [
+"Your ship is lovely. There is a bolt on it that does nothing at all. I admire that.",
+"I have been teaching the punt to follow the boat. It follows if you pull."],
+"evening": [
+"The pond goes quiet at this hour. The fish are probably laughing with their mouths shut.",
+"I like a fire. It is the only thing I know that is meant to fall apart.",
+"In the evening I cross out what I did not manage. Then it looks as if I had managed it."],
+"night": ["I heard a knock on the hull. It was a fish. It wanted to know whether I was all right."],
+"rain": [
+"Rain! Item one: put out the buckets. Item two: enjoy the buckets.",
+"In the rain the pond practises being everywhere.",
+"My roof has eleven notes. In heavy rain it nearly plays a song, and then it loses its nerve."],
+"wind": ["The boat is pulling at the rope today. It remembers that it can fly."],
+"net": ["You have a net! Do you know what else is mostly holes? A plan."],
+"rod": ["How is the rod? It bends well, it only bends at the wrong moment when I hold it.", "Wait for the low note. I always pull at the high one, out of joy."],
+"heron_oswin": [
+"Oswin fell asleep on my anchor. I did not have the heart to need it.",
+"I asked Oswin to hold a rope. An hour later he was asleep and the rope was still held. He is better than he thinks."],
+"level2": [
+"I put you on a list. Not a list of things to do. The other one.",
+"You walk past the pond a lot. I have started to put the kettle on when I hear your feet.",
+"I thought I would stay for a day. I have packed out the winter spoons, so I suppose that is settled."],
+"level3": [
+"I will tell you something. The boat did not fall. I saw your fire from up there and I steered.",
+"My father writes. He asks whether I can sing yet. I sent him a drawing of a very good hinge."],
+"level4": [
+"I have made you a key to the boat. It has no lock. I only wanted you to have a key."]},
+"gifts": {"love": ["Oh! Oh, look at it. Where has it been? Who used it? I will put it in the drawer with the velvet.", "For me? This is the exact thing I did not dare to write on a list."], "like": ["That is useful! And if it is not useful, it is nice, which is a use.", "Thank you. I have a shelf that was waiting for this."], "fine": ["Thank you! I do not know what it is for yet. It will tell me.", "That is kind. I will find it a place, everything has one."], "dislike": ["Ah. A feather. My parents would be so happy. ... Thank you. I will write to them."]},
+"favours": [
+{"id": "rudder", "want": "branch", "n": 3, "ask": "Item one: the rudder. It is more of an idea at the moment. Could you find me three branches?", "thanks": "Three! One for the rudder, one to stir the varnish, and one in case the first one is shy.", "back": "stone"},
+{"id": "anchor", "want": "stone", "n": 2, "ask": "My anchor is asleep. I mean Oswin is asleep on it. Two stones would do instead.", "thanks": "Perfect. They are already not moving.", "back": "shell"},
+{"id": "minnow", "want": "button_minnow", "n": 1, "ask": "I have a coat with one button missing. Would you catch me a Button Minnow? I only want to ask it where it shops.", "thanks": "It says there is a tailor behind the third reed. I put it back at once, it had an appointment.", "back": "shell"},
+{"id": "nail", "want": "cabin_nail", "n": 1, "ask": "There is a picture on my floor that would rather be on my wall. Could you dig me up a nail?", "thanks": "Bent in just the right way. The picture hangs a little to the left and looks much more relaxed.", "back": "branch"},
+{"id": "shells", "want": "shell", "n": 3, "ask": "I am building a doorbell. For that I need three shells and no questions.", "thanks": "Listen! ... No, wait, you have to be a visitor. Go out and come back later.", "back": "apple"}],
+"story": [
+{"level": 1, "pages": ["Can I ask you something? You are not a bird either.", "At home they had a perch for me. It was a very good perch. My brother uses it for hats.", "They never said a word about it. They only looked up a lot."]},
+{"level": 2, "pages": ["I got a letter from home. My mother asks whether I have 'found my wings'.", "I wrote back that I have found a rudder. It took me four pages and I drew the rudder on two of them.", "I have not posted it. It is in the drawer with the velvet."]},
+{"level": 3, "pages": ["I posted the letter!", "I also put in a photograph of the boat in the air. You can see me at the window, being sick into a bucket. But we are flying. Nobody can say that we are not flying."]},
+{"level": 4, "pages": ["They answered. Both of them, in two colours of ink.", "My mother writes: 'We looked at the picture for a long time. Your father says it is the best landing any of us has ever made.'", "And they sent the perch. They thought I could use the wood.", "I am going to make it into a bench. Will you try it first? Item one: you. Item two: me."]}],
+"offer": ["I had to stop at the good part because the soup was burning. It is called {game}.", "My cousin and I share one copy of {game}, and that is why we no longer share a boat.", "I put {game} on my list under 'rest'. That was a mistake. A lovely one."]}

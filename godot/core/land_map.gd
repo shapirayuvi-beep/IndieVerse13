@@ -20,6 +20,7 @@ var path: PackedFloat32Array = []
 var sand: PackedFloat32Array = []
 var shore: PackedFloat32Array = []     ## metres to the nearest land, 0 on land
 var stops: Array[Vector3] = []         ## round things in the way: x, z, radius
+var people: Array[Vector3] = []        ## the same for those who walk about; they move their own entry
 var walls: Array[Rect2] = []           ## square things in the way
 
 
@@ -77,7 +78,7 @@ func normal_at(x: float, z: float) -> Vector3:
 
 ## may someone as wide as r come from one place to the other?
 func can_go(from: Vector2, to: Vector2, r: float) -> bool:
-	for s: Vector3 in stops:
+	for s: Vector3 in stops + people:
 		var was: float = Vector2(s.x, s.y).distance_to(from)
 		var now: float = Vector2(s.x, s.y).distance_to(to)
 		if now < s.z + r and now < was:
@@ -107,7 +108,7 @@ func step(from: Vector2, move: Vector2, r: float) -> Vector2:
 		var m: Vector2 = move.rotated(turn) * cos(turn)
 		if can_go(from, from + m, r):
 			return from + m
-	for s: Vector3 in stops:                                               # head on against a tree: round it, on the side we are nearer to
+	for s: Vector3 in stops + people:                                      # head on against a tree: round it, on the side we are nearer to
 		var out: Vector2 = from - Vector2(s.x, s.y)
 		if out.length() < s.z + r + move.length() and out.dot(move) < 0.0:
 			var m: Vector2 = out.orthogonal().normalized() * move.length() * 0.6

@@ -7,14 +7,21 @@ signal stepped(soft: bool)
 const WALK: float = 2.1
 const RUN: float = 4.2
 const WIDE: float = 0.24
-const COAT: Color = Color(0.16, 0.40, 0.42)
-const SCARF: Color = Color(0.93, 0.40, 0.32)
+const TIPTOE: float = 0.95
+const COATS: Array[Color] = [Color(0.16, 0.40, 0.42), Color(0.72, 0.26, 0.22), Color(0.86, 0.62, 0.20), Color(0.34, 0.46, 0.25), Color(0.44, 0.34, 0.58), Color(0.25, 0.34, 0.52), Color(0.55, 0.36, 0.24), Color(0.80, 0.52, 0.56)]
+const SCARVES: Array[Color] = [Color(0.93, 0.40, 0.32), Color(0.95, 0.78, 0.32), Color(0.93, 0.90, 0.82), Color(0.40, 0.68, 0.70), Color(0.56, 0.72, 0.36), Color(0.72, 0.54, 0.80), Color(0.30, 0.36, 0.52), Color(0.95, 0.62, 0.42)]
+const KINDS: PackedStringArray = ["traveller", "fox", "rabbit", "mouse", "bear"]
 
 var map: LandMap
 var at: Vector2
 var going: Vector2 = Vector2.ZERO      ## metres in a second
 var facing: float = 0.0
 var busy: String = ""                  ## a movement that plays until we walk again: sit, wave
+var tool: String = ""                  ## what the hand holds
+var softly: bool = false               ## on tiptoe
+var _once: float = 0.0                 ## seconds left of a movement that is played one time
+var _hand: BoneAttachment3D
+var _above: Node3D                     ## a thing held up for everybody to see
 var _body: Node3D
 var _moves: AnimationPlayer
 var _way: float = 0.0
@@ -28,20 +35,72 @@ func _init(m: LandMap, start: Vector2) -> void:
 
 
 func _ready() -> void:
-	_body = Art.someone("traveller", COAT, SCARF)
-	add_child(_body)
-	_moves = _body.find_child("AnimationPlayer", true, false)
+	wear("traveller", 0, 0)
 	_height = map.floor_at(at.x, at.y)
 	_show(0.0)
 
 
+## who we are: the kind of body, and the dye of coat and scarf
+func wear(kind: String, coat: int, scarf: int) -> void:
+	if _body:
+		_body.queue_free()
+	_body = Art.someone(kind, COATS[coat], SCARVES[scarf])
+	add_child(_body)
+	_moves = _body.find_child("AnimationPlayer", true, false)
+	_hand = BoneAttachment3D.new()
+	(_body.find_children("*", "Skeleton3D", true, false)[0] as Node).add_child(_hand)
+	_hand.bone_name = "handR"
+	hold(tool)
+
+
+func hold(id: String) -> void:
+	tool = id
+	for c: Node in _hand.get_children():
+		c.queue_free()
+	if id != "":
+		_hand.add_child(Art.thing(id))
+
+
+## where the end of the tool is
+func tip(far: float) -> Vector3:
+	return _hand.global_transform * Vector3(0, 0, far)
+
+
+## holds something up over the head; "" puts it away
+func lift(id: String) -> void:
+	if _above:
+		_above.queue_free()
+		_above = null
+	if id != "":
+		_above = Art.thing(id)
+		_above.scale = Vector3.ONE * float(Shelf.one("items", id).get("size", 1.0)) * (0.9 if id in ["net", "rod", "spade"] else 1.9)
+		_above.position = Vector3(0.0, 1.58, 0.12)
+		add_child(_above)
+
+
+## plays a movement one time; walking has to wait for it
+func once(clip: String, speed: float = 1.0) -> float:
+	busy = clip
+	going = Vector2.ZERO
+	_moves.stop()
+	_moves.play(clip, 0.08)
+	_moves.speed_scale = speed
+	_once = _moves.get_animation(clip).length / speed
+	return _once
+
+
 ## want: where the player pushes, already turned to the map, no longer than 1
 func walk(want: Vector2, run: bool, dt: float) -> void:
-	if want.length() > 0.12:
+	if _once > 0.0:
+		_once -= dt
+		want = Vector2.ZERO
+		if _once <= 0.0:
+			busy = ""
+	elif want.length() > 0.12:
 		busy = ""
 	elif busy != "":
 		want = Vector2.ZERO
-	var goal: Vector2 = want * (RUN if run else WALK)
+	var goal: Vector2 = want * (TIPTOE if softly else (RUN if run else WALK))
 	going = going.lerp(goal, 1.0 - exp(-dt * (11.0 if goal.length() > going.length() else 14.0)))
 	if going.length() < 0.05 and want == Vector2.ZERO:
 		going = Vector2.ZERO
@@ -59,6 +118,7 @@ func walk(want: Vector2, run: bool, dt: float) -> void:
 
 func act(clip: String, towards: float) -> void:
 	busy = clip
+	_once = 0.0                            # or the end of the last movement would end this one too
 	going = Vector2.ZERO
 	facing = towards
 
@@ -68,14 +128,21 @@ func _show(dt: float) -> void:
 	position = Vector3(at.x, _height, at.y)
 	_body.rotation.y = facing
 	var speed: float = going.length()
+	var t: String = "" if tool == "" else "_t"
+	if _once > 0.0:
+		return
+	if _above:
+		_above.rotation.y += dt * 1.2
 	if busy != "":
 		_play(busy, 1.0)
+	elif softly:
+		_play("tiptoe" if speed > 0.15 else "ready", 1.0)
 	elif speed > 3.0:
-		_play("run", 1.35 * speed / RUN)
+		_play("run" + t, 1.35 * speed / RUN)
 	elif speed > 0.25:
-		_play("walk", 2.0 * speed / WALK)
+		_play("walk" + t, 2.0 * speed / WALK)
 	else:
-		_play("idle", 1.0)
+		_play("idle" + t, 1.0)
 
 
 func _play(clip: String, speed: float) -> void:

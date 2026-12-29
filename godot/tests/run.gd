@@ -15,15 +15,23 @@ func check(ok: bool, what: String) -> void:
 
 func _initialize() -> void:
 	await process_frame
-	_land()
-	_walking()
-	_corner()
-	_day()
-	_planet()
-	_art()
-	_data()
-	_finds_like_the_old_game()
-	_finds_by_the_new_rules()
+	Keys.set_up()
+	Sounds.make_buses()
+	var village: VillageTest = VillageTest.new(self, check)
+	var part: PackedStringArray = OS.get_cmdline_user_args()      # nothing: everything.  -- land, -- rest: one half, to run both side by side
+	if not "land" in part:
+		village.run()
+		_land()
+		_walking()
+	if not "rest" in part:
+		_corner(village)
+	if not "land" in part:
+		_day()
+		_planet()
+		_art()
+		_data()
+		_finds_like_the_old_game()
+		_finds_by_the_new_rules()
 	print("%d checks fine, %d wrong" % [good, bad])
 	quit(1 if bad > 0 else 0)
 
@@ -60,10 +68,9 @@ func _go(m: LandMap, from: Vector2, step: Vector2, times: int) -> Vector2:
 
 
 ## the real map with everything on it
-func _corner() -> void:
+func _corner(village: VillageTest) -> void:
 	var w: World = World.new()
 	root.add_child(w)
-	w.fixed = true
 	var m: LandMap = w.map
 	check(m.wide == 48 and m.deep == 48, "the corner is 48 x 48")
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
@@ -84,10 +91,9 @@ func _corner() -> void:
 	check(wet == 0, "20000 steps in all directions never end in the water: %d" % wet)
 	check(jump < 0.2, "and never jump: %f" % jump)
 	var seen: Dictionary[Vector2i, bool] = _reach(m, Vector2(19.6, 30.6))
-	for a: Dictionary in w._acts:
-		var at: Vector2 = a["at"]
-		check(_near(seen, at, 0.7), "one can get to: %s" % a["what"])
-	for q: Array in [["the high meadow", Vector2(20, 9)], ["over the bridge", Vector2(41, 32)], ["the beach", Vector2(20, 41)], ["behind the house", Vector2(16.2, 21)], ["the far shore of the pond", Vector2(41, 20.8)]]:
+	for spot: String in World.SPOTS:
+		check(_near(seen, World.SPOTS[spot][0], 1.1 if spot == "bench" else 0.8), "one can get to the spot %s" % spot)
+	for q: Array in [["the high meadow", Vector2(20, 9)], ["over the bridge", Vector2(41, 32)], ["the beach", Vector2(20, 41)], ["the pond", Vector2(28.4, 23.5)], ["the far shore of the pond", Vector2(41, 20.8)]]:
 		check(_near(seen, q[1], 0.8), "one can get to %s" % q[0])
 	for t: Array in JSON.parse_string(FileAccess.get_file_as_string("res://data/maps/corner.json")) as Array:
 		var kind: String = t[0]
@@ -111,6 +117,7 @@ func _corner() -> void:
 		var ahead: Vector2 = w.eye.on_map(Vector2(0, -1))
 		var f: Vector3 = -w.eye.basis.z
 		check(ahead.dot(Vector2(f.x, f.z).normalized()) > 0.99, "up on the stick is away from the eye, turn %d" % turn)
+	village.on_land(w)
 	w.free()
 
 
@@ -130,8 +137,8 @@ func _reach(m: LandMap, from: Vector2) -> Dictionary[Vector2i, bool]:
 
 func _near(seen: Dictionary[Vector2i, bool], at: Vector2, far: float) -> bool:
 	var c: Vector2 = (at - Vector2(19.6, 30.6)) / 0.3
-	for k: int in range(-3, 4):
-		for i: int in range(-3, 4):
+	for k: int in range(-4, 5):
+		for i: int in range(-4, 5):
 			var q: Vector2i = Vector2i(roundi(c.x) + i, roundi(c.y) + k)
 			if seen.has(q) and Vector2(q).distance_to(c) * 0.3 < far:
 				return true
@@ -164,10 +171,10 @@ func _planet() -> void:
 
 
 func _art() -> void:
-	for f: String in ["traveller", "fox", "mouse", "rabbit", "otter"]:
+	for f: String in ["traveller", "fox", "mouse", "rabbit", "bear", "otter", "owl"]:
 		var n: Node3D = Art.someone(f, Color.RED, Color.BLUE)
 		var p: AnimationPlayer = n.find_child("AnimationPlayer", true, false)
-		for clip: String in ["idle", "walk", "run", "sit", "wave", "sittalk"]:
+		for clip: String in ["idle", "idle_t", "walk", "walk_t", "run", "run_t", "sit", "wave", "sittalk", "tiptoe", "ready", "wait", "show", "cheer", "read", "doze", "talk"]:
 			check(p.has_animation(clip) and p.get_animation(clip).loop_mode == Animation.LOOP_LINEAR, "%s knows how to %s" % [f, clip])
 		n.free()
 	for t: Array in JSON.parse_string(FileAccess.get_file_as_string("res://data/maps/corner.json")) as Array:

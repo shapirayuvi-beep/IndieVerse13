@@ -37,17 +37,22 @@ void fragment() {
 	// sand, darker and shining where the water has been
 	float sand = smoothstep(0.38, 0.55, m.g + edge * 0.6);
 	vec3 beach = mix(vec3(0.69, 0.545, 0.34), vec3(0.79, 0.655, 0.43), n1) * mix(0.86, 1.10, smoothstep(0.02, 0.22, soil.g)) * (0.97 + 0.05 * sin(p.y * 9.0 + n1 * 5.0 + vnoise(p * 0.7) * 6.0));
-	float wet = smoothstep(-0.10, -0.36, world.y);
-	col = mix(col, beach, max(sand, wet));
-	col *= mix(1.0, 0.58, wet);
+	float under = smoothstep(-0.10, -0.36, world.y);
+	col = mix(col, beach, max(sand, under));
+	col *= mix(1.0, 0.58, under);
 	// where the ground drops, rock with a lip of turf on it
 	float steep = smoothstep(0.80, 0.62, d.y + (n2 - 0.5) * 0.12) * smoothstep(-0.30, -0.16, world.y) * (1.0 - sand);
 	vec3 r = mix(texture(rock_tex, world.xy * 0.30).rgb, texture(rock_tex, world.zy * 0.30).rgb, step(abs(d.z), abs(d.x)));
 	float bed = 0.86 + 0.22 * vnoise(vec2(p.x * 0.6 + p.y * 0.6, world.y * 4.2));
 	vec3 cliff = mix(r, vec3(dot(r, vec3(0.33))), 0.55) * vec3(1.98, 1.68, 1.34) * bed * mix(0.62, 1.12, smoothstep(0.0, 1.7, world.y));
 	col = mix(col, cliff, steep);
+	// rain: everything darker, small pools on the path that show the sky
+	float pool = wet.y * path * smoothstep(0.60, 0.70, vnoise(p * 0.9 + 2.0));
+	col *= 1.0 - wet.y * (0.16 + 0.14 * path);
+	col = mix(col, haze.rgb * 0.75, pool * 0.6);
+	float ring = wet.x > 0.02 ? drops(p, TIME) * smoothstep(0.9, 0.98, d.y) : 0.0;
 	float air = far_air(world);
 	ALBEDO = col * (1.0 - air);
 	ROUGHNESS = 1.0;
-	EMISSION = haze.rgb * air;
+	EMISSION = haze.rgb * air + haze.rgb * ring * (0.10 + 0.25 * pool);
 }

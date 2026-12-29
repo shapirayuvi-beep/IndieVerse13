@@ -26,9 +26,10 @@ STILL = {
     'lamp': ('ket_lamp', 'lod1'), 'bench': ('ket_bench', 'lod0'), 'barrel': ('prop_barrel', 'lod1'), 'logs': ('prop_logs', 'lod1'), 'crate': ('prop_crate', 'lod1'), 'apples': ('prop_apples', 'lod1'),
     'toadstools': ('prop_toadstools', 'lod1'), 'punt': ('ket_punt', 'lod0'), 'signpost': ('finger_pole', 'lod1'), 'arrow_cabin': ('arrow_cabin', 'lod1'), 'arrow_fire': ('arrow_campfire', 'lod1'), 'arrow_tree': ('arrow_tree', 'lod1'), 'pumpkin': ('kettle_pumpkin', 'lod0'), 'boards': ('wil_walk', 'lod0'),
     'reeds': ('hearth_reeds', 'lod0'), 'fern': ('hearth_fern', 'lod0'), 'cup': ('kettle_cup', 'lod1'),
+    'tent': ('old_tent', 'lod1'), 'probe': ('old_probe', 'lod1'), 'wagon': ('wil_wagon', 'lod1'), 'house_boat': ('ket_boat', 'lod1'),
 }
 CLIPS = ('idle', 'idle2', 'walk', 'run', 'talk', 'wave', 'sit', 'sittalk', 'polish', 'stir', 'sweep', 'read')
-FOLK = {'traveller': 'folk_traveller_badger', 'fox': 'folk_critter_fox', 'mouse': 'folk_critter_mouse', 'rabbit': 'folk_critter_rabbit', 'otter': 'folk_traveller_otter', 'cat': 'folk_cat_tabby', 'bunny': 'folk_rabbit_lop'}
+FOLK = {'traveller': 'folk_traveller_badger', 'fox': 'folk_critter_fox', 'mouse': 'folk_critter_mouse', 'rabbit': 'folk_critter_rabbit', 'otter': 'folk_traveller_otter', 'owl': 'folk_traveller_owl', 'ram': 'folk_traveller_ram', 'bear': 'folk_critter_bear', 'cat': 'folk_cat_tabby', 'bunny': 'folk_rabbit_lop'}
 TOOLS = {'broom': 'folk_things_broom', 'cup_hand': 'folk_things_cup'}
 SMALL = {'hearth_cabin': 2048}          # the others make do with 1024
 
@@ -139,6 +140,81 @@ def run(t):
                    tail=(20 + 9 * k, 0, 16 * s), tail2=(4 + 12 * k, 0, 20 * s), earL=(22 + 12 * k, 0, 0), earR=(22 + 12 * k, 0, 0))
 
 
+# ------------------------------------------------------------------ new movements of the new game. A tool lies in the right hand and its head points to where the hand points forward
+P, over, add, stand = moves.P, moves.over, moves.add, moves.stand
+soft = lambda u: (lambda v: v * v * (3 - 2 * v))(min(1., max(0., u)))
+CARRY = dict(uarmR=(-14, 10, 0), farmR=(-84, 0, 0), handR=(-6, 0, 0))
+
+
+def way(t, *keys):
+    """between key poses (time, values): soft in and out"""
+    for (a, p), (b, q) in zip(keys, keys[1:]):
+        if t <= b: u = soft((t - a) / max(1e-6, b - a)); return {k: tuple(x + (y - x) * u for x, y in zip(p[k], q[k])) for k in q}
+    return dict(keys[-1][1])
+
+
+def tiptoe(t):
+    """high knees, back bent, the net ready over the shoulder"""
+    p = moves.walk(t); s = math.sin(math.tau * t)
+    return over(p, spine=(16, 0, -3 * s), chest=(8, 0, -8), head=(-20, 0, 6), uarmR=(-118, 22, 0), farmR=(-58, 0, 0), handR=(-12, 0, 0), uarmL=(-30 + 6 * s, -34, 0), farmL=(-42, 0, 10), thighL=(p['thighL'][0] * 1.1 - 12, -1, 0), thighR=(p['thighR'][0] * 1.1 - 12, 1, 0))
+
+
+def ready(t): return over(stand(t), hips=(6, 0, 5), spine=(14 + math.sin(math.tau * t), 0, 0), chest=(8, 0, -8), head=(-18, 0, 6), uarmR=(-118, 22, 0), farmR=(-58, 0, 0), handR=(-12, 0, 0), uarmL=(-30, -34, 0), farmL=(-42, 0, 10), thighL=(-24, -5, 0), shinL=(30, 0, 0), thighR=(8, 6, 0), shinR=(16, 0, 0))
+
+
+def swing(t):
+    k = way(t, (0, dict(uarmR=(-150, 20, 0), farmR=(-60, 0, 0), handR=(-14, 0, 0), spine=(-8, 0, -4), chest=(-6, 0, -16), head=(-4, 0, 6))), (.32, dict(uarmR=(-62, 0, 14), farmR=(-14, 0, 0), handR=(26, 0, 0), spine=(26, 0, 6), chest=(16, 0, 14), head=(-22, 0, -8))),
+            (.62, dict(uarmR=(-50, 0, 16), farmR=(-10, 0, 0), handR=(34, 0, 0), spine=(28, 0, 6), chest=(16, 0, 14), head=(-20, 0, -8))), (1, dict(uarmR=(-40, 4, 6), farmR=(-50, 0, 0), handR=(6, 0, 0), spine=(8, 0, 2), chest=(5, 0, 2), head=(-6, 0, 0))))
+    return over(stand(0), **k, uarmL=(10, -36, 0), farmL=(-30, 0, 0), thighL=(-34, -5, 0), shinL=(34, 0, 0), thighR=(14, 6, 0), shinR=(12, 0, 0))
+
+
+def cast(t):
+    k = way(t, (0, dict(uarmR=(-30, 8, 0), farmR=(-60, 0, 0), handR=(0, 0, 0), spine=(0, 0, 0), chest=(0, 0, 0))), (.42, dict(uarmR=(-128, 26, 0), farmR=(-82, 0, 0), handR=(-20, 0, 0), spine=(-12, 0, -6), chest=(-8, 0, -20))),
+            (.62, dict(uarmR=(-70, 2, 8), farmR=(-12, 0, 0), handR=(10, 0, 0), spine=(15, 0, 4), chest=(8, 0, 10))), (1, dict(uarmR=(-46, 4, 4), farmR=(-32, 0, 0), handR=(4, 0, 0), spine=(4, 0, 0), chest=(2, 0, 0))))
+    return over(stand(0), **k, uarmL=(-20, -20, 0), farmL=(-40, 0, 0), thighL=(-20, -5, 0), shinL=(18, 0, 0))
+
+
+def wait(t): b = math.sin(math.tau * t); return over(stand(t), uarmR=(-46 + b, 4, 4), farmR=(-32 + b, 0, 0), handR=(4, 0, 0), uarmL=(-40, -2, 16), farmL=(-46, 0, 26), spine=(4, 0, 0), chest=(2, 0, 0), head=(8, 0, 3 * b))
+def pull(t): b = math.sin(math.tau * t); return over(stand(t), _shift=(0, .02 * b, -.03), hips=(-6, 0, 0), spine=(-16 + 4 * b, 0, 4 * b), chest=(-8, 0, 0), head=(4, 0, 0), uarmR=(-64 + 8 * b, 2, 4), farmR=(-58 + 8 * b, 0, 0), handR=(-10, 0, 0), uarmL=(-58 + 8 * b, -2, 18), farmL=(-60, 0, 26), thighL=(-30, -8, 0), shinL=(26, 0, 0), thighR=(4, 9, 0), shinR=(24, 0, 0))
+
+
+def dig(t):
+    k = way(t, (0, dict(uarmR=(-60, 4, 0), farmR=(-40, 0, 0), handR=(50, 0, 0), spine=(4, 0, 0), chest=(2, 0, 0), head=(10, 0, 0))), (.2, dict(uarmR=(-72, 4, 0), farmR=(-52, 0, 0), handR=(60, 0, 0), spine=(-4, 0, 0), chest=(-2, 0, 0), head=(12, 0, 0))), (.36, dict(uarmR=(-26, 4, 4), farmR=(-22, 0, 0), handR=(84, 0, 0), spine=(24, 0, 0), chest=(12, 0, 0), head=(6, 0, 0))),
+            (.55, dict(uarmR=(-22, 4, 4), farmR=(-26, 0, 0), handR=(70, 0, 0), spine=(28, 0, 0), chest=(14, 0, 0), head=(4, 0, 0))), (.76, dict(uarmR=(-62, 24, -20), farmR=(-48, 0, 0), handR=(20, 0, 0), spine=(2, 0, -16), chest=(0, 0, -24), head=(8, 0, 20))), (1, dict(uarmR=(-40, 6, 0), farmR=(-50, 0, 0), handR=(30, 0, 0), spine=(4, 0, 0), chest=(2, 0, 0), head=(8, 0, 0))))
+    return over(stand(0), **k, uarmL=(k['uarmR'][0] - 6, -2, 24), farmL=(k['farmR'][0] - 14, 0, 26), thighL=(-26, -6, 0), shinL=(26, 0, 0), thighR=(6, 8, 0), shinR=(14, 0, 0))
+
+
+def pick(t):
+    d = moves.pulse(t, .0, .86, .3); return add(over(stand(0), uarmR=(-10 - 52 * d, 4, 0), farmR=(-16 - 12 * d, 0, 0), handR=(-8, 0, 0), uarmL=(4 - 14 * d, -10 - 14 * d, 0)), _shift=(0, 0, -.13 * d), hips=(12 * d, 0, 0), spine=(30 * d, 0, 0), chest=(16 * d, 0, 0), head=(-18 * d, 0, 0), thighL=(-52 * d, 0, 0), shinL=(78 * d, 0, 0), footL=(-24 * d, 0, 0), thighR=(-34 * d, 0, 0), shinR=(70 * d, 0, 0), footR=(-24 * d, 0, 0))
+
+
+def show(t):
+    """look what I have!"""
+    b = math.sin(math.tau * t); return over(stand(t), _shift=(0, 0, .012 * b), hips=(0, 0, 0), spine=(-6, 0, 0), chest=(-6, 0, 0), head=(-10 + 2 * b, 0, 4 * b), jaw=9, uarmL=(-128 + 2 * b, 6, 0), farmL=(-34, 0, 16), handL=(-30, 0, 0), uarmR=(-128 + 2 * b, -6, 0), farmR=(-34, 0, -16), handR=(-30, 0, 0), thighR=(0, 5, 0), shinR=(1, 0, 0), footR=(0, 0, 0), earL=(-10, 0, 0), earR=(-10, 0, 0), tail=(6, 0, 18 * b))
+
+
+def give(t):
+    k = moves.pulse(t, .05, .95, .2); return add(over(stand(0), uarmR=(-4 - 58 * k, 4, 0), farmR=(-18 - 26 * k, 0, -8 * k), handR=(-8 - 50 * k, 0, 0), uarmL=(4 - 56 * k, -4, 0), farmL=(-18 - 28 * k, 0, 8 * k), handL=(-8 - 50 * k, 0, 0)), spine=(9 * k, 0, 0), head=(4 * k, 0, 0))
+
+
+def shake(t):
+    b = math.sin(math.tau * t); return over(stand(0), _shift=(0, -.02 + .03 * b, -.02), hips=(6, 0, 0), spine=(10 + 9 * b, 0, 0), chest=(6 + 5 * b, 0, 0), head=(-12 - 8 * b, 0, 0), uarmL=(-82 - 8 * b, -4, 0), farmL=(-14 + 12 * b, 0, 8), handL=(-20, 0, 0), uarmR=(-82 - 8 * b, 4, 0), farmR=(-14 + 12 * b, 0, -8), handR=(-20, 0, 0), thighL=(-28, -6, 0), shinL=(24, 0, 0), thighR=(12, 8, 0), shinR=(10, 0, 0), earL=(16 * b, 0, 0), earR=(16 * b, 0, 0), tail=(10 * b, 0, 0))
+
+
+def doze(t):
+    """asleep where they sit; the head sinks, starts, and sinks again"""
+    d = soft(t / .7) if t < .8 else 1 - soft((t - .8) / .08) if t < .88 else 0; return over(moves.sit(t), spine=(9 + 8 * d, 0, 3 * d), chest=(5 + 6 * d, 0, 0), head=(6 + 34 * d, 9 * d, 0), uarmL=(-14, -4, 0), farmL=(-40, 0, 24), uarmR=(-14, 4, 0), farmR=(-42, 0, -24))
+
+
+def cheer(t):
+    b = abs(math.sin(math.tau * t)); s = math.sin(2 * math.tau * t); return over(stand(0), _shift=(0, 0, .13 * b), hips=(0, 0, 0), spine=(-4, 0, 0), chest=(-4, 0, 0), head=(-10, 6 * s, 0), jaw=11, uarmL=(-20, -128 - 14 * b, 0), farmL=(-20, 0, 0), uarmR=(-20, 128 + 14 * b, 0), farmR=(-20, 0, 0), thighL=(-24 * (1 - b), -4, 0), shinL=(38 * (1 - b), 0, 0), footL=(-12 * (1 - b) + 24 * b, 0, 0), thighR=(-24 * (1 - b), 5, 0), shinR=(38 * (1 - b), 0, 0), footR=(-12 * (1 - b) + 24 * b, 0, 0), earL=(20 - 40 * b, 0, 0), earR=(20 - 40 * b, 0, 0), tail=(20 * b, 0, 0))
+
+
+carried = lambda f: lambda t: over(f(t), **{k: tuple(a + b * .12 for a, b in zip(v, f(t).get(k, (0, 0, 0)))) for k, v in CARRY.items()})
+# name: (movement, rounds in a second)
+NEW = {'run': (run, 1.65), 'idle_t': (carried(moves.idle), .22), 'walk_t': (carried(moves.walk), 1.15), 'run_t': (carried(run), 1.65), 'tiptoe': (tiptoe, .95), 'ready': (ready, .3), 'swing': (swing, 1.9), 'cast': (cast, 1.2), 'wait': (wait, .25), 'pull': (pull, 1.5), 'dig': (dig, 1.0), 'pick': (pick, 1.7), 'show': (show, .4), 'give': (give, .8), 'shake': (shake, 2.6), 'doze': (doze, .16), 'cheer': (cheer, 1.1)}
+ONCE = ('swing', 'cast', 'dig', 'pick', 'give')
+
 # seen from above, a figure needs a large head and short, sure legs: how each bone's part is stretched (x, y, z) about its joint
 STOUT = dict(root=(1, 1, 1), hips=(1.08, 1.08, .74), spine=(1.08, 1.08, .8), chest=(1.06, 1.06, .84), head=(1.55, 1.5, 1.5), jaw=(1.55, 1.5, 1.5), ear=(1.45, 1.45, 1.35), uarm=(1.14, 1.14, .8), farm=(1.16, 1.16, .8), hand=(1.4, 1.4, 1.25),
              thigh=(1.12, 1.12, .62), shin=(1.14, 1.14, .62), foot=(1.34, 1.3, 1.15), skirt=(1.06, 1.06, .68), cape=(1.1, 1.05, .74), cape2=(1.1, 1.05, .74), tail=(1.35, 1.2, 1.25), tail2=(1.35, 1.2, 1.25))
@@ -173,9 +249,9 @@ def folk(name, src):
     for i, n in enumerate(names): p = at[n]; m = np.eye(4); m[:3, 3] = -np.array([p[0], p[2], -p[1]]); inv[i] = m.T.ravel()
     g.j['skins'] = [dict(joints=[first + i for i in range(len(names))], inverseBindMatrices=g.acc(inv, 'MAT4', 5126), skeleton=first)]
     b = g.mesh('body', s, up(q), up(nn), flip(z['lod0_uv']), col, ji, w, dict(skin=0)); g.j['scenes'][0]['nodes'] = [first, b]; g.j['animations'] = []
-    todo = {c: (run, 1.65) if c == 'run' and rig == 'biped' else clips[c] for c in CLIPS if c in clips or (c == 'run' and rig == 'biped')}; N = 24
+    todo = {c: clips[c] for c in CLIPS if c in clips} | (NEW if rig == 'biped' else {}); N = 24
     for c, (f, rate) in todo.items():
-        times = g.acc((np.arange(N + 1, dtype='<f4') / N / rate), 'SCALAR', 5126, ends=True); an = dict(name=c, channels=[], samplers=[]); poses = [f(i % N / N) for i in range(N + 1)]
+        times = g.acc((np.arange(N + 1, dtype='<f4') / N / rate), 'SCALAR', 5126, ends=True); an = dict(name=c, channels=[], samplers=[]); poses = [f(i / N if c in ONCE else i % N / N) for i in range(N + 1)]
         def track(i, path, out, kind):
             an['samplers'].append(dict(input=times, output=g.acc(out.astype('<f4'), kind, 5126), interpolation='LINEAR')); an['channels'].append(dict(sampler=len(an['samplers']) - 1, target=dict(node=first + i, path=path)))
         for i, (n, par, _) in enumerate(bones):

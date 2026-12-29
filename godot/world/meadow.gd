@@ -84,8 +84,28 @@ func _plant(mesh: Mesh, shader: String, at: Array[Transform3D], paints: Array[Co
 	n.material_override = Art.paint(shader)
 	n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	n.extra_cull_margin = Art.FAR_FALL
-	add_child(n)
+	add_child(n, true)
 	plants += at.size()
+
+
+## takes the plants away where something is put down later
+func clear(square: Rect2) -> void:
+	_clear(func(p: Vector2) -> bool: return square.has_point(p), square.grow(0.1))
+
+
+func clear_round(at: Vector2, r: float) -> void:
+	_clear(func(p: Vector2) -> bool: return p.distance_to(at) < r, Rect2(at - Vector2(r, r), Vector2(r, r) * 2.0))
+
+
+func _clear(gone: Callable, near: Rect2) -> void:
+	for n: MultiMeshInstance3D in find_children("*", "MultiMeshInstance3D", false, false):
+		var box: AABB = n.multimesh.get_aabb()
+		if not Rect2(box.position.x, box.position.z, box.size.x, box.size.z).intersects(near):
+			continue
+		for i: int in n.multimesh.instance_count:
+			var t: Transform3D = n.multimesh.get_instance_transform(i)
+			if gone.call(Vector2(t.origin.x, t.origin.z)):
+				n.multimesh.set_instance_transform(i, Transform3D(Basis().scaled(Vector3.ONE * 0.0001), t.origin - Vector3(0, 0.5, 0)))
 
 
 ## five bent blades

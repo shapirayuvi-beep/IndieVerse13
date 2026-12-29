@@ -33,7 +33,7 @@ void fragment() {
 	vec3 up = haze.rgb;
 	float look = pow(1.0 - clamp(dot(normalize(NORMAL), normalize(VIEW)), 0.0, 1.0), 2.5);
 	col = mix(col, up, clamp(look * 0.38 + smile * 0.5, 0.0, 0.8));
-	// rings round our feet when we stand at the edge
+	if (wet.x > 0.02) col = mix(col, vec3(0.86, 0.93, 0.95) * (1.0 - night * 0.55), drops(p * 0.8, t) * 0.6);
 	float air = far_air(world);
 	ALBEDO = mix(col, vec3(0.93, 0.97, 0.96), foam) * (1.0 - air);
 	EMISSION = haze.rgb * air + up * smile * 0.12;

@@ -7,6 +7,7 @@ const TEX: String = "res://art/tex/%s.png"
 const SHADER: String = "res://world/shaders/%s.gdshader"
 const SMALL: PackedStringArray = ["pebbles", "fern", "toadstools", "reeds", "pumpkin", "apples", "crate", "barrel", "logs"]
 const LIGHT_SHADOW: PackedStringArray = ["cabin_roof", "ship"]      ## their shadow is thrown by a simpler twin, <name>_far
+const ONCE: PackedStringArray = ["swing", "cast", "dig", "pick", "give"]   ## movements that are played one time
 const FAR_FALL: float = 9.0            ## metres a thing may sink behind the curve and must still count as seen
 
 static var _made: Dictionary[String, ShaderMaterial] = {}
@@ -47,6 +48,9 @@ static func thing(name: String, hides: bool = false, always_lit: bool = false) -
 			m.lod_bias = 60.0            # thinning out cards of leaves tears holes in the crown
 			if wild:
 				m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		elif set_name == "painted":
+			m.material_override = paint("painted", "flat" if name == "crack" else "", {"wet_bed": 1.0 if name == "crack" else 0.0})
+			m.lod_bias = 4.0
 		elif set_name == "glow":
 			m.material_override = paint("glow", str(always_lit), {"always": 1.0 if always_lit else 0.0})
 			m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -73,6 +77,8 @@ static func someone(name: String, a: Color, b: Color) -> Node3D:
 		m.extra_cull_margin = FAR_FALL
 	var player: AnimationPlayer = n.find_child("AnimationPlayer", true, false)
 	for clip: StringName in player.get_animation_list():
+		if clip in ONCE:
+			continue
 		player.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
 	return n
 

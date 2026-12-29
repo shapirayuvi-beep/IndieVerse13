@@ -5,6 +5,7 @@ global uniform vec4 walker;      // where the traveller stands, and a reach for 
 global uniform vec4 haze;        // colour of the air far away (linear)
 global uniform float night;      // 0 by day, 1 when lamps are lit
 global uniform vec4 breeze;      // direction x, z; strength
+global uniform vec4 wet;         // how hard it rains now; how wet the ground still is
 
 vec3 bent(vec3 w) {
 	vec2 d = w.xz - bend.xy;
@@ -32,6 +33,20 @@ vec3 gust(vec3 w, float amount, float t) {
 	float a = vnoise(w.xz * 0.23 - breeze.xy * t * 0.7);
 	float b = sin(t * 2.1 + w.x * 1.7 + w.z * 1.3);
 	return vec3(breeze.x, -0.12, breeze.y) * amount * breeze.z * (a * 1.3 - 0.25 + 0.22 * b);
+}
+
+// rings where drops fall, 0 to 1
+float drops(vec2 p, float t) {
+	float sum = 0.0;
+	for (int k = 0; k < 2; k++) {
+		vec2 q = p * (k == 0 ? 2.3 : 3.1) + float(k) * 7.3, c = floor(q);
+		float own = hash21(c + float(k) * 3.0), life = t * 1.3 + own * 9.0, turn = floor(life);
+		vec2 at = vec2(hash21(c + turn), hash21(c + turn + 31.0)) * 0.5 + 0.25;
+		life = fract(life);
+		float r = distance(fract(q), at);
+		sum += smoothstep(0.05, 0.0, abs(r - life * 0.32)) * (1.0 - life) * step(hash21(c + turn + 5.0), wet.x);
+	}
+	return min(1.0, sum);
 }
 
 // two greens of the meadow, the same for the ground and for every blade on it

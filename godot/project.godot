@@ -3,8 +3,8 @@ config_version=5
 
 [application]
 config/name="Hearth"
-config/description="A cozy life on a little planet. Phase G0, the proof."
-run/main_scene="res://world/world.tscn"
+config/description="A cozy life on a little planet. Phase G2, one good evening."
+run/main_scene="res://game/game.tscn"
 config/features=PackedStringArray("4.8", "Mobile")
 boot_splash/show_image=false
 boot_splash/bg_color=Color(0.16, 0.2, 0.27, 1)
@@ -51,4 +51,8 @@ night={
 breeze={
 "type": "vec4",
 "value": Vector4(0.8, 0.6, 1, 0)
+}
+wet={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
 }
