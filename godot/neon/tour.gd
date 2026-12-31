@@ -605,3 +605,72 @@ func _sound(to: String) -> void:
 		rec.set_recording_active(false)
 		rec.get_recording().save_to_wav(to.path_join(h[0] + ".wav"))
 	_end()
+
+
+## two days one after the other, with the keys, each with an evening and a bed:  --two=FOLDER
+func _two(to: String) -> void:
+	_watchdog(150.0)
+	Engine.time_scale = 3.0
+	_village()
+	var life: Life = game.life
+	life.clock.now = func() -> float: return 20000.0 * 86400.0 + 9.0 * 3600.0 + Time.get_ticks_msec() * 0.001
+	await _wait(0.6)
+	for day: int in 2:
+		var finds: int = life.finds.size()
+		var began: int = life.days
+		if not city.indoors():
+			await _use_sign(NeonMap.DOOR, Words.t("act.in"))
+			await _wait(0.6)
+		check(not life.unread().is_empty(), "day %d: a letter on the desk" % (day + 1))
+		await _use_sign(NeonMap.AT_HOME["desk"][0], Words.t("act.letter"))
+		await _until(func() -> bool: return _page() is LetterView)
+		await _wait(0.6)
+		await _click(_button("I would like that"))
+		await _wait(0.5)
+		await _hold(KEY_S, 0.3)
+		await _wait(0.4)
+		await _use_sign(NeonMap.DOOR_IN, Words.t("act.out"))
+		await _wait(0.6)
+		await _fetch("stone")
+		await _tap(KEY_4)
+		var crack: Dictionary = game.wilds.things.filter(func(t: Dictionary) -> bool: return t["id"] == "crack")[0]
+		await _go(game.evening._beside(crack["at"], who.at, 0.75))
+		await _face(crack["at"] - who.at)
+		await _wait(0.2)
+		await _tap(KEY_SPACE)
+		await _until(func() -> bool: return game.strip.open)
+		await _until(func() -> bool: return game.free_now(), true)
+		check(life.taken.size() >= 2 and life.finds.size() >= maxi(1, finds), "day %d: found: %s" % [day + 1, life.finds.keys()])
+		await _use_sign(city.trees[0] + Vector2(1.75, 0.3), Words.t("act.shake"))
+		await _wait(1.0)
+		await _until(func() -> bool: return game.free_now(), true)
+		check("tree0" in life.taken, "day %d: the tree is shaken" % (day + 1))
+		for h: float in [13.0, 17.0, 20.0, 22.5]:                # the hours go by and everybody goes about their day
+			life.clock.shift += fposmod(h - life.clock.hour(), 24.0) * 3600.0
+			await _wait(4.0)
+			check(absf(world.hour - h) < 0.2, "day %d, %.1f o'clock: %.2f" % [day + 1, h, world.hour])
+			var all: Array = game.company.folks.values()
+			for a: Neighbour in all:
+				for b: Neighbour in all:
+					if a.id < b.id and not a.inside and not b.inside:
+						check(a.at.distance_to(b.at) > 0.4, "%s and %s do not stand in each other at %.1f" % [a.id, b.id, h])
+			await _picture(to, "%d-%d" % [day + 1, int(h)])
+		await _use_sign(NeonMap.DOOR, Words.t("act.in"))
+		await _wait(0.8)
+		await _use_sign(NeonMap.STAIRS, Words.t("act.loft"))
+		await _wait(0.8)
+		await _straight(Vector2(12.6, -17.0))
+		await _use_sign(Vector2(12.75, -18.7), Words.t("act.bed"), true)
+		await _until(func() -> bool: return game.strip.open and game.strip._side.get_child_count() > 0)
+		await _tap(KEY_1)
+		await _wait(4.0)
+		await _until(func() -> bool: return game.busy == 0)
+		await _wait(0.6)
+		check(absf(world.hour - 7.5) < 0.3 and life.days == began + 1, "morning, day %d: %.2f" % [life.days + 1, world.hour])
+		check(life.taken.is_empty() and not game.wilds.things.is_empty(), "new things lie about")
+		await _straight(Vector2(12.6, -17.0))
+		await _use_sign(NeonMap.STAIRS_UP, Words.t("act.down"), true)
+		await _wait(0.8)
+	var back: Life = Life.from_dict(game.file.read())
+	check(back.days == life.days and back.finds.size() == life.finds.size() and (back.finder.memory["wish"] as Array).size() == 2, "both days are saved: %d days, %d finds, wishes %s" % [back.days, back.finds.size(), back.finder.memory["wish"]])
+	_end()
