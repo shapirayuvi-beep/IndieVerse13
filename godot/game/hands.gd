@@ -254,6 +254,7 @@ func shake(i: int) -> void:
 	await t.finished
 	g.life.taken.append("tree%d" % i)
 	doing = false
+	g.world.shaken(i)
 	var id: String = DayThings.shaken(g.life.village, g.life.day, i)
 	if id == "":
 		g.hud.tell((Words.pages("tree.nothing") as Array).pick_random())

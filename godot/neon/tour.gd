@@ -4,6 +4,7 @@ extends "res://tests/tour.gd"
 
 const SIGHTS: Array[Array] = [          ## name, x, z, facing, turn, level
 	["street", 0.4, 7.6, PI, 0, 1], ["noodles", -2.2, 1.6, -1.9, -1, 1], ["mid", 0.6, -2.0, PI, 0, 2], ["square", 0.8, -11.6, PI, 0, 1], ["edge", 0.0, -21.8, PI, 0, 1], ["back", 0.3, -4.0, 0.0, 6, 1],
+	["cat_core", 0.0, -12.0, PI, 0, 0, Vector3(3.0, 1.25, -17.0), Vector3(1.33, 0.6, -16.55)], ["cat_counter", 0.0, -5.0, PI, 0, 0, Vector3(-2.6, 1.8, -1.6), Vector3(-4.2, 1.2, -2.7)], ["cat_window", 12.9, -16.4, -1.0, 0, 0, Vector3(10.7, 1.45, -16.5), Vector3(9.4, 0.85, -17.6)], ["fish", 3.0, -27.4, PI, 0, 0, Vector3(0.0, 0.9, -27.6), Vector3(0.0, -1.75, -30.4)],
 	["face", 0.6, 3.0, 0.3, 0, 0], ["knight", 1.6, -13.2, 2.4, 1, 0], ["capsules", 2.0, 3.0, 1.4, -2, 1], ["koi", -1.5, -8.5, PI, 0, 0], ["home", 10.6, -16.9, 1.3, 0, 1], ["window", 10.4, -17.2, -1.9, 1, 1], ["loft", 12.5, -17.0, 1.0, 0, 1], ["house", 4.6, -13.4, 2.3, -2, 1], ["steps", 0.3, -21.0, PI, 0, 1], ["quay", 1.8, -27.3, PI, 0, 1], ["quayback", -1.0, -27.0, 0.0, 6, 1],
 ]
 
@@ -29,6 +30,8 @@ func _village(_story_over: bool = true) -> void:
 	l.tools = ["rod", "net", "spade"]
 	l.tent = {"x": 0.0, "z": 0.0, "turn": 0.0, "light": 0}
 	l.settings["high"] = "--high" in args
+	for id: String in Cast.all():
+		l.person(id)["met"] = true
 	game.begin(l)
 
 
@@ -36,7 +39,9 @@ func _village(_story_over: bool = true) -> void:
 func _step(push: Vector2, run: bool, dt: float) -> void:
 	who.walk(push, run, dt)
 	city.live(dt)
+	city.show_letter(false, dt)
 	game.company.live(dt)
+	game.wilds.live(dt)
 
 
 func _still() -> void:
@@ -45,6 +50,7 @@ func _still() -> void:
 
 
 func _put(v: Array) -> void:
+	city.shot.assign(v.slice(6))
 	who.map = city.loft if v[0] == "loft" else city.map
 	who.rise()
 	who.busy = ""
@@ -90,7 +96,9 @@ func _shots(to: String) -> void:
 			if h != "":
 				city.hour = float(h)
 			game.company.day_begins()
-			for i: int in 14:
+			while v[0] == "cat_core" and NeonCat.wants(city.hour, 0.0, city._day, true) != "core":
+				city._day += 1
+			for i: int in 40 if v.size() > 6 else 14:
 				_step(Vector2.ZERO, false, 0.03)
 				await get_tree().process_frame
 			await _picture(to, (v[0] as String) + ("" if h == "" else "-" + h))
@@ -513,3 +521,56 @@ func _from_comet(to: String) -> void:
 	await _click(_button("Not for me"))
 	await _wait(0.5)
 	check(life.unread().is_empty() and not city._letter.visible, "read, and the desk is dark")
+
+
+# ------------------------------------------------------------------ an ordinary day, with the keys
+func _day(to: String) -> void:
+	_watchdog(92.0)
+	Engine.time_scale = 2.5
+	_village()
+	var life: Life = game.life
+	life.clock.now = func() -> float: return 20000.0 * 86400.0 + 9.0 * 3600.0 + Time.get_ticks_msec() * 0.001
+	await _wait(0.6)
+	check(not life.unread().is_empty(), "a letter came in the morning")
+	await _use_sign(NeonMap.DOOR, Words.t("act.in"))
+	await _wait(0.6)
+	if city.cat.where == "window":
+		await _use_sign(Vector2(10.1, -17.5), Words.t("act.cat"))
+		await _wait(1.6)
+		await _picture(to, "50-cat")
+		await _until(func() -> bool: return game.free_now(), true)
+		await _straight(Vector2(11.5, -16.6))
+		await _picture(to, "50-window")
+	print("         the cat: %s" % city.cat.where)
+	await _use_sign(NeonMap.AT_HOME["desk"][0], Words.t("act.letter"))
+	await _until(func() -> bool: return _page() is LetterView)
+	await _tap(KEY_E)
+	await _wait(0.5)
+	check(life.unread().is_empty() and _page() == null, "read, and the desk is dark")
+	await _hold(KEY_S, 0.3)                # up from the chair
+	await _wait(0.4)
+	await _use_sign(NeonMap.DOOR_IN, Words.t("act.out"))
+	await _wait(0.6)
+	for n: int in 2:
+		await _fetch("stone")
+	await _talk_over(to)
+	await _tap(KEY_4)
+	var crack: Dictionary = game.wilds.things.filter(func(t: Dictionary) -> bool: return t["id"] == "crack")[0]
+	var beside: Vector2 = game.evening._beside(crack["at"], who.at, 0.75)
+	await _go(beside)
+	await _face(crack["at"] - who.at)
+	await _wait(0.2)
+	await _picture(to, "51-crack")
+	await _tap(KEY_SPACE)
+	await _until(func() -> bool: return game.strip.open)
+	await _wait(1.4)
+	await _picture(to, "52-found")
+	await _until(func() -> bool: return game.free_now(), true)
+	check(life.finds.size() == 1, "from under a stone: %s" % [life.finds.keys()])
+	await _use_sign(city.trees[0] + Vector2(1.75, 0.3), Words.t("act.shake"))
+	await _wait(1.3)
+	await _picture(to, "53-tree")
+	await _until(func() -> bool: return game.free_now(), true)
+	check("tree0" in life.taken, "the tree is shaken")
+	await _journal(to)
+	_end()

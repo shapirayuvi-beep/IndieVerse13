@@ -278,7 +278,7 @@ func wait(s: float) -> void:
 func _places() -> void:
 	world.places(self)
 	for i: int in world.trees.size():
-		world.add_act(world.trees[i], func() -> String: return Words.t("act.shake") if life.reached("wood") and "tree%d" % i not in life.taken else "", hands.shake.bind(i), 1.15, 1.5)
+		world.add_act(world.trees[i], func() -> String: return Words.t("act.shake") if life.reached("wood") and "tree%d" % i not in life.taken else "", hands.shake.bind(i), world.tree_reach, 1.5)
 
 
 func sit(at: Vector2, towards: float, up: float = 0.0, out: Vector2 = Vector2.INF) -> void:

@@ -23,6 +23,7 @@ var eye: Eye
 var acts: Array[Act] = []
 var trees: Array[Vector2] = []
 var tree_nodes: Array[Node3D] = []
+var tree_reach: float = 1.15           ## how near one must be to shake it
 var homes: Dictionary[String, Node3D] = {}
 var box: Node3D
 
@@ -168,6 +169,11 @@ func lies(_l: Life) -> Array[Dictionary]:
 ## the kinds of water there are, and a place in one of them; INF when there is none
 func pools() -> PackedStringArray:
 	return []
+
+
+## a tree was shaken: what falls down for the eye only
+func shaken(_i: int) -> void:
+	pass
 
 
 ## how many swim about at the same time, and how they look from the shore

@@ -10,6 +10,7 @@ var moon: DirectionalLight3D
 var awake: float = 1.0                 ## how well the core burns
 var lit: float = 1.0                   ## and with it the lanterns of the street
 var home: Node3D
+var tree: Node3D                        ## the tree of pixels without its bed
 var home_light: Color = Color("ffb673")
 var home_glow: float = 0.0             ## 0 until the key is ours
 var rain: MultiMeshInstance3D
@@ -121,7 +122,11 @@ func _air() -> void:
 
 
 func _build() -> void:
-	add_child(NeonPaint.thing("neon_street"))
+	var all: Node3D = NeonPaint.thing("neon_street")
+	add_child(all)
+	for m: MeshInstance3D in Art.meshes(all):
+		if m.name.begins_with("tree"):
+			tree = m
 	add_child(NeonPaint.thing("neon_city"))
 	home = NeonPaint.thing("neon_home")
 	add_child(home)

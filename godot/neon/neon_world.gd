@@ -26,10 +26,13 @@ var street: Street
 var loft: NeonMap = NeonMap.new()      ## the same house one floor higher; only we go there
 var ours: bool = false                 ## the key of the house is in our pocket
 var shot: Array[Vector3] = []          ## a scene has an eye of its own: from where, to where
+var _day: int = 0
+var _pink: StandardMaterial3D
 var seat: String = ""                  ## what we sit on
 var _above: Array[Act] = []            ## what one can do on the loft
 var _airs: Dictionary[String, AudioStreamPlayer] = {}
 var _letter: MeshInstance3D
+var cat: NeonCat = NeonCat.new()
 
 
 func _ready() -> void:
@@ -47,6 +50,10 @@ func _ready() -> void:
 	eye.jump(who.position)
 	eye.make_current()
 	_letter = _card()
+	add_child(cat)
+	trees = [Vector2(-5.1, -16.4)]
+	tree_nodes = [street.tree]
+	tree_reach = 2.05
 	_sounds()
 	live(0.0)
 
@@ -260,6 +267,34 @@ func letters_at() -> Vector2:
 	return Vector2(13.5, -18.95)
 
 
+## blossoms of light come down
+func shaken(i: int) -> void:
+	for n: int in 26:
+		var m: MeshInstance3D = MeshInstance3D.new()
+		var b: BoxMesh = BoxMesh.new()
+		b.size = Vector3.ONE * randf_range(0.05, 0.11)
+		m.mesh = b
+		m.material_override = _petal()
+		var p: Vector2 = trees[i] + Vector2.from_angle(randf() * TAU) * randf_range(0.3, 2.1)
+		m.position = Vector3(p.x, randf_range(2.8, 4.2), p.y)
+		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(m)
+		var t: Tween = create_tween().set_parallel()
+		var long: float = randf_range(1.3, 2.6)
+		t.tween_property(m, "position", Vector3(p.x + randf_range(-0.5, 0.5), 0.05, p.y + randf_range(-0.5, 0.5)), long).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+		t.tween_property(m, "rotation", Vector3(randf() * 5.0, randf() * 5.0, 0.0), long)
+		t.chain().tween_property(m, "scale", Vector3.ONE * 0.01, 0.9)
+		t.chain().tween_callback(m.queue_free)
+
+
+func _petal() -> StandardMaterial3D:
+	if _pink == null:
+		_pink = StandardMaterial3D.new()
+		_pink.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		_pink.albedo_color = Color(1.5, 0.55, 1.0)
+	return _pink
+
+
 func home_acts(g: Game) -> void:
 	_way(NeonMap.DOOR, "act.in", _through.bind(true, g), 1.0)
 	_way(NeonMap.DOOR_IN, "act.out", _through.bind(false, g), 0.75)
@@ -322,6 +357,14 @@ func _to_bed(g: Game) -> void:
 
 # ------------------------------------------------------------------ the street
 func places(g: Game) -> void:
+	cat.act = add_act(Vector2.INF, func() -> String: return Words.t("act.cat") if who.busy != "sit" else "", func() -> void:
+		var to: Vector2 = cat.act.at - who.at
+		who.act("idle", atan2(to.x, to.y))
+		who.once("give", 1.2)
+		cat.stroke()
+		g.sounds.play("purr", -9.0)
+		g.tell_of("cat"), 1.0, 2.2)
+	cat.where = ""
 	for i: int in 5:
 		var z: float = 2.4 - i * 1.1
 		add_act(Vector2(-3.83, z), func() -> String: return Words.t("act.noodles") if who.busy != "sit" and _free(Vector2(-3.83, z)) else "", _eat.bind(z, g), 0.75)
@@ -343,11 +386,12 @@ func _eat(z: float, g: Game) -> void:
 
 ## does nobody else sit there?
 func _free(p: Vector2) -> bool:
-	return map.people.all(func(q: Vector3) -> bool: return Vector2(q.x, q.y).distance_to(p) > 0.6)
+	return map.people.all(func(q: Vector3) -> bool: return Vector2(q.x, q.y).distance_to(p) > 0.6) and Vector2(cat.position.x, cat.position.z).distance_to(p) > 0.55
 
 
 ## a card of light over the desk: a letter waits
 func show_letter(waits: bool, dt: float) -> void:
+	cat.live(dt, hour, sky.x, _day, ours, who.at)
 	_letter.visible = waits and ours
 	_letter.position.y = 1.62 + 0.03 * sin(street.time * 1.6)
 	_letter.rotation.y += dt * 0.7
@@ -362,6 +406,7 @@ const LIE: Dictionary[String, Array] = {
 
 
 func lies(l: Life) -> Array[Dictionary]:
+	_day = l.day
 	var off: Array[Vector2] = [NeonMap.DOOR, NeonEvening.FELL, Vector2(0.0, -23.6), Vector2(0.0, -25.4)]
 	for i: int in 16:
 		off.append(CORE + Vector2.from_angle(i / 16.0 * TAU) * 2.4)

@@ -312,6 +312,46 @@ func _day(to: String) -> void:
 	check(life.unread().is_empty() and _page() == null, "read, and the box is empty")
 	for n: int in 2:
 		await _fetch("stone")
+	await _talk_over(to)
+	await _tap(KEY_4)
+	check(world.who.tool == "spade", "key 4 takes the spade")
+	var crack: Dictionary = game.wilds.things.filter(func(t: Dictionary) -> bool: return t["id"] == "crack")[0]
+	await _go(crack["at"] + Vector2(0.0, 0.8))
+	await _hold(KEY_W, 0.10)
+	await _wait(0.3)
+	await _picture(to, "36-crack")
+	await _tap(KEY_SPACE)
+	await _until(func() -> bool: return game.strip.open)
+	await _wait(1.4)
+	await _picture(to, "37-found")
+	check(world.who._moves.current_animation == "show", "and holds it up: " + world.who._moves.current_animation)
+	await _until(func() -> bool: return game.free_now(), true)
+	check(life.finds.size() == 1, "dug up: %s" % [life.finds.keys()])
+	var tree: int = 0
+	for i: int in world.trees.size():
+		if world.trees[i].distance_to(world.who.at) < world.trees[tree].distance_to(world.who.at) and world.paths.can_reach(world.who.at, world.trees[i] + Vector2(0, 0.9)):
+			tree = i
+	await _go(world.trees[tree] + Vector2(0, 0.85))
+	await _hold(KEY_W, 0.10)
+	for i: int in 5:                       # something may lie or stand nearer: first that
+		var says: String = world.nearest_act().what.call() if world.nearest_act() else ""
+		await _tap(KEY_E)
+		if says == Words.t("act.shake"):
+			break
+		await _wait(1.0)
+		await _until(func() -> bool: return game.free_now(), true)
+		await _go(world.trees[tree] + Vector2(0, 0.85))
+	await _wait(0.3)
+	await _picture(to, "38-tree")
+	await _until(func() -> bool: return game.free_now(), true)
+	check("tree%d" % tree in life.taken, "the tree is shaken")
+	await _journal(to)
+	_end()
+
+
+## a whole talk with Heron, with a favour, a game and a gift
+func _talk_over(to: String) -> void:
+	var life: Life = game.life
 	var n: Neighbour = game.company.folks["heron"]
 	await _go(game.evening._beside(n.at, world.who.at, 0.95))
 	await _wait(0.4)
@@ -354,38 +394,10 @@ func _day(to: String) -> void:
 	await _answer("See you later")
 	await _wait(0.4)
 	check(game.busy == 0 and not game.strip.open, "and we can walk on")
-	await _tap(KEY_4)
-	check(world.who.tool == "spade", "key 4 takes the spade")
-	var crack: Dictionary = game.wilds.things.filter(func(t: Dictionary) -> bool: return t["id"] == "crack")[0]
-	await _go(crack["at"] + Vector2(0.0, 0.8))
-	await _hold(KEY_W, 0.10)
-	await _wait(0.3)
-	await _picture(to, "36-crack")
-	await _tap(KEY_SPACE)
-	await _until(func() -> bool: return game.strip.open)
-	await _wait(1.4)
-	await _picture(to, "37-found")
-	check(world.who._moves.current_animation == "show", "and holds it up: " + world.who._moves.current_animation)
-	await _until(func() -> bool: return game.free_now(), true)
-	check(life.finds.size() == 1, "dug up: %s" % [life.finds.keys()])
-	var tree: int = 0
-	for i: int in world.trees.size():
-		if world.trees[i].distance_to(world.who.at) < world.trees[tree].distance_to(world.who.at) and world.paths.can_reach(world.who.at, world.trees[i] + Vector2(0, 0.9)):
-			tree = i
-	await _go(world.trees[tree] + Vector2(0, 0.85))
-	await _hold(KEY_W, 0.10)
-	for i: int in 5:                       # something may lie or stand nearer: first that
-		var says: String = world.nearest_act().what.call() if world.nearest_act() else ""
-		await _tap(KEY_E)
-		if says == Words.t("act.shake"):
-			break
-		await _wait(1.0)
-		await _until(func() -> bool: return game.free_now(), true)
-		await _go(world.trees[tree] + Vector2(0, 0.85))
-	await _wait(0.3)
-	await _picture(to, "38-tree")
-	await _until(func() -> bool: return game.free_now(), true)
-	check("tree%d" % tree in life.taken, "the tree is shaken")
+
+
+## every page of the journal, and the menu
+func _journal(to: String) -> void:
 	for i: int in 4:
 		if i == 0:
 			await _tap(KEY_J)
@@ -401,7 +413,6 @@ func _day(to: String) -> void:
 	await _tap(KEY_ESCAPE)
 	await _wait(0.4)
 	check(game.busy == 0, "all pages closed")
-	_end()
 
 
 func _end() -> void:

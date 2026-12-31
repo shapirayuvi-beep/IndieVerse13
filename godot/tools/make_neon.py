@@ -379,6 +379,7 @@ def square(k):
                     p = np.array([x, y * 1.25, z]) * s; q = np.linalg.norm(p) / r
                     if .72 < q + R.uniform(-.12, .12) < 1.02 and R.random() < .8: h = np.clip(.5 + p[1] / r * .6 + R.uniform(-.2, .2), 0, 1); vox(np.array(c) + np.array([x, y, z]) * s, rgb('b8327f') * (1 - h) + rgb('ff9ad0') * h, .32 + .35 * h)
     for (x, y, z), (c, g) in grid.items(): k.box(x * s, y * s + s / 2, z * s, s * .93, s * .93, s * .93, c, 1, 0, 'voxel', (g, 0))
+    k.on('planter', (-5.1, 0, -16.4))
     k.turn((0, 0, 0), [(1.35, 0), (1.35, .3), (1.22, .36), (1.12, .3), (1.12, .1)], st, .6, n=8); k.turn((0, .12, 0), [(1.14, 0), (0, .05)], rgb('2f4a3c'), .95, n=8); k.turn((0, .2, 0), [(1.36, -.015), (1.385, 0), (1.36, .015)], PINK, 1, 'glow', (1.5, .2), 8)
 def lamp(k, u, w, turn=1, h=3.7):
     k.turn((u, 0, w), [(.16, 0), (.16, .1), (.09, .16), (.06, .4), (.045, h - .5)], DARK, .4, n=12); k.tube([(u, h - .55, w), (u, h, w), (u + turn * .5, h + .12, w), (u + turn * .95, h, w)] if turn else [(u, h - .5, w), (u, h, w)], .035, DARK, n=8, curve=12); x = u + turn * .95; k.turn((x, h - .1, w), [(.05, .12), (.2, .04), (.24, -.02), (0, -.02)], DARK, .4, n=18); k.turn((x, h - .13, w), [(.2, 0), (.1, -.05), (0, -.06)], rgb('ffd29a'), 1, 'glow', (3., u), 16)

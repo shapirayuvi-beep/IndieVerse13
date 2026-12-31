@@ -23,6 +23,8 @@ func run() -> void:
 	_make_way()
 	_a_day()
 	_an_evening()
+	_finds()
+	_the_cat()
 	Cast.use(Cast.HEARTH)
 	Words.use("")
 
@@ -461,3 +463,66 @@ func _an_evening() -> void:
 				g.free()
 			else:
 				_away(g)
+
+
+## a whole year in the city: everything can be found, and everything has a home that is there
+func _finds() -> void:
+	var g: Game = _game(12.0)
+	var city: NeonWorld = g.world as NeonWorld
+	var seen: Dictionary = {}
+	for d: int in 366:
+		var date: String = Time.get_date_string_from_unix_time(1704067200 + d * 86400).substr(5)
+		for h: int in 24:
+			for rain: float in [0.0, 0.6]:
+				for kind: Array in [["water", "canal"], ["air", "fire"], ["air", "tree"], ["air", "flower"], ["air", "water"]]:
+					for r: Dictionary in DayThings.about(kind[0], kind[1], h + 0.5, rain, date):
+						seen[r["id"]] = seen.get(r["id"], {})
+						seen[r["id"]][date] = true
+	for d: int in 40:
+		g.life.day = d
+		for t: Dictionary in city.lies(g.life):
+			seen[t["id"]] = seen.get(t["id"], {})
+			if t["holds"] != "":
+				seen[t["holds"]] = seen.get(t["holds"], {})
+				seen[t["holds"]][str(d)] = true
+	for r: Dictionary in Shelf.rows("items"):
+		if r["kind"] in ["water", "air", "ground"]:
+			check.call(seen.has(r["id"]) and NeonPaint.has("neon_" + (r["id"] as String)), "%s can be found, on %d days" % [r["name"], seen.get(r["id"], {}).size()])
+	check.call(seen["moustache_fish"].keys() == ["06-21"], "the Fish with a Moustache comes once: %s" % [seen["moustache_fish"].keys()])
+	var stuff: Array = Shelf.rows("items").filter(func(r: Dictionary) -> bool: return r["kind"] == "stuff")
+	check.call(stuff.size() >= 8 and stuff.all(func(r: Dictionary) -> bool: return NeonPaint.has("neon_" + (r["id"] as String)) and ResourceLoader.exists("res://art/icons/neon_%s.png" % r["id"])), "all %d small things look like the city" % stuff.size())
+	for home: String in ["fire", "tree", "flower", "water"]:
+		for i: int in 30:
+			var p: Vector3 = city.perch(home)
+			check.call(p != Vector3.INF and p.y - city.map.floor_at(p.x, p.z) < 2.3 and (home == "tree" or city.paths.is_open(Vector2(p.x, p.z), 0.1)), "a place to sit: %s %s" % [home, p])
+	for i: int in 30:
+		var p: Vector2 = city.pool("canal")
+		check.call(p != Vector2.INF and city.map.shore_at(p.x, p.y) > 0.6 and not NeonMap.BOAT.has_point(p), "a fish has water round it: %s" % p)
+	_away(g)
+
+
+## it is where it wants to be, never in anybody's way, and never goes while we look
+func _the_cat() -> void:
+	var g: Game = _game(9.0)
+	var city: NeonWorld = g.world as NeonWorld
+	var n: Dictionary = {}
+	for d: int in 200:
+		for h: int in range(1, 24, 4):
+			var w: String = NeonCat.wants(h, 0.0, d, true)
+			n[w] = n.get(w, 0) + 1
+	check.call(n.keys().size() == 2 and n["window"] > 700 and n["core"] > 200, "mostly in our window: %s" % n)
+	check.call(NeonCat.wants(12.0, 0.6, 3, true) == "noodles" and NeonCat.wants(12.0, 0.0, 3, false) == "core", "rain means noodles; without a house of ours it is at the core")
+	for k: String in NeonCat.PLACES:
+		var p: Vector2 = NeonCat.PLACES[k][0]
+		var near: bool = false
+		for i: int in 24:
+			near = near or city.paths.is_open(p + Vector2.from_angle(i / 24.0 * TAU) * 0.9, 0.28)
+		check.call(near, "one gets near the cat: " + k)
+	city.who.at = Vector2(0.0, 9.0)
+	city.cat.live(0.1, 12.0, 0.6, 3, true, city.who.at)
+	var was: String = city.cat.where
+	city.cat.live(0.1, 12.0, 0.0, 3, true, Vector2(-3.0, -2.0))
+	check.call(city.cat.where == was, "it does not go while we stand beside it")
+	city.cat.live(0.1, 12.0, 0.6, 3, true, Vector2(0.0, -27.0))
+	check.call(city.cat.where == "noodles" and city.cat.act.at == NeonCat.PLACES["noodles"][0], "in the rain it is on the counter")
+	_away(g)

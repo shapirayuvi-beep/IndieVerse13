@@ -188,7 +188,41 @@ def comet_box(k):
     for i in range(10): k.tube([(P[i][0], .19 + P[i][1] * .8, .177), (P[(i + 1) % 10][0], .19 + P[(i + 1) % 10][1] * .8, .177)], .005, AMBER, 1, 'glow', (2.4, 0), 5)
 
 
-ALL = [button_minnow, slow_perch, lantern_carp, moustache_fish, campfire_moth, blue_hour_butterfly, polite_wasp, acorn_beetle, fire_ring_stone, probe_screw, cabin_nail, root_like_you,
+def cat(k):
+    """asleep in a ring, the face to +z. Its head and its eyes are pieces of their own: it can look up"""
+    fur, dark, pale = rgb('4a3f78'), rgb('9a86e0'), rgb('f3e8f8'); s = .0165; H = (.02, .118, .135)
+    def ring(x, y, z):
+        r, a = math.hypot(x, z), math.atan2(x, z); w = abs(a) / math.pi                                 # w: 0 at the face, 1 at the back
+        t = (a + 2.6) / 3.0                                                                             # the tail lies round the outside, up to the nose
+        if 0 < t < 1 and ((r - .218) / .03) ** 2 + ((y - .03) / .03) ** 2 < 1: return (pale, .5) if t > .84 else (fur, .3)
+        thick = .05 + .044 * math.sin(min(1, w * 1.1) * math.pi * .66)
+        if ((r - .118) / thick) ** 2 + ((y - thick * .8) / thick) ** 2 < 1 and y >= 0:
+            if w > .3 and y > .07 and math.sin(a * 11.0) > .72: return dark, 1.0                          # few stripes, and they glow a little
+            return (pale, .3) if w < .3 else (fur, .1)
+        return None
+    k.on('body'); vox(k, ring, (.26, .18, .26), s)
+    k.on('head', H); s = .0145
+    def head(x, y, z):
+        if egg(x, y, z, .102, .08, .08) < 1:
+            if z > .03 and y < -.004 and abs(x) < .05: return pale, .4
+            return (dark, 1.0) if y > .03 and (abs(x) < s * .6 or abs(abs(x) - .036) < s * .5) and z < .066 else (fur, .1)
+        for q in (-1, 1):
+            e = (y - .045) / .095
+            if 0 <= e < 1 and abs(x * q - .062 - .012 * e) < .036 * (1 - e) + .004 and abs(z) < .016: return ((PINK, .8) if abs(x * q - .062 - .012 * e) < .018 * (1 - e) and z > .008 and e < .75 else (fur, .1))
+        return None
+    vox(k, head, (.115, .15, .09), s)
+    k.box(0, -.004, .083, .02, .013, .012, PINK, 1, 0, 'voxel', (.9, 0))
+    for q in (-1, 1):
+        k.box(q * .011, -.021, .079, .014, .005, .008, DARK, .8)
+        for i in range(2): k.tube([(q * .045, -.018 - i * .012, .07), (q * .13, -.008 - i * .024, .072)], .0016, WHITE, 1, 'glow', (.8, 0), 4)
+    k.on('shut', H)
+    for q in (-1, 1):
+        for i, d in ((-1.5, .008), (-.5, 0), (.5, 0), (1.5, .008)): k.box(q * .043 + i * .011, .012 + d, .076, .011, .008, .012, rgb('150f26'), .8)
+    k.on('open', H)
+    for q in (-1, 1): k.box(q * .043, .018, .074, .034, .034, .012, AMBER, 1, 0, 'glow', (2.2, 0)); k.box(q * .043, .018, .0815, .009, .034, .006, DARK, .5)
+
+
+ALL = [cat, button_minnow, slow_perch, lantern_carp, moustache_fish, campfire_moth, blue_hour_butterfly, polite_wasp, acorn_beetle, fire_ring_stone, probe_screw, cabin_nail, root_like_you,
        branch, stone, apple, mushroom, shell, acorn, feather, boot, rod, net, spade, float_, letter, key, crack, mound, comet, comet_box]
 
 

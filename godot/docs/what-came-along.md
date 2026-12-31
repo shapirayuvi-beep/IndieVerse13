@@ -797,3 +797,19 @@ The files are **not** in the new game and not in git: their rights are not confi
 | whistle.wav | comes with the place that needs it, from `game/assets/sfx` |
 | whoosh.wav | comes with the place that needs it, from `game/assets/sfx` |
 | win.wav | comes with the place that needs it, from `game/assets/sfx` |
+
+## The main city (N1): the same finds in other clothes
+
+Rules, numbers, facts and jokes come from `data/items.json` as they are. `data/neon/finds.json` only says what is different. The small models are new (`tools/neon_finds.py`).
+
+| On the meadow | In the city |
+|---|---|
+| Branch | Spark: a piece of the core that went for a walk |
+| Spade | Paving hook; instead of digging one lifts a loose paving stone |
+| Letter in the box at the tent | Card of light on the desk with the old computer |
+| Pond, river, sea | the canal: all four fish live there |
+| Campfire | the core |
+| Flowers | lamps and plant pots |
+| Trees | one tree of pixels |
+| Fire-Ring Stone, Probe Screw, Root That Looks Like You, Campfire Moth, Polite Wasp, Apple, Mushroom, Shell, Acorn, Stone, Net, Rod | the same name, another first line |
+| `purr.ogg` (old game) | the cat that belongs to nobody |
