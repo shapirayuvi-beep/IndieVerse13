@@ -29,7 +29,7 @@ void fragment() {
 	vec3 bump = texture(grunge_nrm, UV * 0.5).xyz * 2.0 - 1.0;
 	NORMAL = normalize(NORMAL + (t * s * bump.x + b * s * bump.y) * (0.02 + 0.10 * old));
 	ALBEDO = c * 0.9;
-	float wetness = 0.35 + 0.65 * smoothstep(0.35, 0.75, drip);
+	float wetness = (0.35 + 0.65 * smoothstep(0.35, 0.75, drip)) * (0.3 + 0.7 * city_wet);
 	ROUGHNESS = clamp(mix(rough, rough * 0.42, wetness * 0.8) - 0.12 * up, 0.1, 1.0);
 	SPECULAR = 0.55;
 	METALLIC = 0.35 * (1.0 - old);

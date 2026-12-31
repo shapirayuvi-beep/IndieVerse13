@@ -19,6 +19,12 @@ func _initialize() -> void:
 	Sounds.make_buses()
 	var village: VillageTest = VillageTest.new(self, check)
 	var part: PackedStringArray = OS.get_cmdline_user_args()      # nothing: everything.  -- land, -- rest: one half, to run both side by side
+	if "neon" in part or part.is_empty():
+		NeonTest.new(self, check).run()
+	if "neon" in part:
+		print("%d checks fine, %d wrong" % [good, bad])
+		quit(1 if bad > 0 else 0)
+		return
 	if not "land" in part:
 		village.run()
 		_land()

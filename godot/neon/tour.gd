@@ -38,6 +38,13 @@ func _picture(to: String, name_: String) -> void:
 
 func _shots(to: String, a: PackedStringArray) -> void:
 	var only: PackedStringArray = []
+	var hours: PackedStringArray = [""]
+	for x: String in a:
+		if x.begins_with("--hours="):
+			hours = x.trim_prefix("--hours=").split(",")
+		elif x.begins_with("--rain="):
+			s.sky = Vector3(float(x.trim_prefix("--rain=")), 0.9 if float(x.trim_prefix("--rain=")) > 0.0 else 0.1, 1.0)
+			s.wet = 1.0 if s.sky.x > 0.0 else 0.0
 	for x: String in a:
 		if x.begins_with("--only="):
 			only = x.trim_prefix("--only=").split(",")
@@ -52,11 +59,14 @@ func _shots(to: String, a: PackedStringArray) -> void:
 		s.eye.level = v[5]
 		s.eye.jump(Vector3(v[1], 0.0, v[2]))
 		s._time = 31.0
-		for i: int in 14:
-			s.step(Vector2.ZERO, false, 0.03)
-			s._time += 0.03
-			await get_tree().process_frame
-		await _picture(to, v[0])
+		for h: String in hours:
+			if h != "":
+				s.hour = float(h)
+			for i: int in 14:
+				s.step(Vector2.ZERO, false, 0.03)
+				s._time += 0.03
+				await get_tree().process_frame
+			await _picture(to, (v[0] as String) + ("" if h == "" else "-" + h))
 		if "--mirror" in a:
 			(s.mirror.get_texture() as Texture2D).get_image().save_exr(to.path_join("mirror.exr"))
 			(s.mirror.get_texture() as Texture2D).get_image().save_png(to.path_join("mirror.png"))

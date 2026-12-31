@@ -13,6 +13,11 @@ var knight_moves: AnimationPlayer
 var eye: NeonEye = NeonEye.new()
 var mirror: NeonMirror
 var env: Environment
+var moon: DirectionalLight3D
+var hour: float = 22.0
+var sky: Vector3 = Vector3(0.8, 0.5, 1.0)    ## rain, cloud, wind
+var wet: float = 1.0                   ## how wet the ground is. Puddles stay for about ten minutes
+var awake: float = 1.0                 ## how well the core burns
 var indoors: bool = false
 var talking: Array = []                ## what is still to be said
 var told: int = 0
@@ -43,13 +48,54 @@ func _ready() -> void:
 	add_child(eye)
 	mirror = NeonMirror.new(eye)
 	add_child(mirror)
-	mirror.clothe(env)
 	NeonPaint.paint("ground").set_shader_parameter("below", mirror.get_texture())
 	NeonLevel.apply(mirror, _falling)
+	show_hour(0.0)
 	eye.jump(who.position)
 	mirror.follow()
 	if OS.get_cmdline_user_args().size() > 0:
 		add_child((load("res://neon/tour.gd") as GDScript).new(self))
+
+
+# ------------------------------------------------------------------ the light of this hour in this weather
+func show_hour(dt: float) -> void:
+	var l: NeonDay.Look = NeonDay.at(hour)
+	var grey: float = sky.y
+	wet = move_toward(wet, 1.0 if sky.x > 0.05 else 0.0, dt * (0.08 if sky.x > 0.05 else 1.0 / 600.0))
+	var day: float = clampf(l.fall_much / 0.42, 0.0, 1.0)
+	var dull: Callable = func(c: Color, much: float) -> Color:
+		var g: float = c.get_luminance()
+		return c.lerp(Color(g * 0.90, g * 0.94, g * 1.06), grey * much)
+	moon.light_energy = 0.28 * (1.0 - day)
+	env.ambient_light_color = dull.call(l.ambient, 0.4)
+	env.ambient_light_energy = l.ambient_power
+	env.fog_light_color = dull.call(l.fog, 0.5)
+	env.fog_density = l.fog_much * (1.0 + 0.5 * sky.x)
+	var put: Callable = func(called: String, c: Color, k: float, w: float) -> void:
+		var q: Color = c.srgb_to_linear()
+		RenderingServer.global_shader_parameter_set(called, Vector4(q.r * k, q.g * k, q.b * k, w))
+	put.call("city_low", dull.call(l.low, 0.7 * day), 1.0 - 0.25 * grey * day, 0.0)
+	put.call("city_top", dull.call(l.top, 0.8 * day), 1.0 - 0.25 * grey * day, day)
+	put.call("city_fall", dull.call(l.fall, 0.5), l.fall_much * (1.0 - 0.15 * grey), 0.0)
+	put.call("city_sun", l.sun, l.power * (1.0 - 0.85 * grey), 0.0)
+	put.call("city_core", Color(1.0, 0.77, 0.42), 2.75 * awake, 0.0)
+	var up: float = deg_to_rad(l.up)
+	var side: float = deg_to_rad(l.side)
+	RenderingServer.global_shader_parameter_set("city_sun_way", Vector4(sin(side) * cos(up), sin(up), cos(side) * cos(up), _time))
+	RenderingServer.global_shader_parameter_set("city_neon", l.neon)
+	RenderingServer.global_shader_parameter_set("city_windows", minf(1.0, l.windows + 0.3 * grey * day))
+	RenderingServer.global_shader_parameter_set("city_wet", wet)
+	RenderingServer.global_shader_parameter_set("city_rain", sky.x)
+	_falling.visible = sky.x > 0.02
+	if absf(hour - _shone) > 0.05 or absf(grey - _shone_grey) > 0.1:      # what smooth things show of the sky is drawn anew only now and then
+		_shone = hour
+		_shone_grey = grey
+		NeonPaint.paint("sky").set_shader_parameter("again", hour)
+		mirror.clothe(env)
+
+
+var _shone: float = -9.0
+var _shone_grey: float = -9.0
 
 
 # ------------------------------------------------------------------ how it is built
@@ -62,12 +108,8 @@ func _air() -> void:
 	env.sky = sky
 	env.background_mode = Environment.BG_SKY
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(0.30, 0.40, 0.70)
-	env.ambient_light_energy = 0.42
 	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 	env.fog_enabled = true
-	env.fog_light_color = Color(0.13, 0.075, 0.25)
-	env.fog_density = 0.011
 	env.fog_sky_affect = 0.0
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	env.tonemap_exposure = 1.12
@@ -79,9 +121,8 @@ func _air() -> void:
 	var w: WorldEnvironment = WorldEnvironment.new()
 	w.environment = env
 	add_child(w)
-	var moon: DirectionalLight3D = DirectionalLight3D.new()       # what comes down between the towers
+	moon = DirectionalLight3D.new()         # what comes down between the towers at night
 	moon.light_color = Color(0.45, 0.55, 1.0)
-	moon.light_energy = 0.28
 	moon.rotation_degrees = Vector3(-62.0, 24.0, 0.0)
 	add_child(moon)
 
@@ -428,6 +469,7 @@ func step(push: Vector2, run: bool, dt: float) -> void:
 	who.walk(push, run, dt)
 	if who.busy == "sit":
 		who.position.y = map.floor_at(who.at.x, who.at.y) + _lift
+	show_hour(dt)
 	eye.follow(who.position, dt)
 	mirror.follow()
 	_live()

@@ -1,7 +1,9 @@
 shader_type spatial;
-render_mode skip_vertex_transform, unshaded, cull_disabled, shadows_disabled, blend_add, depth_draw_never;
+render_mode skip_vertex_transform, unshaded, cull_disabled, shadows_disabled, blend_add, depth_draw_never, fog_disabled;
 // thin long drops in a box round the eye; they take the colours of the signs they fall past
 float h2(vec2 p) { p = fract(p * vec2(123.34, 345.45)); p += dot(p, p + 34.345); return fract(p.x * p.y); }
+global uniform float city_rain;
+global uniform vec4 city_fall;
 varying vec3 tint;
 void vertex() {
 	vec3 at = MODEL_MATRIX[3].xyz;
@@ -10,7 +12,8 @@ void vertex() {
 	vec3 a = (VIEW_MATRIX * vec4(at, 1.0)).xyz, b = (VIEW_MATRIX * vec4(at + vec3(0.03, 0.55, 0.0), 1.0)).xyz, v = mix(a, b, VERTEX.y + 0.5);
 	v.x += VERTEX.x * 0.011;
 	bool indoors = abs(at.x) > 5.3 && at.y < 14.0 && at.z > -10.8;
+	indoors = indoors || own > city_rain * 1.1;
 	VERTEX = indoors ? vec3(0.0, 0.0, 9.0) : v;
-	tint = mix(vec3(0.45, 0.7, 1.0), vec3(1.0, 0.5, 0.8), smoothstep(-3.0, 3.0, at.x + sin(at.z)));
+	tint = mix(vec3(0.45, 0.7, 1.0), vec3(1.0, 0.5, 0.8), smoothstep(-3.0, 3.0, at.x + sin(at.z))) + city_fall.rgb * 0.8;
 }
 void fragment() { ALBEDO = tint * 0.17 * smoothstep(0.0, 0.6, UV.y) * smoothstep(0.5, 0.15, abs(UV.x - 0.5)); }

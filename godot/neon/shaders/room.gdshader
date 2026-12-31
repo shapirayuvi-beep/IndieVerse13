@@ -1,4 +1,5 @@
 shader_type spatial;
+#include "res://neon/shaders/air.gdshaderinc"
 // a window with a whole room behind it, worked out from the way we look. u, v: 0 to 1 across the glass, alpha: which room
 varying vec3 world;
 varying vec3 out_n;
@@ -45,7 +46,7 @@ void fragment() {
 	float sill = smoothstep(0.008, 0.0, cat);
 	col = mix(col, vec3(0.03, 0.025, 0.05), sill * step(b, 0.45));
 	ALBEDO = vec3(0.012, 0.014, 0.025);
-	EMISSION = col * mix(0.05, 1.15, lit);
+	EMISSION = col * mix(0.05, 1.15, lit) * city_windows + col * 0.35 * city_fall.rgb + city_top.rgb * city_top.w * 0.10;
 	ROUGHNESS = 0.08;
 	SPECULAR = 0.7;
 }

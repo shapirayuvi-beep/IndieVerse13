@@ -488,24 +488,46 @@ def grunge(n=512):
     save_png(HERE / 'art/tex/neon_grunge.png', np.stack([big, fine, drip], 2).astype(np.float32)); nn = np.stack([-gx, gy, np.ones_like(gx)], 2); nn /= np.linalg.norm(nn, axis=2, keepdims=True); save_png(HERE / 'art/tex/neon_grunge_nrm.png', (nn * .5 + .5).astype(np.float32))
 
 
-def light():
+def heaven(k, a, s, n):
+    """how much of the sky one sees from every place, 0 to 1: the street in small boxes, and light that comes down through them layer by layer"""
+    H = n[1] + 26; N = np.array([n[0], H, n[2]]); full = np.zeros(N[::-1], bool)
+    for (chunk, mat), ps in k.d.items():
+        if mat not in ('wall', 'voxel', 'room') or chunk == 'things': continue
+        T = np.vstack([q[0] for q in ps]).reshape(-1, 3, 3); m = np.clip(np.ceil(np.linalg.norm(T - np.roll(T, 1, 1), axis=2).max(1) / .2).astype(int), 1, 80)
+        for q in np.unique(m):
+            t = T[m == q]; i, j = np.meshgrid(np.arange(q + 1), np.arange(q + 1)); g = i + j <= q; u, v = i[g] / q, j[g] / q; P = t[:, None, 0] * (1 - u - v)[None, :, None] + t[:, None, 1] * u[None, :, None] + t[:, None, 2] * v[None, :, None]; c = np.floor((P.reshape(-1, 3) - a) / s).astype(int); c = c[np.all((c >= 0) & (c < N), 1)]; full[c[:, 2], c[:, 1], c[:, 0]] = True
+    got = np.zeros((n[2], n[1], n[0]), np.float32); all_ = 0; iz, ix = np.meshgrid(np.arange(n[2]), np.arange(n[0]), indexing='ij')
+    for el in (18, 38, 60, 84):
+        for az in np.arange(12 if el < 80 else 3) * TAU / (12 if el < 80 else 3) + el: d = 1 / math.tan(math.radians(el)) * s[1]; w = math.sin(math.radians(el)) * math.cos(math.radians(el)) + .05; all_ += w; L = np.ones((n[2], n[0]), np.float32); dx, dz = math.cos(az) * d / s[0], math.sin(az) * d / s[2]; m = max(1, math.ceil(max(abs(dx), abs(dz)))); L = walk(L, full, got, H, dx, dz, m, w, iz, ix, n)
+    return np.clip(got / all_, 0, 1) ** .8
+def walk(L, full, got, H, dx, dz, m, w, iz, ix, n):
+    for y in range(H - 1, -1, -1):
+        for q in range(m):                                                                    # a flat ray crosses several boxes in one layer
+            x, z = np.round(ix + dx / m).astype(int), np.round(iz + dz / m).astype(int)
+            fx, fz = ix + dx / m, iz + dz / m; x0, z0 = np.floor(fx).astype(int), np.floor(fz).astype(int); tx, tz = fx - x0, fz - z0; P = np.pad(L * ~full[:, y, :], 1, constant_values=1); g = lambda zz, xx: P[np.clip(zz + 1, 0, n[2] + 1), np.clip(xx + 1, 0, n[0] + 1)]
+            L = (g(z0, x0) * (1 - tx) + g(z0, x0 + 1) * tx) * (1 - tz) + (g(z0 + 1, x0) * (1 - tx) + g(z0 + 1, x0 + 1) * tx) * tz
+        if y < n[1]: got[:, y, :] += w * L
+    return L
+def light(k):
     """neon/lamps.json to art/light/street.bin: size, corner, extent, then three pictures in space (half floats, r g b a): signs, lamps, and the way the light comes"""
     d = json.loads((HERE / 'neon/lamps.json').read_text('utf8')); a, b, s = (np.array(d[q], float) for q in ('from', 'to', 'step')); n = np.round((b - a) / s).astype(int); G = [a[i] + (np.arange(n[i]) + .5) * s[i] for i in range(3)]; Z, Y, X_ = np.meshgrid(G[2], G[1], G[0], indexing='ij'); P = np.stack([X_, Y, Z], 3).astype(np.float32)
     lin = lambda c: np.where(c <= .04045, c / 12.92, ((c + .055) / 1.055) ** 2.4); inside = {q: np.all((P >= r[:3]) & (P <= r[3:]), 3) for q, r in d['rooms'].items()}; outside = ~np.any(list(inside.values()), 0) if inside else np.ones(P.shape[:3], bool)
     out = {q: np.zeros(P.shape[:3] + (4,), np.float32) for q in ('neon', 'warm', 'way')}; total = np.full(P.shape[:3], 1e-5, np.float32)
-    for l in d['lamps']:
-        v = np.array(l['at'], np.float32) - P; r = np.linalg.norm(v, axis=3); k = np.maximum(1 - (r / l['reach']) ** 4, 0) ** 2 * np.maximum(r, .3) ** -1.2 * l['power'] * (inside[l['room']] if l.get('room') else outside); c = lin(rgb(l['ink'])); out[l['kind']][..., :3] += k[..., None] * c; w = k * float(c @ (.3, .5, .2)); total += w; out['way'][..., :3] += (w / np.maximum(r, .3))[..., None] * v
-    out['way'] /= total[..., None]; f = HERE / 'art/light/street.bin'; f.write_bytes(np.array(n, '<i4').tobytes() + np.array([*a, *(n * s)], '<f4').tobytes() + b''.join(out[q].astype('<f2').tobytes() for q in ('neon', 'warm', 'way'))); print(f'light {n} from {len(d["lamps"])} lamps, {f.stat().st_size / 1e6:.1f} MB')
+    for l in d["lamps"]:
+        v = np.array(l["at"], np.float32) - P; r = np.linalg.norm(v, axis=3); kk = np.maximum(1 - (r / l['reach']) ** 4, 0) ** 2 * np.maximum(r, .3) ** -1.2 * l['power'] * (inside[l['room']] if l.get('room') else outside); c = lin(rgb(l['ink'])); out[l['kind']][..., :3] += kk[..., None] * c; w = kk * float(c @ (.3, .5, .2)); total += w; out['way'][..., :3] += (w / np.maximum(r, .3))[..., None] * v
+    out['way'] /= total[..., None]; out['way'][..., 3] = heaven(k, a, s, n); f = HERE / 'art/light/street.bin'; f.write_bytes(np.array(n, '<i4').tobytes() + np.array([*a, *(n * s)], '<f4').tobytes() + b''.join(out[q].astype('<f2').tobytes() for q in ('neon', 'warm', 'way'))); print(f'light {n} from {len(d["lamps"])} lamps, {f.stat().st_size / 1e6:.1f} MB')
 
 
 X = 4.45
 def main():
     todo = set(sys.argv[1:]) or {'grunge', 'street', 'city', 'flyer', 'koi', 'light'}
-    if 'light' in todo: light()
     if 'grunge' in todo: grunge()
     for f in (city, flyer, koi):
         if f.__name__ in todo: q = Kit(); f(q); q.save('neon_' + f.__name__)
-    if 'street' in todo: whole_street()
+    if todo & {'street', 'light'}:
+        k = whole_street()
+        if 'street' in todo: k.save('neon_street')
+        light(k)
 def whole_street():
     k = Kit()
     # left side, from near to far (they look to +x, so u runs away from us)
@@ -524,7 +546,7 @@ def whole_street():
         k.on(n, ((-X if s > 0 else 8.8), 0, -10.8), 'Z'); k.box(w / 2, 7, .02, w, 14, .1, c, .9)
         for j in range(4): window(k, w / 2, 2.0 + j * 2.9, .08, 1.6, 1.4)
         pipes(k, .4, 0, 13, .05, 2); cooler(k, w - .7, 5.4, .06)
-    square(k); street(k); k.save('neon_street')
+    square(k); street(k); return k
 def lower(k, W, col, H):
     """a ground floor with doors and lit windows, for houses we only pass by"""
     k.box(W / 2, H / 2, -2.5, W, H, 5, tint(col, .8), .9, .04); n = 4; b = W / n

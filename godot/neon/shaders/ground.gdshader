@@ -29,13 +29,15 @@ void fragment() {
 	vec3 c = mix(vec3(0.085, 0.088, 0.13) * stone * (1.0 - 0.6 * clamp(joint, 0.0, 1.0)), vec3(0.03, 0.032, 0.05), road);
 	c = mix(c, vec3(0.16, 0.16, 0.21), kerb) * (0.6 + 0.8 * s.g);
 	float pool = smoothstep(0.50, 0.66, g.r + 0.12 * s.r - 0.10 * joint * (1.0 - road));          // where water stands
-	float near = smoothstep(26.0, 6.0, far);
+	pool *= smoothstep(0.05, 0.5, city_wet + 0.4 * g.r - 0.35);
+	float near = smoothstep(26.0, 6.0, far) * step(0.02, city_rain);
+	c *= 1.0 + 1.1 * city_top.w + 0.5 * (1.0 - city_wet);
 	vec2 n = (ring(p, 1.6, 0.0) + ring(p + 7.3, 2.3, 4.0)) * near * (0.25 + pool);
 	vec2 rough_n = (vec2(s.g, texture(grunge, p.yx * 0.9 + 0.3).g) - 0.5) * (1.0 - pool * 0.93);
 	vec2 bend = n * 0.022 + rough_n * 0.055 / (1.0 + far * 0.05);
 	vec2 at = vec2(SCREEN_UV.x, 1.0 - SCREEN_UV.y) + bend;
 	vec3 up = vec3(0.0);
-	float blur = mix(0.05, 0.004, pool), j = h2(FRAGCOORD.xy) - 0.5;
+	float blur = mix(mix(0.09, 0.05, city_wet), 0.004, pool), j = h2(FRAGCOORD.xy) - 0.5;
 	for (int i = 0; i < 5; i++) {
 		float k = (float(i) - 2.0 + j) / 2.0;
 		vec3 one = texture(below, clamp(at + vec2(j * blur * 0.12, k * blur), vec2(0.002), vec2(0.998))).rgb;
@@ -47,5 +49,5 @@ void fragment() {
 	ROUGHNESS = mix(0.55, 0.12, pool);
 	NORMAL = normalize(NORMAL + mat3(VIEW_MATRIX) * vec3(rough_n.x * 0.5 + n.x * 0.5, 0.0, rough_n.y * 0.5 + n.y * 0.5));
 	vec3 shine;
-	EMISSION = ALBEDO * lamps(world, vec3(0.0, 1.0, 0.0), vec3(0.0, 1.0, 0.0), 1.0, shine) + up * mix(0.30, 0.78, pool) * (0.45 + 0.65 * f);
+	EMISSION = ALBEDO * lamps(world, vec3(0.0, 1.0, 0.0), vec3(0.0, 1.0, 0.0), 1.0, shine) + up * mix(mix(0.17, 0.30, city_wet), 0.78, pool) * (1.0 - 0.45 * city_top.w * (1.0 - pool)) * (0.45 + 0.65 * f);
 }
