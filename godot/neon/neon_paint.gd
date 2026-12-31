@@ -45,6 +45,10 @@ static func light() -> Array:
 	return _light
 
 
+static func has(name: String) -> bool:
+	return ResourceLoader.exists(Art.MODELS % name)
+
+
 static func thing(name: String) -> Node3D:
 	var n: Node3D = (load(Art.MODELS % name) as PackedScene).instantiate()
 	n.name = name

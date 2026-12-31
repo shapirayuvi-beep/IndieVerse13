@@ -184,7 +184,7 @@ func _creatures() -> void:
 
 
 func _talk() -> void:
-	for id: String in Cast.ALL:
+	for id: String in Cast.all():
 		var l: Life = _life()
 		l.tools = ["rod", "net", "spade"]
 		l.day = 1
@@ -214,7 +214,7 @@ func _talk() -> void:
 
 
 func _favours_and_gifts() -> void:
-	for id: String in Cast.ALL:
+	for id: String in Cast.all():
 		var l: Life = _life()
 		var seen: Dictionary = {}
 		for day: int in range(1, 16):
@@ -271,7 +271,7 @@ func _words() -> void:
 				check.call(Words.table().has(key), "words for %s in %s" % [key, f])
 				n += 1
 	check.call(n > 90, "%d texts are asked for" % n)
-	for id: String in Cast.ALL:
+	for id: String in Cast.all():
 		check.call(Words.table().has("knock." + id) or id == "ember", "a knock at " + id)
 	for k: String in ["cozy"]:
 		check.call(Shelf.has("genres", k), k)
@@ -284,7 +284,7 @@ func _words() -> void:
 func _neighbour_files() -> void:
 	for r: Dictionary in Shelf.rows("items"):
 		check.call(ResourceLoader.exists(Art.MODELS % r["id"]) and ResourceLoader.exists("res://art/icons/%s.png" % r["id"]), "%s has a model and a picture" % r["id"])
-	for id: String in Cast.ALL:
+	for id: String in Cast.all():
 		var q: Dictionary = Cast.one(id)
 		check.call(ResourceLoader.exists("res://audio/hum_%s.wav" % q["hum"]), "%s can hum" % id)
 		for i: String in (q["loves"] as Array) + (q["likes"] as Array) + (q["dislikes"] as Array):
@@ -320,7 +320,7 @@ func on_land(w: World) -> void:
 	w.bring_home("heron")
 	w.bring_home("oswin")
 	w.put_tent(best[fits / 2], 0.0)
-	for id: String in Cast.ALL:
+	for id: String in Cast.all():
 		var q: Dictionary = Cast.one(id)
 		var from: Vector2 = Vector2(q["home"][0], q["home"][1])
 		for table: String in ["day", "rain"]:

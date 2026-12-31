@@ -93,6 +93,14 @@ func offer(now: float, wants: Array = [], genre: String = "", skip: Array = []) 
 	return {"id": id, "why": why(id, wants), "surprise": surprise}
 
 
+## one named game, offered by somebody who comes from it: {} when it may not be offered now. After a yes or a no they never ask again
+func offer_this(id: String, now: float) -> Dictionary:
+	if not may_offer(now) or id in memory["wish"] or id in memory["passed"] or id not in _allowed([]):
+		return {}
+	_remember(id, now)
+	return {"id": id, "why": why(id), "surprise": false}
+
+
 func _allowed(skip: Array) -> Array:
 	return catalog.games.keys().filter(func(id: String) -> bool:
 		return id not in skip and id not in memory["owned"] and catalog.games[id]["genre"] not in memory["genres_off"] and (memory["scary_ok"] or "scary" not in catalog.tags(id)))

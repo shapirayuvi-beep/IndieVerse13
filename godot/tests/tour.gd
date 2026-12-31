@@ -40,7 +40,7 @@ func _village(story_over: bool = true) -> void:
 		l.wood = 3
 		l.tools = ["rod", "net", "spade"]
 		l.tent = {"x": 17.5, "z": 33.9, "turn": 0.6}
-		for id: String in Cast.ALL:
+		for id: String in Cast.all():
 			l.person(id)["met"] = true
 	game.begin(l)
 

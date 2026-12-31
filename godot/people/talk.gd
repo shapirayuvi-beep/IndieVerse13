@@ -8,6 +8,7 @@ const FAVOUR: float = 4.0
 
 
 static func hello(life: Life, id: String, around: Dictionary, dice: RandomNumberGenerator) -> String:
+	life.person(id)["talks"] = int(life.person(id).get("talks", 0)) + 1
 	return _pick(life, id, "hello", [Clock.part(around["hour"])], dice)
 
 
@@ -35,6 +36,8 @@ static func _pools(life: Life, id: String, around: Dictionary) -> Array[String]:
 		out.append(t)
 	if life.person("heron")["met"] and life.person("oswin")["met"]:
 		out.append("heron_oswin")
+	if Cast.one(id).get("game", "") in life.finder.memory["wish"]:      # you know where they come from: now they tell of it
+		out.append("game")
 	for n: int in range(2, life.level(id) + 1):
 		out.append("level%d" % n)
 	return out
@@ -150,15 +153,24 @@ static func finish(life: Life, id: String) -> Dictionary:
 	return f
 
 
-## a game they have been playing: once a day for each of them, and never sooner than ten minutes after another offer
-static func game(life: Life, id: String, dice: RandomNumberGenerator) -> Dictionary:
+## would they speak of a game now? Who comes from a game speaks only of that one, and not before we talk for the second time
+static func may_game(life: Life, id: String) -> bool:
 	var p: Dictionary = life.person(id)
+	var own: String = Cast.one(id).get("game", "")
 	if p["offer_day"] == life.day or not life.finder.may_offer(life.clock.seconds()):
+		return false
+	return own == "" or (int(p.get("talks", 0)) >= 2 and own not in life.finder.memory["wish"] and own not in life.finder.memory["passed"] and own not in life.finder.memory["owned"])
+
+
+## a game they have been playing, or the one they come from: once a day for each of them, and never sooner than ten minutes after another offer
+static func game(life: Life, id: String, dice: RandomNumberGenerator) -> Dictionary:
+	if not may_game(life, id):
 		return {}
-	var o: Dictionary = life.finder.offer(life.clock.seconds())
+	var own: String = Cast.one(id).get("game", "")
+	var o: Dictionary = life.finder.offer(life.clock.seconds()) if own == "" else life.finder.offer_this(own, life.clock.seconds())
 	if o.is_empty():
 		return {}
-	p["offer_day"] = life.day
-	var lines: Array = Cast.one(id)["offer"]
+	life.person(id)["offer_day"] = life.day
+	var lines: Array = Cast.one(id)["offer" if own == "" else "own_game"]
 	o["words"] = (lines[dice.randi_range(0, lines.size() - 1)] as String).format({"game": life.finder.catalog.games[o["id"]]["title"]})
 	return o

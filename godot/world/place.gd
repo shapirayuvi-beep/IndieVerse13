@@ -61,9 +61,9 @@ func on_land(at: Vector2, up: float = 0.0) -> Vector3:
 	return Vector3(at.x, map.floor_at(at.x, at.y) + up, at.y)
 
 
-## a spot by its name; "fire" may mean another one for everybody
+## a spot by its name; "fire" may mean another one for everybody: the own one comes first
 func spot(called: String, id: String = "") -> Array:
-	return spots()[called if spots().has(called) else called + "_" + id]
+	return spots()[called + "_" + id if spots().has(called + "_" + id) else called]
 
 
 # ------------------------------------------------------------------ every place answers these
@@ -72,9 +72,38 @@ func spots() -> Dictionary[String, Array]:
 	return {}
 
 
+## what somebody looks like here
+func body(id: String) -> Node3D:
+	var q: Dictionary = Cast.one(id)
+	return Art.thing("moss_host") if q["kind"] == "moss_host" else Art.someone(q["kind"], Color.html(q["coat"]), Color.html(q["scarf"]))
+
+
+## the small ones who follow somebody
+func followers(id: String) -> Array[Node3D]:
+	var out: Array[Node3D] = []
+	if Cast.one(id)["kind"] == "moss_host":
+		out = [Art.thing("moss_host"), Art.thing("moss_host")]
+	return out
+
+
+## a tool or a thing one can hold, as it looks here
+func thing(called: String) -> Node3D:
+	return Art.thing(called)
+
+
 ## the warm middle, where everybody comes together
 func hearth() -> Vector2:
 	return Vector2.ZERO
+
+
+## on which side of it the small ones play, as an angle on the map
+func play_side() -> float:
+	return PI + 2.3
+
+
+## and how far from its middle
+func play_far() -> float:
+	return 2.45
 
 
 ## where one stands after getting up, and which way one looks then

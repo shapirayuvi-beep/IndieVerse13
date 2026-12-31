@@ -9,8 +9,11 @@ const CLOSE: float = 0.12
 
 var room: int = -1                    ## in a house: which of its looks we have, or -1
 var fixed: Array[Vector3] = []         ## from where, to where: a place with an eye of its own
+var things: Array[AABB] = []           ## what came later and is large: a bus, a boat
 var _back: float = 0.0                ## seconds in which we glide back from such a place
 var _from: Vector3
+var _side: int = 0                     ## in a talk: how many steps to the side there is room for the eye
+var _talk: Vector3 = Vector3.INF
 
 
 func _init() -> void:
@@ -52,7 +55,10 @@ func follow(who: Vector3, _going: Vector2, dt: float) -> void:
 	else:
 		var want: Vector2 = TALL[level] if close == Vector3.INF else Vector2(pose.x * 0.5, pose.y * 0.72)      # this lens is wider, and it stands lower
 		look = look.lerp(who if close == Vector3.INF else close, soft)
-		_yaw = lerp_angle(_yaw, angle(), soft)
+		if close != _talk:
+			_talk = close
+			_side = 0 if close == Vector3.INF else _beside(close + Vector3(0.0, 0.95, 0.0), want)
+		_yaw = lerp_angle(_yaw, angle() + _side * TAU / 12.0, soft)
 		_down = lerpf(_down, want.x, soft)
 		_far = lerpf(_far, want.y, soft)
 		aim = look + Vector3(0.0, 1.45 if close == Vector3.INF else 0.95, 0.0)
@@ -82,8 +88,28 @@ func at() -> Vector3:
 	return _from
 
 
+## the smallest turn from where we look now that leaves room for two who talk
+func _beside(aim: Vector3, want: Vector2) -> int:
+	var d: float = deg_to_rad(want.x)
+	var best: int = 0
+	var most: float = 0.0
+	for i: int in [0, 1, -1, 2, -2, 3, -3, 4, -4]:
+		var a: float = angle() + i * TAU / 12.0
+		var free: float = _room(aim, Vector3(sin(a) * cos(d), sin(d), cos(a) * cos(d)))
+		if free >= want.y * 0.85:
+			return i
+		if free > most:
+			most = free
+			best = i
+	return best
+
+
 ## how far back the eye may go before it stands in a house
 func _room(aim: Vector3, way: Vector3) -> float:
+	for i: int in 9:                                      # quite close to a bus
+		var q: float = 0.3 + 0.1 * i
+		if things.any(func(b: AABB) -> bool: return b.has_point(aim + way * (q + 0.1))):
+			return q
 	var free: float = 1.2
 	while free < _far:
 		var p: Vector3 = aim + way * (free + 0.25)
@@ -97,6 +123,8 @@ func _room(aim: Vector3, way: Vector3) -> float:
 		if absf(p.x) > (maxf(wide, absf(aim.x) + 0.1) if (p.z < -11.2) == (aim.z < -11.2) else wide) and p.y < 13.0 and p.z < 12.0:
 			break
 		if p.y < 4.0 and Vector2(p.x, p.z + 16.0).length() < 2.3 and Vector2(aim.x, aim.z + 16.0).length() > 2.3:      # nor in the core of light
+			break
+		if things.any(func(b: AABB) -> bool: return b.has_point(p) and not b.has_point(aim)):
 			break
 		free += 0.1
 	return minf(free, _far)

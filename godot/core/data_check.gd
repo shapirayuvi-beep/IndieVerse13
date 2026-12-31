@@ -115,6 +115,68 @@ static func _people() -> void:
 		_points("cities", q["city"], q["id"])
 
 
+const MANNERS: PackedStringArray = ["sit", "wait", "look", "stand", "read", "doze", "in"]
+
+
+## the files of those who live at a place: whole, without a line twice, and every spot of their day is there. own: they come from games
+static func neighbours(folder: String, spots: Dictionary, own: bool) -> PackedStringArray:
+	wrong = []
+	var items: Array = Shelf.rows("items").map(func(r: Dictionary) -> String: return r["id"])
+	var everything: Dictionary = {}
+	var ids: PackedStringArray = []
+	for f: String in DirAccess.get_files_at(folder):
+		if f.ends_with(".json") and f != "overheard.json":
+			ids.append(f.get_basename())
+	for id: String in ids:
+		var read: Variant = JSON.parse_string(FileAccess.get_file_as_string("%s/%s.json" % [folder, id]))
+		_need(read is Dictionary, id + " cannot be read")
+		if read is not Dictionary:
+			continue
+		var q: Dictionary = read
+		var short: Array = ["id", "name", "kind", "coat", "scarf", "hum", "pitch", "birthday", "manner", "about", "knows", "loves", "likes", "dislikes", "home", "day", "rain", "hello", "chat", "gifts", "favours", "story"].filter(func(k: String) -> bool: return not q.has(k))
+		_need(short.is_empty(), "%s has no %s" % [id, short])
+		if not short.is_empty():
+			continue
+		_need(q["id"] == id, id + " has another name inside")
+		for k: String in ["day", "rain"]:
+			var before: float = -1.0
+			for r: Array in q[k]:
+				_need(float(r[0]) > before and float(r[0]) < 24.0, "%s: the hours of %s are not in order" % [id, k])
+				before = float(r[0])
+				_need(r[1] == "home" or spots.has(r[1]) or spots.has(r[1] + "_" + id), "%s goes to %s, which is nowhere" % [id, r[1]])
+				_need(r[2] in MANNERS, "%s cannot %s" % [id, r[2]])
+		for i: String in q["loves"] + q["likes"] + q["dislikes"] + (q["favours"] as Array).map(func(v: Dictionary) -> String: return v["want"]) + (q["favours"] as Array).map(func(v: Dictionary) -> String: return v["back"]):
+			_need(i in items, "%s wants %s, which is no thing" % [id, i])
+		_need(["dawn", "morning", "midday", "afternoon", "evening", "night"].all(func(k: String) -> bool: return not (q["hello"].get(k, []) as Array).is_empty()), id + " has an hour without a hello")
+		_need(["love", "like", "fine", "dislike"].all(func(k: String) -> bool: return not (q["gifts"].get(k, []) as Array).is_empty()), id + " does not answer every present")
+		if own:
+			_points("games", q.get("game"), "neighbour " + id)
+			_need(q.has("game"), id + " comes from no game")
+			var says: Array = q.get("own_game", [])
+			_need(says.size() >= 3 and says.size() <= 5 and says.all(func(s: String) -> bool: return s.contains("{game}") and s.contains("where I come from")), id + " does not say where they come from")
+		for s: String in lines(q):
+			_need(not everything.has(s), "%s: a line twice: %s" % [id, s])
+			_need(s.length() < 260, "%s: too long: %s" % [id, s])
+			everything[s] = true
+	for r: Dictionary in JSON.parse_string(FileAccess.get_file_as_string(folder + "/overheard.json"))["rows"]:
+		_need((r["who"] as Array).all(func(w: String) -> bool: return w in ids) and (r["lines"] as Array).all(func(l: Array) -> bool: return l[0] in r["who"]), "overheard %s: somebody who is not here" % r["id"])
+	return wrong
+
+
+## every sentence somebody can say
+static func lines(q: Dictionary) -> PackedStringArray:
+	var out: PackedStringArray = []
+	for k: String in ["hello", "chat", "gifts"]:
+		for pool: String in q[k]:
+			out.append_array(PackedStringArray(q[k][pool]))
+	for f: Dictionary in q["favours"]:
+		out.append_array(PackedStringArray([f["ask"], f["thanks"]]))
+	for s: Dictionary in q["story"]:
+		out.append_array(PackedStringArray(s["pages"]))
+	out.append_array(PackedStringArray(q.get("own_game", [])))
+	return out
+
+
 static func _doing() -> void:
 	var keys: Dictionary = {}
 	for a: Dictionary in Shelf.rows("activities"):

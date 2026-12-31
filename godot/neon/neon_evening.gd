@@ -4,4 +4,7 @@ extends Evening
 
 
 func set_up() -> void:
-	pass
+	if life.step == "over":
+		for id: String in Cast.all():                      # whoever has a file lives here
+			life.person(id)["met"] = true
+			_moved_in(id)

@@ -6,7 +6,7 @@ extends LandMap
 const OUT: Array[Rect2] = [Rect2(-8.6, -23.1, 17.2, 34.6), Rect2(-1.35, -26.0, 2.7, 3.2), Rect2(-8.6, -28.15, 17.2, 2.95), Rect2(-8.6, -25.4, 6.85, 1.6), Rect2(1.75, -25.4, 6.85, 1.6)]
 const WATER: Rect2 = Rect2(-7.0, -40.0, 14.0, 11.65)
 const BUS: Rect2 = Rect2(-8.55, -13.45, 4.1, 2.1)       ## kept free for the night bus
-const BOAT: Rect2 = Rect2(-6.4, -31.7, 4.6, 2.2)        ## and for the house boat
+const BOAT: Rect2 = Rect2(-6.4, -30.6, 4.6, 2.2)        ## and for the house boat
 const HOUSE: Rect2 = Rect2(9.05, -20.35, 5.55, 5.75)
 const LOFT: Rect2 = Rect2(11.95, -20.3, 2.6, 4.55)
 const DOOR: Vector2 = Vector2(8.05, -15.7)              ## on the step before the door

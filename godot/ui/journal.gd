@@ -65,7 +65,7 @@ func _today() -> void:
 
 
 func _people() -> void:
-	for id: String in Cast.ALL:
+	for id: String in Cast.all():
 		if not life.person(id)["met"]:
 			continue
 		var q: Dictionary = Cast.one(id)

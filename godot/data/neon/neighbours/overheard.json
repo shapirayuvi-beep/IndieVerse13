@@ -1,0 +1,14 @@
+{"note": "What neighbours say to each other when they sit near each other and we come by. when: a word that must be true at that moment.", "rows": [
+{"id": "windows", "who": ["oswin", "heron"], "when": "evening", "lines": [["oswin", "Heron, how many windows are there?"], ["heron", "I have not counted. Shall I put it on the list?"], ["oswin", "No. Leave it off. Something should be left off."]]},
+{"id": "rope", "who": ["heron", "oswin"], "when": "any", "lines": [["heron", "Did you have a good rest?"], ["oswin", "I was holding your rope."], ["heron", "Yes. Did you have a good rest?"], ["oswin", "Very."]]},
+{"id": "fish", "who": ["oswin", "heron"], "when": "any", "lines": [["oswin", "Did you catch anything today?"], ["heron", "I caught the quay, my sleeve, and a tram ticket."], ["oswin", "So three."], ["heron", "Three! I had not looked at it like that."]]},
+{"id": "soup", "who": ["heron", "oswin"], "when": "evening", "lines": [["heron", "What is in this soup?"], ["oswin", "Time, mostly."], ["heron", "And the crunchy bit?"], ["oswin", "Ah. That will be the spoon."]]},
+{"id": "rain", "who": ["oswin", "heron"], "when": "rain", "lines": [["oswin", "It is raining."], ["heron", "Item one: yes."]]},
+{"id": "bird", "who": ["heron", "oswin"], "when": "any", "lines": [["heron", "What is it like, being a bird?"], ["oswin", "One is asked about it a great deal."], ["heron", "And the flying?"], ["oswin", "I prefer the bus. One can lie down in it."]]},
+{"id": "night", "who": ["heron", "oswin"], "when": "evening", "lines": [["heron", "You are falling asleep."], ["oswin", "I am not. I am leaning on the evening."], ["heron", "You are leaning on me."], ["oswin", "You were in front of it."]]},
+{"id": "new", "who": ["oswin", "heron"], "when": "any", "lines": [["oswin", "The new one is nice."], ["heron", "They brought sparks for the core without being asked."], ["oswin", "They were asked."], ["heron", "They brought them as if they had not been."]]},
+{"id": "key", "who": ["pixel", "heron"], "when": "any", "lines": [["pixel", "Do you have the key?"], ["heron", "Which one? I have a list of keys."], ["pixel", "Nobody has ever asked me that before."]]},
+{"id": "sides", "who": ["pixel", "oswin"], "when": "evening", "lines": [["pixel", "Oswin, are you guarding something?"], ["oswin", "My eyelids. They are heavily outnumbered."], ["pixel", "I shall take the left one."]]},
+{"id": "stay", "who": ["ember", "pixel"], "when": "any", "lines": [["ember", "Will you stay a while, little one?"], ["pixel", "I have stood here since seven."], ["ember", "Good. Then sit."]]},
+{"id": "squelch", "who": ["heron", "pixel"], "when": "rain", "lines": [["heron", "You squelch."], ["pixel", "In sixteen places."], ["heron", "I have a list for that. And a towel."]]}
+]}

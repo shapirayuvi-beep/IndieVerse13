@@ -22,7 +22,7 @@ func come(id: String, at: Vector2) -> Neighbour:
 	folks[id] = n
 	g.world.add_child(n)
 	n.act = g.world.add_act(at, func() -> String: return Words.t("act.talk", {"name": Cast.one(id)["name"]}) if not n.inside and not n.held and g.life.person(id)["met"] else "", talk.bind(id), 1.6, 1.75)
-	if id != "ember":
+	if (Cast.one(id)["day"] as Array).any(func(r: Array) -> bool: return r[1] == "home"):      # Old Ember never goes home
 		var home: Array = Cast.one(id)["home"]
 		g.world.add_act(Vector2(home[0], home[1]), func() -> String: return Words.t("act.home") if g.life.person(id)["met"] and n.at.distance_to(Vector2(home[0], home[1])) > 1.6 or n.inside else "", knock.bind(id), 1.2, 1.6)
 	return n
@@ -121,7 +121,7 @@ func _ways(id: String) -> PackedStringArray:
 		out.append("here")
 	elif not Talk.favour(life, id).is_empty():
 		out.append("help")
-	if life.step == "over" and life.person(id)["offer_day"] != life.day and life.finder.may_offer(life.clock.seconds()):
+	if life.step == "over" and Talk.may_game(life, id):
 		out.append("game")
 	elif Talk.may_give(life, id) and not life.pockets.slots.is_empty():
 		out.append("gift")
@@ -161,19 +161,24 @@ func _game(id: String) -> String:
 
 
 # ------------------------------------------------------------------ what they say to each other
+## both are here, at rest and near each other, and we are close enough to hear it
+func _together(two: Array) -> bool:
+	if not two.all(func(id: String) -> bool: return folks.has(id) and not folks[id].held and not folks[id].inside and folks[id].there()):
+		return false
+	return folks[two[0]].at.distance_to(folks[two[1]].at) <= 4.0 and folks[two[0]].at.distance_to(g.world.who.at) <= NEAR
+
+
 func _overhear() -> void:
-	if not folks.has("heron") or not folks.has("oswin") or g.life.clock.story >= 20.6:
-		return
-	var a: Neighbour = folks["heron"]
-	var b: Neighbour = folks["oswin"]
-	if a.held or b.held or a.inside or b.inside or not a.there() or not b.there() or a.at.distance_to(b.at) > 4.0 or a.at.distance_to(g.world.who.at) > NEAR or not g.free_now():
+	if g.life.clock.story >= 20.6 or not g.free_now():
 		return
 	var part_: String = Clock.part(g.world.hour)
-	var rows: Array = Cast.overheard().filter(func(r: Dictionary) -> bool: return r["id"] not in g.life.heard and (r["when"] in ["any", part_] or (r["when"] == "rain" and g.world.sky.x > 0.2)))
+	var rows: Array = Cast.overheard().filter(func(r: Dictionary) -> bool: return r["id"] not in g.life.heard and (r["when"] in ["any", part_] or (r["when"] == "rain" and g.world.sky.x > 0.2)) and _together(r["who"]))
 	if rows.is_empty():
 		return
 	_listening = true
 	var r: Dictionary = rows[_dice.randi_range(0, rows.size() - 1)]
+	var a: Neighbour = folks[r["who"][0]]
+	var b: Neighbour = folks[r["who"][1]]
 	g.life.heard.append(r["id"])
 	for l: Array in r["lines"]:
 		var n: Neighbour = folks[l[0]]

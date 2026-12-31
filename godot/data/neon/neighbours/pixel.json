@@ -1,0 +1,78 @@
+{"id": "pixel", "name": "Sir Pixel", "kind": "neon_knight", "coat": "6b4fd0", "scarf": "e2ab4a", "hum": "glass", "pitch": 0.9, "birthday": "08-08",
+"game": "rookruin",
+"manner": "a brave and very polite knight made of cubes; asks everybody for the key, then apologises",
+"about": "A knight from a board that crumbles. Loses a cube now and then, and thanks whoever finds it.",
+"knows": ["Asks for a key before he has said good morning. There is no door. He is sorry about it every time.", "Never steps on the lines between the paving stones. Where he comes from, that is how one falls.", "Has a castle at home. Most of it is still there."],
+"loves": ["fire_ring_stone", "stone", "acorn_beetle"], "likes": ["probe_screw", "cabin_nail", "apple", "button_minnow", "boot"], "dislikes": ["feather"],
+"home": [3.9, 3.4], "home_turn": -90,
+"day": [[7, "watch", "stand"], [11, "arcade", "look"], [13, "stool", "sit"], [15, "tree", "look"], [18, "core", "sit"], [22, "home", "in"]],
+"rain": [[7, "stool", "sit"], [10, "arcade", "look"], [14, "watch", "stand"], [17, "stool", "sit"], [22, "home", "in"]],
+"hello": {"dawn": ["Halt! Who goes ... ah. You go. Good. It is early for a siege."], "morning": ["Good morning! Do you have the key? No? Forgive me. It is a habit.", "Good day, neighbour. All corners are quiet."], "midday": ["Well met! I am off duty, but I have not told the helmet."], "afternoon": ["Hail! I was just guarding that lamp. It is doing very well.", "Ah, a friend. I counted your steps. There were exactly enough."], "evening": ["Good evening. Sit with me? I have saved you a square.", "You come at the best hour. Nobody attacks at supper."], "night": ["Shh. The street is sleeping, and I am standing very quietly at it."]},
+"chat": {
+"any": [
+"Do you have the key? ... Forgive me. There is no door here. I keep asking so that I do not forget how.",
+"I lost a cube on the way here. If you meet one that looks brave, it is mine.",
+"My armour does not rust. It only becomes a little less sharp at the edges. We all do.",
+"A knight moves two forward and one to the side. It makes shopping very difficult.",
+"I bowed to a parking meter this morning. It had a very serious face.",
+"Everything here is round! Cups, lamps, people. I had to sit down the first time I saw a ball.",
+"I have sworn to protect this street. The street has not asked me to. That is what makes it an oath.",
+"My shield? I lent it to the noodle cook. It makes an excellent lid.",
+"Once I waited four hundred years beside a door. Then somebody came and pushed it. It had never been locked.",
+"I do not dance. I change places in an orderly way, to music.",
+"Somebody asked how many sides I have. I said: yours. It was the best thing I have ever said and nobody wrote it down.",
+"There is a flower growing out of my left boot. I have knighted it.",
+"I practise being brave with small things. Today I opened a letter that looked official.",
+"When I sneeze, I have to be counted.",
+"The plume is pink because the washing went wrong. By now I would fight anybody who wanted to change it.",
+"I tried to draw a circle. It came out as a very hopeful square.",
+"A dragon wrote to me last week. She wants to know how the weather is. We were never really enemies, we only had the same appointment."],
+"morning": [
+"In the morning I walk once round the square and wish every lamp a good day. They have had a long night.",
+"I polish myself at seven. It takes until eight, because I am many.",
+"Breakfast is one egg. I salute it first."],
+"midday": [
+"At noon my shadow stands exactly under me. It is the only time that we are the same height.",
+"The noodles are too round for my fork. I have declared a truce."],
+"afternoon": [
+"I look at that tree every afternoon. It is made like me. We do not talk about it, but we both know.",
+"The machines in the arcade let you begin again as often as you like. I find that extremely noble of them.",
+"This is the hour when princesses used to be fetched. Now they drive themselves, and quite right too."],
+"evening": [
+"In the evening I sit by the core and take one glove off. That is as wild as I get.",
+"Listen. Nobody shouts 'to the walls'. I shall never get tired of that.",
+"Old Ember calls me 'little one'. I am a head taller. I have decided to grow into it."],
+"night": [
+"At night I leave the light on in my capsule. Not for me. For the flower.",
+"I dream in very few colours, but they are good ones."],
+"rain": [
+"Rain gets in between the cubes. By evening I shall squelch in sixteen places.",
+"I like the rain here. It falls in straight lines. It has had an education.",
+"I offered the umbrella my arm. We are going about together now."],
+"wind": ["The wind took two pixels of my plume. I saluted. It seemed to need them."],
+"net": ["A net! At home we caught cannonballs with those. Yours is better employed."],
+"rod": ["You wait at the water without a sword? That takes more courage than you know."],
+"spade": ["You lift the paving stones, look, and put them back? Where I come from, they do not come back."],
+"game": [
+"At home, whoever takes a piece loses the ground under it. One learns to ask whether it is worth it.",
+"The rook over there is an old friend. We have knocked each other down for years. He always helps me up.",
+"The best move in our game is sometimes to leave somebody standing. It took me a long while to see that.",
+"Late in a round there are only five or six squares left. It becomes very quiet, and one gets to know each other."],
+"level2": [
+"I have put you on my list of people to be rescued first. It is a short list. The flower is on it as well.",
+"I walked past your house and stood guard for a moment. Four hours. It was a very nice moment."],
+"level3": [
+"I have never told anybody: I do not know what the key is for. They gave me the question, not the answer.",
+"You may call me Pixel. The 'Sir' is only there to hold up the helmet."],
+"level4": ["I should like you to have a cube of mine. It is from the shoulder you leaned on. It has been no use to me since, it only wants to go back there."]},
+"gifts": {"love": ["For ... for me? Wait. I must kneel. It takes a moment. There.", "A stone that stays where it is! You cannot know what that means to somebody like me."], "like": ["A worthy gift! It shall have its own square.", "I thank you. I shall carry it in the hand that is not for waving."], "fine": ["How kind. Is it a key? No. Never mind, I like it just the same.", "Thank you, neighbour. I shall guard it until I find out what it does."], "dislike": ["Ah. A feather. They tickle between the cubes, and then I have to be counted. But it was bravely given. Thank you."]},
+"favours": [
+{"id": "wall", "want": "stone", "n": 3, "ask": "I am building a castle. A small one, for the flower. Could you find me three stones?", "thanks": "Three! That is a wall, a gate, and a friend for the gate.", "back": "acorn"},
+{"id": "lunch", "want": "apple", "n": 2, "ask": "The dragon writes that she is coming to tea. She eats apples now. Would you find me two?", "thanks": "Splendid. One for her, and one to roll towards her, so that she knows it is meant kindly.", "back": "stone"}],
+"story": [
+{"level": 1, "pages": ["I have a castle, you know. It has four towers. It had four towers.", "Every time somebody won, a piece of it went. I used to stand at the window and wave to the piece.", "Then one evening I thought: what if I go for a walk before it is my turn? And so I came down this street."]},
+{"level": 2, "pages": ["You remember the castle. I went back to look.", "It is smaller. But somebody has put a chair in the tower that is left, and a cup. The rook has moved in.", "He said: 'I kept your side free.' We sat there. Nobody moved for a whole evening. I believe that is called a draw. It was the best game we ever played."]}],
+"own_game": [
+"I must confess something. I come from a game, it is where I come from, castle and all. It is called {game}. Would you like to see it?",
+"You ask why I never step on the lines? That is because of where I come from. {game}, it is called. Each time somebody is taken, a piece of the board falls away. Shall I show you?",
+"This is where I come from: {game}. It is about thinking before one hits. I may be a little biased, I am on the cover."]}

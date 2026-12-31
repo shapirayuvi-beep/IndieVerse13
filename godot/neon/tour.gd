@@ -89,10 +89,31 @@ func _shots(to: String) -> void:
 		for h: String in hours:
 			if h != "":
 				city.hour = float(h)
+			game.company.day_begins()
 			for i: int in 14:
 				_step(Vector2.ZERO, false, 0.03)
 				await get_tree().process_frame
 			await _picture(to, (v[0] as String) + ("" if h == "" else "-" + h))
+	for id: String in game.company.folks:                      # --only=heron: how they look from close by, as in a talk
+		if not only.has(id):
+			continue
+		for h: String in hours:
+			city.hour = float(h) if h != "" else city.hour
+			game.company.day_begins()
+			var n: Neighbour = game.company.folks[id]
+			var f: Vector2 = Vector2.from_angle(PI * 0.5 - n.facing)
+			who.at = n.at + f.rotated(-0.4) * 1.3
+			who.busy = ""
+			city.eye.level = 0
+			city.eye.turn = roundi(((who.at - n.at).angle_to(Vector2(0, 1)) + 0.5) / (TAU / 12.0))
+			_step(Vector2.ZERO, false, 0.016)
+			game.company.face(id)
+			city.eye.jump((n.position + who.position) * 0.5)
+			for i: int in 70:                                 # as long as a movement needs to begin
+				_step(Vector2.ZERO, false, 0.016)
+				await get_tree().process_frame
+			await _picture(to, id + "-" + h)
+			game.company.part(id)
 	folder = ""
 	_end()
 

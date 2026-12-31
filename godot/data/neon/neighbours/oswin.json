@@ -1,0 +1,83 @@
+{"id": "oswin", "name": "Oswin", "kind": "neon_oswin", "coat": "6f5aa8", "scarf": "e0a83e", "hum": "reed", "pitch": 1.0, "birthday": "11-03",
+"game": "moths",
+"manner": "sleepy philosopher; begins large thoughts and does not always reach the end of them",
+"about": "An owl. Drives the night bus, asleep, and would rather you did not mention it.",
+"knows": ["Has driven the night bus for years and has never seen the way.", "Reads books from the middle, so that both ends are a surprise.", "Goes to bed at nine. For an owl this is a delicate matter."],
+"loves": ["feather", "campfire_moth", "acorn_beetle"], "likes": ["mushroom", "acorn", "apple", "fire_ring_stone", "root_like_you"], "dislikes": ["probe_screw"],
+"home": [-6.2, -13.9], "home_turn": 180,
+"day": [[8, "stop", "sit"], [10.5, "tree", "read"], [13, "stop", "doze"], [15, "rail", "look"], [18, "core", "sit"], [21, "home", "in"]],
+"rain": [[8, "home", "in"], [11, "stool", "sit"], [14, "stop", "sit"], [17, "stool", "sit"], [21, "home", "in"]],
+"hello": {"dawn": ["Oh. It is you. Or it is early. Possibly both."], "morning": ["Good morning. I slept wonderfully, I believe. One is never there to see it.", "Ah. Hello. I was just about to think."], "midday": ["Hello. Is it still today?"], "afternoon": ["Mm? Yes. Hello. I was resting my eyes on the towers.", "There you are. I had a thought for you and I have put it down somewhere."], "evening": ["Good evening. It is getting ... what is the word. Late.", "Come, sit. The core is saying something long."], "night": ["Mmm? No, no. I was awake. I was awake downwards."]},
+"chat": {
+"any": [
+"I have been thinking about doors. A door is a wall that has learned to listen.",
+"People ask an owl for wisdom. I tell them to go to bed. It is nearly always right.",
+"Moss is only a very small garden that is not in a hurry.",
+"I began a book about patience. I shall finish it when it is ready.",
+"If you sit still long enough, things come to you. Mostly beetles.",
+"I once had a wonderful idea in a dream. I wrote it down in the dream as well. That was the mistake.",
+"The bus knows the way. I have never asked it which way.",
+"A cup of tea is a small pond with good manners.",
+"I do not snore. I have been told that I hoot. That is quite different and it is traditional.",
+"Somebody said that time flies. I have never seen it do so. It walks past the bus, and it nods.",
+"I do not lose things. I let them have an afternoon to themselves.",
+"What is a question, when you leave out the answer? A walk, I think.",
+"There are two kinds of silence. One is empty. The other has somebody in it.",
+"I tried to count to a thousand once. Around forty I met a very interesting number and we stayed there.",
+"A shadow is the only thing that lies down in the right place without looking.",
+"I read the last page first today. It turns out that somebody closes the book.",
+"The moths on my hat? They are not mine. We are only going the same way."],
+"morning": [
+"In the morning all thoughts are the same size. By noon some have grown and some have gone to live elsewhere.",
+"I heard the first trams. They are so sure of themselves. I envied them, and turned over.",
+"A puddle is the street's handwriting. It never says anything unkind."],
+"midday": [
+"I am not asleep. I am listening with my eyes.",
+"Noon is the hour when shadows go home for lunch."],
+"afternoon": [
+"From the railing one can see the edge of everything. It has more windows than I was told.",
+"There is one lit window over there that is always lit. I nod to it. One of us ought to begin."],
+"evening": [
+"This is the hour when I ... when one ... it is a very soft hour.",
+"The core asks nothing. That is why everybody answers it.",
+"Tell me if my eyes close. I would like to know how it ends."],
+"night": ["Is it dark? I thought so. I could hear the colours going."],
+"rain": [
+"Rain on the roof of a bus is the only book that reads itself to you.",
+"It is raining. I am so glad that somebody is doing something.",
+"Each drop falls only once, and none of them practises."],
+"wind": ["The wind turned four pages for me. It reads faster than I do and remembers less."],
+"net": ["You catch them and you look at them and you let them go. I do the same with ideas. Mostly I miss."],
+"rod": ["You wait for something you cannot see to say yes. I believe that is called fishing. Or friendship."],
+"heron_oswin": [
+"Heron asked me to hold a rope. I do not know how it ended. I still have a small mark from it. I am rather proud.",
+"Heron has put me on a list. I asked what it said. It says 'Oswin'. There is a tick beside it."],
+"game": [
+"The desert at home is only there at night. In the morning it is somebody's laundry line, or nothing. I never stayed awake to check.",
+"I led the caravan by falling asleep in the right direction. They told me that nobody had ever done it so well.",
+"The moths go in front. They do not know the way either, but they are so hopeful about it that it comes."],
+"level2": [
+"I like how you walk past. You do it as if you might also not.",
+"I was going to drive on in the spring. Then I thought: which spring? There are so many.",
+"I kept the warm seat over the wheel for you. A beetle has it at the moment."],
+"level3": [
+"May I say something that is not wise at all? I am glad that you live here.",
+"I told that lit window about you. It did not answer, but the curtain was open the next morning. It may have been the wind."],
+"level4": [
+"I had a thought last night, a whole one, with an end. It was: 'here'. That was all of it."]},
+"gifts": {"love": ["Oh. ... Oh. I shall need a moment. It is exactly the size of the place where it was missing.", "This is ... you could not know. How did you know?"], "like": ["How kind. I shall look at it from both sides.", "Thank you. It will sit on the step and we shall be quiet together."], "fine": ["Thank you. I do not understand it yet. That is the best state for a present.", "Ah. A thing. I have so few things that are things."], "dislike": ["It is very ... it has a direction. Things with a direction make me tired. But you carried it all this way. Thank you."]},
+"favours": [
+{"id": "bookmark", "want": "feather", "n": 1, "ask": "I have lost my place. In the book. And a little in general. A feather would help. Trees sometimes have one, if you ask them firmly.", "thanks": "It is one of mine. How wonderful, to be useful twice.", "back": "acorn"},
+{"id": "pillow", "want": "mushroom", "n": 2, "ask": "Would you bring me two mushrooms? One is for the soup. The other one is so that the first is not lonely.", "thanks": "They already seem to know each other.", "back": "apple"},
+{"id": "moth", "want": "campfire_moth", "n": 1, "ask": "There is a moth here that knows how all the stories end. I always miss that part. Could you bring me one? I would only ask it a few things.", "thanks": "It says she found the lighthouse in the end. I had been worrying about that since the spring.", "back": "mushroom"},
+{"id": "acorns", "want": "acorn", "n": 3, "ask": "I should like to plant an avenue. Not a large one. Three acorns, to begin with.", "thanks": "Thank you. Now I only need two hundred years. I have a chair.", "back": "stone"},
+{"id": "warm", "want": "fire_ring_stone", "n": 1, "ask": "My feet are cold in a way that a blanket does not understand. They say that some stones stay warm for a hundred years.", "thanks": "Ah. Yes. It is telling my feet about somebody's fire. They are listening.", "back": "feather"}],
+"story": [
+{"level": 1, "pages": ["You must not think that I am lazy. I am an owl. We are made for the night.", "Only the night is so ... it is dark, you see. And warm. And then it is morning.", "I would rather you did not tell the others. A night driver who goes to bed at nine. It is like a lamp that is afraid of ... of ..."]},
+{"level": 2, "pages": ["Somebody asked me yesterday which star is my favourite.", "I said: 'the left one'. They nodded. They thought it was wisdom.", "I have never seen one. I have read about them. In the book they are only little dots, and the dots have names."]},
+{"level": 3, "pages": ["I tried last night. I drank three cups of tea and I stood on one leg.", "I woke up on the other one.", "It is quite all right. The day has a star as well. It is only very near and one may not look at it."]},
+{"level": 4, "pages": ["Sit down. No, here, beside me. It is the most remarkable thing.", "Last night I dreamt that you woke me. You said: 'Oswin, look up.' And I did.", "And when I opened my eyes I was on the step of the bus, and it was all there. All of it. Nobody had told me that it was so ... that there were so many who also could not sleep.", "I do not know whether you were there. It felt as if you were. So I say thank you in any case."]}],
+"own_game": [
+"I ought to tell you where I come from. It is a game. It is called {game}, and one travels at night. I slept through most of it. Would you like to look?",
+"You wonder about the moths. They are from where I come from, a game named {game}. There is a desert in it that only exists after sunset. Shall I show you, before I ...",
+"I have never seen the end of {game}, and it is where I come from. If you play it, would you tell me? Of course I find it beautiful. It is home."]}

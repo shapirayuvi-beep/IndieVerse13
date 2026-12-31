@@ -11,6 +11,17 @@ const LIGHTS: Array[Color] = [Color("ffb673"), Color("ff7eb0"), Color("6fdcff"),
 ## in the room: from the street through the wall that is not drawn then, from the back wall towards the window, and up on the loft. from, to, how near things may come
 const HOME_EYES: Array[Array] = [[Vector3(5.75, 2.75, -17.5), Vector3(12.0, 1.30, -17.5), 2.75], [Vector3(14.25, 1.95, -16.75), Vector3(8.8, 1.20, -18.1), 0.12], [Vector3(9.35, 4.45, -17.9), Vector3(14.0, 3.35, -18.1), 2.4]]
 
+const NO_BONES: PackedStringArray = ["neon_ember", "neon_pip", "neon_moss"]
+static var SPOTS: Dictionary[String, Array] = {
+	"keeper": [Vector2(2.1, -18.0), -46.0], "watch": [Vector2(2.8, -13.3), -20.0], "arcade": [Vector2(-3.7, 8.7), -90.0], "tree_pixel": [Vector2(-3.5, -14.6), -138.0], "tree": [Vector2(-3.95, -16.05), 73.0, -0.02],
+	"core_heron": _cushion(0), "core_pixel": _cushion(2), "core_oswin": _cushion(3), "core": _cushion(5),
+	"stool_pixel": [Vector2(-3.83, 1.3), -90.0, 0.22], "stool_heron": [Vector2(-3.83, 0.2), -90.0, 0.22], "stool_oswin": [Vector2(-3.83, -0.9), -90.0, 0.22], "stool": [Vector2(-3.83, -2.0), -90.0, 0.22],
+	"quay": [Vector2(1.6, -27.8), 180.0], "bench": [Vector2(4.0, -26.05), 180.0, 0.0], "repairs": [Vector2(3.7, -7.3), 90.0], "rail": [Vector2(3.2, -22.7), 180.0], "rail_oswin": [Vector2(-3.4, -22.7), 180.0], "stop": [Vector2(-6.2, -13.75), 180.0],
+}
+## the homes that come during the first evening: model, place, what stands in the way then
+const HOMES: Dictionary[String, Array] = {"heron": ["neon_boat", Vector3(-4.1, -1.75, -29.45), Rect2()], "oswin": ["neon_bus", Vector3(-6.5, 0.0, -12.4), BUS_WALL]}
+const BUS_WALL: Rect2 = Rect2(-8.5, -13.36, 4.0, 1.92)
+
 var street: Street
 var loft: NeonMap = NeonMap.new()      ## the same house one floor higher; only we go there
 var ours: bool = false                 ## the key of the house is in our pocket
@@ -137,6 +148,68 @@ func hearth() -> Vector2:
 	return CORE
 
 
+func play_side() -> float:
+	return 0.25
+
+
+func play_far() -> float:
+	return 3.0
+
+
+## a person is a file: "kind" is the model, "coat" and "scarf" its two dyes. A model without bones breathes and hops
+func body(id: String) -> Node3D:
+	var q: Dictionary = Cast.one(id)
+	var kind: String = q["kind"]
+	if kind not in NO_BONES:
+		return NeonPaint.someone(kind, Color.html(q["coat"]), Color.html(q["scarf"]))
+	return NeonPaint.thing(kind)
+
+
+func followers(id: String) -> Array[Node3D]:
+	var out: Array[Node3D] = []
+	for k: String in Cast.one(id).get("small", []):
+		out.append(NeonPaint.thing(k))
+	return out
+
+
+func thing(called: String) -> Node3D:
+	return NeonPaint.thing("neon_" + called) if NeonPaint.has("neon_" + called) else Art.thing(called)
+
+
+## where one can go, which way one looks there in degrees, and how high the seat is. With _name: only for this one
+func spots() -> Dictionary[String, Array]:
+	return SPOTS
+
+
+## a cushion on the rim of the core
+static func _cushion(i: int) -> Array:
+	var out: Vector2 = Vector2.from_angle((i + 0.5) / 8.0 * TAU)
+	return [CORE + out * 1.68, rad_to_deg(atan2(out.x, out.y)), 0.12]
+
+
+func turn_at_home(id: String) -> float:
+	return deg_to_rad(float(Cast.one(id).get("home_turn", 0.0)))
+
+
+func bring_home(id: String) -> Node3D:
+	if not HOMES.has(id):
+		return null
+	if not homes.has(id):
+		var h: Array = HOMES[id]
+		var n: Node3D = NeonPaint.thing(h[0])
+		n.position = h[1]
+		add_child(n)
+		homes[id] = n
+		for m: MeshInstance3D in n.find_children("*", "MeshInstance3D", true, false):
+			var b: AABB = n.transform * m.transform * m.get_aabb()
+			if b.size.x < 8.0:
+				(eye as NeonEye).things.append(b.grow(0.15))
+		if h[2] != Rect2():
+			map.walls.append(h[2])
+			paths.refresh()
+	return homes[id]
+
+
 func within(a: Act) -> bool:
 	return (a.at.x > 8.9) == indoors() and (a in _above) == upstairs()
 
@@ -237,7 +310,7 @@ func _to_bed(g: Game) -> void:
 func places(g: Game) -> void:
 	for i: int in 5:
 		var z: float = 2.4 - i * 1.1
-		_way(Vector2(-3.83, z), "act.noodles", _eat.bind(z, g), 0.75)
+		add_act(Vector2(-3.83, z), func() -> String: return Words.t("act.noodles") if who.busy != "sit" and _free(Vector2(-3.83, z)) else "", _eat.bind(z, g), 0.75)
 	for i: int in 8:
 		var a: float = (i + 0.5) / 8.0 * TAU
 		var out: Vector2 = Vector2.from_angle(a)

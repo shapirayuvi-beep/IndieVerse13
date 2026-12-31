@@ -17,6 +17,13 @@ func run() -> void:
 	_looks()
 	_skies()
 	_a_life()
+	_files()
+	_own_games()
+	_a_fifth()
+	_make_way()
+	_a_day()
+	Cast.use(Cast.HEARTH)
+	Words.use("")
 
 
 func _hours() -> void:
@@ -175,7 +182,7 @@ func _a_life() -> void:
 	check.call(l.days == days + 1, "and only once")
 	g.save()
 	check.call(FileAccess.get_file_as_bytes(village.path_join("village.json")) == before, "the village on the meadow was not touched")
-	for n: String in DirAccess.get_files_at(g.alone):
+	for n: String in (DirAccess.get_files_at(g.alone) if DirAccess.dir_exists_absolute(g.alone) else PackedStringArray()):
 		DirAccess.remove_absolute(g.alone.path_join(n))
 	DirAccess.remove_absolute(g.alone)
 	DirAccess.remove_absolute(village.path_join("village.json"))
@@ -199,3 +206,216 @@ func _words() -> void:
 		check.call(Words.table().has("act." + id.get_slice("_", 0)), "words for " + id)
 	check.call(n > 5, "%d texts are asked for" % n)
 	Words.use("")
+
+
+const HERE: String = "res://data/neon/neighbours"
+
+
+## who lives here: the files alone
+func _files() -> void:
+	var wrong: PackedStringArray = DataCheck.neighbours(HERE, NeonWorld.SPOTS, true)
+	check.call(wrong.is_empty(), "the four files are whole: " + "; ".join(wrong.slice(0, 6)))
+	Cast.use(Cast.HEARTH)
+	var much: int = DataCheck.lines(Cast.one("heron")).size()
+	Cast.use(HERE)
+	check.call(Cast.all() == PackedStringArray(["ember", "heron", "oswin", "pixel"]), "four live here: %s" % [Cast.all()])
+	var no: RegEx = RegEx.create_from_string("(?i)\\b(meadow|forest|sea|tent|ship|campfire)s?\\b")
+	for id: String in Cast.all():
+		var all: PackedStringArray = DataCheck.lines(Cast.one(id))
+		if id in ["heron", "oswin"]:
+			check.call(all.size() >= much, "%s has %d lines, on the meadow Heron has %d" % [id, all.size(), much])
+		for s: String in all:
+			var m: RegExMatch = no.search(s)
+			check.call(m == null, "nothing of the meadow in: " + s)
+	var p: Dictionary = Cast.one("pixel")
+	check.call(DataCheck.lines(p).size() >= 60 and p["favours"].size() == 2 and p["loves"].size() == 3 and p["dislikes"].size() == 1, "Sir Pixel is a whole person: %d lines" % DataCheck.lines(p).size())
+
+
+func _life(hour: float = 12.0) -> Life:
+	var l: Life = Life.new()
+	l.step = "over"
+	l.clock.story = -1.0
+	l.clock.now = func() -> float: return 20000.0 * 86400.0 + hour * 3600.0
+	return l
+
+
+func _dice(n: int) -> RandomNumberGenerator:
+	var d: RandomNumberGenerator = RandomNumberGenerator.new()
+	d.seed = n
+	return d
+
+
+## each speaks only of the game they come from
+func _own_games() -> void:
+	Cast.use(HERE)
+	var around: Dictionary = {"hour": 12.0, "rain": 0.0, "wind": 0.0}
+	var from: Dictionary = {"pixel": "rookruin", "heron": "saltwind", "oswin": "moths", "ember": "snowdrop"}
+	for id: String in from:
+		check.call(Cast.of_game(from[id]) == PackedStringArray([id]), "%s comes from %s" % [id, from[id]])
+		for turn: int in 8:
+			var l: Life = _life()
+			Talk.hello(l, id, around, _dice(turn))
+			check.call(not Talk.may_game(l, id) and Talk.game(l, id, _dice(turn)).is_empty(), id + " does not begin with it")
+			Talk.hello(l, id, around, _dice(turn))
+			var o: Dictionary = Talk.game(l, id, _dice(turn))
+			check.call(o.get("id") == from[id] and (o["words"] as String).contains("where I come from") and (o["words"] as String).contains(l.finder.catalog.games[from[id]]["title"]), "%s: %s" % [id, o.get("words")])
+			var other: String = "heron" if id != "heron" else "pixel"
+			for i: int in 2:
+				Talk.hello(l, other, around, _dice(i))
+			check.call(Talk.game(l, other, _dice(turn)).is_empty(), "nobody else within ten minutes")
+			var was: Callable = l.clock.now
+			l.clock.now = func() -> float: return was.call() + 601.0
+			check.call(Talk.game(l, other, _dice(turn)).get("id") == from[other], "and then they may")
+			l.clock.now = func() -> float: return was.call() + 86400.0 * 3
+			l.day += 3
+			check.call(Talk.may_game(l, id), "who said 'later' is asked again another day")
+			l.finder.memory["wish" if turn % 2 else "passed"].append(from[id])
+			check.call(not Talk.may_game(l, id) and Talk.game(l, id, _dice(turn)).is_empty(), "and after a yes or a no never again")
+	var w: Life = _life()
+	w.finder.memory["wish"].append("rookruin")
+	check.call("game" in Talk._pools(w, "pixel", around) and "game" not in Talk._pools(w, "heron", around), "who comes from a game you wished for tells of it")
+	Cast.use(Cast.HEARTH)
+	var seen: Dictionary = {}
+	for i: int in 30:
+		var l: Life = _life()
+		l.finder.dice.seed = i
+		seen[Talk.game(l, "heron", _dice(i)).get("id", "")] = true
+	check.call(seen.size() > 3 and not seen.has(""), "on the meadow they still speak of many games: %d" % seen.size())
+
+
+## a new person is a file and nothing else
+func _a_fifth() -> void:
+	var to: String = "user://test_cast_%d" % OS.get_process_id()
+	DirAccess.make_dir_recursive_absolute(to)
+	for f: String in DirAccess.get_files_at(HERE):
+		if f.ends_with(".json"):
+			DirAccess.copy_absolute(HERE.path_join(f), to.path_join(f))
+	var q: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(HERE + "/pixel.json"))
+	q.merge({"id": "guest", "name": "The Guest", "kind": "neon_fox", "game": "lanternfall", "home": [3.9, 6.8], "day": [[6, "bench", "sit"], [12, "stool", "sit"], [20, "home", "in"]], "rain": [[6, "stool", "sit"], [20, "home", "in"]]}, true)
+	q["own_game"] = ["One: {game} is where I come from.", "Two: {game} is where I come from.", "Three: {game} is where I come from."]
+	if Shelf.one("games", "lanternfall").is_empty():
+		q["game"] = Shelf.rows("games").filter(func(g: Dictionary) -> bool: return g["id"] not in ["rookruin", "saltwind", "moths", "snowdrop"])[0]["id"]
+	var f2: FileAccess = FileAccess.open(to.path_join("guest.json"), FileAccess.WRITE)
+	f2.store_string(JSON.stringify(q))
+	f2.close()
+	var g: Game = _game(9.0, to)
+	check.call(g.company.folks.size() == 5 and g.company.folks["guest"].place == "bench" and g.company.folks["guest"].there(), "a fifth one lives here")
+	check.call(g.life.person("guest")["met"] and g.company._ways("guest").has("chat") and Talk.chat(g.life, "guest", g.company.around(), _dice(1)) != "", "and talks")
+	g.life.person("guest")["talks"] = 2
+	check.call(g.company._ways("guest").has("game") and Talk.game(g.life, "guest", _dice(2)).get("id") == q["game"], "and tells where they come from")
+	_away(g)
+	for f: String in DirAccess.get_files_at(to):
+		DirAccess.remove_absolute(to.path_join(f))
+	DirAccess.remove_absolute(to)
+
+
+## the whole game with everybody in it, without a clock that runs
+func _game(hour: float, folder: String = HERE, rain: float = 0.0) -> Game:
+	var g: Game = (load("res://neon/neon.tscn") as PackedScene).instantiate()
+	g.alone = "user://test_neon_%d" % OS.get_process_id()
+	tree.root.add_child(g)
+	Cast.use(folder)
+	var l: Life = _life(hour)
+	l.at = NeonWorld.START
+	g.begin(l)
+	g.set_process(false)
+	g.world.set_process(false)
+	g.world.hour = hour
+	g.world.sky.x = rain
+	g.company.day_begins()
+	return g
+
+
+func _away(g: Game) -> void:
+	for n: String in (DirAccess.get_files_at(g.alone) if DirAccess.dir_exists_absolute(g.alone) else PackedStringArray()):
+		DirAccess.remove_absolute(g.alone.path_join(n))
+	DirAccess.remove_absolute(g.alone)
+	g.free()
+
+
+## somebody stands in the door, at a stool, on the steps: we still get by within two seconds
+func _make_way() -> void:
+	var g: Game = _game(9.0)
+	var w: Traveller = g.world.who
+	var n: Neighbour = g.company.folks["oswin"]
+	n.held = true
+	for t: Array in [["the door of the house", Vector2(7.4, -15.9), Vector2(5.2, -15.9)], ["the way out of a stool", Vector2(-3.25, 1.3), Vector2(-1.6, 1.3)], ["the steps to the water", Vector2(0.0, -24.4), Vector2(0.0, -22.4)], ["down the steps", Vector2(0.0, -24.0), Vector2(0.0, -26.6)]]:
+		n.at = t[1].lerp(t[2], 0.45)
+		n.stay()
+		n._aside = Vector2.INF
+		w.busy = ""
+		w.at = t[1]
+		w.going = Vector2.ZERO
+		var left: float = 0.0
+		while w.at.distance_to(t[2]) > 0.25 and left < 6.0:
+			w.walk((t[2] - w.at).normalized(), false, 0.02)
+			n.live(0.02, 9.0, false)
+			left += 0.02
+		var free: float = (t[1] as Vector2).distance_to(t[2]) / 1.6
+		check.call(left < free + 2.0, "past somebody at %s: %.1f s" % [t[0], left])
+		check.call(g.world.paths.is_open(n.at, 0.2), "who stands in nothing afterwards")
+	# and the eye goes into no bus and no boat
+	var eye: NeonEye = g.world.eye as NeonEye
+	var inside: int = 0
+	for p: Vector2 in [Vector2(-4.0, -14.2), Vector2(-3.8, -11.6), Vector2(-3.2, -27.7), Vector2(-1.0, -27.6), Vector2(-3.5, -13.0)]:
+		for t: int in 12:
+			eye.turn = t
+			eye.jump(g.world.on_land(p, 0.0))
+			inside += int(eye.things.any(func(b: AABB) -> bool: return b.has_point(eye.at())))
+	var near: float = 9.0
+	for id: String in g.company.folks:
+		var who: Neighbour = g.company.folks[id]
+		who.live(0.02, 12.0, false)
+		for t: int in 12:
+			eye.turn = t
+			w.at = who.at + Vector2.from_angle(PI * 0.5 - who.facing) * 1.2
+			eye.close = Vector3.INF
+			eye.jump(g.world.on_land(w.at, 0.0))
+			eye.close = g.world.on_land((w.at + who.at) * 0.5, 0.0)
+			eye.jump(eye.close)
+			near = minf(near, eye.at().distance_to(eye.close))
+	eye.close = Vector3.INF
+	check.call(near > 3.0, "in a talk the eye finds room for both: %.1f m" % near)
+	check.call(eye.things.size() >= 2 and inside == 0, "the eye stands in no bus and in no boat: %d" % inside)
+	_away(g)
+
+
+## the four through a whole day, dry and wet: nobody late, nobody in anything, nobody in anybody
+func _a_day() -> void:
+	for rain: float in [0.0, 1.0]:
+		var g: Game = _game(6.0, HERE, rain)
+		g.world.who.at = Vector2(0.0, 10.8)
+		var hours: Array[float] = []
+		for id: String in Cast.all():
+			for r: Array in Cast.one(id)["rain" if rain > 0.0 else "day"]:
+				if float(r[0]) not in hours:
+					hours.append(float(r[0]))
+		hours.sort()
+		var late: float = 0.0
+		var in_things: Dictionary = {}
+		var close: Dictionary = {}
+		for h: float in hours:
+			g.world.hour = h
+			var t: float = 0.0
+			for i: int in 6000:
+				g.company.live(0.05)
+				t += 0.05
+				for id: String in g.company.folks:
+					var n: Neighbour = g.company.folks[id]
+					if not n.there() and not g.world.paths.is_open(n.at, 0.16) and n._way.size() > 1 and n.at.distance_to(n._way[-1]) > 0.9 and t > 1.5:
+						in_things["%s at %s to %s" % [id, n.at.snapped(Vector2(0.1, 0.1)), n.place]] = true
+				if t > 1.0 and g.company.folks.values().all(func(n: Neighbour) -> bool: return n.there()):
+					break
+			late = maxf(late, t)
+			for i: int in 20:
+				g.company.live(0.05)
+			var here: Array = g.company.folks.values().filter(func(n: Neighbour) -> bool: return not n.inside)
+			for a: Neighbour in here:
+				check.call(a.at.distance_to(a.spot()) < 0.05, "%s is at %s at %s" % [a.id, a.place, h])
+				for b: Neighbour in here:
+					if a.id < b.id and a.at.distance_to(b.at) < 0.75:
+						close["%s and %s at %s" % [a.id, b.id, h]] = true
+		check.call(late < 600.0, "nobody is late: %.0f s at the most%s" % [late, ", in the rain" if rain > 0.0 else ""])
+		check.call(in_things.is_empty(), "nobody walks through things: %s" % [in_things.keys().slice(0, 6)])
+		check.call(close.is_empty(), "nobody stands in somebody: %s" % [close.keys()])
+		_away(g)

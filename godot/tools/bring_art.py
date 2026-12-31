@@ -30,7 +30,8 @@ STILL = {
 }
 CLIPS = ('idle', 'idle2', 'walk', 'run', 'talk', 'wave', 'sit', 'sittalk', 'polish', 'stir', 'sweep', 'read')
 FOLK = {'traveller': 'folk_traveller_badger', 'fox': 'folk_critter_fox', 'mouse': 'folk_critter_mouse', 'rabbit': 'folk_critter_rabbit', 'otter': 'folk_traveller_otter', 'owl': 'folk_traveller_owl', 'ram': 'folk_traveller_ram', 'bear': 'folk_critter_bear', 'cat': 'folk_cat_tabby', 'bunny': 'folk_rabbit_lop',
-        'neon_player': 'folk_neon_player', 'neon_knight': 'folk_neon_knight'}
+        'neon_player': 'folk_neon_player', 'neon_knight': 'folk_neon_knight',
+        'neon_heron': 'folk_neon2_heron', 'neon_oswin': 'folk_neon2_oswin', **{f'neon_{k}': f'folk_neon3_{k}' for k in ('fox', 'rabbit', 'mouse', 'bear', 'cube')}}
 TOOLS = {'broom': 'folk_things_broom', 'cup_hand': 'folk_things_cup'}
 SMALL = {'hearth_cabin': 2048}          # the others make do with 1024
 
