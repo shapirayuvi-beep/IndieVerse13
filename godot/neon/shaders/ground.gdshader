@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode specular_disabled;
+#include "res://neon/shaders/city.gdshaderinc"
 // the wet street. What stands on it is seen in it, through the picture of a second eye below the ground (neon/mirror.gd)
 uniform sampler2D below : filter_linear, repeat_disable;
 uniform sampler2D grunge : filter_linear_mipmap_anisotropic, repeat_enable;
@@ -45,5 +46,6 @@ void fragment() {
 	ALBEDO = c * mix(1.0, 0.45, pool);
 	ROUGHNESS = mix(0.55, 0.12, pool);
 	NORMAL = normalize(NORMAL + mat3(VIEW_MATRIX) * vec3(rough_n.x * 0.5 + n.x * 0.5, 0.0, rough_n.y * 0.5 + n.y * 0.5));
-	EMISSION = up * mix(0.30, 0.78, pool) * (0.45 + 0.65 * f);
+	vec3 shine;
+	EMISSION = ALBEDO * lamps(world, vec3(0.0, 1.0, 0.0), vec3(0.0, 1.0, 0.0), 1.0, shine) + up * mix(0.30, 0.78, pool) * (0.45 + 0.65 * f);
 }

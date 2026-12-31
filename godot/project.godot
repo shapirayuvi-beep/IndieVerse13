@@ -56,3 +56,31 @@ wet={
 "type": "vec4",
 "value": Vector4(0, 0, 0, 0)
 }
+city_neon={
+"type": "float",
+"value": 1.0
+}
+city_windows={
+"type": "float",
+"value": 1.0
+}
+city_wet={
+"type": "float",
+"value": 1.0
+}
+city_rain={
+"type": "float",
+"value": 1.0
+}
+city_core={
+"type": "vec4",
+"value": Vector4(2.75, 1.53, 0.4, 0)
+}
+city_low={
+"type": "vec4",
+"value": Vector4(0.21, 0.06, 0.26, 0)
+}
+city_top={
+"type": "vec4",
+"value": Vector4(0.018, 0.028, 0.085, 0)
+}

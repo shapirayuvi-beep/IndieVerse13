@@ -1,0 +1,26 @@
+{
+"_what": "lamps that never move. kind: neon (signs) or warm (lamps, windows). room: shines only inside that room, and nothing from outside gets in",
+"from": [-10, -2.4, -38], "to": [15, 9.6, 14], "step": [0.25, 0.4, 0.25],
+"rooms": {},
+"lamps": [
+{"at": [-3.3, 2.7, 7.8], "ink": "ff4fb8", "power": 3.2, "reach": 7.5, "kind": "neon"},
+{"at": [-6.0, 2.6, 7.6], "ink": "c46bff", "power": 2.6, "reach": 5.0, "kind": "neon"},
+{"at": [-3.2, 2.5, 0.4], "ink": "ff9a45", "power": 4.6, "reach": 7.5, "kind": "warm"},
+{"at": [-5.6, 2.9, 0.2], "ink": "ffb870", "power": 3.4, "reach": 4.5, "kind": "warm"},
+{"at": [-3.6, 2.6, -7.0], "ink": "8a7bff", "power": 2.6, "reach": 6.5, "kind": "neon"},
+{"at": [-5.7, 2.5, -7.1], "ink": "8dffb0", "power": 2.2, "reach": 4.5, "kind": "neon"},
+{"at": [3.5, 3.0, 7.4], "ink": "ff9ac8", "power": 1.8, "reach": 6.0, "kind": "neon"},
+{"at": [3.4, 2.6, -1.2], "ink": "45d8ff", "power": 2.6, "reach": 6.5, "kind": "neon"},
+{"at": [3.6, 2.6, -6.9], "ink": "45e0ff", "power": 2.8, "reach": 6.5, "kind": "neon"},
+{"at": [5.9, 2.6, -6.9], "ink": "ffd9a8", "power": 3.0, "reach": 5.0, "kind": "warm"},
+{"at": [6.2, 1.95, 3.4], "ink": "ffb673", "power": 2.4, "reach": 4.2, "kind": "warm"},
+{"at": [-4.6, 3.0, -15.6], "ink": "ff6ab8", "power": 3.2, "reach": 7.0, "kind": "neon"},
+{"at": [6.6, 3.2, -16.8], "ink": "ffa860", "power": 3.0, "reach": 7.5, "kind": "warm"},
+{"at": [0.0, 5.7, -9.8], "ink": "ff5fc0", "power": 2.2, "reach": 6.5, "kind": "neon"},
+{"at": [-2.3, 3.4, 6.8], "ink": "ffc78a", "power": 2.0, "reach": 5.0, "kind": "warm"},
+{"at": [2.3, 3.4, 0.6], "ink": "ffc78a", "power": 2.0, "reach": 5.0, "kind": "warm"},
+{"at": [-2.3, 3.4, -7.8], "ink": "ffc78a", "power": 2.0, "reach": 5.0, "kind": "warm"},
+{"at": [2.3, 3.4, -9.5], "ink": "ffc78a", "power": 2.0, "reach": 5.0, "kind": "warm"},
+{"at": [0.0, 7.0, 3.0], "ink": "5a6bff", "power": 2.4, "reach": 11.0, "kind": "neon"},
+{"at": [0.0, 8.0, -14.0], "ink": "4a7bff", "power": 2.4, "reach": 13.0, "kind": "neon"}
+]}

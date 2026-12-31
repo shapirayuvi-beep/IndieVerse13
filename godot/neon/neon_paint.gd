@@ -2,8 +2,10 @@ class_name NeonPaint
 extends RefCounted
 ## Loads the models of the neon street and gives every piece its material (neon/shaders). Models come from tools/make_neon.py
 
+const LIT: PackedStringArray = ["wall", "voxel", "folk", "ground"]
 const SHADER: String = "res://neon/shaders/%s.gdshader"
 
+static var _light: Array = []             ## the lamps as three pictures in space, their corner, their extent
 static var _made: Dictionary[String, ShaderMaterial] = {}
 
 
@@ -16,10 +18,31 @@ static func paint(shader: String, key: String = "", values: Dictionary = {}) -> 
 			m.set_shader_parameter("grunge", Art.tex("neon_grunge"))
 		if shader == "wall":
 			m.set_shader_parameter("grunge_nrm", Art.tex("neon_grunge_nrm"))
+		if shader in LIT:
+			var l: Array = light()
+			for i: int in 5:
+				m.set_shader_parameter(["lamp_neon", "lamp_warm", "lamp_way", "lamp_from", "lamp_size"][i], l[i])
 		for k: String in values:
 			m.set_shader_parameter(k, values[k])
 		_made[id] = m
 	return _made[id]
+
+
+static func light() -> Array:
+	if _light.is_empty():
+		var f: FileAccess = FileAccess.open("res://art/light/street.bin", FileAccess.READ)
+		var n: Vector3i = Vector3i(f.get_32(), f.get_32(), f.get_32())
+		var from: Vector3 = Vector3(f.get_float(), f.get_float(), f.get_float())
+		var size: Vector3 = Vector3(f.get_float(), f.get_float(), f.get_float())
+		for i: int in 3:
+			var all: Array[Image] = []
+			for z: int in n.z:
+				all.append(Image.create_from_data(n.x, n.y, false, Image.FORMAT_RGBAH, f.get_buffer(n.x * n.y * 8)))
+			var t: ImageTexture3D = ImageTexture3D.new()
+			t.create(Image.FORMAT_RGBAH, n.x, n.y, n.z, false, all)
+			_light.append(t)
+		_light.append_array([from, size])
+	return _light
 
 
 static func thing(name: String) -> Node3D:

@@ -17,6 +17,9 @@ func _init(street: Node3D) -> void:
 func _ready() -> void:
 	var a: PackedStringArray = OS.get_cmdline_user_args()
 	s.deaf = true
+	if "--high" in a:
+		NeonLevel.high = true
+		NeonLevel.apply(s.mirror, s._falling)
 	s.set_process(false)
 	for x: String in a:
 		if x.begins_with("--shots="):
@@ -69,12 +72,12 @@ func _bench() -> void:
 		s.eye.jump(Vector3(v[1], 0.0, v[2]))
 		var all: PackedFloat32Array = []
 		var was: int = Time.get_ticks_usec()
-		for i: int in 260:
+		for i: int in 340:
 			s.step(Vector2.ZERO, false, 0.016)
 			s._time += 0.016
 			await get_tree().process_frame
 			var now: int = Time.get_ticks_usec()
-			if i > 60:
+			if i > 100:
 				all.append((now - was) / 1000.0)
 			was = now
 		all.sort()

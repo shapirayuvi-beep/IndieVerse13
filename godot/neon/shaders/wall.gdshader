@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode specular_schlick_ggx;
+#include "res://neon/shaders/city.gdshaderinc"
 // walls and things of the neon street: painted by corner, dirty and wet from one picture. alpha of the corner: how rough
 uniform sampler2D grunge : filter_linear_mipmap, repeat_enable;
 uniform sampler2D grunge_nrm : hint_normal, filter_linear_mipmap, repeat_enable;
@@ -33,5 +34,7 @@ void fragment() {
 	SPECULAR = 0.55;
 	METALLIC = 0.35 * (1.0 - old);
 	float rim = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 4.0);
-	EMISSION = c * rim * vec3(0.16, 0.14, 0.3);
+	vec3 shine, n = normalize(mat3(INV_VIEW_MATRIX) * NORMAL);
+	EMISSION = c * rim * vec3(0.16, 0.14, 0.3) + c * 0.9 * lamps(world, n, normalize(CAMERA_POSITION_WORLD - world), ROUGHNESS, shine);
+	EMISSION += shine * mix(vec3(0.5), c, METALLIC);
 }

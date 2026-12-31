@@ -6,6 +6,8 @@ const UNDER: int = 2                   ## the layer of what the puddle must not 
 
 var eye: Camera3D
 var _of: Camera3D
+var every: int = 1                     ## drawn again every so many frames; between them the puddle keeps its picture
+var _count: int = 0
 var part: float = 0.5                  ## how big the picture is, next to the window
 
 
@@ -31,6 +33,13 @@ func clothe(from: Environment) -> void:
 
 
 func follow() -> void:
+	_count += 1
+	if every > 1:
+		if _count % every != 0:
+			return
+		render_target_update_mode = SubViewport.UPDATE_ONCE
+	elif render_target_update_mode != SubViewport.UPDATE_ALWAYS:
+		render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	var window: Vector2i = Vector2i(Vector2(get_parent().get_viewport().get_visible_rect().size) * part)
 	if size != window:
 		size = window

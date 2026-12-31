@@ -6,6 +6,7 @@ Every corner carries its colour; what the letters u and v mean depends on the ma
   voxel   u: how much it glows, v: how far along a swimming body                       glass   nothing
 Axes are Godot's: y up, the street runs along -z, the evening walk begins near z = 8.
 """
+import json
 import math
 import sys
 
@@ -487,9 +488,20 @@ def grunge(n=512):
     save_png(HERE / 'art/tex/neon_grunge.png', np.stack([big, fine, drip], 2).astype(np.float32)); nn = np.stack([-gx, gy, np.ones_like(gx)], 2); nn /= np.linalg.norm(nn, axis=2, keepdims=True); save_png(HERE / 'art/tex/neon_grunge_nrm.png', (nn * .5 + .5).astype(np.float32))
 
 
+def light():
+    """neon/lamps.json to art/light/street.bin: size, corner, extent, then three pictures in space (half floats, r g b a): signs, lamps, and the way the light comes"""
+    d = json.loads((HERE / 'neon/lamps.json').read_text('utf8')); a, b, s = (np.array(d[q], float) for q in ('from', 'to', 'step')); n = np.round((b - a) / s).astype(int); G = [a[i] + (np.arange(n[i]) + .5) * s[i] for i in range(3)]; Z, Y, X_ = np.meshgrid(G[2], G[1], G[0], indexing='ij'); P = np.stack([X_, Y, Z], 3).astype(np.float32)
+    lin = lambda c: np.where(c <= .04045, c / 12.92, ((c + .055) / 1.055) ** 2.4); inside = {q: np.all((P >= r[:3]) & (P <= r[3:]), 3) for q, r in d['rooms'].items()}; outside = ~np.any(list(inside.values()), 0) if inside else np.ones(P.shape[:3], bool)
+    out = {q: np.zeros(P.shape[:3] + (4,), np.float32) for q in ('neon', 'warm', 'way')}; total = np.full(P.shape[:3], 1e-5, np.float32)
+    for l in d['lamps']:
+        v = np.array(l['at'], np.float32) - P; r = np.linalg.norm(v, axis=3); k = np.maximum(1 - (r / l['reach']) ** 4, 0) ** 2 * np.maximum(r, .3) ** -1.2 * l['power'] * (inside[l['room']] if l.get('room') else outside); c = lin(rgb(l['ink'])); out[l['kind']][..., :3] += k[..., None] * c; w = k * float(c @ (.3, .5, .2)); total += w; out['way'][..., :3] += (w / np.maximum(r, .3))[..., None] * v
+    out['way'] /= total[..., None]; f = HERE / 'art/light/street.bin'; f.write_bytes(np.array(n, '<i4').tobytes() + np.array([*a, *(n * s)], '<f4').tobytes() + b''.join(out[q].astype('<f2').tobytes() for q in ('neon', 'warm', 'way'))); print(f'light {n} from {len(d["lamps"])} lamps, {f.stat().st_size / 1e6:.1f} MB')
+
+
 X = 4.45
 def main():
-    todo = set(sys.argv[1:]) or {'grunge', 'street', 'city', 'flyer', 'koi'}
+    todo = set(sys.argv[1:]) or {'grunge', 'street', 'city', 'flyer', 'koi', 'light'}
+    if 'light' in todo: light()
     if 'grunge' in todo: grunge()
     for f in (city, flyer, koi):
         if f.__name__ in todo: q = Kit(); f(q); q.save('neon_' + f.__name__)

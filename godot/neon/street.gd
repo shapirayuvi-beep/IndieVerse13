@@ -2,12 +2,6 @@ extends Node3D
 ## A sample of the new look: one street inside a computer, one walker, one neighbour, one capsule to live in.
 ## The game that was here before is untouched; PLAY-NEON.bat opens this, PLAY-HEARTH.bat opens the other.
 
-const LAMPS: Array[Array] = [          ## x, y, z, colour, strength, how far
-	[-3.3, 2.7, 7.8, "ff4fb8", 3.2, 7.5], [-6.0, 2.6, 7.6, "c46bff", 2.6, 5.0], [-3.2, 2.5, 0.4, "ff9a45", 4.6, 7.5], [-5.6, 2.9, 0.2, "ffb870", 3.4, 4.5], [-3.6, 2.6, -7.0, "8a7bff", 2.6, 6.5], [-5.7, 2.5, -7.1, "8dffb0", 2.2, 4.5],
-	[3.5, 3.0, 7.4, "ff9ac8", 1.8, 6.0], [3.4, 2.6, -1.2, "45d8ff", 2.6, 6.5], [3.6, 2.6, -6.9, "45e0ff", 2.8, 6.5], [5.9, 2.6, -6.9, "ffd9a8", 3.0, 5.0], [6.2, 1.95, 3.4, "ffb673", 2.4, 4.2],
-	[0.0, 1.5, -16.0, "ffc46a", 5.0, 9.5], [-4.6, 3.0, -15.6, "ff6ab8", 3.2, 7.0], [6.6, 3.2, -16.8, "ffa860", 3.0, 7.5], [0.0, 5.7, -9.8, "ff5fc0", 2.2, 6.5],
-	[-2.3, 3.4, 6.8, "ffc78a", 2.0, 5.0], [2.3, 3.4, 0.6, "ffc78a", 2.0, 5.0], [-2.3, 3.4, -7.8, "ffc78a", 2.0, 5.0], [2.3, 3.4, -9.5, "ffc78a", 2.0, 5.0], [0.0, 7.0, 3.0, "5a6bff", 2.4, 11.0], [0.0, 8.0, -14.0, "4a7bff", 2.4, 13.0],
-]
 const POLES: Array[Vector3] = [Vector3(-2.25, 3.55, 6.8), Vector3(2.25, 3.55, 0.6), Vector3(-2.25, 3.55, -7.8), Vector3(2.25, 3.55, -9.5), Vector3(-3.55, 3.55, -23.3), Vector3(5.45, 3.55, -23.3)]
 const HOME_EYE: Array[Vector3] = [Vector3(1.5, 2.35, 3.5), Vector3(6.6, 1.0, 3.4)]
 
@@ -35,6 +29,7 @@ var _box: PanelContainer
 var _sounds: Sounds
 var _rain: AudioStreamPlayer
 var _time: float = 0.0
+var _falling: MultiMeshInstance3D
 
 
 func _ready() -> void:
@@ -50,6 +45,7 @@ func _ready() -> void:
 	add_child(mirror)
 	mirror.clothe(env)
 	NeonPaint.paint("ground").set_shader_parameter("below", mirror.get_texture())
+	NeonLevel.apply(mirror, _falling)
 	eye.jump(who.position)
 	mirror.follow()
 	if OS.get_cmdline_user_args().size() > 0:
@@ -88,15 +84,6 @@ func _air() -> void:
 	moon.light_energy = 0.28
 	moon.rotation_degrees = Vector3(-62.0, 24.0, 0.0)
 	add_child(moon)
-	for l: Array in LAMPS:
-		var o: OmniLight3D = OmniLight3D.new()
-		o.position = Vector3(l[0], l[1], l[2])
-		o.light_color = Color(l[3] as String)
-		o.light_energy = l[4]
-		o.omni_range = l[5]
-		o.omni_attenuation = 1.2
-		o.light_specular = 0.7
-		add_child(o)
 
 
 func _build() -> void:
@@ -195,6 +182,7 @@ func _drops() -> void:
 	mm.custom_aabb = AABB(Vector3(-10, -1, -26), Vector3(20, 14, 46))
 	var m: MultiMeshInstance3D = MultiMeshInstance3D.new()
 	m.multimesh = mm
+	_falling = m
 	m.material_override = NeonPaint.paint("rain")
 	m.layers = NeonMirror.UNDER
 	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
