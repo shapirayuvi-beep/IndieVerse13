@@ -29,7 +29,7 @@ func _init(game: Game) -> void:
 ## who is here already, when a village is opened
 func set_up() -> void:
 	g.world.fire = [0.28, 0.28, 0.28 + 0.27 * life.wood][mini(Life.EVENING.find(life.step), 2)] if life.wood < WOOD else 1.0
-	var ember: Neighbour = g.company.come("ember", Vector2(8.3, 35.5) if life.step == "land" else g.world.spot("keeper")[0] as Vector2)
+	var ember: Neighbour = g.company.come("ember", _first_place() if life.step == "land" else g.world.spot("keeper")[0] as Vector2)
 	ember.held = life.step == "land"
 	if life.reached("oswin"):
 		_moved_in("heron")
@@ -44,6 +44,25 @@ func set_up() -> void:
 	elif life.step == "letter":
 		_lay("comet_box", 0.0)
 		_box_act()
+
+
+## where Old Ember waits for us, and where the thing from the sky comes down
+func _first_place() -> Vector2:
+	return Vector2(8.3, 35.5)
+
+
+func fell() -> Vector2:
+	return COMET
+
+
+## can something begin now, where we are?
+func _may() -> bool:
+	return true
+
+
+## where somebody waits who cannot come to us
+func _porch() -> Vector2:
+	return g.world.home_door()
 
 
 func _moved_in(id: String) -> void:
@@ -76,11 +95,11 @@ func live(dt: float) -> void:
 		return
 	_since += dt * g.fast
 	_sat = _sat + dt if g.world.who.busy == "sit" else 0.0
-	if life.step == "heron" and (_since > 25.0 or _sat > 5.0):
+	if life.step == "heron" and (_since > 25.0 or _sat > 5.0) and _may():
 		_heron()
-	elif life.step == "oswin" and life.clock.story >= 18.55:
+	elif life.step == "oswin" and life.clock.story >= 18.55 and _may():
 		_oswin()
-	elif life.step == "comet" and life.clock.story >= 20.8:
+	elif life.step == "comet" and life.clock.story >= 20.8 and _may():
 		_comet()
 
 
@@ -118,9 +137,11 @@ func _squeak(i: int, key: String) -> void:
 func _comes_to_us(n: Neighbour) -> void:
 	n.held = true
 	var waited: float = 0.0
-	while n.at.distance_to(g.world.who.at) > 1.75 or not g.free_now():
-		n.go_to(_beside(g.world.who.at, n.at, 1.2), "idle")
+	while n.at.distance_to(g.world.who.at) > 1.75 or not g.free_now() or not _may():
+		n.go_to(_beside(g.world.who.at, n.at, 1.2) if _may() else _porch(), "idle")
 		await g.wait(0.4)
+		if not _may():
+			continue
 		waited += 0.4 * g.fast
 		if waited > 30.0 and g.free_now():        # they must not lose their way
 			n.at = _beside(g.world.who.at, n.at, 1.4)
@@ -167,16 +188,7 @@ func _land() -> void:
 	g.strip.close()
 	await _squeak(1, "evening.land.small")
 	await _squeak(0, "evening.land.small2")
-	await g.strip.say("ember", Words.t("evening.who"))
-	g.strip.close()
-	w.who.act("idle", 0.35)
-	g.look(w.who.position + Vector3(-0.95, 0.1, 0.0), Vector2(10.0, 5.4))
-	var page: Welcome = Welcome.new(life, g.sounds)
-	page.changed.connect(func() -> void: w.who.wear(life.me["kind"], life.me["coat"], life.me["scarf"]))
-	await g.page(page)
-	w.who.act("cheer", 0.35)
-	await g.wait(0.9)
-	g.company.face("ember")
+	await _who_is_it(Vector2(-0.95, 0.0), 0.35)
 	await _say("ember", "evening.tent")
 	life.person("ember")["met"] = true
 	g.company.part("ember")
@@ -185,6 +197,22 @@ func _land() -> void:
 	_done()
 	to("tent")
 	_carry()
+
+
+## a name, a place, a body. aside: how far beside us the eye looks, so that we stand next to the sheet
+func _who_is_it(aside: Vector2, turn: float) -> void:
+	var w: Place = g.world
+	await g.strip.say("ember", Words.t("evening.who"))
+	g.strip.close()
+	w.who.act("idle", turn)
+	g.look(w.who.position + Vector3(aside.x, 0.1, aside.y), Vector2(10.0, 5.4))
+	var page: Welcome = Welcome.new(life, g.sounds)
+	page.who = w.who
+	page.changed.connect(func() -> void: w.who.wear(life.me["kind"], life.me["coat"], life.me["scarf"]))
+	await g.page(page)
+	w.who.act("cheer", turn)
+	await g.wait(0.9)
+	g.company.face("ember")
 
 
 # ------------------------------------------------------------------ 2. the tent
@@ -261,7 +289,13 @@ func feed() -> void:
 	_done()
 	if life.wood >= WOOD:
 		life.warm("ember", 1.0)
+		await _it_burns()
 		to("heron")
+
+
+## what else happens when the light is back
+func _it_burns() -> void:
+	pass
 
 
 # ------------------------------------------------------------------ 4. something falls into the pond
@@ -272,6 +306,26 @@ func _heron() -> void:
 	g.sounds.play("comet", -18.0, 0.6)
 	await _say("ember", "evening.falling")
 	g.company.part("ember")
+	var n: Neighbour = await _boat_comes()
+	_done()
+	_running = true                        # we may walk, and she comes to us
+	await _comes_to_us(n)
+	_scene()
+	g.company.face("heron")
+	await _say("heron", "evening.heron", 0, 2)
+	await g.strip.say("heron", Words.pages("evening.heron")[2], [Words.t("evening.heron.yes"), Words.t("evening.heron.shy")])
+	await _say("heron", "evening.heron.rod")
+	await g.hands.given("rod")
+	g.company.part("heron")
+	life.person("heron")["met"] = true
+	life.warm("heron", 1.0)
+	n.held = false
+	_done()
+	to("oswin")
+
+
+func _boat_comes() -> Neighbour:
+	var w: Place = g.world
 	var boat: Node3D = w.bring_home("heron")
 	var low: Vector3 = boat.position
 	g.look(Vector3(30.9, 1.2, 21.8), Vector2(18.0, 14.0))
@@ -296,21 +350,7 @@ func _heron() -> void:
 	n.stay()
 	await g.wait(1.3)
 	rings.queue_free()
-	_done()
-	_running = true                        # we may walk, and she comes to us
-	await _comes_to_us(n)
-	_scene()
-	g.company.face("heron")
-	await _say("heron", "evening.heron", 0, 2)
-	await g.strip.say("heron", Words.pages("evening.heron")[2], [Words.t("evening.heron.yes"), Words.t("evening.heron.shy")])
-	await _say("heron", "evening.heron.rod")
-	await g.hands.given("rod")
-	g.company.part("heron")
-	life.person("heron")["met"] = true
-	life.warm("heron", 1.0)
-	n.held = false
-	_done()
-	to("oswin")
+	return n
 
 
 ## a crown of drops
@@ -340,6 +380,25 @@ func _splash(at: Vector3) -> Node3D:
 # ------------------------------------------------------------------ 5. a wagon in the rain
 func _oswin() -> void:
 	_scene()
+	var n: Neighbour = await _wagon_comes()
+	_done()
+	_running = true
+	await _comes_to_us(n)
+	_scene()
+	g.company.face("oswin")
+	await _say("oswin", "evening.oswin", 0, 2)
+	await g.strip.say("oswin", Words.pages("evening.oswin")[2], [Words.t("evening.oswin.stay"), Words.t("evening.oswin.fire")])
+	await _say("oswin", "evening.oswin.net")
+	await g.hands.given("net")
+	g.company.part("oswin")
+	life.person("oswin")["met"] = true
+	life.warm("oswin", 1.0)
+	n.held = false
+	_done()
+	to("comet")
+
+
+func _wagon_comes() -> Neighbour:
 	var w: Place = g.world
 	var wagon: Node3D = w.bring_home("oswin")
 	if HOMES_AWAY.has_point(w.who.at):     # nobody is run over by a sleeping owl
@@ -362,21 +421,7 @@ func _oswin() -> void:
 	n.held = true
 	n.stay()
 	await g.wait(1.4)
-	_done()
-	_running = true
-	await _comes_to_us(n)
-	_scene()
-	g.company.face("oswin")
-	await _say("oswin", "evening.oswin", 0, 2)
-	await g.strip.say("oswin", Words.pages("evening.oswin")[2], [Words.t("evening.oswin.stay"), Words.t("evening.oswin.fire")])
-	await _say("oswin", "evening.oswin.net")
-	await g.hands.given("net")
-	g.company.part("oswin")
-	life.person("oswin")["met"] = true
-	life.warm("oswin", 1.0)
-	n.held = false
-	_done()
-	to("comet")
+	return n
 
 
 const HOMES_AWAY: Rect2 = Rect2(14.9, 19.0, 2.8, 12.0)
@@ -386,18 +431,7 @@ const HOMES_AWAY: Rect2 = Rect2(14.9, 19.0, 2.8, 12.0)
 func _comet() -> void:
 	_scene()
 	var w: Place = g.world
-	_lay("comet", 0.0)
-	var end: Vector3 = _ground.position
-	_ground.position = end + Vector3(-11.0, 11.5, -7.0)
-	g.look(w.on_land(COMET, 1.6), Vector2(14.0, 15.0))
-	g.sounds.play("comet", -5.0)
-	await g.wait(1.1)
-	var t: Tween = create_tween()
-	t.tween_property(_ground, "position", end, 1.7).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	await t.finished
-	g.sounds.play("thunk", -3.0, 0.6)
-	g.sounds.play("dig", -5.0, 0.7)
-	await g.wait(1.6)
+	await _it_falls()
 	g.look(w.who.position + Vector3(0, 0.2, 0))
 	for id: String in ["heron", "oswin", "ember"]:
 		var n: Neighbour = g.company.folks[id]
@@ -414,18 +448,44 @@ func _comet() -> void:
 	await _say("ember", "evening.comet", 2, 3)
 	await g.hands.given("spade")
 	g.company.part("ember")
-	for q: Array in [["heron", Vector2(-1.7, -0.3)], ["oswin", Vector2(1.8, -0.5)], ["ember", Vector2(0.4, -1.9)]]:
-		g.company.folks[q[0]].go_to(COMET + (q[1] as Vector2), "idle2" if q[0] == "heron" else "idle", COMET)
-	life.comet = {"x": COMET.x, "z": COMET.y}
+	_gather()
+	life.comet = {"x": fell().x, "z": fell().y}
 	_done()
 	to("dig")
+
+
+## everybody goes there and stands round it
+func _gather() -> void:
+	for q: Array in _round():
+		g.company.folks[q[0]].held = true
+		g.company.folks[q[0]].go_to(fell() + (q[1] as Vector2), "idle2" if q[0] == "heron" else "idle", fell())
+
+
+func _round() -> Array[Array]:
+	return [["heron", Vector2(-1.7, -0.3)], ["oswin", Vector2(1.8, -0.5)], ["ember", Vector2(0.4, -1.9)]]
+
+
+func _it_falls() -> void:
+	var w: Place = g.world
+	_lay("comet", 0.0)
+	var end: Vector3 = _ground.position
+	_ground.position = end + Vector3(-11.0, 11.5, -7.0)
+	g.look(w.on_land(COMET, 1.6), Vector2(14.0, 15.0))
+	g.sounds.play("comet", -5.0)
+	await g.wait(1.1)
+	var t: Tween = create_tween()
+	t.tween_property(_ground, "position", end, 1.7).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	await t.finished
+	g.sounds.play("thunk", -3.0, 0.6)
+	g.sounds.play("dig", -5.0, 0.7)
+	await g.wait(1.6)
 
 
 func _lay(what: String, up: float) -> void:
 	if _ground:
 		_ground.queue_free()
-	_ground = Art.thing(what)
-	_ground.position = g.world.on_land(COMET, up)
+	_ground = g.world.thing(what)
+	_ground.position = g.world.on_land(fell(), up)
 	_ground.scale = Vector3.ONE * 1.3
 	g.world.add_child(_ground)
 	if _glow == null:
@@ -439,7 +499,7 @@ func _lay(what: String, up: float) -> void:
 
 ## a spade went into the ground here. True when it hit what fell from the sky
 func dug(p: Vector2) -> bool:
-	if life.step != "dig" or p.distance_to(COMET) > 1.4:
+	if life.step != "dig" or p.distance_to(fell()) > 1.4:
 		return false
 	_scene()
 	_lay("comet_box", 0.0)
@@ -459,9 +519,9 @@ func _after_dig() -> void:
 
 
 func _box_act() -> void:
-	g.world.map.stops.append(Vector3(COMET.x, COMET.y, 0.35))
+	g.world.map.stops.append(Vector3(fell().x, fell().y, 0.35))
 	g.world.paths.refresh()
-	g.world.add_act(COMET, func() -> String: return Words.t("act.open") if life.step == "letter" and not _running else "", _open, 1.5, 0.9)
+	g.world.add_act(fell(), func() -> String: return Words.t("act.open") if life.step == "letter" and not _running else "", _open, 1.5, 0.9)
 
 
 # ------------------------------------------------------------------ 7. the letter
@@ -469,13 +529,12 @@ func _open() -> void:
 	_scene()
 	g.look(_ground.position, Vector2(24.0, 6.2))
 	g.sounds.play("creak", -10.0, 1.3)
-	var lid: Node3D = _ground.find_child("lid", true, false)
-	await create_tween().tween_property(lid, "rotation:x", -1.9, 0.9).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT).finished
+	await _lid()
 	g.sounds.play("paper", -8.0)
 	await g.wait(0.4)
 	if life.letters.is_empty():
 		life.post(true)
-	await g.read(life.letters[0], Words.t("comet.sender"), Words.t("comet.words"))
+	await g.read(life.letters[0], Words.t("comet.sender"), Words.t("comet.words"))          # no words: those that belong to this game
 	life.letters[0]["read"] = true         # this one does not wait in the box at home
 	var ember: Neighbour = g.company.folks["ember"]
 	if ember.at.distance_to(g.world.who.at) > 5.0:
@@ -488,3 +547,8 @@ func _open() -> void:
 	life.comet = {}
 	_done()
 	to("bed")
+
+
+func _lid() -> void:
+	var lid: Node3D = _ground.find_child("lid", true, false)
+	await create_tween().tween_property(lid, "rotation:x", -1.9, 0.9).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT).finished

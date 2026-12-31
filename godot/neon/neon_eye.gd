@@ -57,7 +57,7 @@ func follow(who: Vector3, _going: Vector2, dt: float) -> void:
 		look = look.lerp(who if close == Vector3.INF else close, soft)
 		if close != _talk:
 			_talk = close
-			_side = 0 if close == Vector3.INF else _beside(close + Vector3(0.0, 0.95, 0.0), want)
+			_side = 0 if close == Vector3.INF else _beside(close + Vector3(0.0, 0.95, 0.0), want, Vector2(close.x - who.x, close.z - who.z))
 		_yaw = lerp_angle(_yaw, angle() + _side * TAU / 12.0, soft)
 		_down = lerpf(_down, want.x, soft)
 		_far = lerpf(_far, want.y, soft)
@@ -88,18 +88,19 @@ func at() -> Vector3:
 	return _from
 
 
-## the smallest turn from where we look now that leaves room for two who talk
-func _beside(aim: Vector3, want: Vector2) -> int:
+## from which side one sees two who talk: there is room, nobody hides the other, and we turn no further than we must. other: from us to them
+func _beside(aim: Vector3, want: Vector2, other: Vector2) -> int:
 	var d: float = deg_to_rad(want.x)
 	var best: int = 0
-	var most: float = 0.0
-	for i: int in [0, 1, -1, 2, -2, 3, -3, 4, -4]:
+	var least: float = 99.0
+	for i: int in [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6]:
 		var a: float = angle() + i * TAU / 12.0
-		var free: float = _room(aim, Vector3(sin(a) * cos(d), sin(d), cos(a) * cos(d)))
-		if free >= want.y * 0.85:
-			return i
-		if free > most:
-			most = free
+		var cost: float = 0.16 * absi(i) + 5.0 * maxf(0.0, 0.85 - _room(aim, Vector3(sin(a) * cos(d), sin(d), cos(a) * cos(d))) / want.y)
+		if other.length() > 0.25:
+			var k: float = Vector2(sin(a), cos(a)).dot(other.normalized())
+			cost += 3.0 * k if k > 0.0 else 2.0 * maxf(0.0, -k - 0.6)      # not from behind them, and not right over our own head
+		if cost < least:
+			least = cost
 			best = i
 	return best
 

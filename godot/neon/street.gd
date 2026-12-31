@@ -8,6 +8,7 @@ var mirror: NeonMirror
 var env: Environment
 var moon: DirectionalLight3D
 var awake: float = 1.0                 ## how well the core burns
+var lit: float = 1.0                   ## and with it the lanterns of the street
 var home: Node3D
 var home_light: Color = Color("ffb673")
 var home_glow: float = 0.0             ## 0 until the key is ours
@@ -75,8 +76,8 @@ func show_hour(hour: float, sky: Vector3, wet: float, fog: float) -> void:
 	var up: float = deg_to_rad(l.up)
 	var side: float = deg_to_rad(l.side)
 	RenderingServer.global_shader_parameter_set("city_sun_way", Vector4(sin(side) * cos(up), sin(up), cos(side) * cos(up), time))
-	RenderingServer.global_shader_parameter_set("city_neon", l.neon)
-	RenderingServer.global_shader_parameter_set("city_windows", minf(1.0, l.windows + 0.3 * grey * day))
+	RenderingServer.global_shader_parameter_set("city_neon", l.neon * lerpf(0.72, 1.0, lit))
+	RenderingServer.global_shader_parameter_set("city_windows", minf(1.0, l.windows + 0.3 * grey * day) * lerpf(0.25, 1.0, lit))
 	RenderingServer.global_shader_parameter_set("city_wet", wet)
 	RenderingServer.global_shader_parameter_set("city_rain", sky.x)
 	if absf(hour - _shone) > 0.05 or absf(grey - _shone_grey) > 0.1:      # what smooth things show of the sky is drawn anew only now and then

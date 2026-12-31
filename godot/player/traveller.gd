@@ -42,6 +42,20 @@ func _ready() -> void:
 	_show(0.0)
 
 
+## what one can be here, and the dyes of the first and the second piece of clothing
+func kinds() -> PackedStringArray:
+	return KINDS
+
+
+func dyes(second: bool) -> Array[Color]:
+	return SCARVES if second else COATS
+
+
+## how a thing looks here
+func _thing(id: String) -> Node3D:
+	return Art.thing(id)
+
+
 ## who we are: the kind of body, and the dye of coat and scarf
 func wear(kind: String, coat: int, scarf: int) -> void:
 	if _body:
@@ -60,7 +74,7 @@ func hold(id: String) -> void:
 	for c: Node in _hand.get_children():
 		c.queue_free()
 	if id != "":
-		_hand.add_child(Art.thing(id))
+		_hand.add_child(_thing(id))
 
 
 ## where the end of the tool is
@@ -74,7 +88,7 @@ func lift(id: String) -> void:
 		_above.queue_free()
 		_above = null
 	if id != "":
-		_above = Art.thing(id)
+		_above = _thing(id)
 		_above.scale = Vector3.ONE * float(Shelf.one("items", id).get("size", 1.0)) * (0.9 if id in ["net", "rod", "spade"] else 1.9)
 		_above.position = Vector3(0.0, 1.58, 0.12)
 		add_child(_above)

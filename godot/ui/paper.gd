@@ -97,7 +97,7 @@ static func button(text: String, run: Callable, size_: int = 22) -> Button:
 
 static func picture(id: String, side: float) -> TextureRect:
 	var t: TextureRect = TextureRect.new()
-	t.texture = load("res://art/icons/%s.png" % id)
+	t.texture = Shelf.icon(id)
 	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	t.custom_minimum_size = Vector2(side, side)

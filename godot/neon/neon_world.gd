@@ -25,6 +25,7 @@ const BUS_WALL: Rect2 = Rect2(-8.5, -13.36, 4.0, 1.92)
 var street: Street
 var loft: NeonMap = NeonMap.new()      ## the same house one floor higher; only we go there
 var ours: bool = false                 ## the key of the house is in our pocket
+var shot: Array[Vector3] = []          ## a scene has an eye of its own: from where, to where
 var seat: String = ""                  ## what we sit on
 var _above: Array[Act] = []            ## what one can do on the loft
 var _airs: Dictionary[String, AudioStreamPlayer] = {}
@@ -68,6 +69,7 @@ func live(dt: float) -> void:
 func show_hour(dt: float) -> void:
 	wet = move_toward(wet, 1.0 if sky.x > 0.05 else 0.0, dt * (0.08 if sky.x > 0.05 else 1.0 / 600.0))      # puddles stay for about ten minutes
 	street.awake = fire
+	street.lit = smoothstep(0.30, 0.92, fire)
 	street.show_hour(hour, sky, wet, fog)
 
 
@@ -82,15 +84,17 @@ func upstairs() -> bool:
 ## the eye inside the house. It turns between two looks, and goes up with us
 func _look_in() -> void:
 	var e: NeonEye = eye as NeonEye
-	var look: int = -1 if not indoors() else (2 if upstairs() else (1 if seat == "window" else posmod(e.turn, 2)))
+	var look: int = -1 if not indoors() or not shot.is_empty() else (2 if upstairs() else (1 if seat == "window" else posmod(e.turn, 2)))
 	e.room = look
 	for m: MeshInstance3D in Art.meshes(street.home):
 		if m.name.begins_with("house_front") or m.name.begins_with("door") or m.name.begins_with("flap"):
 			m.visible = look != 0 and look != 2
 	street.rain.visible = sky.x > 0.02 and (look < 0 or look == 1)
 	e.near = NeonEye.CLOSE
-	var here: Array[Vector3] = []
-	if look >= 0:
+	var here: Array[Vector3] = shot.duplicate()
+	if not here.is_empty():
+		pass
+	elif look >= 0:
 		var v: Array = HOME_EYES[look]
 		var side: Vector3 = Vector3(0.0, 0.0, clampf(who.at.y + 17.5, -2.0, 2.0) * (0.22 if look == 0 else 0.12))
 		here = [v[0] + side, v[1] + side]
@@ -170,6 +174,14 @@ func followers(id: String) -> Array[Node3D]:
 	for k: String in Cast.one(id).get("small", []):
 		out.append(NeonPaint.thing(k))
 	return out
+
+
+func finds() -> String:
+	return "res://data/neon/finds.json"
+
+
+func look() -> String:
+	return "neon_"
 
 
 func thing(called: String) -> Node3D:
@@ -260,8 +272,9 @@ func home_acts(g: Game) -> void:
 			who.act("idle", NeonMap.AT_HOME[id][2])
 			g.tell_of(id), 0.65)
 	add_act(letters_at(), func() -> String: return "" if who.busy == "sit" else Words.t("act.letter" if g.life.reached("over") and not g.life.unread().is_empty() else "act.desk"), func() -> void:
-		_rest("desk", g)
-		if g.life.reached("over") and not g.life.unread().is_empty():
+		var post: bool = g.life.reached("over") and not g.life.unread().is_empty()
+		_rest("desk", g, not post)
+		if post:
 			g.open_box(), 0.82)
 	_above.append(add_act(home_door(), func() -> String: return Words.t("act.bed") if who.busy != "sit" and g.life.reached("bed") else "", _to_bed.bind(g), 0.8, 1.2 + NeonMap.FLOOR_UP))
 
@@ -292,11 +305,12 @@ func _arrive(g: Game, pitch: float) -> void:
 
 
 ## sits down at home, and one line about it
-func _rest(id: String, g: Game) -> void:
+func _rest(id: String, g: Game, tells: bool = true) -> void:
 	var h: Array = NeonMap.AT_HOME[id]
 	g.sit(h[1], h[2], h[3], h[0])
 	seat = id
-	g.hud.tell(Words.t("rest." + id.get_slice("_", 0)), "", 4.0)
+	if tells:
+		g.hud.tell(Words.t("rest." + id.get_slice("_", 0)), "", 4.0)
 
 
 func _to_bed(g: Game) -> void:
@@ -314,7 +328,11 @@ func places(g: Game) -> void:
 	for i: int in 8:
 		var a: float = (i + 0.5) / 8.0 * TAU
 		var out: Vector2 = Vector2.from_angle(a)
-		add_act(CORE + out * 2.0, func() -> String: return Words.t("act.sit") if who.busy != "sit" and _free(CORE + out * 1.68) else "", g.sit.bind(CORE + out * 1.68, atan2(out.x, out.y), 0.12, CORE + out * 2.15), 0.8, 1.0)
+		add_act(CORE + out * 2.0, func() -> String: return Words.t("act.sit") if who.busy != "sit" and _free(CORE + out * 1.68) and not (g.life.step == "wood" and g.life.pockets.count("branch") > 0) else "", g.sit.bind(CORE + out * 1.68, atan2(out.x, out.y), 0.12, CORE + out * 2.15), 0.8, 1.0)
+
+
+	for i: int in 4:
+		add_act(CORE + Vector2.from_angle(i / 4.0 * TAU) * 2.1, func() -> String: return Words.t("act.wood") if g.life.reached("wood") and g.life.pockets.count("branch") > 0 and fire < 1.15 and who.busy != "sit" else "", g.evening.feed, 1.7 if g.life.step == "wood" else 0.6, 1.3)
 
 
 func _eat(z: float, g: Game) -> void:
@@ -333,6 +351,69 @@ func show_letter(waits: bool, dt: float) -> void:
 	_letter.visible = waits and ours
 	_letter.position.y = 1.62 + 0.03 * sin(street.time * 1.6)
 	_letter.rotation.y += dt * 0.7
+
+
+## what lies about, and where: how many, in which parts of the city. New every morning, the same all day
+const LIE: Dictionary[String, Array] = {
+	"branch": [7, [Rect2(-6.5, -21.5, 13.0, 9.5), Rect2(-2.6, -9.0, 5.2, 17.0)]], "stone": [4, [Rect2(-7.8, -22.6, 15.6, 11.0), Rect2(-3.4, -10.0, 6.8, 20.0)]],
+	"mushroom": [4, [Rect2(-8.2, -22.7, 3.4, 4.0), Rect2(5.0, -22.7, 3.2, 3.4), Rect2(4.6, -13.6, 3.2, 2.6)]], "acorn": [3, [Rect2(-7.6, -18.9, 5.0, 5.0)]],
+	"shell": [5, [Rect2(-8.0, -28.0, 16.0, 2.4)]], "crack": [5, [Rect2(-7.8, -22.6, 15.6, 11.0), Rect2(-3.4, -10.0, 6.8, 20.0), Rect2(-7.5, -27.8, 15.0, 2.0)]],
+}
+
+
+func lies(l: Life) -> Array[Dictionary]:
+	var off: Array[Vector2] = [NeonMap.DOOR, NeonEvening.FELL, Vector2(0.0, -23.6), Vector2(0.0, -25.4)]
+	for i: int in 16:
+		off.append(CORE + Vector2.from_angle(i / 16.0 * TAU) * 2.4)
+	for k: String in SPOTS:
+		off.append(SPOTS[k][0])
+	return DayThings.strew(paths, LIE, l.village, l.day, l.taken, START, off)
+
+
+func pools() -> PackedStringArray:
+	return ["canal"]
+
+
+func shoal() -> int:
+	return 7
+
+
+func swims_as(id: String) -> Material:
+	var c: Color = {"button_minnow": Color(0.25, 0.85, 1.0), "slow_perch": Color(0.45, 1.0, 0.45), "lantern_carp": Color(1.0, 0.55, 0.2), "moustache_fish": Color(0.5, 0.45, 1.0)}.get(id, Color(0.4, 0.8, 1.0))
+	return NeonPaint.paint("swimmer", id, {"tint": Vector3(c.r, c.g, c.b)})
+
+
+func pool(_kind: String) -> Vector2:
+	for i: int in 60:
+		var p: Vector2 = Vector2(randf_range(NeonMap.WATER.position.x, NeonMap.WATER.end.x), randf_range(-31.6, NeonMap.WATER.end.y))
+		if map.shore_at(p.x, p.y) > 0.6 and not NeonMap.BOAT.grow(0.4).has_point(p):
+			return p
+	return Vector2.INF
+
+
+## lamps and plant pots, where what likes flowers flies here
+const BLOOMS: Array[Vector2] = [Vector2(-3.2, 6.8), Vector2(3.2, 0.6), Vector2(-3.2, -7.8), Vector2(3.2, -9.5), Vector2(8.0, -16.9), Vector2(-6.4, -20.2), Vector2(6.6, -20.4)]
+
+
+func perch(kind: String) -> Vector3:
+	var round_: Vector2 = Vector2.from_angle(randf() * TAU)
+	match kind:
+		"fire":
+			return on_land(CORE + round_ * randf_range(2.1, 3.0), 1.15)
+		"tree":
+			return on_land(Vector2(-5.1, -16.4), 0.95) + Vector3(0.0, 0.0, 0.30)
+		"flower":
+			var p: Vector2 = BLOOMS.pick_random()
+			for i: int in 20:
+				var q: Vector2 = p + Vector2.from_angle(randf() * TAU) * randf_range(0.4, 1.0)
+				if paths.is_open(q, 0.2):
+					return on_land(q, 0.85)
+		"water":
+			for i: int in 20:
+				var q: Vector2 = Vector2(randf_range(-6.5, 6.5), randf_range(-27.8, -26.6))
+				if paths.is_open(q, 0.2):
+					return on_land(q, 0.95)
+	return Vector3.INF
 
 
 func _card() -> MeshInstance3D:

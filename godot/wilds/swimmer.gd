@@ -13,9 +13,11 @@ var _goal: Vector2
 var _turn: float = 0.0
 var _map: LandMap
 var _m: MeshInstance3D
+var _paint: Material
 
 
-func _init(m: LandMap, what: String, where: String, start: Vector2) -> void:
+func _init(m: LandMap, what: String, where: String, start: Vector2, paint: Material) -> void:
+	_paint = paint
 	_map = m
 	id = what
 	water = where
@@ -31,7 +33,7 @@ func _ready() -> void:
 	_m = MeshInstance3D.new()
 	_m.mesh = q
 	_m.rotation.y = PI
-	_m.material_override = Art.paint("shade")
+	_m.material_override = _paint
 	_m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_m.extra_cull_margin = Art.FAR_FALL
 	add_child(_m)

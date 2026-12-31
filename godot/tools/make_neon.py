@@ -529,13 +529,15 @@ def light(k):
 
 X = 4.45
 def main():
-    todo = set(sys.argv[1:]) or {'grunge', 'street', 'home', 'canal', 'boat', 'bus', 'city', 'flyer', 'koi', 'ember', 'light'}
+    todo = set(sys.argv[1:]) or {'grunge', 'street', 'home', 'canal', 'boat', 'bus', 'city', 'flyer', 'koi', 'ember', 'finds', 'light'}
     if 'grunge' in todo: grunge()
     for f in (city, flyer, koi):
         if f.__name__ in todo: q = Kit(); f(q); q.save('neon_' + f.__name__)
     if 'ember' in todo:
         import neon_folk as e
         for n, made_ in (('ember', e.ember), ('pip', lambda q: e.small(q, 0)), ('moss', lambda q: e.small(q, 1))): q = Kit(); made_(q); q.save('neon_' + n)
+    if 'finds' in todo:
+        import neon_finds; neon_finds.build()
     import neon_home as h
     parts = dict(street=whole_street, home=lambda: made(h.outside, h.inside), canal=lambda: made(h.canal), boat=lambda: made(h.boat), bus=lambda: made(h.bus)); keep = pathlib.Path(tempfile.gettempdir()) / 'neon_parts'; keep.mkdir(exist_ok=True)
     for n in parts:

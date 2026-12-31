@@ -97,7 +97,7 @@ func _cast() -> void:
 	g.sounds.play("swish", -14.0, 0.8)
 	_from = g.world.who.tip(1.62)
 	_t = 0.0
-	_float = Art.thing("float")
+	_float = g.world.thing("float")
 	_float.position = _from
 	g.world.add_child(_float)
 	_line = MeshInstance3D.new()
@@ -258,7 +258,7 @@ func shake(i: int) -> void:
 	if id == "":
 		g.hud.tell((Words.pages("tree.nothing") as Array).pick_random())
 		return
-	var thing: Node3D = Art.thing(id)
+	var thing: Node3D = g.world.thing(id)
 	var end: Vector3 = g.world.on_land(w.at + Vector2.from_angle(randf() * TAU) * 0.55)
 	thing.position = end + Vector3(0, 2.2, 0)
 	g.world.add_child(thing)

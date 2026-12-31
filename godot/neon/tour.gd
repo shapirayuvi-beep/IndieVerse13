@@ -149,6 +149,9 @@ func _bench(_file: String) -> void:
 func check(ok: bool, what: String) -> void:
 	print("  fine   " if ok else "  WRONG  ", what)
 	wrong += 0 if ok else 1
+	if not ok and folder != "" and not args[0].begins_with("--walk"):      # what comes after would only wait in vain
+		await _picture(folder, "98-wrong")
+		_end()
 
 
 ## straight ahead, quicker than the clock
@@ -284,3 +287,229 @@ func _walk_house(to: String) -> void:
 	await _rest(10)
 	check(not city.indoors(), "out")
 	check(city.map.walls.all(func(w: Rect2) -> bool: return not w.has_point(who.at)), "and in no wall")
+
+
+# ------------------------------------------------------------------ the first evening of the city, with the keys
+func _home() -> Dictionary:
+	return {"x": NeonMap.DOOR.x, "z": NeonMap.DOOR.y, "turn": 0.0, "light": 1}
+
+
+func _middle() -> Vector2:
+	return Vector2(2.6, -12.4)
+
+
+## which keys lead that way, as the eye stands now
+func _steer(d: Vector2) -> void:
+	var e: NeonEye = city.eye as NeonEye
+	if d == Vector2.ZERO:
+		super(d)
+	elif e.room >= 0:
+		super(Vector2(d.y, -d.x) * (1.0 if e.room != 1 else -1.0))
+	else:
+		super(d.rotated(e._yaw))
+
+
+func _face(d: Vector2) -> void:
+	_steer(d)
+	await _wait(0.1)
+	_steer(Vector2.ZERO)
+	await _wait(0.12)
+
+
+## upstairs there are no roads: straight there
+func _straight(p: Vector2) -> void:
+	var t: float = 0.0
+	while who.at.distance_to(p) > 0.14 and t < 6.0:
+		_steer(p - who.at)
+		await get_tree().process_frame
+		t += get_process_delta_time()
+	_steer(Vector2.ZERO)
+	await _wait(0.15)
+
+
+## goes to where something can be done, and does it once its sign is there
+func _use_sign(at: Vector2, words: String, straight: bool = false) -> void:
+	for go: int in 4:
+		if straight:
+			await _straight(at)
+		else:
+			await _go(at)
+		await _until(func() -> bool: return game.free_now(), true)
+		if _near() == words:
+			await _tap(KEY_E)
+			return
+		if _near() != "":                    # something else lies nearer: first that
+			await _tap(KEY_E)
+			await _wait(0.9)
+	check(false, "the sign says '%s' and not '%s' at %s" % [_near(), words, who.at])
+
+
+func _fetch(id: String) -> void:
+	var best: Dictionary = {}
+	for t: Dictionary in game.wilds.things:
+		if t["id"] == id and (best.is_empty() or (t["at"] as Vector2).distance_to(who.at) < (best["at"] as Vector2).distance_to(who.at)):
+			best = t
+	await _use_sign(best["at"], Words.t("act.pick", {"name": Words.item(id)}))
+	await _wait(0.9)
+	await _until(func() -> bool: return game.free_now(), true)
+
+
+func _from_land(to: String) -> void:
+	var life: Life = game.life
+	await _wait(1.4)
+	await _picture(to, "01-cubes")
+	await _wait(1.9)
+	await _picture(to, "02-together")
+	await _until(func() -> bool: return game.strip.open)
+	await _wait(2.5)
+	await _picture(to, "03-hello")
+	await _until(func() -> bool: return _page() is Welcome, true)
+	await _wait(1.0)
+	await _type("Robin")
+	await _tap(KEY_ENTER)
+	await _type("Teapot")
+	await _click(_button("Bear"))
+	await _click(_button("Cube"))
+	await _click(_button("Fox"))
+	await _wait(1.2)
+	await _picture(to, "04-who")
+	await _click(_button("That is me"))
+	await _until(func() -> bool: return life.step == "tent", true)
+	check(life.me["name"] == "Robin" and life.me["village"] == "Teapot" and life.me["kind"] == "fox", "a name, a street and a body: %s" % [life.me])
+	await _use_sign(NeonMap.DOOR, Words.t("act.key"))
+	await _until(func() -> bool: return _page() is LightPage)
+	await _wait(1.5)
+	await _picture(to, "05-key")
+	var colours: Array[Node] = _page().find_children("*", "Button", true, false)
+	await _click(colours[2])
+	await _wait(1.2)
+	await _picture(to, "06-light")
+	await _click(_button("This one"))
+	await _until(func() -> bool: return life.step == "wood", true)
+	check(city.ours and int(life.tent["light"]) == 2, "the house is ours: %s" % [life.tent])
+	for n: int in 3:
+		await _fetch("branch")
+	check(life.pockets.count("branch") >= 3, "three sparks in the pocket: %d" % life.pockets.count("branch"))
+	await _go(NeonWorld.CORE + Vector2(0.0, 2.12))
+	await _face(Vector2(0, -1))
+	await _picture(to, "07-core-before")
+	for n: int in 3:
+		check(_near() == Words.t("act.wood"), "a spark can be given: " + _near())
+		await _tap(KEY_E)
+		await _wait(1.4)
+		await _until(func() -> bool: return game.busy == 0 or life.wood == 3, true)
+	await _wait(0.6)
+	await _until(func() -> bool: return not city.shot.is_empty(), true)
+	await _wait(2.0)
+	await _picture(to, "08-awake")
+	await _until(func() -> bool: return game.company.folks.has("pixel") and game.strip.open)
+	await _wait(1.5)
+	await _picture(to, "09-pixel")
+	await _until(func() -> bool: return life.step == "heron", true)
+	check(city.fire > 0.95 and city.street.lit > 0.95, "the core burns and the lanterns with it: %.2f" % city.fire)
+	var seat: Vector2 = Vector2.from_angle(1.5 / 8.0 * TAU)
+	await _use_sign(NeonWorld.CORE + seat * 2.15, Words.t("act.sit"))
+	await _wait(1.0)
+	check(who.busy == "sit", "sitting at the core: " + who.busy)
+	await _picture(to, "10-sit")
+	await _until(func() -> bool: return city.homes.has("heron"), true)
+	await _wait(2.6)
+	await _picture(to, "11-boat")
+	await _wait(2.6)
+	await _picture(to, "12-moored")
+	await _until(func() -> bool: return game.strip.open and game.busy > 0)
+	await _wait(2.0)
+	await _picture(to, "13-heron")
+	await _until(func() -> bool: return life.step == "oswin", true)
+	check("rod" in life.tools and who.tool == "rod", "Heron gave us a rod")
+	await _fish(to)
+
+
+func _to_water() -> void:
+	await _go(Vector2(0.6, -27.7))
+
+
+func _look_at_water() -> void:
+	await _face(Vector2(0, -1))
+
+
+func _from_oswin(to: String) -> void:
+	var life: Life = game.life
+	game.fast = 14.0
+	await _until(func() -> bool: return city.homes.has("oswin"))
+	game.fast = 1.0
+	await _wait(1.8)
+	await _picture(to, "20-bus-falls")
+	await _wait(3.3)
+	await _picture(to, "21-bus")
+	await _until(func() -> bool: return game.strip.open and game.busy > 0)
+	await _wait(2.0)
+	await _picture(to, "22-oswin")
+	await _until(func() -> bool: return life.step == "comet", true)
+	check("net" in life.tools, "Oswin gave us a net")
+	await _net(to)
+
+
+func _from_comet(to: String) -> void:
+	var life: Life = game.life
+	await _use_sign(NeonMap.DOOR, Words.t("act.in"))       # we are at home when it happens: nothing begins without us
+	game.fast = 14.0
+	await _until(func() -> bool: return game.evening.note() == Words.t("note.out"))
+	await _wait(0.6)
+	check(game.evening._ground == null and city.indoors(), "it waits until we come out")
+	await _picture(to, "30-waits")
+	await _use_sign(NeonMap.DOOR_IN, Words.t("act.out"))
+	game.fast = 1.0
+	await _until(func() -> bool: return game.evening._ground != null)
+	await _wait(2.3)
+	await _picture(to, "31-falls")
+	await _wait(0.95)
+	await _picture(to, "32-stone")
+	await _until(func() -> bool: return life.step == "dig", true)
+	check("spade" in life.tools and who.tool == "spade", "Old Ember gave us the hook")
+	await _go(NeonEvening.FELL + Vector2(0.0, 0.95))
+	await _face(Vector2(0, -1))
+	await _wait(3.0)
+	await _picture(to, "33-round")
+	await _tap(KEY_SPACE)
+	await _until(func() -> bool: return life.step == "letter", true)
+	await _wait(0.5)
+	await _picture(to, "34-box")
+	check(_near() == Words.t("act.open"), "the box: " + _near())
+	await _tap(KEY_E)
+	await _wait(1.2)
+	await _picture(to, "35-card")
+	await _until(func() -> bool: return _page() is LetterView)
+	await _wait(1.0)
+	await _picture(to, "36-letter")
+	await _click(_button("I would like that"))
+	await _until(func() -> bool: return life.step == "bed", true)
+	check((life.finder.memory["wish"] as Array).size() == 1, "one game to wish for: %s" % [life.finder.memory["wish"]])
+	await _use_sign(NeonMap.DOOR, Words.t("act.in"))
+	await _wait(0.8)
+	await _use_sign(NeonMap.STAIRS, Words.t("act.loft"))
+	await _wait(0.8)
+	await _straight(Vector2(12.6, -17.0))
+	_rest_mouse(Vector2(1150, 656))
+	await _use_sign(Vector2(12.75, -18.7), Words.t("act.bed"), true)
+	await _until(func() -> bool: return game.strip.open)
+	await _wait(1.2)
+	await _picture(to, "37-bed")
+	await _until(func() -> bool: return life.step == "over", true)
+	await _until(func() -> bool: return game.busy == 0)
+	await _wait(1.0)
+	await _picture(to, "38-morning")
+	check(absf(world.hour - 7.5) < 0.2 and life.days == 1, "it is half past seven on day %d: %.2f" % [life.days + 1, world.hour])
+	check(not life.unread().is_empty() and city._letter.visible, "a letter waits on the desk")
+	var back: Life = Life.from_dict(game.file.read())
+	check(back.step == "over" and back.me["name"] == "Robin" and back.finds.size() == life.finds.size(), "and everything is saved")
+	await _straight(Vector2(12.6, -17.0))
+	await _use_sign(NeonMap.STAIRS_UP, Words.t("act.down"), true)
+	await _wait(0.8)
+	await _use_sign(NeonMap.AT_HOME["desk"][0], Words.t("act.letter"))
+	await _until(func() -> bool: return _page() is LetterView)
+	await _wait(0.8)
+	await _picture(to, "39-desk")
+	await _click(_button("Not for me"))
+	await _wait(0.5)
+	check(life.unread().is_empty() and not city._letter.visible, "read, and the desk is dark")

@@ -1,5 +1,6 @@
 extends Node3D
 ## Takes the little pictures of things for the pockets, from the models themselves:  godot --path godot res://tools/draw_icons.tscn     writes art/icons/<name>.png
+## with  -- neon  those of the city: art/icons/neon_<name>.png
 
 const SIZE: int = 160
 ## name: turn, how far we look down, roll (degrees)
@@ -32,8 +33,12 @@ func _ready() -> void:
 	RenderingServer.global_shader_parameter_set("haze", Vector4(0, 0, 0, 0))
 	RenderingServer.global_shader_parameter_set("night", 0.0)
 	var names: Array = JSON.parse_string(FileAccess.get_file_as_string("res://data/items.json"))["rows"].map(func(r: Dictionary) -> String: return r["id"])
+	var neon: bool = "neon" in OS.get_cmdline_user_args()
+	if neon:
+		names.append("key")
+		RenderingServer.global_shader_parameter_set("city_neon", 0.75)
 	for n: String in names:
-		var m: Node3D = Art.thing(n)
+		var m: Node3D = NeonPaint.thing("neon_" + n) if neon else Art.thing(n)
 		var pose: Vector3 = POSE.get(n, Vector3(62, 18, 0))
 		var hold: Node3D = Node3D.new()
 		hold.add_child(m)
@@ -64,7 +69,7 @@ func _ready() -> void:
 				if k.a > 0.0 and k.a < 1.0:
 					im.set_pixel(x, y, Color(minf(1.0, k.r / k.a), minf(1.0, k.g / k.a), minf(1.0, k.b / k.a), k.a))
 		im.resize(SIZE, SIZE, Image.INTERPOLATE_LANCZOS)
-		im.save_png("res://art/icons/%s.png" % n)
+		im.save_png("res://art/icons/%s%s.png" % ["neon_" if neon else "", n])
 		hold.queue_free()
 		await get_tree().process_frame
 	get_tree().quit()

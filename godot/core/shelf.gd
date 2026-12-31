@@ -4,6 +4,22 @@ class_name Shelf
 const FILES: PackedStringArray = ["genres", "games", "worlds", "cities", "places", "people", "passers", "stories", "activities", "shop", "achievements", "quests", "starlights", "hunts", "letters", "little-texts", "baking", "dev-links", "words", "songs", "sounds", "items"]
 static var _files: Dictionary[String, Dictionary] = {}
 static var _by_id: Dictionary[String, Dictionary] = {}
+static var look: String = ""            ## what stands before the names of models and little pictures in this place
+
+
+## a place may change a few things about what one finds there: its file has rows with only what differs
+static func use(own: String, look_: String) -> void:
+	look = look_
+	_files.erase("items")
+	if own == "":
+		return
+	for r: Dictionary in JSON.parse_string(FileAccess.get_file_as_string(own))["rows"]:
+		one("items", r["id"]).merge(r, true)
+
+
+static func icon(id: String) -> Texture2D:
+	var own: String = "res://art/icons/%s%s.png" % [look, id]
+	return load(own if ResourceLoader.exists(own) else "res://art/icons/%s.png" % id)
 
 
 static func file(shelf: String) -> Dictionary:

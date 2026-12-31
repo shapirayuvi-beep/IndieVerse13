@@ -13,13 +13,15 @@ var _shy: float
 var _sits: bool
 var _goal: Vector3
 var _pause: float = 1.0
+var _model: Node3D
 var _wings: Array[Node3D] = []
 var _turn: float = 0.0
 var _t: float = 0.0
 var _flee: Vector3 = Vector3.ZERO
 
 
-func _init(what: String, where: Vector3) -> void:
+func _init(what: String, where: Vector3, model: Node3D) -> void:
+	_model = model
 	id = what
 	home = where
 	at = where
@@ -30,11 +32,11 @@ func _init(what: String, where: Vector3) -> void:
 
 
 func _ready() -> void:
-	var m: Node3D = Art.thing(id)
+	var m: Node3D = _model
 	m.scale = Vector3.ONE * (1.25 if _sits else 1.0)
 	add_child(m)
 	for w: String in ["wing_l", "wing_r"]:
-		var n: Node3D = m.find_child(w, true, false)
+		var n: Node3D = m.find_child(w + "*", true, false)
 		if n:
 			_wings.append(n)
 	if _sits:

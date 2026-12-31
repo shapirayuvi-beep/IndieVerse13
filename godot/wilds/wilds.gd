@@ -3,7 +3,6 @@ extends Node3D
 ## Everything on Hearth that can be found: what lies about, what flies, what swims. Puts the pictures to the rules in DayThings and Fishing.
 
 const FLYERS: int = 7
-const FISH: int = 11
 
 signal startled(id: String)
 
@@ -41,7 +40,7 @@ func lay_out() -> void:
 
 
 func _put(t: Dictionary) -> void:
-	var n: Node3D = Art.thing(t["id"])
+	var n: Node3D = world.thing(t["id"])
 	n.position = world.on_land(t["at"])
 	n.rotation.y = t["turn"]
 	n.scale = Vector3.ONE * (1.0 if t["id"] == "crack" else 1.25)
@@ -72,7 +71,7 @@ func crack_at(p: Vector2) -> Dictionary:
 
 ## after digging: loose earth, until tomorrow
 func mound(at: Vector2) -> void:
-	var n: Node3D = Art.thing("mound")
+	var n: Node3D = world.thing("mound")
 	n.position = world.on_land(at)
 	add_child(n)
 	_nodes["mound%s" % at] = n
@@ -122,7 +121,7 @@ func _more() -> void:
 			var p: Vector3 = world.perch(kind)
 			var far: float = Vector2(p.x, p.z).distance_to(world.who.at)
 			if p != Vector3.INF and far > 4.5:
-				var f: Flyer = Flyer.new(id, p)
+				var f: Flyer = Flyer.new(id, p, world.thing(id))
 				flyers.append(f)
 				add_child(f)
 	for s: Swimmer in fish.duplicate():
@@ -130,7 +129,7 @@ func _more() -> void:
 			fish.erase(s)
 			s.queue_free()
 	var pools: PackedStringArray = world.pools()
-	while fish.size() < FISH and not pools.is_empty():
+	while fish.size() < world.shoal() and not pools.is_empty():
 		var kind: String = pools[fish.size() % pools.size()]
 		var id: String = DayThings.weighted(DayThings.about("water", kind, world.hour, world.sky.x, life.clock.date()), _dice())
 		if id == "":
@@ -139,7 +138,7 @@ func _more() -> void:
 		var p: Vector2 = world.pool(kind)
 		if p == Vector2.INF:
 			break
-		var s: Swimmer = Swimmer.new(world.map, id, kind, p)
+		var s: Swimmer = Swimmer.new(world.map, id, kind, p, world.swims_as(id))
 		fish.append(s)
 		add_child(s)
 

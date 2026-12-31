@@ -14,7 +14,7 @@
 "Everybody who comes down this street says that they are only passing through. I have a drawer full of their spoons.",
 "My lamp? It is a seed. It is waiting for a dark enough place. I have not told it that we have no such place any more.",
 "I was a stone for a while. It was restful. The conversation was poor.",
-"When you do not know what to do, bring a branch. That is not wisdom. I just always need branches.",
+"When you do not know what to do, bring a spark. That is not wisdom. I just always need sparks.",
 "Some people collect things. Some collect days. You can do both, the pockets are different.",
 "You are wondering about the glass. It keeps the draught out. The company still gets in.",
 "I knew this street when it was one lamp and a good idea.",
@@ -43,11 +43,11 @@
 "level4": ["If it should ever go out again, little one, I would not be afraid. I would only call you, and then we would both be here."]},
 "gifts": {"love": ["Oh, little one. The core has gone quite quiet. It is touched.", "Look, you two! Look what the small tall one has brought!"], "like": ["That is a good one. You can tell by how it lies in the hand.", "Thank you. It may sit in the warm with the rest of us."], "fine": ["Thank you, little one. Everything is warm sooner or later."], "dislike": ["A boot. And it is a left one. So he is still walking about out there, poor fellow. I shall keep it for him."]},
 "favours": [
-{"id": "wood", "want": "branch", "n": 4, "ask": "The night will be long and the pile is short. Four branches, little one?", "thanks": "That will see us through to the morning, and a little way into it.", "back": "mushroom"},
+{"id": "wood", "want": "branch", "n": 4, "ask": "The night will be long and the core is a little tired. Four sparks, little one?", "thanks": "That will see us through to the morning, and a little way into it.", "back": "mushroom"},
 {"id": "toast", "want": "mushroom", "n": 3, "ask": "Pip-Pip has discovered toast. Moss has discovered mushrooms on toast. I need three, and quickly.", "thanks": "They have eaten the toast and made friends with the mushrooms. Well. That is supper.", "back": "stone"},
 {"id": "ring", "want": "fire_ring_stone", "n": 1, "ask": "There is a gap in my ring of stones. The story runs out through it every evening. If you ever dig up a warm one ...", "thanks": "There. Closed. Now we will hear how it ends.", "back": "branch"}],
 "story": [
-{"level": 2, "pages": ["Sit, little one. You asked how long I have been here. You did not, but you looked it.", "There was somebody else who kept the core. I came up the street one evening and they said: 'Hold this a moment.' It was a branch.", "They went down to the water to look at something. That was a while ago."]},
+{"level": 2, "pages": ["Sit, little one. You asked how long I have been here. You did not, but you looked it.", "There was somebody else who kept the core. I came up the street one evening and they said: 'Hold this a moment.' It was a spark.", "They went down to the water to look at something. That was a while ago."]},
 {"level": 3, "pages": ["I am not waiting, you know. At first I was.", "Then somebody else came up the street, and was cold. And then I was not waiting any more. I was here.", "It is nearly the same thing, seen from outside."]}],
 "own_game": [
 "I was not always here, little one. I come from a game. {game}, they call it, and it is where I come from: an inn in the mountains, and we keep it warm all winter. Would you like to see?",

@@ -34,6 +34,7 @@ func _ready() -> void:
 	world = NeonWorld.new() as Place if stage == "neon" else World.new() as Place
 	Words.use(world.texts())
 	Cast.use(world.cast())
+	Shelf.use(world.finds(), world.look())
 	world.hour = 18.7
 	add_child(world)
 	hud = Hud.new()

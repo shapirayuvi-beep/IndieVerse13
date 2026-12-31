@@ -20,6 +20,24 @@ static func list(paths: Paths, trees: Array[Vector2], village: int, day: int, ta
 	return out.filter(func(o: Dictionary) -> bool: return o["key"] not in taken)
 
 
+## the same for a place that says itself where things may lie: id: [how many, [parts of the map]]. off: kept free
+static func strew(paths: Paths, table: Dictionary, village: int, day: int, taken: PackedStringArray, start: Vector2, off: Array[Vector2]) -> Array[Dictionary]:
+	var dice: RandomNumberGenerator = RandomNumberGenerator.new()
+	dice.seed = hash([village, day, "things"])
+	var out: Array[Dictionary] = []
+	for id: String in table:
+		var parts: Array = table[id][1]
+		for i: int in int(table[id][0]):
+			var part: Rect2 = parts[i % parts.size()]
+			for n: int in 120:
+				var p: Vector2 = part.position + Vector2(dice.randf() * part.size.x, dice.randf() * part.size.y)
+				if not paths.is_open(p, 0.34) or off.any(func(o: Vector2) -> bool: return o.distance_to(p) < 0.8) or out.any(func(o: Dictionary) -> bool: return (o["at"] as Vector2).distance_to(p) < 1.1) or not paths.can_reach(start, p):
+					continue
+				out.append({"key": "%s%d" % [id, i], "id": id, "at": p, "turn": dice.randf() * TAU, "holds": _buried(dice) if id == "crack" else ""})
+				break
+	return out.filter(func(o: Dictionary) -> bool: return o["key"] not in taken)
+
+
 static func _place(paths: Paths, trees: Array[Vector2], where: String, dice: RandomNumberGenerator, others: Array[Dictionary], near_fire: bool) -> Vector2:
 	var m: LandMap = paths.map
 	for n: int in 240:

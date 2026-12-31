@@ -29,7 +29,7 @@ func _ready() -> void:
 				pl2.seek(float(bits[2]) * pl2.current_animation_length, true)
 				pl2.pause()
 		else:
-			n = Art.thing(bits[0])
+			n = NeonPaint.thing(bits[0]) if bits[0].begins_with("neon_") else Art.thing(bits[0])
 		n.position = Vector3((i % cols - (cols - 1) / 2.0) * gap, 0.0, (i / cols - (lines - 1) / 2.0) * gap)
 		n.rotation.y = deg_to_rad(float(o["turn"]))
 		add_child(n)

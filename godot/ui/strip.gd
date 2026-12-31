@@ -85,7 +85,7 @@ func say(who: String, text: String, answers: PackedStringArray = [], picture: St
 		_pitch = q["pitch"]
 	_picture.visible = picture != ""
 	if picture != "":
-		_picture.texture = load("res://art/icons/%s.png" % picture)
+		_picture.texture = Shelf.icon(picture)
 	_text.text = text
 	_text.add_theme_font_size_override("font_size", int(27 * Paper.big))
 	_text.visible_characters = 0

@@ -86,6 +86,15 @@ func followers(id: String) -> Array[Node3D]:
 	return out
 
 
+## a file with what differs here about the things one finds, and what stands before the names of their models
+func finds() -> String:
+	return ""
+
+
+func look() -> String:
+	return ""
+
+
 ## a tool or a thing one can hold, as it looks here
 func thing(called: String) -> Node3D:
 	return Art.thing(called)
@@ -159,6 +168,15 @@ func lies(_l: Life) -> Array[Dictionary]:
 ## the kinds of water there are, and a place in one of them; INF when there is none
 func pools() -> PackedStringArray:
 	return []
+
+
+## how many swim about at the same time, and how they look from the shore
+func shoal() -> int:
+	return 11
+
+
+func swims_as(_id: String) -> Material:
+	return Art.paint("shade")
 
 
 func pool(_kind: String) -> Vector2:

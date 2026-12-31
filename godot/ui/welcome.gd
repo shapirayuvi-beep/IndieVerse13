@@ -4,6 +4,7 @@ extends Page
 
 signal changed
 
+var who: Traveller                     ## whose bodies and dyes one can choose from
 var _name: LineEdit
 var _place: LineEdit
 
@@ -18,11 +19,11 @@ func _ready() -> void:
 	_place = _line("welcome.village", "welcome.village.none", life.me["village"], func(t: String) -> void: life.me["village"] = t)
 	body.add_child(Paper.label(Words.t("welcome.kind"), 19, Paper.SOFT))
 	var kinds: HBoxContainer = Paper.row(8)
-	for k: String in Traveller.KINDS:
+	for k: String in who.kinds():
 		kinds.add_child(Paper.button(Words.t("welcome.kind." + k), _choose.bind("kind", k), 18))
 	body.add_child(kinds)
-	_dyes("coat", Traveller.COATS)
-	_dyes("scarf", Traveller.SCARVES)
+	_dyes("coat", who.dyes(false))
+	_dyes("scarf", who.dyes(true))
 	var gap: Control = Control.new()
 	gap.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	body.add_child(gap)

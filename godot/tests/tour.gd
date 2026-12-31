@@ -144,15 +144,23 @@ func _evening(to: String) -> void:
 		l.me.merge({"name": "Robin", "village": "Teapot", "kind": "fox", "coat": 5, "scarf": 1}, true)
 		l.step = from
 		l.wood = 3
-		l.tent = {"x": 17.5, "z": 33.9, "turn": 0.6}
+		l.tent = _home()
 		l.tools = ["rod"] if from == "oswin" else ["rod", "net"]
-		l.at = Vector2(21.0, 31.0)
+		l.at = _middle()
 		l.clock.story = 18.0 if from == "oswin" else 20.3
 		for id: String in ["ember", "heron"] if from == "oswin" else ["ember", "heron", "oswin"]:
 			l.person(id)["met"] = true
 	game.begin(l)
 	await call("_from_" + from, to)
 	_end()
+
+
+func _home() -> Dictionary:
+	return {"x": 17.5, "z": 33.9, "turn": 0.6}
+
+
+func _middle() -> Vector2:
+	return Vector2(21.0, 31.0)
 
 
 func _from_land(to: String) -> void:
@@ -305,12 +313,13 @@ func _day(to: String) -> void:
 	for n: int in 2:
 		await _fetch("stone")
 	var n: Neighbour = game.company.folks["heron"]
-	await _go(n.at + Vector2(-0.5, 1.0))
+	await _go(game.evening._beside(n.at, world.who.at, 0.95))
 	await _wait(0.4)
+	var saw: String = world.nearest_act().what.call() if world.nearest_act() else "nothing"
 	await _tap(KEY_E)
 	await _wait(2.0)
 	await _picture(to, "32-talk")
-	check(game.strip.open, "Heron talks")
+	check(game.strip.open, "Heron talks. The sign said: %s, we at %s, Heron at %s, inside %s, held %s, step %s, things %s" % [saw, world.who.at, n.at, n.inside, n.held, life.step, life.pockets.slots])
 	var said: Dictionary = {}
 	var ways: Callable = func() -> bool: return game.strip.open and game.strip._text.visible_ratio >= 1.0 and game.strip._side.get_child_count() > 0
 	for i: int in 6:
@@ -365,7 +374,14 @@ func _day(to: String) -> void:
 			tree = i
 	await _go(world.trees[tree] + Vector2(0, 0.85))
 	await _hold(KEY_W, 0.10)
-	await _tap(KEY_E)
+	for i: int in 5:                       # something may lie or stand nearer: first that
+		var says: String = world.nearest_act().what.call() if world.nearest_act() else ""
+		await _tap(KEY_E)
+		if says == Words.t("act.shake"):
+			break
+		await _wait(1.0)
+		await _until(func() -> bool: return game.free_now(), true)
+		await _go(world.trees[tree] + Vector2(0, 0.85))
 	await _wait(0.3)
 	await _picture(to, "38-tree")
 	await _until(func() -> bool: return game.free_now(), true)
@@ -405,10 +421,18 @@ func _watchdog(s: float) -> void:
 	get_tree().quit(1)
 
 
-func _fish(to: String) -> void:
+func _to_water() -> void:
 	await _go(Vector2(28.2, 24.9))
+
+
+func _look_at_water() -> void:
+	await _hold(KEY_D, 0.12)
+
+
+func _fish(to: String) -> void:
+	await _to_water()
 	for go: int in 8:
-		await _hold(KEY_D, 0.12)
+		await _look_at_water()
 		await _tap(KEY_SPACE)
 		await _wait(1.2)
 		if game.hands.fishing == null:
@@ -433,15 +457,17 @@ func _fish(to: String) -> void:
 func _net(to: String) -> void:
 	await _tap(KEY_3)
 	var before: int = game.life.finds.size()
+	var tried: Array[Flyer] = []            # one that sits where we do not reach it
 	for go: int in 10:
 		var best: Flyer = null
 		for f: Flyer in game.wilds.flyers:
 			var p: Vector2 = Vector2(f.at.x, f.at.z)
-			if world.paths.can_reach(world.who.at, p) and (best == null or p.distance_to(world.who.at) < Vector2(best.at.x, best.at.z).distance_to(world.who.at)):
+			if f not in tried and world.paths.can_reach(world.who.at, p) and (best == null or p.distance_to(world.who.at) < Vector2(best.at.x, best.at.z).distance_to(world.who.at)):
 				best = f
 		if best == null:
 			await _wait(1.5)
 			continue
+		tried.append(best)
 		_key(KEY_SPACE, true)
 		if go == 0:
 			await _wait(0.4)
@@ -456,10 +482,12 @@ func _net(to: String) -> void:
 			t += get_process_delta_time()
 		_steer(Vector2.ZERO)
 		_key(KEY_SPACE, false)
+		var saw: String = "%s %.2f m away, gone %s" % [best.id, Vector2(best.at.x, best.at.z).distance_to(world.who.at), best.gone] if is_instance_valid(best) else "it left"
 		await _wait(1.0)
 		await _until(func() -> bool: return game.free_now(), true)
 		if game.life.finds.size() > before:
 			break
+		print("         swing %d: %s" % [go + 1, saw])
 	check(game.life.finds.size() > before, "caught with the net: %s" % [game.life.finds.keys()])
 
 
@@ -477,11 +505,24 @@ func _fetch(id: String) -> void:
 	await _until(func() -> bool: return game.free_now(), true)
 
 
-## walks there with the four keys
+## walks there with the four keys. A slow picture carries one past the goal: then back again
 func _go(p: Vector2) -> void:
+	for go: int in 4:
+		await _go_once(p)
+		if who_is_near(p, 0.4):
+			return
+	if not who_is_near(p, 0.8):
+		check(false, "did not get to %s but to %s" % [p, world.who.at])
+
+
+func who_is_near(p: Vector2, far: float) -> bool:
+	return world.who.at.distance_to(p) < far
+
+
+func _go_once(p: Vector2) -> void:
 	var way: PackedVector2Array = world.paths.way(world.who.at, p)
 	var t: float = 0.0
-	while not way.is_empty() and t < 30.0:
+	while not way.is_empty() and t < 15.0:
 		if world.who.at.distance_to(way[0]) < (0.22 if way.size() > 1 else 0.12):
 			way.remove_at(0)
 			continue
@@ -492,8 +533,6 @@ func _go(p: Vector2) -> void:
 			break
 	_steer(Vector2.ZERO)
 	await _wait(0.15)
-	if world.who.at.distance_to(p) > 0.8:
-		check(false, "did not get to %s but to %s" % [p, world.who.at])
 
 
 ## the eight directions of four keys
@@ -519,6 +558,7 @@ func _button(text: String) -> Button:
 
 func _answer(text: String) -> void:
 	await _until(func() -> bool: return _button(text) != null)
+	await _wait(0.12)                      # until it stands where it will stay
 	await _click(_button(text))
 	await _wait(0.25)
 
