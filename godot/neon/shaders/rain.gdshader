@@ -12,6 +12,7 @@ void vertex() {
 	vec3 a = (VIEW_MATRIX * vec4(at, 1.0)).xyz, b = (VIEW_MATRIX * vec4(at + vec3(0.03, 0.55, 0.0), 1.0)).xyz, v = mix(a, b, VERTEX.y + 0.5);
 	v.x += VERTEX.x * 0.011;
 	bool indoors = abs(at.x) > 5.3 && at.y < 14.0 && at.z > -10.8;
+	indoors = indoors || (at.x > 8.7 && at.z > -20.7 && at.z < -14.4 && at.y < 6.4);      // nor in our own house
 	indoors = indoors || own > city_rain * 1.1;
 	VERTEX = indoors ? vec3(0.0, 0.0, 9.0) : v;
 	tint = mix(vec3(0.45, 0.7, 1.0), vec3(1.0, 0.5, 0.8), smoothstep(-3.0, 3.0, at.x + sin(at.z))) + city_fall.rgb * 0.8;

@@ -7,8 +7,13 @@ Every corner carries its colour; what the letters u and v mean depends on the ma
 Axes are Godot's: y up, the street runs along -z, the evening walk begins near z = 8.
 """
 import json
+import concurrent.futures
+import hashlib
 import math
+import pathlib
+import pickle
 import sys
+import tempfile
 
 import numpy as np
 
@@ -375,12 +380,6 @@ def square(k):
                     if .72 < q + R.uniform(-.12, .12) < 1.02 and R.random() < .8: h = np.clip(.5 + p[1] / r * .6 + R.uniform(-.2, .2), 0, 1); vox(np.array(c) + np.array([x, y, z]) * s, rgb('b8327f') * (1 - h) + rgb('ff9ad0') * h, .32 + .35 * h)
     for (x, y, z), (c, g) in grid.items(): k.box(x * s, y * s + s / 2, z * s, s * .93, s * .93, s * .93, c, 1, 0, 'voxel', (g, 0))
     k.turn((0, 0, 0), [(1.35, 0), (1.35, .3), (1.22, .36), (1.12, .3), (1.12, .1)], st, .6, n=8); k.turn((0, .12, 0), [(1.14, 0), (0, .05)], rgb('2f4a3c'), .95, n=8); k.turn((0, .2, 0), [(1.36, -.015), (1.385, 0), (1.36, .015)], PINK, 1, 'glow', (1.5, .2), 8)
-    k.on('rail', (0, 0, -23.5))                                                               # where the street ends and the city begins
-    k.box(0, -.35, -.2, 18, .66, .6, tint(CONC, .8), .9, .04); k.glow(0, -.1, -.52, 18, .05, .03, CYAN, 1.8)
-    for i in range(19): k.box(-9 + i, .5, 0, .09, 1.0, .09, STEEL, .3, .02)
-    k.box(0, 1.03, 0, 18, .09, .16, STEEL, .3, .03); k.glow(0, .96, .0, 18, .025, .03, CYAN, 1.5)
-    for y in (.35, .65): k.box(0, y, 0, 18, .03, .03, STEEL, .3)
-    for x in (-4.5, 4.5): lamp(k, x, .2, 0)
 def lamp(k, u, w, turn=1, h=3.7):
     k.turn((u, 0, w), [(.16, 0), (.16, .1), (.09, .16), (.06, .4), (.045, h - .5)], DARK, .4, n=12); k.tube([(u, h - .55, w), (u, h, w), (u + turn * .5, h + .12, w), (u + turn * .95, h, w)] if turn else [(u, h - .5, w), (u, h, w)], .035, DARK, n=8, curve=12); x = u + turn * .95; k.turn((x, h - .1, w), [(.05, .12), (.2, .04), (.24, -.02), (0, -.02)], DARK, .4, n=18); k.turn((x, h - .13, w), [(.2, 0), (.1, -.05), (0, -.06)], rgb('ffd29a'), 1, 'glow', (3., u), 16)
 
@@ -397,7 +396,7 @@ def street(k):
         k.box(x + s * .38, .35, z, .03, .22, .6, DARK, .3)
     vend(-3.95, -4.6, 1, rgb('b8354a'), PINK); vend(-3.95, -5.75, 1, rgb('2c5f9a'), CYAN); vend(3.95, -2.55, -1, rgb('2f7a6a'), LIME); bin_(-3.9, -3.7, TEAL); bin_(3.9, -10.4, PLUM)
     for x, z, t in ((-3.2, 6.8, 0), (3.2, .6, 0), (-3.2, -7.8, 0), (3.2, -9.5, 0)): lamp(k, x, z, -1 if x > 0 else 1)
-    for x, z in ((3.75, 8.6), (-8.2, -11.6), (-3.75, 11.0), (-6.6, -20.6), (6.8, -20.8), (8.1, -11.4), (8.2, -12.3)): plantpot(k, x, 0, z, 2.3, leaf=pick([rgb('4fae7a'), rgb('3f9aa0'), rgb('b05aa8')]))
+    for x, z in ((3.75, 8.6), (-3.75, 11.0), (-6.6, -20.6), (6.8, -20.8), (8.1, -11.4), (8.2, -12.3)): plantpot(k, x, 0, z, 2.3, leaf=pick([rgb('4fae7a'), rgb('3f9aa0'), rgb('b05aa8')]))
     for x, z in ((3.6, -4.3), (3.3, -4.9), (3.75, -5.2)): h = R.uniform(.4, .6); k.crate(x, h / 2, z, h, pick([RUST, rgb('8a7a55'), TEAL]))
     # a scooter that floats a little
     x, z = 3.0, 6.5; paint, dark = rgb('ff7a4a'), rgb('2a2b3d')
@@ -492,14 +491,21 @@ def heaven(k, a, s, n):
     """how much of the sky one sees from every place, 0 to 1: the street in small boxes, and light that comes down through them layer by layer"""
     H = n[1] + 26; N = np.array([n[0], H, n[2]]); full = np.zeros(N[::-1], bool)
     for (chunk, mat), ps in k.d.items():
-        if mat not in ('wall', 'voxel', 'room') or chunk == 'things': continue
+        if mat not in ('wall', 'voxel', 'room') or chunk == 'street.things': continue
         T = np.vstack([q[0] for q in ps]).reshape(-1, 3, 3); m = np.clip(np.ceil(np.linalg.norm(T - np.roll(T, 1, 1), axis=2).max(1) / .2).astype(int), 1, 80)
         for q in np.unique(m):
             t = T[m == q]; i, j = np.meshgrid(np.arange(q + 1), np.arange(q + 1)); g = i + j <= q; u, v = i[g] / q, j[g] / q; P = t[:, None, 0] * (1 - u - v)[None, :, None] + t[:, None, 1] * u[None, :, None] + t[:, None, 2] * v[None, :, None]; c = np.floor((P.reshape(-1, 3) - a) / s).astype(int); c = c[np.all((c >= 0) & (c < N), 1)]; full[c[:, 2], c[:, 1], c[:, 0]] = True
-    got = np.zeros((n[2], n[1], n[0]), np.float32); all_ = 0; iz, ix = np.meshgrid(np.arange(n[2]), np.arange(n[0]), indexing='ij')
+    store = pathlib.Path(tempfile.gettempdir()) / 'neon_parts' / f'sky_{hashlib.md5(np.packbits(full).tobytes()).hexdigest()}.npy'
+    if store.exists(): return np.load(store)                                                    # the same boxes, the same sky
+    todo = []; iz, ix = np.meshgrid(np.arange(n[2]), np.arange(n[0]), indexing='ij')
     for el in (18, 38, 60, 84):
-        for az in np.arange(12 if el < 80 else 3) * TAU / (12 if el < 80 else 3) + el: d = 1 / math.tan(math.radians(el)) * s[1]; w = math.sin(math.radians(el)) * math.cos(math.radians(el)) + .05; all_ += w; L = np.ones((n[2], n[0]), np.float32); dx, dz = math.cos(az) * d / s[0], math.sin(az) * d / s[2]; m = max(1, math.ceil(max(abs(dx), abs(dz)))); L = walk(L, full, got, H, dx, dz, m, w, iz, ix, n)
-    return np.clip(got / all_, 0, 1) ** .8
+        for az in np.arange(12 if el < 80 else 3) * TAU / (12 if el < 80 else 3) + el: d = 1 / math.tan(math.radians(el)) * s[1]; w = math.sin(math.radians(el)) * math.cos(math.radians(el)) + .05; dx, dz = math.cos(az) * d / s[0], math.sin(az) * d / s[2]; m = max(1, math.ceil(max(abs(dx), abs(dz)))); todo.append((dx, dz, m, w))
+    def some(part):                                                                              # numpy lets several threads count at once
+        got = np.zeros((n[2], n[1], n[0]), np.float32)
+        for dx, dz, m, w in part: walk(np.ones((n[2], n[0]), np.float32), full, got, H, dx, dz, m, w, iz, ix, n)
+        return got
+    with concurrent.futures.ThreadPoolExecutor(6) as ex: got = sum(ex.map(some, [todo[i::6] for i in range(6)]))
+    r = np.clip(got / sum(q[3] for q in todo), 0, 1) ** .8; np.save(store, r); return r
 def walk(L, full, got, H, dx, dz, m, w, iz, ix, n):
     for y in range(H - 1, -1, -1):
         for q in range(m):                                                                    # a flat ray crosses several boxes in one layer
@@ -512,22 +518,30 @@ def light(k):
     """neon/lamps.json to art/light/street.bin: size, corner, extent, then three pictures in space (half floats, r g b a): signs, lamps, and the way the light comes"""
     d = json.loads((HERE / 'neon/lamps.json').read_text('utf8')); a, b, s = (np.array(d[q], float) for q in ('from', 'to', 'step')); n = np.round((b - a) / s).astype(int); G = [a[i] + (np.arange(n[i]) + .5) * s[i] for i in range(3)]; Z, Y, X_ = np.meshgrid(G[2], G[1], G[0], indexing='ij'); P = np.stack([X_, Y, Z], 3).astype(np.float32)
     lin = lambda c: np.where(c <= .04045, c / 12.92, ((c + .055) / 1.055) ** 2.4); inside = {q: np.all((P >= r[:3]) & (P <= r[3:]), 3) for q, r in d['rooms'].items()}; outside = ~np.any(list(inside.values()), 0) if inside else np.ones(P.shape[:3], bool)
-    out = {q: np.zeros(P.shape[:3] + (4,), np.float32) for q in ('neon', 'warm', 'way')}; total = np.full(P.shape[:3], 1e-5, np.float32)
+    out = {q: np.zeros(P.shape[:3] + (4,), np.float32) for q in ('neon', 'warm', 'way')}; total = np.full(P.shape[:3], 1e-5, np.float32)      # warm.a: the lamps of the player's house, whose colour is chosen
     for l in d["lamps"]:
-        v = np.array(l["at"], np.float32) - P; r = np.linalg.norm(v, axis=3); kk = np.maximum(1 - (r / l['reach']) ** 4, 0) ** 2 * np.maximum(r, .3) ** -1.2 * l['power'] * (inside[l['room']] if l.get('room') else outside); c = lin(rgb(l['ink'])); out[l['kind']][..., :3] += kk[..., None] * c; w = kk * float(c @ (.3, .5, .2)); total += w; out['way'][..., :3] += (w / np.maximum(r, .3))[..., None] * v
+        v = np.array(l["at"], np.float32) - P; r = np.linalg.norm(v, axis=3); kk = np.maximum(1 - (r / l['reach']) ** 4, 0) ** 2 * np.maximum(r, .3) ** -1.2 * l['power'] * (inside[l['room']] if l.get('room') else outside); c = lin(rgb(l.get('ink', 'ffb673')))
+        if l['kind'] == 'home': out['warm'][..., 3] += kk
+        else: out[l['kind']][..., :3] += kk[..., None] * c
+        w = kk * float(c @ (.3, .5, .2)); total += w; out['way'][..., :3] += (w / np.maximum(r, .3))[..., None] * v
     out['way'] /= total[..., None]; out['way'][..., 3] = heaven(k, a, s, n); f = HERE / 'art/light/street.bin'; f.write_bytes(np.array(n, '<i4').tobytes() + np.array([*a, *(n * s)], '<f4').tobytes() + b''.join(out[q].astype('<f2').tobytes() for q in ('neon', 'warm', 'way'))); print(f'light {n} from {len(d["lamps"])} lamps, {f.stat().st_size / 1e6:.1f} MB')
 
 
 X = 4.45
 def main():
-    todo = set(sys.argv[1:]) or {'grunge', 'street', 'city', 'flyer', 'koi', 'light'}
+    todo = set(sys.argv[1:]) or {'grunge', 'street', 'home', 'canal', 'boat', 'bus', 'city', 'flyer', 'koi', 'light'}
     if 'grunge' in todo: grunge()
     for f in (city, flyer, koi):
         if f.__name__ in todo: q = Kit(); f(q); q.save('neon_' + f.__name__)
-    if todo & {'street', 'light'}:
-        k = whole_street()
-        if 'street' in todo: k.save('neon_street')
-        light(k)
+    import neon_home as h
+    parts = dict(street=whole_street, home=lambda: made(h.outside, h.inside), canal=lambda: made(h.canal), boat=lambda: made(h.boat), bus=lambda: made(h.bus)); keep = pathlib.Path(tempfile.gettempdir()) / 'neon_parts'; keep.mkdir(exist_ok=True)
+    for n in parts:
+        if n in todo or ('light' in todo and n in ('street', 'home', 'canal') and not (keep / n).exists()): q = parts[n](); q.save('neon_' + n); (keep / n).write_bytes(pickle.dumps(q.d))
+    if 'light' in todo: q = Kit(); q.d = {(n + '.' + c, t): v for n in ('street', 'home', 'canal') for (c, t), v in pickle.loads((keep / n).read_bytes()).items()}; light(q)
+def made(*how):
+    k = Kit()
+    for f in how: f(k)
+    return k
 def whole_street():
     k = Kit()
     # left side, from near to far (they look to +x, so u runs away from us)
@@ -540,16 +554,19 @@ def whole_street():
     k.on('repair', (X, 0, -10.8), 'X'); front(k, 7.8, 14.5, 0, rgb('41586a'), CYAN, seed=9); shop(k, 7.8, 2.6, rgb('41586a'), CYAN, inside=rgb('4a5560')); repairs(k, 7.8, 2.6)
     # round the square
     k.on('west', (-8.8, 0, -10.8), 'x'); front(k, 12.8, 16.5, 0, rgb('4c3a66'), CYAN, seed=13, floors0=3.4); lower(k, 12.8, rgb('4c3a66'), 3.4)
-    k.on('east', (8.8, 0, -23.6), 'X'); front(k, 12.8, 13.6, 0, rgb('5a4460'), AMBER, seed=17, floors0=3.4); lower(k, 12.8, rgb('5a4460'), 3.4)
+    for z, w, h, c, q in ((-14.3, 3.5, 15.2, rgb('4a3f66'), 17), (-23.6, 2.9, 12.6, rgb('5a4460'), 19)):       # two towers, and between them there is room for one small house
+        k.on('east', (8.8, 0, z), 'X'); front(k, w, h, 0, c, AMBER, seed=q, floors0=3.4, D=6.0, bays=1); lower(k, w, c, 3.4, 1)
+    for z, o in ((-14.3, 'Z'), (-20.7, 'z')):                                                   # their sides, over the roof of the house
+        k.on('east', (8.8 if o == 'z' else 14.8, 0, z), o); pipes(k, 1.0, 4.2, 12, .02, 2); cooler(k, 2.6, 8.2, .02); window(k, 4.0, 8.4, .02, 1.3, 1.4); window(k, 2.2, 10.6, .02, 1.3, 1.4)
     for n, x, s in (('west', -8.8, 1), ('east', 8.8, -1)):                                      # the sides that look towards the square and the city
         k.on(n, (x if s > 0 else X, 0, -10.8), 'Z'); w = 8.8 - X; c = rgb('3a4668') if s > 0 else rgb('41586a')
         k.on(n, ((-X if s > 0 else 8.8), 0, -10.8), 'Z'); k.box(w / 2, 7, .02, w, 14, .1, c, .9)
         for j in range(4): window(k, w / 2, 2.0 + j * 2.9, .08, 1.6, 1.4)
         pipes(k, .4, 0, 13, .05, 2); cooler(k, w - .7, 5.4, .06)
     square(k); street(k); return k
-def lower(k, W, col, H):
+def lower(k, W, col, H, n=4):
     """a ground floor with doors and lit windows, for houses we only pass by"""
-    k.box(W / 2, H / 2, -2.5, W, H, 5, tint(col, .8), .9, .04); n = 4; b = W / n
+    k.box(W / 2, H / 2, -2.5, W, H, 5, tint(col, .8), .9, .04); b = W / n
     for i in range(n):
         u = (i + .5) * b
         if i % 2: k.box(u, 1.15, .05, 1.2, 2.3, .16, tint(col, .5), .5, .04); k.box(u, 1.12, .12, .95, 2.05, .08, pick([TEAL, RUST, PLUM]), .4, .03); k.glow(u, 2.42, .16, 1.1, .05, .05, AMBER, 2.0); k.glow(u + .32, 1.1, .17, .04, .2, .02, CYAN, 1.5); awning(k, u, 2.95, .1, 1.9, .7, PLUM * 1.3, NAVY * 1.4); plantpot(k, u - .85, 0, .35, 1.5)

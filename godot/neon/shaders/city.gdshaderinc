@@ -10,20 +10,18 @@ global uniform float city_windows;         // the same for lamps and windows
 global uniform float city_wet;             // 0 dry ground, 1 puddles
 global uniform float city_rain;            // what is falling now
 global uniform vec4 city_core;             // the light in the square: colour, times how well it burns; w: nothing
+global uniform vec4 city_home;             // the light the player has chosen for the house
 global uniform vec4 city_low;              // the air between the towers, far away
 global uniform vec4 city_top;              // the sky above. w: how much of it is day
 global uniform vec4 city_fall;             // what falls from the sky into the streets, by day
 global uniform vec4 city_sun;              // the sun, colour times strength
 global uniform vec4 city_sun_way;          // where it stands. w: a clock of our own, in seconds
 
-vec3 lamp_all(vec3 at) {
-	vec3 q = (at - lamp_from) / lamp_size;
-	return texture(lamp_neon, q).rgb * city_neon + texture(lamp_warm, q).rgb * city_windows;
-}
 // what falls on a face that looks along n (all in the world); shine: what a smooth face gives back
 vec3 lamps(vec3 at, vec3 n, vec3 view, float rough, out vec3 shine) {
 	vec3 q = (at + n * 0.12 - lamp_from) / lamp_size;
-	vec3 light = texture(lamp_neon, q).rgb * city_neon + texture(lamp_warm, q).rgb * city_windows;
+	vec4 warm = texture(lamp_warm, q);       // its alpha: lamps of the house
+	vec3 light = texture(lamp_neon, q).rgb * city_neon + warm.rgb * city_windows + warm.a * city_home.rgb;
 	vec4 far_way = texture(lamp_way, q);
 	vec3 way = far_way.xyz;                  // and in its alpha: how much of the sky one sees from here
 	float open = far_way.a;

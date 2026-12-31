@@ -49,6 +49,21 @@ func cell(x: float, z: float) -> String:
 	return rows[k][i]
 
 
+## the part of the map one may ask about
+func area() -> Rect2:
+	return Rect2(0.0, 0.0, wide, deep)
+
+
+## where the water stands
+func water() -> float:
+	return SEA
+
+
+## is there dry ground that is not too steep?
+func ground(p: Vector2, _r: float) -> bool:
+	return floor_at(p.x, p.y) >= SEA + 0.12 and (normal_at(p.x, p.y).y >= 0.72 or floor_at(p.x, p.y) != height_at(p.x, p.y))
+
+
 func height_at(x: float, z: float) -> float:
 	return _sample(height, x, z)
 
@@ -91,7 +106,7 @@ func can_go(from: Vector2, to: Vector2, r: float) -> bool:
 	for d: Vector2 in [Vector2.ZERO, Vector2(r, 0), Vector2(-r, 0), Vector2(0, r), Vector2(0, -r)]:
 		var p: Vector2 = to + d
 		var h: float = floor_at(p.x, p.y)
-		if h < SEA + 0.10:
+		if h < water() + 0.10:
 			return false
 		if absf(h - here) > STEEPEST * maxf(0.16, p.distance_to(from)):
 			return false

@@ -135,7 +135,7 @@ func live(dt: float) -> void:
 	if was == "fly" and fishing.state == "wait":
 		g.sounds.play("plop", -9.0)
 	_t += dt
-	var there: Vector3 = Vector3(_spot.x, LandMap.SEA, _spot.y)
+	var there: Vector3 = Vector3(_spot.x, g.world.map.water(), _spot.y)
 	if fishing.state == "fly":
 		var k: float = clampf(_t / Fishing.FLY, 0.0, 1.0)
 		_float.position = _from.lerp(there, k) + Vector3(0, sin(k * PI) * 1.1, 0)

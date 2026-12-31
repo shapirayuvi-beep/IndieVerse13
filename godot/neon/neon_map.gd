@@ -1,35 +1,115 @@
 class_name NeonMap
 extends LandMap
-## The street as the rules see it: flat ground between walls. Metres of the scene, not of a map with letters
+## The street as the rules see it: flat ground between walls. Metres of the scene, not of a map with letters.
+## Four pieces of ground hang together: street and square, steps, quay. The house is a piece of its own, one gets in by its door; its loft lies over the room.
 
-const ROOM: Rect2 = Rect2(-8.6, -23.1, 17.2, 34.6)      ## nobody walks out of this
+const OUT: Array[Rect2] = [Rect2(-8.6, -23.1, 17.2, 34.6), Rect2(-1.35, -26.0, 2.7, 3.2), Rect2(-8.6, -28.15, 17.2, 2.95), Rect2(-8.6, -25.4, 6.85, 1.6), Rect2(1.75, -25.4, 6.85, 1.6)]
+const WATER: Rect2 = Rect2(-7.0, -40.0, 14.0, 11.65)
+const BUS: Rect2 = Rect2(-8.55, -13.45, 4.1, 2.1)       ## kept free for the night bus
+const BOAT: Rect2 = Rect2(-6.4, -31.7, 4.6, 2.2)        ## and for the house boat
+const HOUSE: Rect2 = Rect2(9.05, -20.35, 5.55, 5.75)
+const LOFT: Rect2 = Rect2(11.95, -20.3, 2.6, 4.55)
+const DOOR: Vector2 = Vector2(8.05, -15.7)              ## on the step before the door
+const DOOR_IN: Vector2 = Vector2(9.65, -15.72)
+const BEDSIDE: Vector2 = Vector2(13.02, -18.6)              ## beside the bed
+const STAIRS: Vector2 = Vector2(12.35, -15.95)
+const STAIRS_UP: Vector2 = Vector2(13.4, -16.1)
+## what one can do at home: where one stands, where one is then, which way one looks, how much higher, on the loft?
+const AT_HOME: Dictionary[String, Array] = {
+	"window": [Vector2(9.98, -18.4), Vector2(9.42, -18.4), PI / 2, 0.36, false], "chair_a": [Vector2(11.32, -18.76), Vector2(11.35, -18.05), PI + 0.28, 0.20, false], "chair_b": [Vector2(12.65, -18.76), Vector2(12.65, -18.05), PI - 0.28, 0.20, false],
+	"desk": [Vector2(13.0, -18.95), Vector2(13.48, -18.65), PI / 2, 0.12, false], "fire": [Vector2(11.9, -19.05), Vector2.ZERO, PI, 0.0, false], "kettle": [Vector2(10.75, -15.55), Vector2.ZERO, 0.0, 0.0, false], "bed": [Vector2(12.85, -18.9), Vector2(13.3, -18.9), -PI / 2, 0.28, true],
+}
+const FLOOR: float = 0.165
+const FLOOR_UP: float = 2.83
+const LOW: float = -1.2                 ## the quay
+const WET: float = -1.75                ## and the water before it
+
+const INSIDE: Array[Rect2] = [HOUSE]
+const ABOVE: Array[Rect2] = [LOFT]
+
+var up: bool = false:                   ## we are on the loft; there other things stand in the way
+	set(v):
+		if v != up:
+			up = v
+			var w: Array[Rect2] = walls
+			var s: Array[Vector3] = stops
+			walls = _other_walls
+			stops = _other_stops
+			_other_walls = w
+			_other_stops = s
+var _other_walls: Array[Rect2] = [Rect2(13.2, -20.4, 1.5, 3.0), Rect2(14.0, -17.3, 0.7, 1.4)]
+var _other_stops: Array[Vector3] = []
 
 
 func _init() -> void:
-	for r: Rect2 in [Rect2(-9.5, -10.8, 5.05, 24.0), Rect2(4.45, -10.8, 5.0, 12.55), Rect2(4.45, 5.05, 5.0, 9.0)]:
+	for r: Rect2 in [Rect2(-9.5, -10.8, 5.05, 24.0), Rect2(4.45, -10.8, 5.0, 24.8)]:
 		walls.append(r)
-	# our own capsule: its side walls are the two neighbours; bed, desk, shelf
-	walls.append_array([Rect2(7.45, 1.75, 1.2, 3.3), Rect2(5.45, 4.15, 1.5, 0.9), Rect2(5.35, 1.75, 1.6, 0.68), Rect2(4.40, 1.75, 0.2, 1.02), Rect2(4.40, 4.03, 0.2, 1.02)])
 	# what stands on the pavements
 	walls.append_array([Rect2(-4.45, -6.35, 0.95, 2.35), Rect2(3.5, -3.1, 0.95, 1.1), Rect2(2.72, 5.45, 0.56, 2.1), Rect2(3.0, -5.5, 1.1, 1.5), Rect2(-4.45, -2.6, 0.5, 5.7)])
+	# the quay: bench, crates, posts
+	walls.append_array([Rect2(3.0, -26.35, 2.0, 0.6), Rect2(-5.9, -26.35, 1.1, 0.6)])
+	# the room: window seat, stove, kitchen, stairs, desk, shelves
+	walls.append_array([Rect2(9.0, -20.3, 0.62, 3.75), Rect2(11.1, -20.4, 1.6, 1.0), Rect2(10.15, -15.2, 1.62, 0.65), Rect2(12.55, -15.5, 2.05, 0.95), Rect2(13.85, -19.45, 0.75, 1.8), Rect2(14.2, -17.4, 0.4, 1.6)])
 	for s: Vector3 in [Vector3(0, -16, 1.8), Vector3(-5.1, -16.4, 1.4), Vector3(-3.2, 6.8, 0.15), Vector3(3.2, 0.6, 0.15), Vector3(-3.2, -7.8, 0.15), Vector3(3.2, -9.5, 0.15), Vector3(-3.9, -3.7, 0.38), Vector3(3.9, -10.4, 0.38),
-			Vector3(3.75, 8.6, 0.35), Vector3(-8.2, -11.6, 0.35), Vector3(-3.75, 11.0, 0.35), Vector3(-6.6, -20.6, 0.35), Vector3(6.8, -20.8, 0.35), Vector3(8.1, -11.4, 0.35), Vector3(8.2, -12.3, 0.35)]:
+			Vector3(3.75, 8.6, 0.35), Vector3(-3.75, 11.0, 0.35), Vector3(-6.6, -20.6, 0.35), Vector3(6.8, -20.8, 0.35), Vector3(8.1, -11.4, 0.35), Vector3(8.2, -12.3, 0.35), Vector3(8.35, -16.85, 0.2), Vector3(8.35, -14.55, 0.3),
+			Vector3(-1.9, -28.0, 0.17), Vector3(5.4, -28.0, 0.17), Vector3(-7.6, -25.85, 0.12), Vector3(2.35, -25.85, 0.12), Vector3(7.7, -25.85, 0.12), Vector3(-8.0, -26.3, 0.35), Vector3(-6.9, -26.3, 0.3), Vector3(8.0, -26.3, 0.35), Vector3(6.9, -26.3, 0.3), Vector3(-7.9, -24.1, 0.42), Vector3(7.9, -24.1, 0.42), Vector3(-2.2, -23.95, 0.25), Vector3(2.2, -23.95, 0.25), Vector3(-6.9, -23.95, 0.3), Vector3(6.9, -23.95, 0.3),
+			Vector3(11.35, -17.98, 0.4), Vector3(12.65, -17.98, 0.4), Vector3(12.0, -18.0, 0.25), Vector3(13.52, -18.65, 0.15), Vector3(11.92, -15.75, 0.08)]:
 		stops.append(s)
 	for i: int in 5:                         # stools
 		stops.append(Vector3(-3.83, 2.4 - i * 1.1, 0.2))
 
 
-func floor_at(x: float, _z: float) -> float:
-	return 0.16 if x > 4.5 and _z > 1.75 and _z < 5.05 else 0.0
+func area() -> Rect2:
+	return Rect2(-9.0, -29.0, 24.0, 41.0)
+
+
+func water() -> float:
+	return WET
+
+
+func floor_at(x: float, z: float) -> float:
+	if x > 8.9:
+		return FLOOR_UP if up else FLOOR
+	if z < -23.5:
+		return LOW if absf(x) > 1.5 else maxf(LOW, (z + 23.5) / 1.95 * -LOW)
+	return 0.12 if x > 7.8 and z > -16.7 and z < -14.7 else 0.0
+
+
+func height_at(x: float, z: float) -> float:
+	return WET - 1.2 if WATER.has_point(Vector2(x, z)) else floor_at(x, z)
+
+
+func normal_at(_x: float, _z: float) -> Vector3:
+	return Vector3.UP
 
 
 func path_at(_x: float, _z: float) -> float:
 	return 1.0
 
 
-func cell(_x: float, _z: float) -> String:
-	return "."
+func sand_at(_x: float, _z: float) -> float:
+	return 0.0
+
+
+func cell(x: float, z: float) -> String:
+	return "~" if WATER.has_point(Vector2(x, z)) else "."
+
+
+## metres to the edge of the basin
+func shore_at(x: float, z: float) -> float:
+	if not WATER.has_point(Vector2(x, z)):
+		return 0.0
+	return minf(minf(x - WATER.position.x, WATER.end.x - x), minf(z - WATER.position.y, WATER.end.y - z))
+
+
+## is there ground for somebody as wide as r?
+func ground(p: Vector2, r: float) -> bool:
+	var rooms: Array[Rect2] = ABOVE if up else (INSIDE if p.x > 8.9 else OUT)
+	for d: Vector2 in [Vector2.ZERO, Vector2(r, 0), Vector2(-r, 0), Vector2(0, r), Vector2(0, -r)]:
+		if not rooms.any(func(q: Rect2) -> bool: return q.has_point(p + d)):
+			return false
+	return true
 
 
 func can_go(from: Vector2, to: Vector2, r: float) -> bool:
-	return ROOM.grow(-r).has_point(to) and super(from, to, r)
+	return ground(to, r) and super(from, to, r)

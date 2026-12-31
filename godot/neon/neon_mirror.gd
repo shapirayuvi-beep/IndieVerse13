@@ -8,6 +8,7 @@ var eye: Camera3D
 var _of: Camera3D
 var every: int = 1                     ## drawn again every so many frames; between them the puddle keeps its picture
 var _count: int = 0
+var high: float = 0.0                  ## the height of the water it lies in: the street, or the canal
 var part: float = 0.5                  ## how big the picture is, next to the window
 
 
@@ -48,4 +49,6 @@ func follow() -> void:
 	eye.far = _of.far
 	var b: Basis = _of.global_basis
 	var over: Callable = func(v: Vector3) -> Vector3: return Vector3(v.x, -v.y, v.z)
-	eye.global_transform = Transform3D(Basis(over.call(b.x), -over.call(b.y), over.call(b.z)), over.call(_of.global_position))
+	var at: Vector3 = over.call(_of.global_position)
+	at.y += 2.0 * high
+	eye.global_transform = Transform3D(Basis(over.call(b.x), -over.call(b.y), over.call(b.z)), at)

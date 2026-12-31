@@ -3,7 +3,8 @@ extends Node3D
 ## The game that was here before is untouched; PLAY-NEON.bat opens this, PLAY-HEARTH.bat opens the other.
 
 const POLES: Array[Vector3] = [Vector3(-2.25, 3.55, 6.8), Vector3(2.25, 3.55, 0.6), Vector3(-2.25, 3.55, -7.8), Vector3(2.25, 3.55, -9.5), Vector3(-3.55, 3.55, -23.3), Vector3(5.45, 3.55, -23.3)]
-const HOME_EYE: Array[Vector3] = [Vector3(1.5, 2.35, 3.5), Vector3(6.6, 1.0, 3.4)]
+## in the room: from the street through the wall that is not drawn then, from the back wall towards the window, and up on the loft. from, to, how near things may come
+const HOME_EYES: Array[Array] = [[Vector3(5.75, 2.75, -17.5), Vector3(12.0, 1.30, -17.5), 2.75], [Vector3(14.25, 1.95, -16.75), Vector3(8.8, 1.20, -18.1), 0.12], [Vector3(9.35, 4.45, -17.9), Vector3(14.0, 3.35, -18.1), 2.4]]
 
 var words: Dictionary
 var map: NeonMap = NeonMap.new()
@@ -24,6 +25,10 @@ var told: int = 0
 var deaf: bool = false                 ## a test holds the keys
 var _acts: Array[Dictionary] = []
 var _house: Node3D
+var _home: Node3D
+var home_light: Color = Color("ffb673")
+var home_glow: float = 1.0             ## 0 until the key is ours
+var _low: float = 0.0                  ## are we down at the canal? 0 to 1
 var _core: Node3D
 var _koi: Node3D
 var _flyers: Array[Node3D] = []
@@ -48,7 +53,8 @@ func _ready() -> void:
 	add_child(eye)
 	mirror = NeonMirror.new(eye)
 	add_child(mirror)
-	NeonPaint.paint("ground").set_shader_parameter("below", mirror.get_texture())
+	for q: String in ["ground", "canal"]:
+		NeonPaint.paint(q).set_shader_parameter("below", mirror.get_texture())
 	NeonLevel.apply(mirror, _falling)
 	show_hour(0.0)
 	eye.jump(who.position)
@@ -79,6 +85,7 @@ func show_hour(dt: float) -> void:
 	put.call("city_fall", dull.call(l.fall, 0.5), l.fall_much * (1.0 - 0.15 * grey), 0.0)
 	put.call("city_sun", l.sun, l.power * (1.0 - 0.85 * grey), 0.0)
 	put.call("city_core", Color(1.0, 0.77, 0.42), 2.75 * awake, 0.0)
+	put.call("city_home", home_light, home_glow * (0.72 + 0.28 * l.windows), 0.0)
 	var up: float = deg_to_rad(l.up)
 	var side: float = deg_to_rad(l.side)
 	RenderingServer.global_shader_parameter_set("city_sun_way", Vector4(sin(side) * cos(up), sin(up), cos(side) * cos(up), _time))
@@ -131,6 +138,17 @@ func _build() -> void:
 	_house = NeonPaint.thing("neon_street")
 	add_child(_house)
 	add_child(NeonPaint.thing("neon_city"))
+	_home = NeonPaint.thing("neon_home")
+	add_child(_home)
+	add_child(NeonPaint.thing("neon_canal"))
+	var w: MeshInstance3D = MeshInstance3D.new()
+	var wp: PlaneMesh = PlaneMesh.new()
+	wp.size = Vector2(14.4, 27.0)
+	w.mesh = wp
+	w.position = Vector3(0.0, NeonMap.WET, -41.8)
+	w.material_override = NeonPaint.paint("canal")
+	w.layers = NeonMirror.UNDER
+	add_child(w)
 	var g: MeshInstance3D = MeshInstance3D.new()
 	var p: PlaneMesh = PlaneMesh.new()
 	p.size = Vector2(18.0, 35.4)
@@ -215,12 +233,12 @@ func _drops() -> void:
 	var mm: MultiMesh = MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.mesh = QuadMesh.new()
-	mm.instance_count = 1700
+	mm.instance_count = 2100
 	var r: RandomNumberGenerator = RandomNumberGenerator.new()
 	r.seed = 4
 	for i: int in mm.instance_count:
-		mm.set_instance_transform(i, Transform3D(Basis(), Vector3(r.randf_range(-9.0, 9.0), 0.0, r.randf_range(-25.0, 19.0))))
-	mm.custom_aabb = AABB(Vector3(-10, -1, -26), Vector3(20, 14, 46))
+		mm.set_instance_transform(i, Transform3D(Basis(), Vector3(r.randf_range(-9.0, 9.0), 0.0, r.randf_range(-40.0, 14.0))))
+	mm.custom_aabb = AABB(Vector3(-10, -2, -41), Vector3(20, 15, 56))
 	var m: MultiMeshInstance3D = MultiMeshInstance3D.new()
 	m.multimesh = mm
 	_falling = m
@@ -250,10 +268,13 @@ func _people() -> void:
 		var a: float = (i + 0.5) / 8.0 * TAU
 		var p: Vector2 = Vector2(cos(a), sin(a)) * 1.68
 		_act(Vector3(p.x, 0.0, p.y - 16.0) * Vector3(1.0, 1.0, 1.0) + Vector3(p.x, 0.0, p.y) * 0.3, 0.8, "hint_sit", _sit.bind(p + Vector2(0.0, -16.0), atan2(p.x, p.y), 0.12, ""))
-	_act(Vector3(3.9, 0.0, 3.4), 1.0, "hint_in", _go_in)
-	_act(Vector3(4.95, 0.0, 3.4), 0.75, "hint_out", _go_out, true)
-	_act(Vector3(7.1, 0.0, 3.4), 0.8, "hint_bed", _sit.bind(Vector2(7.55, 3.4), -PI / 2, 0.30, "bed"), true)
-	_act(Vector3(6.2, 0.0, 3.75), 0.7, "hint_play", _play, true)
+	_act(Vector3(NeonMap.DOOR.x, 0.0, NeonMap.DOOR.y), 1.0, "hint_in", _go_in)
+	_act(Vector3(NeonMap.DOOR_IN.x, 0.0, NeonMap.DOOR_IN.y), 0.75, "hint_out", _go_out, true)
+	_act(Vector3(NeonMap.STAIRS.x, 0.0, NeonMap.STAIRS.y), 0.7, "hint_loft", _climb.bind(true), true)
+	_act(Vector3(NeonMap.STAIRS_UP.x, 1.0, NeonMap.STAIRS_UP.y), 0.7, "hint_down", _climb.bind(false), true)
+	for id: String in NeonMap.AT_HOME:
+		var h: Array = NeonMap.AT_HOME[id]
+		_act(Vector3(h[0].x, 1.0 if h[4] else 0.0, h[0].y), 0.65, "hint_" + id.get_slice("_", 0), _at_home.bind(id), true)
 
 
 func _act(at: Vector3, reach: float, hint: String, run: Callable, inside: bool = false) -> void:
@@ -336,7 +357,7 @@ func near() -> Dictionary:
 	var least: float = INF
 	for a: Dictionary in _acts:
 		var d: float = Vector2(a["at"].x, a["at"].z).distance_to(who.at)
-		if a["in"] == indoors and d < a["reach"] and d < least:
+		if a["in"] == indoors and (a["at"].y > 0.5) == map.up and d < a["reach"] and d < least:
 			least = d
 			best = a
 	return best
@@ -400,39 +421,68 @@ func _sit(at: Vector2, towards: float, up: float, then: String) -> void:
 		_sounds.play("to_bed", -12.0)
 
 
-func _play() -> void:
-	who.facing = 0.0
-	say("home", [words["play"]])
-	_sounds.play("got", -12.0)
+## what one does at home: sits down somewhere, or only stands there
+func _at_home(id: String) -> void:
+	var h: Array = NeonMap.AT_HOME[id]
+	if h[1] == Vector2.ZERO:
+		who.facing = h[2]
+		_sounds.play("rustle", -14.0)
+	else:
+		_sit(h[1], h[2], h[3], "")
+		_seat = id
+	say("home", [words[id.get_slice("_", 0)]])
+
+
+func _climb(to: bool) -> void:
+	map.up = to
+	who.at = NeonMap.STAIRS_UP if to else NeonMap.STAIRS
+	who.facing = PI if to else -PI / 2
+	_sounds.play("rustle", -12.0, 0.8)
+	_look_in()
+	eye.jump(who.position)
 
 
 func _go_in() -> void:
 	indoors = true
-	who.at = Vector2(5.1, 3.4)
+	who.at = NeonMap.DOOR_IN
 	who.facing = PI / 2
-	eye.fixed = HOME_EYE
 	_door(true)
 
 
 func _go_out() -> void:
 	indoors = false
-	who.at = Vector2(3.85, 3.4)
+	who.at = NeonMap.DOOR
+	map.up = false
 	who.facing = -PI / 2
 	eye.fixed = []
 	_door(false)
 
 
 func _door(open: bool) -> void:
-	for m: MeshInstance3D in Art.meshes(_house):
-		if m.name.begins_with("home_front") or m.name.begins_with("home_door"):
-			m.visible = not open
 	_rain.volume_db = -24.0 if open else -13.0
 	_sounds.play("whoosh", -16.0, 1.3)
 	eye.jump(who.position)
 
 
+## the eye inside the house. It turns between two looks, and goes up with us
+func _look_in() -> void:
+	eye.near = NeonEye.CLOSE
+	var look: int = -1 if not indoors else (2 if map.up else (1 if _seat == "window" else posmod(eye.turn, 2)))
+	for m: MeshInstance3D in Art.meshes(_home):
+		if m.name.begins_with("house_front") or m.name.begins_with("door") or m.name.begins_with("flap"):
+			m.visible = look != 0 and look != 2
+	_falling.visible = sky.x > 0.02 and (look < 0 or look == 1)
+	if look < 0:
+		return
+	var v: Array = HOME_EYES[look]
+	var side: Vector3 = Vector3(0.0, 0.0, clampf(who.at.y + 17.5, -2.0, 2.0) * (0.22 if look == 0 else 0.12))
+	eye.fixed = [v[0] + side, v[1] + side]
+	eye.near = v[2]
+
+
 # ------------------------------------------------------------------ every moment
 var _lift: float = 0.0
+var _seat: String = ""                 ## which seat at home we have taken
 
 
 func _unhandled_input(e: InputEvent) -> void:
@@ -440,9 +490,9 @@ func _unhandled_input(e: InputEvent) -> void:
 		return
 	if e.is_action_pressed("act"):
 		do()
-	elif e.is_action_pressed("turn_left") and not indoors:
+	elif e.is_action_pressed("turn_left"):
 		eye.turn -= 1
-	elif e.is_action_pressed("turn_right") and not indoors:
+	elif e.is_action_pressed("turn_right"):
 		eye.turn += 1
 	elif e.is_action_pressed("tilt"):
 		eye.level = (eye.level + 1) % NeonEye.HEIGHTS.size()
@@ -456,7 +506,7 @@ func _process(dt: float) -> void:
 	if not talking.is_empty():
 		push = Vector2.ZERO
 	if indoors:
-		push = Vector2(-push.y, push.x)       # there we look along +x
+		push = Vector2(-push.y, push.x) * (1.0 if map.up or posmod(eye.turn, 2) == 0 else -1.0)
 	else:
 		push = eye.on_map(push)
 	step(push, Input.is_action_pressed("run"), dt)
@@ -470,7 +520,12 @@ func step(push: Vector2, run: bool, dt: float) -> void:
 	if who.busy == "sit":
 		who.position.y = map.floor_at(who.at.x, who.at.y) + _lift
 	show_hour(dt)
+	_look_in()
 	eye.follow(who.position, dt)
+	_low = move_toward(_low, 1.0 if who.at.y < -24.2 and who.at.x < 8.9 else 0.0, dt * 3.0)      # the puddles hand the mirror over to the canal
+	mirror.high = NeonMap.WET if _low > 0.5 else 0.0
+	NeonPaint.paint("ground").set_shader_parameter("mirror_on", clampf(1.0 - _low * 2.0, 0.0, 1.0))
+	NeonPaint.paint("canal").set_shader_parameter("mirror_on", clampf(_low * 2.0 - 1.0, 0.0, 1.0))
 	mirror.follow()
 	_live()
 	var a: Dictionary = near()
@@ -479,7 +534,9 @@ func step(push: Vector2, run: bool, dt: float) -> void:
 
 func _stand() -> void:
 	if indoors:
-		who.at = Vector2(7.1, 3.4)
+		if _seat != "":
+			who.at = NeonMap.AT_HOME[_seat][0]
+		_seat = ""
 	elif who.at.y > -11.0:
 		who.at.x = -3.3
 		eye.fixed = []

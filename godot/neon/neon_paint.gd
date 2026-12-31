@@ -14,7 +14,7 @@ static func paint(shader: String, key: String = "", values: Dictionary = {}) -> 
 	if not _made.has(id):
 		var m: ShaderMaterial = ShaderMaterial.new()
 		m.shader = load(SHADER % shader)
-		if shader in ["wall", "ground"]:
+		if shader in ["wall", "ground", "canal"]:
 			m.set_shader_parameter("grunge", Art.tex("neon_grunge"))
 		if shader == "wall":
 			m.set_shader_parameter("grunge_nrm", Art.tex("neon_grunge_nrm"))

@@ -60,7 +60,7 @@ func live(dt: float, float_at: Vector2) -> bool:
 		else:
 			_goal = wet_near(_map, at, 3.0)
 		_turn = lerp_angle(_turn, atan2(to.x, to.y), 1.0 - exp(-dt * 2.4))
-	position = Vector3(at.x, LandMap.SEA + 0.012, at.y)
+	position = Vector3(at.x, _map.water() + 0.012, at.y)
 	rotation.y = _turn
 	_m.set_instance_shader_parameter("hurry", 1.0 + speed * 1.4)
 	return there
