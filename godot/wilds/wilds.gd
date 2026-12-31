@@ -7,7 +7,7 @@ const FISH: int = 11
 
 signal startled(id: String)
 
-var world: World
+var world: Place
 var life: Life
 var things: Array[Dictionary] = []
 var flyers: Array[Flyer] = []
@@ -15,13 +15,13 @@ var fish: Array[Swimmer] = []
 var float_at: Vector2 = Vector2.INF
 var fishing: Fishing
 var catcher: Swimmer                   ## the fish that is at the float
-var _acts: Array[World.Act] = []
+var _acts: Array[Place.Act] = []
 var _nodes: Dictionary[String, Node3D] = {}
 var _next: float = 0.0
 var picked: Callable                   ## called with a thing that lies on the ground
 
 
-func _init(w: World, l: Life) -> void:
+func _init(w: Place, l: Life) -> void:
 	world = w
 	life = l
 	name = "Wilds"
@@ -32,7 +32,7 @@ func lay_out() -> void:
 	for k: String in _nodes:
 		_nodes[k].queue_free()
 	_nodes.clear()
-	for a: World.Act in _acts:
+	for a: Place.Act in _acts:
 		world.acts.erase(a)
 	_acts.clear()
 	things = DayThings.list(world.paths, world.trees, life.village, life.day, life.taken)
@@ -57,7 +57,7 @@ func take(t: Dictionary) -> void:
 	if _nodes.has(t["key"]):
 		_nodes[t["key"]].queue_free()
 		_nodes.erase(t["key"])
-	for a: World.Act in _acts:
+	for a: Place.Act in _acts:
 		if a.at == t["at"]:
 			world.acts.erase(a)
 
@@ -156,7 +156,7 @@ func _dice() -> RandomNumberGenerator:
 
 func _perch(kind: String) -> Vector3:
 	if kind == "fire":
-		var a: Vector2 = World.FIRE + Vector2.from_angle(randf() * TAU) * randf_range(1.5, 3.0)
+		var a: Vector2 = world.hearth() + Vector2.from_angle(randf() * TAU) * randf_range(1.5, 3.0)
 		return world.on_land(a, 1.15)
 	if kind == "tree":
 		var t: Vector2 = world.trees.pick_random()

@@ -262,7 +262,7 @@ func _letters() -> void:
 func _words() -> void:
 	var find: RegEx = RegEx.create_from_string("Words\\.(?:t|pages)\\(\"([a-z_.0-9]+)\"[,)]|_say\\(\"[a-z]+\", \"([a-z_.0-9]+)\"[,)]|tell_of\\.bind\\(\"([a-z]+)\"\\)")
 	var n: int = 0
-	for folder: String in ["game", "ui", "wilds", "people"]:
+	for folder: String in ["game", "ui", "wilds", "people", "world", "neon"]:
 		for f: String in DirAccess.get_files_at("res://" + folder):
 			if not f.ends_with(".gd"):
 				continue

@@ -70,6 +70,8 @@ func _go(m: LandMap, from: Vector2, step: Vector2, times: int) -> Vector2:
 ## the real map with everything on it
 func _corner(village: VillageTest) -> void:
 	var w: World = World.new()
+	check((w as Node3D) is Place and w.folder() == "user://village" and w.cast() == "res://data/neighbours", "the meadow is a place, with its own save and its own neighbours")
+	check(w.spot("fire", "heron")[0] == World.SPOTS["fire_heron"][0] and w.spot("pond")[0] == World.SPOTS["pond"][0], "a spot can be another one for everybody")
 	root.add_child(w)
 	var m: LandMap = w.map
 	check(m.wide == 48 and m.deep == 48, "the corner is 48 x 48")

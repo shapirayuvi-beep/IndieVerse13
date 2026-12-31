@@ -7,7 +7,7 @@ const SAVE_EVERY: float = 60.0
 const SITTING: float = 6.0             ## on the first evening time runs faster for those who sit and look into the fire
 
 var life: Life
-var world: World
+var world: Place
 var hud: Hud
 var strip: Strip
 var sounds: Sounds
@@ -40,7 +40,7 @@ func _ready() -> void:
 	add_child(strip)
 	world.who.stepped.connect(func(soft: bool) -> void: sounds.play("step_%s%d" % ["soft" if soft else "hard", randi() % 3], -17.0, randf_range(0.92, 1.08)))
 	var args: PackedStringArray = OS.get_cmdline_user_args()
-	file = SaveFile.new("user://village" if args.is_empty() else "user://test_village")      # a test never touches a real village
+	file = SaveFile.new(world.folder() if args.is_empty() else world.folder().replace("user://", "user://test_"))      # a test never touches a real village
 	if not args.is_empty():
 		var t: Node = (load("res://tests/tour.gd") as GDScript).new()
 		t.set("game", self)
@@ -54,7 +54,7 @@ func open_title() -> void:
 	var old: Dictionary = file.read()
 	world.who.hide()
 	hud.hide()
-	look(world.on_land(World.FIRE, 0.4), Vector2(20.0, 11.0))
+	look(world.on_land(world.hearth(), 0.4), Vector2(20.0, 11.0))
 	world.eye.look = world.eye.close
 	var t: Title = Title.new(sounds, file.told, not old.is_empty())
 	add_child(t)
@@ -93,12 +93,11 @@ func begin(l: Life) -> void:
 	add_child(hands)
 	wilds.picked = hands.pick
 	wilds.startled.connect(func(_id: String) -> void: sounds.play("rustle", -20.0, 1.5))
-	if not life.tent.is_empty():
-		world.put_tent(Vector2(life.tent["x"], life.tent["z"]), life.tent["turn"])
+	if world.settle(life):
 		home_acts()
 	company = Company.new(self)
 	add_child(company)
-	evening = Evening.new(self)
+	evening = world.story(self)
 	add_child(evening)
 	_places()
 	_pass_time(0.0)
@@ -132,7 +131,7 @@ func _process(dt: float) -> void:
 	hands.live(dt)
 	company.live(dt)
 	evening.live(dt)
-	var a: World.Act = world.nearest_act() if free_now() and not evening.carrying else null
+	var a: Place.Act = world.nearest_act() if free_now() and not evening.carrying else null
 	if evening.carrying and busy == 0:
 		hud.sign_at(evening.sign(), evening.ghost.position + Vector3(0, 1.9, 0), "E   " if evening.fits else "")
 	elif a:
@@ -203,7 +202,7 @@ func _unhandled_input(e: InputEvent) -> void:
 		if evening.carrying:
 			evening.place()
 			return
-		var a: World.Act = world.nearest_act()
+		var a: Place.Act = world.nearest_act()
 		if a:
 			a.run.call()
 	elif evening.carrying:
@@ -275,12 +274,7 @@ func wait(s: float) -> void:
 
 # ------------------------------------------------------------------ places where one can do something
 func _places() -> void:
-	var seat: Vector2 = Vector2(20.92, 28.3)
-	world.add_act(Vector2(21.4, 28.4), func() -> String: return Words.t("act.sit") if world.who.busy != "sit" and life.reached("wood") and life.pockets.count("branch") * int(life.step == "wood") == 0 else "", sit.bind(seat, PI * 0.5), 1.1, 1.0)
-	world.add_act(Vector2(38.9, 29.5), func() -> String: return Words.t("act.bench") if world.who.busy != "sit" else "", sit.bind(Vector2(38.42, 29.32), deg_to_rad(250.0)), 1.3, 1.2)
-	world.add_act(World.FIRE + Vector2(0.0, 0.9), func() -> String: return Words.t("act.wood") if life.reached("wood") and life.pockets.count("branch") > 0 and world.fire < 1.15 else "", evening.feed, 1.5, 1.3)
-	world.add_act(Vector2(24.4, 9.0), func() -> String: return Words.t("act.probe"), tell_of.bind("probe"), 1.7, 1.6)
-	world.add_act(Vector2(9.0, 33.0), func() -> String: return Words.t("act.ship") if life.reached("wood") else "", tell_of.bind("ship"), 2.0, 1.9)
+	world.places(self)
 	for i: int in world.trees.size():
 		world.add_act(world.trees[i], func() -> String: return Words.t("act.shake") if life.reached("wood") and "tree%d" % i not in life.taken else "", hands.shake.bind(i), 1.15, 1.5)
 
@@ -303,10 +297,8 @@ func tell_of(key: String) -> void:
 
 
 func home_acts() -> void:
-	var at: Vector2 = Vector2(life.tent["x"], life.tent["z"])
-	var turn: float = life.tent["turn"]
-	world.add_act(World.tent_door(at, turn), func() -> String: return Words.t("act.tent") if life.reached("bed") else "", bed, 1.0, 1.5)
-	world.add_act(World.box_at(at, turn), func() -> String: return Words.t("act.box") if life.reached("over") else "", open_box, 1.1, 1.35)
+	world.add_act(world.home_door(), func() -> String: return Words.t("act.tent") if life.reached("bed") else "", bed, 1.0, 1.5)
+	world.add_act(world.letters_at(), func() -> String: return Words.t("act.box") if life.reached("over") else "", open_box, 1.1, 1.35)
 
 
 func open_box() -> void:
@@ -357,8 +349,8 @@ func bed() -> void:
 		if life.morning():
 			wilds.lay_out()
 		company.day_begins()
-		var turn: float = life.tent["turn"]
-		world.who.at = World.tent_door(Vector2(life.tent["x"], life.tent["z"]), turn) + Vector2(sin(turn), cos(turn)) * 0.3
+		var turn: float = world.home_turn()
+		world.who.at = world.home_door() + Vector2(sin(turn), cos(turn)) * 0.3
 		world.who.act("idle", turn)
 		world.wet = 1.0 if world.sky.x > 0.1 else 0.0
 		await wait(2.4)

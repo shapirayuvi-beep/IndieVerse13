@@ -1,5 +1,5 @@
 class_name World
-extends Node3D
+extends Place
 ## One corner of Hearth: the land, the things on it, light and weather. It knows no rules of the game and nobody by name
 
 const MAP: String = "res://data/maps/corner"
@@ -12,31 +12,10 @@ const SPOTS: Dictionary[String, Array] = {
 const HOMES: Dictionary[String, Rect2] = {"heron": Rect2(28.6, 20.6, 1.6, 1.7), "oswin": Rect2(14.7, 18.8, 3.2, 5.6)}      ## kept free for them
 
 
-## something that E does at a place
-class Act:
-	var at: Vector2
-	var high: float = 1.3
-	var reach: float = 1.15
-	var what: Callable                     ## gives the words, or "" when there is nothing to do now
-	var run: Callable
-
-
-var map: LandMap
-var paths: Paths
-var hour: float = 16.2
-var sky: Vector3 = Vector3(0, 0, 1)    ## rain, cloud, wind
-var wet: float = 0.0
-var fire: float = 1.0                  ## how well the campfire burns, 0.25 to 1.2
-var who: Traveller
-var eye: Eye
 var meadow: Meadow
-var acts: Array[Act] = []
-var trees: Array[Vector2] = []
-var tree_nodes: Array[Node3D] = []
-var homes: Dictionary[String, Node3D] = {}
 var tent: Node3D
-var box: Node3D
 var ship: Node3D
+var pitch: Vector3                     ## where the tent stands and which way it looks: x, z, turn
 var _sun: DirectionalLight3D
 var _env: Environment
 var _sky: ShaderMaterial
@@ -80,33 +59,50 @@ func _process(dt: float) -> void:
 	_rain.visible = sky.x > 0.02
 
 
-func add_act(at: Vector2, what: Callable, run: Callable, reach: float = 1.15, high: float = 1.3) -> Act:
-	var a: Act = Act.new()
-	a.at = at
-	a.what = what
-	a.run = run
-	a.reach = reach
-	a.high = high
-	acts.append(a)
-	return a
+# ------------------------------------------------------------------ what a place tells the game
+func spots() -> Dictionary[String, Array]:
+	return SPOTS
 
 
-## the thing that E would do now, or null
-func nearest_act() -> Act:
-	var best: Act = null
-	var far: float = 9.0
-	var ahead: Vector2 = Vector2(sin(who.facing), cos(who.facing)) * 0.35
-	for a: Act in acts:
-		var d: float = a.at.distance_to(who.at)
-		if d < a.reach and a.at.distance_to(who.at + ahead) < far and (a.what.call() as String) != "":
-			far = a.at.distance_to(who.at + ahead)
-			best = a
-	return best
+func hearth() -> Vector2:
+	return FIRE
 
 
-## a place on the land, as high as the land is there
-func on_land(at: Vector2, up: float = 0.0) -> Vector3:
-	return Vector3(at.x, map.floor_at(at.x, at.y) + up, at.y)
+func home_door() -> Vector2:
+	return tent_door(Vector2(pitch.x, pitch.y), pitch.z)
+
+
+func home_turn() -> float:
+	return pitch.z
+
+
+func letters_at() -> Vector2:
+	return box_at(Vector2(pitch.x, pitch.y), pitch.z)
+
+
+func turn_at_home(id: String) -> float:
+	return PI * 0.5 if id == "heron" else PI
+
+
+func settle(l: Life) -> bool:
+	if l.tent.is_empty():
+		return false
+	put_tent(Vector2(l.tent["x"], l.tent["z"]), l.tent["turn"])
+	return true
+
+
+func places(g: Game) -> void:
+	var seat: Vector2 = Vector2(20.92, 28.3)
+	var life: Life = g.life
+	add_act(Vector2(21.4, 28.4), func() -> String: return Words.t("act.sit") if who.busy != "sit" and life.reached("wood") and life.pockets.count("branch") * int(life.step == "wood") == 0 else "", g.sit.bind(seat, PI * 0.5), 1.1, 1.0)
+	add_act(Vector2(38.9, 29.5), func() -> String: return Words.t("act.bench") if who.busy != "sit" else "", g.sit.bind(Vector2(38.42, 29.32), deg_to_rad(250.0)), 1.3, 1.2)
+	add_act(FIRE + Vector2(0.0, 0.9), func() -> String: return Words.t("act.wood") if life.reached("wood") and life.pockets.count("branch") > 0 and fire < 1.15 else "", g.evening.feed, 1.5, 1.3)
+	add_act(Vector2(24.4, 9.0), func() -> String: return Words.t("act.probe"), g.tell_of.bind("probe"), 1.7, 1.6)
+	add_act(Vector2(9.0, 33.0), func() -> String: return Words.t("act.ship") if life.reached("wood") else "", g.tell_of.bind("ship"), 2.0, 1.9)
+
+
+func story(g: Game) -> Evening:
+	return Evening.new(g)
 
 
 # ------------------------------------------------------------------ light
@@ -267,6 +263,7 @@ func tent_fits(at: Vector2, turn: float) -> bool:
 ## puts the tent and its letter box down. There is only one
 func put_tent(at: Vector2, turn: float) -> void:
 	var out: Vector2 = Vector2(sin(turn), cos(turn))
+	pitch = Vector3(at.x, at.y, turn)
 	tent = Art.thing("tent")
 	tent.scale = Vector3.ONE * TENT
 	tent.position = on_land(at)

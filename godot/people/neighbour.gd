@@ -5,7 +5,7 @@ extends Node3D
 const SPEED: float = 1.15
 
 var id: String
-var world: World
+var world: Place
 var at: Vector2
 var facing: float = 0.0
 var place: String = ""
@@ -13,7 +13,7 @@ var inside: bool = false
 var held: bool = false                 ## the evening tells them what to do, not the timetable
 var look_to: Vector2 = Vector2.INF     ## somebody they talk to
 var tilt: String = ""                  ## a movement that plays instead of the usual one
-var act: World.Act
+var act: Place.Act
 var _doing: String = "idle"
 var _way: PackedVector2Array = []
 var _body: Node3D
@@ -28,7 +28,7 @@ var _towards: Vector2 = Vector2.INF     ## what they look at there
 var _smalls: Array[Vector2] = []        ## where the two small ones are
 
 
-func _init(w: World, who: String, start: Vector2) -> void:
+func _init(w: Place, who: String, start: Vector2) -> void:
 	world = w
 	id = who
 	at = start
@@ -121,15 +121,15 @@ func spot() -> Vector2:
 		return _spot
 	if place == "home":
 		return Vector2(Cast.one(id)["home"][0], Cast.one(id)["home"][1])
-	return World.SPOTS[place if World.SPOTS.has(place) else place + "_" + id][0]
+	return world.spot(place, id)[0]
 
 
 func _face() -> float:
 	if place == "":
 		return facing if _towards == Vector2.INF else atan2(_towards.x - at.x, _towards.y - at.y)
 	if place == "home":
-		return PI * 0.5 if id == "heron" else PI
-	return deg_to_rad(World.SPOTS[place if World.SPOTS.has(place) else place + "_" + id][1])
+		return world.turn_at_home(id)
+	return deg_to_rad(world.spot(place, id)[1])
 
 
 func live(dt: float, hour: float, rain: bool) -> void:
@@ -193,13 +193,13 @@ func _breathe(dt: float) -> void:
 	for i: int in _small.size():
 		var a: float = (2.3 + i * 0.75) + sin(_t * 0.23 + i * 2.0) * 0.42
 		var home: bool = place == "keeper" and _way.is_empty()
-		var goal: Vector2 = World.FIRE + Vector2.from_angle(PI + a) * (2.45 + 0.25 * i) if home else at + Vector2.from_angle(facing_side() + (0.5 if i == 0 else -0.6)) * (0.95 + 0.2 * i)
+		var goal: Vector2 = world.hearth() + Vector2.from_angle(PI + a) * (2.45 + 0.25 * i) if home else at + Vector2.from_angle(facing_side() + (0.5 if i == 0 else -0.6)) * (0.95 + 0.2 * i)
 		var far: float = _smalls[i].distance_to(goal)
 		_smalls[i] = _smalls[i].move_toward(goal, dt * minf(3.0, 0.4 + far * 1.6))
 		var p: Vector2 = _smalls[i]
 		var hop: float = absf(sin(_t * (3.1 + i * 0.7 + 4.0 * minf(1.0, far)) + i)) * (0.16 if far > 0.3 or sin(_t * 0.5 + i * 2.1) > 0.0 else 0.03)
 		_small[i].position = world.on_land(p, hop)
-		var to: Vector2 = World.FIRE - p if home else (look_to - p if look_to != Vector2.INF else goal - p)
+		var to: Vector2 = world.hearth() - p if home else (look_to - p if look_to != Vector2.INF else goal - p)
 		_small[i].rotation.y = lerp_angle(_small[i].rotation.y, lerp_angle(atan2(to.x, to.y), 0.0, 0.5 if home else 0.0), 1.0 - exp(-dt * 5.0))
 		var sq: float = 0.46 - 0.06 * i
 		_small[i].scale = Vector3(sq * (1.06 - hop * 0.4), sq * (0.94 + hop * 0.8), sq * (1.06 - hop * 0.4))

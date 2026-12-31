@@ -8,6 +8,7 @@ const WOOD: int = 3
 
 var g: Game
 var life: Life
+var land: World                        ## the meadow, when this evening happens there
 var carrying: bool = false             ## the tent goes before us until it has a place
 var ghost: Node3D
 var fits: bool = false
@@ -22,12 +23,13 @@ var _glow: OmniLight3D
 func _init(game: Game) -> void:
 	g = game
 	life = game.life
+	land = game.world as World
 
 
 ## who is here already, when a village is opened
 func set_up() -> void:
 	g.world.fire = [0.28, 0.28, 0.28 + 0.27 * life.wood][mini(Life.EVENING.find(life.step), 2)] if life.wood < WOOD else 1.0
-	var ember: Neighbour = g.company.come("ember", Vector2(8.3, 35.5) if life.step == "land" else World.SPOTS["keeper"][0] as Vector2)
+	var ember: Neighbour = g.company.come("ember", Vector2(8.3, 35.5) if life.step == "land" else g.world.spot("keeper")[0] as Vector2)
 	ember.held = life.step == "land"
 	if life.reached("oswin"):
 		_moved_in("heron")
@@ -139,8 +141,8 @@ func _beside(p: Vector2, from: Vector2, far: float) -> Vector2:
 # ------------------------------------------------------------------ 1. landing
 func _land() -> void:
 	_scene()
-	var w: World = g.world
-	var ship: Node3D = w.ship
+	var w: Place = g.world
+	var ship: Node3D = land.ship
 	var low: float = ship.position.y
 	w.who.hide()
 	w.who.at = Vector2(10.2, 35.2)
@@ -204,7 +206,7 @@ func _show_tent(dt: float) -> void:
 	_look_again -= dt
 	if _look_again <= 0.0:
 		_look_again = 0.15
-		fits = g.world.tent_fits(p, g.world.who.facing + PI)
+		fits = land.tent_fits(p, g.world.who.facing + PI)
 
 
 func sign() -> String:
@@ -214,20 +216,20 @@ func sign() -> String:
 func place() -> void:
 	var p: Vector2 = _tent_at()
 	var turn: float = fposmod(g.world.who.facing + PI, TAU)
-	if not g.world.tent_fits(p, turn):
+	if not land.tent_fits(p, turn):
 		g.sounds.play("missed", -14.0)
 		return
 	carrying = false
 	ghost.queue_free()
-	g.world.put_tent(p, turn)
+	land.put_tent(p, turn)
 	life.tent = {"x": p.x, "z": p.y, "turn": turn}
 	g.home_acts()
 	g.wilds.lay_out()                      # nothing may lie under a tent
 	g.sounds.play("thunk", -8.0, 1.2)
 	g.sounds.play("rustle", -6.0, 0.8)
 	var t: Tween = create_tween()
-	g.world.tent.scale = Vector3.ONE * World.TENT * 0.75
-	t.tween_property(g.world.tent, "scale", Vector3.ONE * World.TENT, 0.7).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+	land.tent.scale = Vector3.ONE * World.TENT * 0.75
+	t.tween_property(land.tent, "scale", Vector3.ONE * World.TENT, 0.7).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
 	g.world.who.once("cheer", 1.2)
 	to("wood")
 
@@ -236,8 +238,8 @@ func place() -> void:
 func feed() -> void:
 	life.pockets.take("branch")
 	g.busy += 1
-	var w: World = g.world
-	var way: Vector2 = World.FIRE - w.who.at
+	var w: Place = g.world
+	var way: Vector2 = g.world.hearth() - w.who.at
 	w.who.facing = atan2(way.x, way.y)
 	var long_: float = w.who.once("give")
 	await g.wait(long_ * 0.6)
@@ -265,7 +267,7 @@ func feed() -> void:
 # ------------------------------------------------------------------ 4. something falls into the pond
 func _heron() -> void:
 	_scene()
-	var w: World = g.world
+	var w: Place = g.world
 	g.company.face("ember")
 	g.sounds.play("comet", -18.0, 0.6)
 	await _say("ember", "evening.falling")
@@ -338,7 +340,7 @@ func _splash(at: Vector3) -> Node3D:
 # ------------------------------------------------------------------ 5. a wagon in the rain
 func _oswin() -> void:
 	_scene()
-	var w: World = g.world
+	var w: Place = g.world
 	var wagon: Node3D = w.bring_home("oswin")
 	if HOMES_AWAY.has_point(w.who.at):     # nobody is run over by a sleeping owl
 		w.who.at = Vector2(18.4, 22.4)
@@ -383,7 +385,7 @@ const HOMES_AWAY: Rect2 = Rect2(14.9, 19.0, 2.8, 12.0)
 # ------------------------------------------------------------------ 6. the comet
 func _comet() -> void:
 	_scene()
-	var w: World = g.world
+	var w: Place = g.world
 	_lay("comet", 0.0)
 	var end: Vector3 = _ground.position
 	_ground.position = end + Vector3(-11.0, 11.5, -7.0)
