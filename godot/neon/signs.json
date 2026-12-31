@@ -1,0 +1,41 @@
+{
+	"colours": {"p": "ff3fb4", "c": "35e8ff", "a": "ffb04a", "v": "9a5cff", "l": "7dffb2", "r": "ff4a55", "w": "fff1d8", "b": "3f7bff", "o": "ff7a3a", "k": "b8327f", "d": "1c6f8a"},
+	"pictures": {
+		"heart": [".pp...pp.", "pwpp.pppp", "pwppppppp", "ppppppppp", ".ppppppp.", "..ppppp..", "...ppp...", "....p...."],
+		"stick": ["....rrr....", "...rwrrr...", "...rrrrr...", "....rrr....", ".....c.....", ".....c.....", ".....c.....", ".ccccccccc.", "ccccccccaac", "ccccccpcaac", "ccccccccccc", ".ccccccccc."],
+		"bowl": ["...w..w..w..", "..w..w..w...", "...w..w..w..", "..w..w..w...", "............", "aaaaaaaaaaaa", "rrrrrrrrrrrr", "rwrwrwrwrwrr", ".rrrrrrrrrr.", "..rrrrrrrr..", "....rrrr...."],
+		"potion": ["....www....", "....vvv....", "....v.v....", "....v.v....", "...v...v...", "..v.l...v..", ".v...l.l.v.", ".vllllllllv", ".vlwlllllv.", ".vllllwllv.", "..vllllvv..", "...vvvv...."],
+		"bot": [".....r.....", ".....c.....", ".ccccccccc.", ".c.......c.", "cc.aa.aa.cc", "cc.aa.aa.cc", ".c.......c.", ".c..www..c.", ".ccccccccc.", "...c...c...", "..cc...cc.."],
+		"moon": ["...aaaa...", ".aaa......", ".aa....w..", "aaa...www.", "aaa....w..", "aaa.......", ".aa......a", ".aaa...aa.", "...aaaa..."],
+		"sword": ["........cw", ".......cwc", "......cwc.", ".....cwc..", "a...cwc...", ".a.cwc....", "..awc.....", "..aa......", ".a..a.....", "a.....a..."],
+		"cat": [".pp........pp.", ".ppp......ppp.", ".pkpp....ppkp.", ".pppppppppppp.", ".pppppppppppp.", "ppccpppppccppp", "ppccpppppccppp", "pppppppwpppppp", "ppwpppwwwppwpp", "pppppwpppwpppp", ".pppppppppppp.", "...pppppppp..."],
+		"star": ["....a....", "....a....", "...awa...", "aaaawaaaa", ".aawwwaa.", "..aawaa..", ".aaa.aaa.", ".aa...aa.", "a.......a"],
+		"key": [".cc.......", "c..c......", "c..cccccc.", "c..c...c.c", ".cc......c"]
+	},
+	"letters": {
+		"A": [".x.", "x.x", "xxx", "x.x", "x.x"], "B": ["xx.", "x.x", "xx.", "x.x", "xx."], "C": [".xx", "x..", "x..", "x..", ".xx"], "D": ["xx.", "x.x", "x.x", "x.x", "xx."], "E": ["xxx", "x..", "xx.", "x..", "xxx"], "F": ["xxx", "x..", "xx.", "x..", "x.."],
+		"G": [".xx", "x..", "x.x", "x.x", ".xx"], "H": ["x.x", "x.x", "xxx", "x.x", "x.x"], "I": ["x", "x", "x", "x", "x"], "K": ["x.x", "x.x", "xx.", "x.x", "x.x"], "L": ["x..", "x..", "x..", "x..", "xxx"], "M": ["x...x", "xx.xx", "x.x.x", "x...x", "x...x"], "N": ["x..x", "xx.x", "x.xx", "x..x", "x..x"],
+		"O": [".x.", "x.x", "x.x", "x.x", ".x."], "P": ["xx.", "x.x", "xx.", "x..", "x.."], "R": ["xx.", "x.x", "xx.", "x.x", "x.x"], "S": [".xx", "x..", ".x.", "..x", "xx."], "T": ["xxx", ".x.", ".x.", ".x.", ".x."], "U": ["x.x", "x.x", "x.x", "x.x", "xxx"], "V": ["x.x", "x.x", "x.x", "x.x", ".x."], "W": ["x...x", "x...x", "x.x.x", "xx.xx", "x...x"], "X": ["x.x", "x.x", ".x.", "x.x", "x.x"], "Y": ["x.x", "x.x", ".x.", ".x.", ".x."],
+		"1": [".x", "xx", ".x", ".x", ".x"], "+": ["...", ".x.", "xxx", ".x.", "..."], " ": ["..", "..", "..", "..", ".."]
+	},
+	"_what": "at: x, y, z of the middle. high: metres. looks: where it faces in degrees (0 towards us). words go across, or down when down is true. glow: how strong",
+	"signs": [
+		{"picture": "stick", "at": [-3.5, 6.1, 9.0], "high": 2.4, "looks": 0},
+		{"words": "ARCADE", "ink": "p", "at": [-3.93, 3.42, 7.7], "high": 0.62, "looks": 90, "glow": 1.25},
+		{"picture": "bowl", "at": [-3.45, 5.6, 2.4], "high": 1.9, "looks": 0},
+		{"words": "NOODLES", "ink": "a", "down": true, "at": [-3.75, 7.2, -2.9], "high": 5.2, "looks": 0},
+		{"picture": "potion", "at": [-3.5, 5.3, -5.4], "high": 2.0, "looks": 0},
+		{"words": "POTIONS", "ink": "l", "at": [-3.93, 3.42, -7.1], "high": 0.62, "looks": 90, "glow": 1.25},
+		{"words": "GLOW", "ink": "v", "down": true, "at": [-3.75, 9.6, -9.6], "high": 4.6, "looks": 0},
+		{"words": "CAPSULE INN", "ink": "c", "down": true, "at": [3.72, 7.0, -1.9], "high": 7.0, "looks": 0},
+		{"picture": "moon", "at": [3.55, 9.6, 6.2], "high": 1.9, "looks": 0},
+		{"picture": "bot", "at": [3.45, 5.7, -4.6], "high": 2.1, "looks": 0},
+		{"words": "ROBOT CARE", "ink": "c", "at": [3.93, 3.42, -6.9], "high": 0.62, "looks": -90, "glow": 1.25},
+		{"words": "OPEN", "ink": "l", "down": true, "at": [3.8, 7.0, -9.9], "high": 3.4, "looks": 0},
+		{"picture": "sword", "at": [8.2, 5.4, -13.2], "high": 2.2, "looks": -60},
+		{"picture": "star", "at": [-8.1, 6.6, -13.0], "high": 2.0, "looks": 60},
+		{"words": "LEVEL 1", "ink": "a", "at": [0, 7.35, -9.2], "high": 1.0, "looks": 0},
+		{"picture": "cat", "at": [-13.0, 17.0, -68.0], "high": 13.0, "looks": 8, "glow": 0.8},
+		{"picture": "heart", "at": [23.0, 17.0, -64.0], "high": 8.0, "looks": -14, "glow": 0.8}
+	]
+}

@@ -1,0 +1,9 @@
+{
+	"hint_talk": "E   talk to Pixel", "hint_sit": "E   sit by the core", "hint_eat": "E   sit down for noodles", "hint_in": "E   go in", "hint_out": "E   go out", "hint_bed": "E   lie down", "hint_play": "E   play a little", "hint_next": "E   go on", "hint_up": "walk to stand up",
+	"keys": "WASD walk     Shift run     E do     Z X look round     C near, far     Esc close",
+	"name_knight": "Sir Pixel",
+	"knight": ["Oh! Somebody new. Did you just load in?", "I used to guard a castle. Sixteen colours, no sleep. Then the game was finished, and nobody told us where to go.", "So I came here. The rain is warm, the noodles are good, and nobody asks me for a key.", "Sit by the core a while. It likes company."],
+	"knight_again": ["One of my pixels fell off again. It is pink. Tell me if you see it.", "Your capsule is the round door over there. I keep an eye on it. Two eyes, in fact."],
+	"name_noodles": "Noodle stall", "noodles": "A bowl with extra light. It tastes like the first day of a holiday.",
+	"name_home": "Home", "bed": "Rain on the glass, a blanket that hums. Nobody needs you before morning.", "play": "You beat your own best by three points. It was a good three points."
+}
