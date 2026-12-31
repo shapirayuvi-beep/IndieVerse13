@@ -4,11 +4,11 @@
 
 **Goal:** The calm game that exists (first evening, days, weather, neighbours, finds, letters, journal, saving) runs in the neon street, at every hour of the day.
 
-**Architecture:** Rules are not touched. `World` is split into a base `Place` (what `Game` and its parts need) and the old meadow; `NeonWorld` is the second `Place`. What depends on the stage (positions, words, models, story) comes from the place, not from constants.
+**Architecture:** Rules are not touched, with one addition: a person recommends the game they come from (`Finder.offer_this`). `World` is split into a base `Place` (what `Game` and its parts need) and the old meadow; `NeonWorld` is the second `Place`. What depends on the stage (positions, words, models, story) comes from the place, not from constants.
 
 **Tech Stack:** Godot 4.8, typed GDScript, Mobile renderer; numpy and Blender 5.3 scripts for models. Nothing new.
 
-**Spec:** `NEON_PLAN.md` (chapters 1 to 6, 9, 10), `COZY_LIFE_GODOT_PROMPT.md` (chapters named in its chapter 12)
+**Spec:** `NEON_PLAN.md` (chapters 1 to 7, 9, 10), `COZY_LIFE_GODOT_PROMPT.md` (chapters named in its chapter 12)
 
 ## Global Constraints
 
@@ -23,8 +23,8 @@
 ## Review Focus
 
 1. The window is closed in the middle of any step of the first evening: opening it again goes on at that step, with everybody where they belong. (Task 7)
-2. Midnight or a new day comes while somebody talks, sits, fishes or lies in the capsule: nothing is lost, the new day begins afterwards. (Task 5)
-3. A neighbour stands in the way of the capsule door or a stool: the player still gets in, out and up. (Task 6)
+2. Midnight or a new day comes while somebody talks, sits, fishes or lies in bed: nothing is lost, the new day begins afterwards. (Task 5)
+3. A neighbour stands in the way of the house door or a stool: the player still gets in, out and up. (Task 6)
 4. Somebody plays only at noon, with a dry street: signs, faces and the sign for E are readable. (Task 3)
 5. The player has a village of the earlier look: it is byte for byte the same after playing the new game. (Task 5)
 
@@ -66,13 +66,15 @@
 - [ ] Pictures: `street` and `square` at 5, 6.5, 9, 12, 15, 17.5, 19.2, 23 o'clock, dry and in rain. Look at every one in full size: faces, E sign and shop names readable.
 - [ ] Send Yuval four of them with one line, and go on. Commit "neon: the hours of the city".
 
-### Task 4: The canal and more room
+### Task 4: The house, the canal and more room
 
-**Files:** Modify `tools/make_neon.py` (new `canal`, `quay`, `bus_stop`, `ramp`), `neon_map.gd`, new `shaders/canal.gdshader`. Test `tests/neon.gd`.
+**Files:** Modify `tools/make_neon.py` (new `own_house`, `own_room`, `canal`, `quay`, `bus_stop`, `ramp`), `neon_map.gd`, new `shaders/canal.gdshader`; furniture of the room in Blender, `art/neon/home.py`. Test `tests/neon.gd`.
 
-**Interfaces:** Produces in `NeonMap`: `cell(x, z)` gives `"~"` over water; `shore_at` and `height_at` right for `Swimmer` and `Hands`; `const WATER: Rect2`, `const BUS: Rect2`, `trees: Array[Vector2]` (pixel tree and three in tubs).
+**Interfaces:** Produces in `NeonMap`: `cell(x, z)` gives `"~"` over water; `shore_at` and `height_at` right for `Swimmer` and `Hands`; `const WATER: Rect2`, `const BUS: Rect2`, `const HOUSE: Rect2`, `const DOOR: Vector2`, `const BED: Vector2`, `trees: Array[Vector2]` (pixel tree and three in tubs).
 
-- [ ] Test: from the capsule door every spot, act and stair can be reached (`Paths.can_reach`); nobody can walk into `WATER`; from the quay a cast of 3 m lands in water; `Swimmer.wet_near` finds water from the quay.
+- [ ] Test: from the door of the house every spot, act and stair can be reached (`Paths.can_reach`); nobody can walk into `WATER`; from the quay a cast of 3 m lands in water; `Swimmer.wet_near` finds water from the quay.
+- [ ] Test: door in and out ten times, up to the loft and down; every seat, the bed, kettle, desk and lamp-fire can be reached and left; the camera never looks from inside a wall.
+- [ ] Build **the player's own house** on the square as told in `NEON_PLAN.md` chapter 5: outside, room, loft. Walls before the camera fade. Look at it in full size from the square at noon, dusk and night, and inside in rain: amber inside, blue outside, no bare wall, no plain box. Send Yuval one picture of the outside and one of the inside, and go on. Commit "neon: a house of our own".
 - [ ] Build: steps from the square down to a quay with a bollard, a bench and lanterns; a basin 14 x 9 m, wide enough for a house boat; a lay-by for a night bus beside the potion shop; the canal goes on under a bridge and comes apart into cubes.
 - [ ] Walk all of it with the scripted player, look at pictures from the quay both ways. Bench. Commit "neon: canal and quay".
 
@@ -83,7 +85,7 @@
 **Interfaces:** Produces `class_name NeonWorld extends Place` with `folder() == "user://neon"`, `cast() == "res://data/neon/neighbours"`; `Game.stage: String` ("hearth" or "neon", exported in the scene); `NeonEye` offers what `Game` uses of `Eye`: `turn, level, close, pose, look, jump(p), follow(p, going, dt), on_map(push), on_screen(p), bent(p)` (gives p back).
 
 - [ ] Test: a new life is saved, read, saved: equal. A file in `user://test_village` has the same bytes after a whole neon run. `Life` of the neon game with the clock put to 23:59:50 during a talk: `busy` keeps the day, afterwards `days` is one higher and pockets are the same.
-- [ ] Join: hour, weather, capsule with bed, desk (letters arrive there) and door, seats, core, saving, menu, settings (add quality Low/High, first start Low).
+- [ ] Join: hour, weather, the house with bed, desk (letters arrive there), lamp-fire, kettle and door, seats, core, saving, menu, settings (add quality Low/High, first start Low).
 - [ ] Weather for the city: soft rain 30, heavy rain 8, clouds 27, clear 25, wind 5, fog 5 of 100, as a table of the place; the meadow keeps its own.
 - [ ] Hearth tests again, all; start both .bat files. Commit "neon: the game moves in".
 
@@ -91,12 +93,14 @@
 
 **Files:** Create `art/folk/folk_neon2.py` (Old Ember with the two small ones, Heron, Oswin; six player bodies), `data/neon/neighbours/{pixel,ember,heron,oswin}.json`, `overheard.json`. Modify `people/cast.gd` (`static var folder`), `neighbour.gd` (body from the place), `core/data_check.gd`. Test `tests/neon.gd`.
 
-**Interfaces:** Produces `Cast.use(folder: String) -> void`, `Cast.all() -> PackedStringArray`; `Place.body(id: String) -> Node3D`; field `"from"` in each file: one of the twelve origins, with one sentence.
+**Interfaces:** Produces `Cast.use(folder: String) -> void`, `Cast.all() -> PackedStringArray`; `Place.body(id: String) -> Node3D`; field `"game"` in each file: the id of the one game of the catalogue they come from, and `"own_game"`: 3 to 5 lines with which they speak of it. `Cast.of_game(game: String) -> PackedStringArray`; `Finder.offer_this(id: String, now: float) -> Dictionary` (same shape as `offer`, for one named game, {} when not allowed).
 
-- [ ] Test: the checker reads the new folder; each file has `from`, a day and a rainy day whose spots exist, at least as many lines as today's Heron; no line speaks of meadow, forest, sea, tent, ship or campfire; no line twice.
-- [ ] Heron, Oswin and Ember keep every line that still fits; the others are rewritten. Sir Pixel gets a whole file: 60 lines, two favours, one small story, three loves, one dislike.
+- [ ] Test: the checker reads the new folder; each file has a `game` that is in the catalogue, a day and a rainy day whose spots exist, at least as many lines as today's Heron; no line speaks of meadow, forest, sea, tent, ship or campfire; no line twice.
+- [ ] Test for recommending: `Talk.game` gives in the neon stage only the person's own game; pixel gives `rookruin`, heron `saltwind`, oswin `moths`, ember `snowdrop`; not before the second talk; never again after "wish" or "no"; the ten minutes between offers hold; every offer shows the words of "this is where I come from". In the meadow all stays as it was.
+- [ ] Test for exchanging: a fifth person made only of files (person, lines, game) is put into a test folder and lives, talks and recommends without any change in code.
+- [ ] Heron, Oswin and Ember keep every line that still fits; the others are rewritten. What the sample said of Sir Pixel's castle is fitted to Rook & Ruin. Sir Pixel gets a whole file: 60 lines, two favours, one small story, three loves, one dislike.
 - [ ] Bodies in Blender, looked at in grey first, then in the street by day and by night.
-- [ ] Test on the way: put a neighbour on the capsule door, on the stool's exit and on the quay stairs; the player gets through within 2 s, because the neighbour steps aside.
+- [ ] Test on the way: put a neighbour on the door of the house, on the stool's exit and on the quay stairs; the player gets through within 2 s, because the neighbour steps aside.
 - [ ] Walk the four through a whole day at speed 600: nobody inside anything, nobody late by more than ten minutes. Commit "neon: four neighbours".
 
 ### Task 7: The first evening, told anew
@@ -108,12 +112,12 @@
 | Step | What happens |
 |---|---|
 | land | The player appears at the edge of the street, cube by cube. Old Ember, Pip-Pip and Moss: name, name of the street, body |
-| tent | Choose one of three free capsules; its ring takes your colour |
+| tent | Old Ember gives you a key: the small house on the square has been waiting. Choose the colour of its light; the window comes on |
 | wood | Three sparks for the core; it wakes, and the lanterns of the street with it |
 | heron | A house boat comes down the canal and stays. Rod |
 | oswin | It rains. The night bus stops; the driver was asleep. Net |
 | comet, dig | A file falls from the net behind the quay, under a loose stone. Hook |
-| letter | The card of light with a game: wish, not for me, not now |
+| letter | The card of light with a game, written by the character it comes from: wish, not for me, not now |
 | bed, over | Bed, dream, morning, something on the desk |
 
 - [ ] Test: played with real keys in four parts side by side, as today: 0 wrong. For each step: save, close, open, go on.
@@ -125,7 +129,7 @@
 
 - [ ] Test: all 12 finds of Hearth can be found in the neon street within a simulated year; each has a home that exists; `The Fish with a Moustache` only on 06-21; the first eight of `stuff` have a neon look.
 - [ ] Build: swimmers as moving light under the water; winged ones round lamps, tree and core; a loose stone hums and glows faintly at its edge.
-- [ ] The cat: sleeps by the core, on the noodle counter when it rains, now and then in the capsule. Not yours.
+- [ ] The cat: sleeps by the core, on the noodle counter when it rains, mostly on your window seat. Not yours.
 - [ ] Changed words are noted in `docs/what-came-along.md`. Commit "neon: finds".
 
 ### Task 9: Panels of light
@@ -134,7 +138,7 @@
 
 **Interfaces:** Produces `Paper.style: String`; no page gets a second copy.
 
-- [ ] Title: the capsule window with rain at the present hour, the street behind, three lines to choose.
+- [ ] Title: the window seat of your house with rain at the present hour, the street behind, three lines to choose.
 - [ ] Every page once by day and by night, text sizes 1.0 and 1.4: nothing cut off, nothing behind something else. Earlier look unchanged in the same pictures.
 - [ ] Commit "neon: panels of light".
 
