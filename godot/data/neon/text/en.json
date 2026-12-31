@@ -1,0 +1,9 @@
+{
+"menu.high": "All the light (for a fast computer)", "menu.back": "Back to the city",
+"sky.fog": "fog",
+"act.sit": "Sit by the core", "act.noodles": "Sit down for noodles", "act.in": "Go in", "act.out": "Go out", "act.loft": "Up to the bed", "act.down": "Down", "act.window": "Sit in the window", "act.chair": "Sit by the fire", "act.desk": "To the old computer", "act.letter": "Somebody wrote to you", "act.fire": "Warm your hands", "act.kettle": "Put the kettle on", "act.bed": "Go to bed",
+"rest.window": "The whole square from here, and not one drop on you.", "rest.chair": "The chair knew you were coming. It is already warm.", "rest.desk": "The old computer hums one note, and means it kindly. No letters now.",
+"fire": ["A small piece of the core lives in this stove. It likes to be looked at.", "It crackles in very old notes. Eight bits of warmth, and every one of them counts.", "The stove has been told that it is only a picture of a fire. It was very kind about it."],
+"kettle": ["It takes its time. That is what kettles are for.", "It whistles the tune of a level that nobody finished.", "The steam draws a small castle on the window, and then thinks better of it."],
+"noodles": ["A bowl with extra light. It tastes like the first day of a holiday.", "The soup is one pixel too hot. You wait, and nobody minds.", "Somebody drew a heart into the broth. It was probably the spoon."]
+}

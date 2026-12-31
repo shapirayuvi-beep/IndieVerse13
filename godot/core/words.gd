@@ -4,6 +4,15 @@ class_name Words
 static var _all: Dictionary = {}
 
 
+## a place may have words of its own. They come before the common ones
+static func use(folder: String) -> void:
+	_all = {}
+	table()
+	if folder != "":
+		var own: String = "%s/%s.json" % [folder, TranslationServer.get_locale().left(2)]
+		_all.merge(JSON.parse_string(FileAccess.get_file_as_string(own if FileAccess.file_exists(own) else folder + "/en.json")) as Dictionary, true)
+
+
 static func table() -> Dictionary:
 	if _all.is_empty():
 		_all = JSON.parse_string(FileAccess.get_file_as_string("res://data/text/%s.json" % TranslationServer.get_locale().left(2)) if FileAccess.file_exists("res://data/text/%s.json" % TranslationServer.get_locale().left(2)) else FileAccess.get_file_as_string("res://data/text/en.json"))

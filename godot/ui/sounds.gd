@@ -47,14 +47,14 @@ func play(sound: String, db: float = -8.0, pitch: float = 1.0, bus: String = "Th
 
 
 ## music comes and goes: one piece, then a while of nothing but the evening
-func music(hour: float, dt: float) -> void:
+func music(piece: String, dt: float) -> void:
 	if _music.playing:
 		return
 	_pause -= dt
 	if _pause > 0.0:
 		return
 	_pause = randf_range(35.0, 80.0)
-	_music.stream = load("res://audio/music_%s.ogg" % ("night" if hour >= 21.3 or hour < 5.0 else ("evening" if hour >= 16.0 else "day")))
+	_music.stream = load("res://audio/music_%s.ogg" % piece)
 	_music.volume_db = -6.0
 	_music.play()
 

@@ -4,6 +4,8 @@ extends Page
 
 signal changed
 
+var more: PackedStringArray = ["bend"]  ## what else can be set in this place
+
 func _ready() -> void:
 	open_paper(760, 640)
 	body.add_child(Paper.label(Words.t("menu"), 32))
@@ -24,7 +26,10 @@ func _ready() -> void:
 		r.add_child(s)
 		body.add_child(r)
 	_switch("menu.relaxed", func() -> bool: return life.settings["relaxed"], func(on: bool) -> void: life.settings["relaxed"] = on)
-	_switch("menu.bend", func() -> bool: return life.settings["bend"] > 0.5, func(on: bool) -> void: life.settings["bend"] = 1.0 if on else 0.3)
+	if "high" in more:
+		_switch("menu.high", func() -> bool: return life.settings["high"], func(on: bool) -> void: life.settings["high"] = on)
+	if "bend" in more:
+		_switch("menu.bend", func() -> bool: return life.settings["bend"] > 0.5, func(on: bool) -> void: life.settings["bend"] = 1.0 if on else 0.3)
 	_switch("menu.hints", func() -> bool: return life.settings["hints"], func(on: bool) -> void: life.settings["hints"] = on)
 	_switch("menu.full", func() -> bool: return DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN, func(on: bool) -> void: DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if on else DisplayServer.WINDOW_MODE_WINDOWED))
 	var two: HBoxContainer = Paper.row(16)

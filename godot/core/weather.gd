@@ -7,17 +7,18 @@ const KINDS: Dictionary[String, Array] = {"clear": [0.0, 0.05, 0.8, 42], "clouds
 const BLOCK: float = 10800.0            ## the weather may change every three hours
 
 
-static func kind(village: int, block: int) -> String:
+## table: how often what comes, 100 in all; every place may have its own
+static func kind(village: int, block: int, table: Dictionary = KINDS) -> String:
 	var n: int = posmod(hash([village, block, "sky"]), 100)
-	for k: String in KINDS:
-		n -= KINDS[k][3]
+	for k: String in table:
+		n -= int(table[k][3])
 		if n < 0:
 			return k
 	return "clear"
 
 
 ## rain, cloud and wind as x, y, z
-static func at(village: int, clock: Clock) -> Vector3:
+static func at(village: int, clock: Clock, table: Dictionary = KINDS) -> Vector3:
 	if clock.story >= 0.0:                # on the first evening it rains once, while the second neighbour arrives
 		var h: float = clock.story
 		var wet: float = smoothstep(18.35, 18.65, h) * (1.0 - smoothstep(19.5, 19.85, h))
@@ -25,8 +26,17 @@ static func at(village: int, clock: Clock) -> Vector3:
 		return Vector3(wet * 0.8, grey * 0.9, 0.8 + 0.6 * grey)
 	var b: float = clock.seconds() / BLOCK
 	var i: int = floori(b)
-	return _of(kind(village, i)).lerp(_of(kind(village, i + 1)), smoothstep(0.84, 1.0, b - i))
+	return _of(table[kind(village, i, table)]).lerp(_of(table[kind(village, i + 1, table)]), smoothstep(0.84, 1.0, b - i))
 
 
-static func _of(k: String) -> Vector3:
-	return Vector3(KINDS[k][0], KINDS[k][1], KINDS[k][2])
+## how thick the fog is, 0 to 1
+static func fog(village: int, clock: Clock, table: Dictionary = KINDS) -> float:
+	if clock.story >= 0.0:
+		return 0.0
+	var b: float = clock.seconds() / BLOCK
+	var i: int = floori(b)
+	return lerpf(float(kind(village, i, table) == "fog"), float(kind(village, i + 1, table) == "fog"), smoothstep(0.84, 1.0, b - i))
+
+
+static func _of(row: Array) -> Vector3:
+	return Vector3(row[0], row[1], row[2])

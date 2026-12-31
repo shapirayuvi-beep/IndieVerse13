@@ -18,6 +18,8 @@ var going: Vector2 = Vector2.ZERO      ## metres in a second
 var facing: float = 0.0
 var busy: String = ""                  ## a movement that plays until we walk again: sit, wave
 var tool: String = ""                  ## what the hand holds
+var up: float = 0.0                    ## how much higher a seat is than the ground
+var out: Vector2 = Vector2.INF         ## where one stands after getting up from it
 var softly: bool = false               ## on tiptoe
 var _once: float = 0.0                 ## seconds left of a movement that is played one time
 var _hand: BoneAttachment3D
@@ -80,6 +82,7 @@ func lift(id: String) -> void:
 
 ## plays a movement one time; walking has to wait for it
 func once(clip: String, speed: float = 1.0) -> float:
+	rise()
 	busy = clip
 	going = Vector2.ZERO
 	_moves.stop()
@@ -97,6 +100,7 @@ func walk(want: Vector2, run: bool, dt: float) -> void:
 		if _once <= 0.0:
 			busy = ""
 	elif want.length() > 0.12:
+		rise()
 		busy = ""
 	elif busy != "":
 		want = Vector2.ZERO
@@ -116,7 +120,29 @@ func walk(want: Vector2, run: bool, dt: float) -> void:
 	_show(dt)
 
 
+## sits down on something; up: how high it is, exit: where one gets up to
+func sit(where: Vector2, towards: float, high: float = 0.0, exit: Vector2 = Vector2.INF) -> void:
+	act("sit", towards)
+	at = where
+	up = high
+	out = exit
+
+
+## leaves a seat that stands where nobody can stand
+func rise() -> void:
+	if out != Vector2.INF:
+		at = out
+	out = Vector2.INF
+	up = 0.0
+
+
+## where we would stand now
+func stands() -> Vector2:
+	return at if out == Vector2.INF else out
+
+
 func act(clip: String, towards: float) -> void:
+	rise()
 	busy = clip
 	_once = 0.0                            # or the end of the last movement would end this one too
 	going = Vector2.ZERO
@@ -125,7 +151,7 @@ func act(clip: String, towards: float) -> void:
 
 func _show(dt: float) -> void:
 	_height = lerpf(_height, map.floor_at(at.x, at.y), 1.0 - exp(-dt * 16.0)) if dt > 0.0 else map.floor_at(at.x, at.y)
-	position = Vector3(at.x, _height, at.y)
+	position = Vector3(at.x, _height + (up if busy == "sit" else 0.0), at.y)
 	_body.rotation.y = facing
 	var speed: float = going.length()
 	var t: String = "" if tool == "" else "_t"

@@ -223,7 +223,7 @@ func place() -> void:
 	ghost.queue_free()
 	land.put_tent(p, turn)
 	life.tent = {"x": p.x, "z": p.y, "turn": turn}
-	g.home_acts()
+	g.world.home_acts(g)
 	g.wilds.lay_out()                      # nothing may lie under a tent
 	g.sounds.play("thunk", -8.0, 1.2)
 	g.sounds.play("rustle", -6.0, 0.8)

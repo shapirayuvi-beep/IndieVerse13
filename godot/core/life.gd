@@ -26,7 +26,7 @@ var letters: Array = []                 ## {"game", "why", "surprise", "day", "r
 var comet: Dictionary = {}              ## {"x", "z"} while it lies there
 var at: Vector2 = Vector2(9.0, 33.6)
 var finder: Finder = Finder.new(GameCatalog.samples())
-var settings: Dictionary = {"music": 0.6, "nature": 0.8, "things": 0.8, "voices": 0.7, "bend": 1.0, "relaxed": false, "text": 1.0, "hints": true}
+var settings: Dictionary = {"music": 0.6, "nature": 0.8, "things": 0.8, "voices": 0.7, "bend": 1.0, "relaxed": false, "text": 1.0, "hints": true, "high": false}
 
 
 func person(id: String) -> Dictionary:

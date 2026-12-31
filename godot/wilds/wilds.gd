@@ -35,7 +35,7 @@ func lay_out() -> void:
 	for a: Place.Act in _acts:
 		world.acts.erase(a)
 	_acts.clear()
-	things = DayThings.list(world.paths, world.trees, life.village, life.day, life.taken)
+	things = world.lies(life)
 	for t: Dictionary in things:
 		_put(t)
 
@@ -119,7 +119,7 @@ func _more() -> void:
 		var id: String = DayThings.weighted(DayThings.about("air", kind, world.hour, world.sky.x, life.clock.date()), _dice())
 		var same: int = flyers.filter(func(f: Flyer) -> bool: return f.id == id).size()
 		if id != "" and same < 3:
-			var p: Vector3 = _perch(kind)
+			var p: Vector3 = world.perch(kind)
 			var far: float = Vector2(p.x, p.z).distance_to(world.who.at)
 			if p != Vector3.INF and far > 4.5:
 				var f: Flyer = Flyer.new(id, p)
@@ -129,13 +129,14 @@ func _more() -> void:
 		if s.at.distance_to(world.who.at) > 14.0 and not DayThings.about("water", s.water, world.hour, world.sky.x, life.clock.date()).any(func(r: Dictionary) -> bool: return r["id"] == s.id):
 			fish.erase(s)
 			s.queue_free()
-	while fish.size() < FISH:
-		var kind: String = ["pond", "pond", "sea", "river", "sea"][fish.size() % 5]
+	var pools: PackedStringArray = world.pools()
+	while fish.size() < FISH and not pools.is_empty():
+		var kind: String = pools[fish.size() % pools.size()]
 		var id: String = DayThings.weighted(DayThings.about("water", kind, world.hour, world.sky.x, life.clock.date()), _dice())
 		if id == "":
-			kind = "pond"
+			kind = pools[0]
 			id = DayThings.weighted(DayThings.about("water", kind, world.hour, world.sky.x, life.clock.date()), _dice())
-		var p: Vector2 = _water(kind)
+		var p: Vector2 = world.pool(kind)
 		if p == Vector2.INF:
 			break
 		var s: Swimmer = Swimmer.new(world.map, id, kind, p)
@@ -152,29 +153,3 @@ func _dice() -> RandomNumberGenerator:
 	var d: RandomNumberGenerator = RandomNumberGenerator.new()
 	d.randomize()
 	return d
-
-
-func _perch(kind: String) -> Vector3:
-	if kind == "fire":
-		var a: Vector2 = world.hearth() + Vector2.from_angle(randf() * TAU) * randf_range(1.5, 3.0)
-		return world.on_land(a, 1.15)
-	if kind == "tree":
-		var t: Vector2 = world.trees.pick_random()
-		return world.on_land(t, 0.95) + Vector3(0, 0, 0.30)
-	for i: int in 40:
-		var p: Vector2 = Vector2(randf_range(6, 42), randf_range(6, 41))
-		var off: bool = world.paths.is_open(p, 0.2) and world.map.path_at(p.x, p.y) < 0.3
-		if kind == "flower" and off and world.map.sand_at(p.x, p.y) < 0.2:
-			return world.on_land(p, 0.75)
-		if kind == "water" and off and world.map.height_at(p.x, p.y) < 0.0 and p.x > 26.0:
-			return world.on_land(p, 0.95)
-	return Vector3.INF
-
-
-func _water(kind: String) -> Vector2:
-	for i: int in 200:
-		var p: Vector2 = Vector2(randf_range(1, 47), randf_range(14, 46))
-		var off: float = world.map.shore_at(p.x, p.y)
-		if off > 0.6 and off < 2.8 and Swimmer.name_of(p) == kind and world.map.cell(p.x, p.y) == "~" and not (kind == "pond" and p.x < 33.0 and p.y > 18.4 and p.y < 24.4):
-			return p
-	return Vector2.INF

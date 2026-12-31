@@ -91,6 +91,38 @@ func settle(l: Life) -> bool:
 	return true
 
 
+func lies(l: Life) -> Array[Dictionary]:
+	return DayThings.list(paths, trees, l.village, l.day, l.taken)
+
+
+func pools() -> PackedStringArray:
+	return ["pond", "pond", "sea", "river", "sea"]
+
+
+func pool(kind: String) -> Vector2:
+	for i: int in 200:
+		var p: Vector2 = Vector2(randf_range(1, 47), randf_range(14, 46))
+		var off: float = map.shore_at(p.x, p.y)
+		if off > 0.6 and off < 2.8 and Swimmer.name_of(p) == kind and map.cell(p.x, p.y) == "~" and not (kind == "pond" and p.x < 33.0 and p.y > 18.4 and p.y < 24.4):
+			return p
+	return Vector2.INF
+
+
+func perch(kind: String) -> Vector3:
+	if kind == "fire":
+		return on_land(hearth() + Vector2.from_angle(randf() * TAU) * randf_range(1.5, 3.0), 1.15)
+	if kind == "tree":
+		return on_land(trees.pick_random() as Vector2, 0.95) + Vector3(0, 0, 0.30)
+	for i: int in 40:
+		var p: Vector2 = Vector2(randf_range(6, 42), randf_range(6, 41))
+		var off: bool = paths.is_open(p, 0.2) and map.path_at(p.x, p.y) < 0.3
+		if kind == "flower" and off and map.sand_at(p.x, p.y) < 0.2:
+			return on_land(p, 0.75)
+		if kind == "water" and off and map.height_at(p.x, p.y) < 0.0 and p.x > 26.0:
+			return on_land(p, 0.95)
+	return Vector3.INF
+
+
 func places(g: Game) -> void:
 	var seat: Vector2 = Vector2(20.92, 28.3)
 	var life: Life = g.life

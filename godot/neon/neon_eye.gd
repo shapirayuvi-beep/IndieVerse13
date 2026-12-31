@@ -1,20 +1,15 @@
 class_name NeonEye
-extends Camera3D
+extends Eye
 ## Follows low behind the walker, so that the city stands over us. Never goes into a wall: it comes nearer instead
 
 ## how far down we look (degrees), how far away (metres)
-const HEIGHTS: Array[Vector2] = [Vector2(4.0, 4.3), Vector2(9.0, 7.4), Vector2(24.0, 10.5)]
+const TALL: Array[Vector2] = [Vector2(4.0, 4.3), Vector2(9.0, 7.4), Vector2(24.0, 10.5)]
 
 const CLOSE: float = 0.12
 
-var turn: int = 0                      ## twelfths of a circle
-var level: int = 1
+var room: int = -1                    ## in a house: which of its looks we have, or -1
 var fixed: Array[Vector3] = []         ## from where, to where: a place with an eye of its own
 var _back: float = 0.0                ## seconds in which we glide back from such a place
-var _yaw: float = 0.0
-var _down: float = HEIGHTS[1].x
-var _far: float = HEIGHTS[1].y
-var _look: Vector3
 var _from: Vector3
 
 
@@ -22,39 +17,55 @@ func _init() -> void:
 	fov = 46.0
 	near = CLOSE
 	far = 420.0
+	_down = TALL[1].x
+	_far = TALL[1].y
 
 
-func jump(who: Vector3) -> void:
-	_look = who
-	_yaw = turn * TAU / 12.0
-	_down = HEIGHTS[level].x
-	_far = HEIGHTS[level].y
-	follow(who, 10.0)
+func heights() -> Array[Vector2]:
+	return TALL
 
 
-func follow(who: Vector3, dt: float) -> void:
-	var soft: float = 1.0 - exp(-dt * 5.0)
+func angle() -> float:
+	return turn * TAU / 12.0
+
+
+func towards(p: Vector3) -> float:
+	return atan2(_from.x - p.x, _from.z - p.z)
+
+
+## a jump is a step of ten seconds: nothing glides
+func jump(to: Vector3) -> void:
+	look = to
+	_yaw = angle()
+	_down = TALL[level].x
+	_far = TALL[level].y
+	follow(to, Vector2.ZERO, 10.0)
+
+
+func follow(who: Vector3, _going: Vector2, dt: float) -> void:
+	var soft: float = 1.0 - exp(-dt * (5.0 if close == Vector3.INF else 3.4))
 	var aim: Vector3
 	var from: Vector3
 	if fixed.size() == 2:
 		from = fixed[0]
-		aim = fixed[1]
+		aim = fixed[1] if close == Vector3.INF else fixed[1].lerp(close + Vector3(0.0, 0.7, 0.0), 0.55)
 	else:
-		_look = _look.lerp(who, soft)
-		_yaw = lerp_angle(_yaw, turn * TAU / 12.0, soft)
-		_down = lerpf(_down, HEIGHTS[level].x, soft)
-		_far = lerpf(_far, HEIGHTS[level].y, soft)
-		aim = _look + Vector3(0.0, 1.45, 0.0)
+		var want: Vector2 = TALL[level] if close == Vector3.INF else Vector2(pose.x * 0.5, pose.y * 0.72)      # this lens is wider, and it stands lower
+		look = look.lerp(who if close == Vector3.INF else close, soft)
+		_yaw = lerp_angle(_yaw, angle(), soft)
+		_down = lerpf(_down, want.x, soft)
+		_far = lerpf(_far, want.y, soft)
+		aim = look + Vector3(0.0, 1.45 if close == Vector3.INF else 0.95, 0.0)
 		var d: float = deg_to_rad(_down)
 		var way: Vector3 = Vector3(sin(_yaw) * cos(d), sin(d), cos(_yaw) * cos(d))
-		var room: float = _room(aim, way)
-		from = aim + way * room
-		if room < 1.4:                                    # with our back to a wall: along the wall, and higher
+		var free: float = _room(aim, way)
+		from = aim + way * free
+		if free < 1.4:                                    # with our back to a wall: along the wall, and higher
 			var wide: float = 8.2 if from.z < -11.2 and aim.z < -11.2 else 4.1
 			from.x = clampf(from.x, -wide, wide)
 			if aim.z < -23.9:
 				from.z = minf(from.z, -23.95)
-			from.y += (1.4 - minf(room, from.distance_to(aim))) * 1.1
+			from.y += (1.4 - minf(free, from.distance_to(aim))) * 1.1
 	var glides: bool = dt < 10.0 and (fixed.size() == 2 or _back > 0.0)
 	_back = 1.4 if fixed.size() == 2 else maxf(0.0, _back - dt)
 	if dt >= 10.0:
@@ -92,4 +103,11 @@ func _room(aim: Vector3, way: Vector3) -> float:
 
 
 func on_map(push: Vector2) -> Vector2:
+	if room >= 0:                                         # in the house we look along the room, not at our back
+		return Vector2(-push.y, push.x) * (1.0 if room != 1 else -1.0)
 	return push.rotated(-_yaw)
+
+
+## the city is flat
+func bent(p: Vector3) -> Vector3:
+	return p

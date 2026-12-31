@@ -16,6 +16,7 @@ var paths: Paths
 var hour: float = 16.2
 var sky: Vector3 = Vector3(0, 0, 1)    ## rain, cloud, wind
 var wet: float = 0.0
+var fog: float = 0.0
 var fire: float = 1.0                  ## how well the campfire burns, 0.25 to 1.2
 var who: Traveller
 var eye: Eye
@@ -44,10 +45,15 @@ func nearest_act() -> Act:
 	var ahead: Vector2 = Vector2(sin(who.facing), cos(who.facing)) * 0.35
 	for a: Act in acts:
 		var d: float = a.at.distance_to(who.at)
-		if d < a.reach and a.at.distance_to(who.at + ahead) < far and (a.what.call() as String) != "":
+		if d < a.reach and within(a) and a.at.distance_to(who.at + ahead) < far and (a.what.call() as String) != "":
 			far = a.at.distance_to(who.at + ahead)
 			best = a
 	return best
+
+
+## is it on our side of the wall?
+func within(_a: Act) -> bool:
+	return true
 
 
 ## a place on the land, as high as the land is there
@@ -96,6 +102,78 @@ func turn_at_home(_id: String) -> float:
 ## puts up what this life has already built. True when there is a home
 func settle(_l: Life) -> bool:
 	return false
+
+
+## where somebody stands who comes back to where they were
+func come(at: Vector2) -> Vector2:
+	return at
+
+
+## bed and letters
+func home_acts(g: Game) -> void:
+	add_act(home_door(), func() -> String: return Words.t("act.tent") if g.life.reached("bed") else "", g.bed, 1.0, 1.5)
+	add_act(letters_at(), func() -> String: return Words.t("act.box") if g.life.reached("over") else "", g.open_box, 1.1, 1.35)
+
+
+## shows from afar whether a letter waits
+func show_letter(waits: bool, dt: float) -> void:
+	if box:
+		var flag: Node3D = box.find_child("flag", true, false)
+		flag.rotation.x = lerp_angle(flag.rotation.x, 0.0 if waits else PI * 0.5, 1.0 - exp(-dt * 4.0))
+
+
+## what lies about today, as DayThings.list gives it
+func lies(_l: Life) -> Array[Dictionary]:
+	return []
+
+
+## the kinds of water there are, and a place in one of them; INF when there is none
+func pools() -> PackedStringArray:
+	return []
+
+
+func pool(_kind: String) -> Vector2:
+	return Vector2.INF
+
+
+## where something with wings would like to be: fire, tree, flower, water
+func perch(_kind: String) -> Vector3:
+	return Vector3.INF
+
+
+## how often what weather comes
+func weather() -> Dictionary:
+	return Weather.KINDS
+
+
+func music() -> String:
+	return "night" if hour >= 21.3 or hour < 5.0 else ("evening" if hour >= 16.0 else "day")
+
+
+## which settings mean something here, and what they do
+func switches() -> PackedStringArray:
+	return ["bend"]
+
+
+func set_up(settings: Dictionary) -> void:
+	Eye.round_ = settings["bend"]
+
+
+## a life that begins here
+func new_life() -> Life:
+	var l: Life = Life.new()
+	l.clock.story = Clock.FIRST
+	return l
+
+
+## plays the place without anybody at the keyboard
+func tour() -> String:
+	return "res://tests/tour.gd"
+
+
+## words of its own
+func texts() -> String:
+	return ""
 
 
 ## seats and other things that E does

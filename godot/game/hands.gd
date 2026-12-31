@@ -289,7 +289,7 @@ func show_find(id: String) -> void:
 	var w: Traveller = g.world.who
 	var tool: String = w.tool
 	w.hold("")
-	w.act("show", g.world.eye.turn * TAU / 8.0)
+	w.act("show", g.world.eye.towards(w.position))
 	w.lift(id)
 	g.look(w.position + Vector3(0, 0.35, 0), Vector2(16.0, 6.0))
 	g.sounds.play("got", -7.0)
@@ -313,7 +313,7 @@ func given(tool: String) -> void:
 		g.life.tools.append(tool)
 	var w: Traveller = g.world.who
 	w.hold("")
-	w.act("show", g.world.eye.turn * TAU / 8.0)
+	w.act("show", g.world.eye.towards(w.position))
 	w.lift(tool)
 	g.sounds.play("friend", -8.0)
 	await g.strip.say("", "%s:  %s." % [Words.t("tool." + tool), Words.t("tool.how." + tool)], [], tool)

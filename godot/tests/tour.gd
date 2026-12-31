@@ -3,7 +3,7 @@ extends Node
 ##   -- --shots=FOLDER [--only=a,b]      -- --bench=FILE      -- --evening=FOLDER      -- --day=FOLDER      -- --title=FOLDER
 
 var game: Game
-var world: World
+var world: Place
 var args: PackedStringArray
 var wrong: int = 0
 var folder: String
@@ -21,17 +21,17 @@ func _ready() -> void:
 	world = game.world
 	for a: String in args:
 		var p: PackedStringArray = a.trim_prefix("--").split("=")
-		if p[0] in ["shots", "bench", "evening", "day", "title"]:
-			folder = p[1]
-			game.file.folder = "user://test_village_%d" % OS.get_process_id()
+		if p[0] in ["shots", "bench", "evening", "day", "title", "walk"]:
+			folder = p[1] if p.size() > 1 else ""
+			game.file.folder += "_%d" % OS.get_process_id()
 			if p[0] != "title":
 				game.file.begin_anew()
-			call_deferred("_" + p[0], p[1])
+			call_deferred("_" + p[0], folder)
 
 
 ## a village in which the first evening lies behind us
 func _village(story_over: bool = true) -> void:
-	var l: Life = Game.new_village()
+	var l: Life = world.new_life()
 	l.village = 4711
 	l.me.merge({"name": "Tester", "village": "Hearth"}, true)
 	if story_over:
@@ -95,7 +95,7 @@ func _shots(to: String) -> void:
 
 
 func _title(to: String) -> void:
-	var l: Life = Game.new_village()       # somebody was here before
+	var l: Life = world.new_life()       # somebody was here before
 	l.me.merge({"name": "Robin", "village": "Teapot"}, true)
 	l.step = "over"
 	l.clock.story = -1.0
@@ -139,7 +139,7 @@ func _evening(to: String) -> void:
 	for a: String in args:
 		if a.begins_with("--from="):
 			from = a.trim_prefix("--from=")
-	var l: Life = Game.new_village()
+	var l: Life = world.new_life()
 	if from != "land":
 		l.me.merge({"name": "Robin", "village": "Teapot", "kind": "fox", "coat": 5, "scarf": 1}, true)
 		l.step = from
@@ -390,9 +390,10 @@ func _day(to: String) -> void:
 
 func _end() -> void:
 	folder = ""
-	for n: String in DirAccess.get_files_at(game.file.folder):      # our own test folder, see _ready
-		DirAccess.remove_absolute(game.file.folder.path_join(n))
-	DirAccess.remove_absolute(game.file.folder)
+	if DirAccess.dir_exists_absolute(game.file.folder):
+		for n: String in DirAccess.get_files_at(game.file.folder):      # our own test folder, see _ready
+			DirAccess.remove_absolute(game.file.folder.path_join(n))
+		DirAccess.remove_absolute(game.file.folder)
 	print("%d wrong" % wrong)
 	get_tree().quit(1 if wrong > 0 else 0)
 

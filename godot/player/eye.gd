@@ -26,11 +26,25 @@ func _init() -> void:
 	far = 120.0
 
 
+## which way the eye stands from what it looks at
+func angle() -> float:
+	return turn * TAU / 8.0
+
+
+## which way somebody who stands at p looks at us
+func towards(_p: Vector3) -> float:
+	return angle()
+
+
+func heights() -> Array[Vector2]:
+	return HEIGHTS
+
+
 func jump(to: Vector3) -> void:
 	look = to
-	_yaw = turn * TAU / 8.0
-	_down = HEIGHTS[level].x
-	_far = HEIGHTS[level].y
+	_yaw = angle()
+	_down = heights()[level].x
+	_far = heights()[level].y
 	follow(to, Vector2.ZERO, 0.0)
 
 
@@ -42,7 +56,7 @@ func follow(who: Vector3, going: Vector2, dt: float) -> void:
 		soft = 1.0 - exp(-dt * 3.2)
 	var want: Vector2 = pose if close != Vector3.INF else HEIGHTS[level]
 	look = look.lerp(lead, soft)
-	_yaw = lerp_angle(_yaw, turn * TAU / 8.0, soft)
+	_yaw = lerp_angle(_yaw, angle(), soft)
 	_down = lerpf(_down, want.x, soft)
 	_far = lerpf(_far, want.y, soft)
 	var aim: Vector3 = look + Vector3(0.0, 0.85, 0.0)
@@ -54,7 +68,7 @@ func follow(who: Vector3, going: Vector2, dt: float) -> void:
 
 ## the push of a stick or of keys, turned the way we look
 func on_map(push: Vector2) -> Vector2:
-	return push.rotated(-turn * TAU / 8.0)
+	return push.rotated(-angle())
 
 
 ## where on the screen a place is

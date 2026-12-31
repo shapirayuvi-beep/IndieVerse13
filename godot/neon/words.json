@@ -1,9 +1,0 @@
-{
-	"hint_talk": "E   talk to Pixel", "hint_sit": "E   sit by the core", "hint_eat": "E   sit down for noodles", "hint_in": "E   go in", "hint_out": "E   go out", "hint_bed": "E   sit on the bed", "hint_loft": "E   up to the bed", "hint_down": "E   down", "hint_window": "E   sit in the window", "hint_chair": "E   sit by the fire", "hint_desk": "E   to the old computer", "hint_fire": "E   warm your hands", "hint_kettle": "E   put the kettle on", "hint_next": "E   go on", "hint_up": "walk to stand up",
-	"keys": "WASD walk     Shift run     E do     Z X look round     C near, far     Esc close",
-	"name_knight": "Sir Pixel",
-	"knight": ["Oh! Somebody new. Did you just load in?", "I used to guard a castle. Sixteen colours, no sleep. Then the game was finished, and nobody told us where to go.", "So I came here. The rain is warm, the noodles are good, and nobody asks me for a key.", "Sit by the core a while. It likes company."],
-	"knight_again": ["One of my pixels fell off again. It is pink. Tell me if you see it.", "Your house is the one with the round door over there. I keep an eye on it. Two eyes, in fact."],
-	"name_noodles": "Noodle stall", "noodles": "A bowl with extra light. It tastes like the first day of a holiday.",
-	"name_home": "Home", "bed": "Rain on the glass, a blanket that hums. Nobody needs you before morning.", "window": "The whole square from here, and not one drop on you.", "chair": "The chair knew you were coming. It is already warm.", "desk": "The old computer hums one note, and means it kindly. No letters yet.", "fire": "A small piece of the core lives in this stove. It likes to be looked at.", "kettle": "It takes its time. That is what kettles are for."
-}

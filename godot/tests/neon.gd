@@ -15,6 +15,8 @@ func run() -> void:
 	_hours()
 	_ground()
 	_looks()
+	_skies()
+	_a_life()
 
 
 func _hours() -> void:
@@ -91,3 +93,109 @@ func _looks() -> void:
 						print("  from ", p, " turn ", t, " level ", l, ": ", c)
 	check.call(all > 2000 and bad == 0, "the eye stands in no wall and under no floor: %d of %d" % [bad, all])
 	eye.queue_free()
+
+
+## the weather of the city comes as often as its table says
+func _skies() -> void:
+	var sum: int = 0
+	var many: Dictionary = {}
+	for k: String in NeonWorld.WEATHER:
+		sum += int(NeonWorld.WEATHER[k][3])
+	for i: int in 4000:
+		var k: String = Weather.kind(7, i, NeonWorld.WEATHER)
+		many[k] = int(many.get(k, 0)) + 1
+	check.call(sum == 100 and NeonWorld.WEATHER.keys().all(func(k: String) -> bool: return absf(many[k] / 40.0 - float(NeonWorld.WEATHER[k][3])) < 2.5), "weather as often as it should be: %s" % [many])
+	var c: Clock = Clock.new()
+	var worst: float = 0.0
+	var last: float = -1.0
+	var most: float = 0.0
+	for i: int in 6 * 24 * 60:
+		c.now = func() -> float: return 20000.0 * 86400.0 + i * 60.0
+		var f: float = Weather.fog(7, c, NeonWorld.WEATHER)
+		worst = maxf(worst, 0.0 if last < 0.0 else absf(f - last))
+		most = maxf(most, f)
+		last = f
+	check.call(worst < 0.1 and Weather.fog(7, c) == 0.0, "fog comes slowly, and only here: %f" % worst)
+
+
+## the whole game on this stage: begin, save, open, a night that passes while we talk. Never near the village
+func _a_life() -> void:
+	var village: String = "user://test_village"
+	DirAccess.make_dir_recursive_absolute(village)
+	var f: FileAccess = FileAccess.open(village.path_join("village.json"), FileAccess.WRITE)
+	f.store_string("{\"this\": \"is not ours\"}")
+	f.close()
+	var before: PackedByteArray = FileAccess.get_file_as_bytes(village.path_join("village.json"))
+	var g: Game = (load("res://neon/neon.tscn") as PackedScene).instantiate()
+	g.alone = "user://test_neon_%d" % OS.get_process_id()
+	tree.root.add_child(g)
+	check.call(g.world is NeonWorld and g.world.folder() == "user://neon" and g.world.cast() == "res://data/neon/neighbours", "the city is a place, with its own save and its own neighbours")
+	var l: Life = g.world.new_life()
+	check.call(g.world.paths.is_open(l.at, Traveller.WIDE), "a new life begins on the ground")
+	l.me["name"] = "Zoë"
+	l.step = "over"
+	l.clock.story = -1.0
+	l.tent = {"x": 0.0, "z": 0.0, "turn": 0.0, "light": 2}
+	var now: Array[float] = [20000.0 * 86400.0 + 12.0 * 3600.0]
+	l.clock.now = func() -> float: return now[0]
+	g.begin(l)
+	check.call(not l.settings["high"] and not NeonLevel.high, "the first start is with the low level")
+	l.pockets.put("stone")
+	l.pockets.put("stone")
+	g.save()
+	var plain: Callable = func(d: Dictionary) -> String: return JSON.stringify(JSON.parse_string(JSON.stringify(d)), "", true)
+	var once: Dictionary = g.file.read()
+	check.call(plain.call(Life.from_dict(once).to_dict()) == plain.call(l.to_dict()), "a life comes back as it was")
+	# in the window seat, and on the loft: nobody may wake up inside the furniture
+	var w: NeonWorld = g.world as NeonWorld
+	for id: String in ["window", "bed"]:
+		w.who.map = w.loft if id == "bed" else w.map
+		var h: Array = NeonMap.AT_HOME[id]
+		g.sit(h[1], h[2], h[3], h[0])
+		g.save()
+		check.call(Vector2(g.file.read()["at"][0], g.file.read()["at"][1]) == h[0], "saved beside the %s, not in it" % id)
+	w.who.rise()
+	check.call(w.come(Vector2(9.0, 33.6)) == NeonWorld.START, "who comes from nowhere stands at the beginning")
+	# five in the morning comes while we talk
+	var days: int = l.days
+	var day: int = l.day
+	now[0] = 20001.0 * 86400.0 + Clock.NEW_DAY * 3600.0 - 10.0
+	g._pass_time(0.1)
+	check.call(l.day == day, "ten seconds before five it is still the old day")
+	g.busy += 1
+	now[0] += 20.0
+	for i: int in 5:
+		g._pass_time(0.1)
+	check.call(l.day == day and l.days == days, "a talk keeps the day")
+	g.busy -= 1
+	g._pass_time(0.1)
+	check.call(l.day == day + 1 and l.days == days + 1 and l.pockets.count("stone") == 2, "then it is morning, and the pockets are as they were")
+	now[0] += 20.0
+	g._pass_time(0.1)
+	check.call(l.days == days + 1, "and only once")
+	g.save()
+	check.call(FileAccess.get_file_as_bytes(village.path_join("village.json")) == before, "the village on the meadow was not touched")
+	for n: String in DirAccess.get_files_at(g.alone):
+		DirAccess.remove_absolute(g.alone.path_join(n))
+	DirAccess.remove_absolute(g.alone)
+	DirAccess.remove_absolute(village.path_join("village.json"))
+	g.free()
+	Words.use("")
+	_words()
+
+
+## every text that this stage asks for is there
+func _words() -> void:
+	Words.use("res://data/neon/text")
+	var find: RegEx = RegEx.create_from_string("\"((?:act|rest|evening|menu|note|title)\\.[a-z_.0-9]+)\"")
+	var n: int = 0
+	for f: String in DirAccess.get_files_at("res://neon"):
+		if f.ends_with(".gd"):
+			for m: RegExMatch in find.search_all(FileAccess.get_file_as_string("res://neon/" + f)):
+				if not m.get_string(1).ends_with("."):
+					check.call(Words.table().has(m.get_string(1)), "words for %s in %s" % [m.get_string(1), f])
+					n += 1
+	for id: String in NeonMap.AT_HOME:
+		check.call(Words.table().has("act." + id.get_slice("_", 0)), "words for " + id)
+	check.call(n > 5, "%d texts are asked for" % n)
+	Words.use("")

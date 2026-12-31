@@ -6,6 +6,8 @@ extends Node
 const SAVE_EVERY: float = 60.0
 const SITTING: float = 6.0             ## on the first evening time runs faster for those who sit and look into the fire
 
+@export_enum("hearth", "neon") var stage: String = "hearth"
+var alone: String = ""                 ## a test holds this game: no title, and it saves into this folder
 var life: Life
 var world: Place
 var hud: Hud
@@ -29,7 +31,8 @@ func _ready() -> void:
 	Sounds.make_buses()
 	sounds = Sounds.new()
 	add_child(sounds)
-	world = World.new()
+	world = NeonWorld.new() as Place if stage == "neon" else World.new() as Place
+	Words.use(world.texts())
 	world.hour = 18.7
 	add_child(world)
 	hud = Hud.new()
@@ -39,10 +42,13 @@ func _ready() -> void:
 	strip.sounds = sounds
 	add_child(strip)
 	world.who.stepped.connect(func(soft: bool) -> void: sounds.play("step_%s%d" % ["soft" if soft else "hard", randi() % 3], -17.0, randf_range(0.92, 1.08)))
+	if alone != "":
+		file = SaveFile.new(alone)
+		return
 	var args: PackedStringArray = OS.get_cmdline_user_args()
 	file = SaveFile.new(world.folder() if args.is_empty() else world.folder().replace("user://", "user://test_"))      # a test never touches a real village
 	if not args.is_empty():
-		var t: Node = (load("res://tests/tour.gd") as GDScript).new()
+		var t: Node = (load(world.tour()) as GDScript).new()
 		t.set("game", self)
 		t.set("args", args)
 		add_child(t)
@@ -66,16 +72,10 @@ func open_title() -> void:
 	t.queue_free()
 	if how == "new":
 		file.begin_anew()
-		begin(new_village())
+		begin(world.new_life())
 	else:
 		begin(Life.from_dict(old))
 	await hud.dark(false, 1.0)
-
-
-static func new_village() -> Life:
-	var l: Life = Life.new()
-	l.clock.story = Clock.FIRST
-	return l
 
 
 ## puts this village into the world
@@ -83,7 +83,7 @@ func begin(l: Life) -> void:
 	life = l
 	look_away()
 	world.who.wear(life.me["kind"], life.me["coat"], life.me["scarf"])
-	world.who.at = life.at
+	world.who.at = world.come(life.at)
 	world.who.show()
 	hud.show()
 	settings()
@@ -94,7 +94,7 @@ func begin(l: Life) -> void:
 	wilds.picked = hands.pick
 	wilds.startled.connect(func(_id: String) -> void: sounds.play("rustle", -20.0, 1.5))
 	if world.settle(life):
-		home_acts()
+		world.home_acts(self)
 	company = Company.new(self)
 	add_child(company)
 	evening = world.story(self)
@@ -111,7 +111,7 @@ func begin(l: Life) -> void:
 
 func settings() -> void:
 	sounds.loud(life.settings)
-	Eye.round_ = life.settings["bend"]
+	world.set_up(life.settings)
 	Paper.big = life.settings["text"]
 
 
@@ -122,7 +122,7 @@ func free_now() -> bool:
 # ------------------------------------------------------------------ every moment
 func _process(dt: float) -> void:
 	dt = minf(dt, 0.1)
-	sounds.music(world.hour, dt)
+	sounds.music(world.music(), dt)
 	if evening == null:
 		return
 	_pass_time(dt)
@@ -140,9 +140,7 @@ func _process(dt: float) -> void:
 		hud.sign_at("", Vector3.ZERO)
 	hud.talking = busy > 0
 	hud.note(evening.note() if life.settings["hints"] else "")
-	if world.box:
-		var flag: Node3D = world.box.find_child("flag", true, false)
-		flag.rotation.x = lerp_angle(flag.rotation.x, 0.0 if not life.unread().is_empty() else PI * 0.5, 1.0 - exp(-dt * 4.0))
+	world.show_letter(not life.unread().is_empty(), dt)
 	_saved += dt
 	if _saved > SAVE_EVERY and free_now():
 		save()
@@ -153,7 +151,8 @@ func _pass_time(dt: float) -> void:
 		var rest: bool = world.who.busy == "sit" and life.step in ["oswin", "comet"]
 		life.clock.tick(dt * fast * (SITTING if rest else 1.0))
 	world.hour = life.clock.hour()
-	world.sky = Weather.at(life.village, life.clock)
+	world.sky = Weather.at(life.village, life.clock, world.weather())
+	world.fog = Weather.fog(life.village, life.clock, world.weather())
 	hud.hour(world.hour, sky_name())
 	if dt > 0.0 and life.clock.story < 0.0 and free_now() and life.morning():
 		wilds.lay_out()
@@ -164,7 +163,7 @@ func _pass_time(dt: float) -> void:
 func sky_name(later: float = 0.0) -> String:
 	if life.clock.story >= 0.0:
 		return "soft rain" if world.sky.x > 0.2 else ("clouds" if world.sky.y > 0.4 else "clear")
-	return Weather.kind(life.village, floori((life.clock.seconds() + later) / Weather.BLOCK))
+	return Weather.kind(life.village, floori((life.clock.seconds() + later) / Weather.BLOCK), world.weather())
 
 
 func _walk(dt: float) -> void:
@@ -188,7 +187,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	if e.is_action("turn_left") or e.is_action("turn_right"):
 		world.eye.turn += 1 if e.is_action("turn_right") else -1
 	elif e.is_action("tilt"):
-		world.eye.level = (world.eye.level + 1) % Eye.HEIGHTS.size()
+		world.eye.level = (world.eye.level + 1) % world.eye.heights().size()
 	elif e.is_action("help"):
 		hud.flip_help()
 	elif hands.doing:
@@ -236,6 +235,7 @@ func page(p: Page) -> Variant:
 
 func menu() -> void:
 	var m: Menu = Menu.new(life, sounds)
+	m.more = world.switches()
 	m.changed.connect(settings)
 	var got: Variant = await page(m)
 	save()
@@ -247,7 +247,7 @@ func save() -> void:
 	if life == null or evening == null:
 		return
 	_saved = 0.0
-	life.at = world.who.at
+	life.at = world.who.stands()
 	if not file.write(life.to_dict()):
 		push_warning("the village could not be saved")
 
@@ -279,9 +279,8 @@ func _places() -> void:
 		world.add_act(world.trees[i], func() -> String: return Words.t("act.shake") if life.reached("wood") and "tree%d" % i not in life.taken else "", hands.shake.bind(i), 1.15, 1.5)
 
 
-func sit(at: Vector2, towards: float) -> void:
-	world.who.at = at
-	world.who.act("sit", towards)
+func sit(at: Vector2, towards: float, up: float = 0.0, out: Vector2 = Vector2.INF) -> void:
+	world.who.sit(at, towards, up, out)
 	sounds.play("rustle", -20.0, 0.8)
 
 
@@ -294,11 +293,6 @@ func tell_of(key: String) -> void:
 	await strip.say("", all[n % all.size()])
 	strip.close()
 	busy -= 1
-
-
-func home_acts() -> void:
-	world.add_act(world.home_door(), func() -> String: return Words.t("act.tent") if life.reached("bed") else "", bed, 1.0, 1.5)
-	world.add_act(world.letters_at(), func() -> String: return Words.t("act.box") if life.reached("over") else "", open_box, 1.1, 1.35)
 
 
 func open_box() -> void:
