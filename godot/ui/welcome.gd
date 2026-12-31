@@ -14,7 +14,8 @@ func _ready() -> void:
 	(get_child(0) as ColorRect).color.a = 0.0
 	var mid: CenterContainer = get_child(1)
 	mid.set_anchors_preset(Control.PRESET_LEFT_WIDE)
-	mid.offset_right = 700
+	mid.offset_left = 40
+	mid.offset_right = 660
 	_name = _line("welcome.name", "welcome.name.none", life.me["name"], func(t: String) -> void: life.me["name"] = t)
 	_place = _line("welcome.village", "welcome.village.none", life.me["village"], func(t: String) -> void: life.me["village"] = t)
 	body.add_child(Paper.label(Words.t("welcome.kind"), 19, Paper.SOFT))
@@ -42,7 +43,7 @@ func _line(key: String, none: String, now: String, write: Callable) -> LineEdit:
 	e.add_theme_color_override("font_placeholder_color", Color(Paper.SOFT, 0.5))
 	e.add_theme_color_override("caret_color", Paper.CORAL)
 	var s: StyleBoxFlat = StyleBoxFlat.new()
-	s.bg_color = Color(1, 1, 1, 0.7)
+	s.bg_color = Paper.FIELD
 	s.set_corner_radius_all(12)
 	s.set_content_margin_all(10)
 	e.add_theme_stylebox_override("normal", s)

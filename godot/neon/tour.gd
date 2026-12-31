@@ -574,3 +574,9 @@ func _day(to: String) -> void:
 	check("tree0" in life.taken, "the tree is shaken")
 	await _journal(to)
 	_end()
+
+
+func _own_pages() -> Array[Page]:
+	var p: LightPage = LightPage.new(game.life, game.sounds)
+	p.colours = NeonWorld.LIGHTS
+	return [p]

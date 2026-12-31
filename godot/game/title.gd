@@ -19,18 +19,39 @@ func _init(s: Sounds, what: String, old: bool) -> void:
 
 
 func _ready() -> void:
+	if Paper.style == "glass":             # dusk on the left, so that the words can be read at every hour
+		var g: GradientTexture2D = GradientTexture2D.new()
+		g.gradient = Gradient.new()
+		g.gradient.colors = PackedColorArray([Color(0.05, 0.03, 0.12, 0.86), Color(0.05, 0.03, 0.12, 0.62), Color(0.05, 0.03, 0.12, 0.0)])
+		g.gradient.offsets = PackedFloat32Array([0.0, 0.45, 1.0])
+		var dusk: TextureRect = TextureRect.new()
+		dusk.texture = g
+		dusk.set_anchors_preset(Control.PRESET_LEFT_WIDE)
+		dusk.offset_right = 1000
+		dusk.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(dusk)
 	var mid: VBoxContainer = Paper.column(10)
 	mid.set_anchors_preset(Control.PRESET_CENTER_LEFT)
 	mid.offset_left = 110
 	mid.grow_vertical = Control.GROW_DIRECTION_BOTH
 	add_child(mid)
-	var name_: Label = Paper.label(Words.t("title"), 132, Paper.CREAM)
-	name_.add_theme_color_override("font_shadow_color", Color(0.12, 0.08, 0.12, 0.45))
-	name_.add_theme_constant_override("shadow_offset_y", 5)
+	var name_: Control = Paper.head(Words.t("title"), 132, Paper.ON if Paper.style == "paper" else Paper.GOLD)
+	if name_ is Label:
+		name_.add_theme_color_override("font_shadow_color", Color(0.12, 0.08, 0.12, 0.45))
+		name_.add_theme_constant_override("shadow_offset_y", 5)
+	else:
+		(name_ as Dots).plate = true
+		var above: Control = Control.new()
+		above.custom_minimum_size.y = 30
+		mid.add_child(above)
 	mid.add_child(name_)
-	var line: Label = Paper.label(Words.t("title.line"), 27, Paper.CREAM)
+	var line: Label = Paper.label(Words.t("title.line"), 27, Paper.ON)
 	line.add_theme_color_override("font_shadow_color", Color(0.12, 0.08, 0.12, 0.6))
 	line.add_theme_constant_override("shadow_offset_y", 2)
+	if name_ is Dots:
+		var air: Control = Control.new()
+		air.custom_minimum_size.y = 34
+		mid.add_child(air)
 	mid.add_child(line)
 	var gap: Control = Control.new()
 	gap.custom_minimum_size.y = 26

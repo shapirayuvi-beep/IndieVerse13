@@ -101,6 +101,22 @@ func thing(called: String) -> Node3D:
 	return Art.thing(called)
 
 
+## the look of all pages, see Paper
+func pages() -> String:
+	return "paper"
+
+
+## what stands behind the title. old: the life that was saved here, or nothing
+func front(g: Game, _old: Dictionary) -> void:
+	g.look(on_land(hearth(), 0.4), Vector2(20.0, 11.0))
+	eye.look = eye.close
+
+
+## and when the title is gone
+func behind() -> void:
+	pass
+
+
 ## the warm middle, where everybody comes together
 func hearth() -> Vector2:
 	return Vector2.ZERO
@@ -205,7 +221,7 @@ func music() -> String:
 
 ## which settings mean something here, and what they do
 func switches() -> PackedStringArray:
-	return ["bend"]
+	return ["bend", "text"]
 
 
 func set_up(settings: Dictionary) -> void:

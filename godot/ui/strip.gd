@@ -47,13 +47,13 @@ func _ready() -> void:
 	_text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	line.add_child(_text)
-	_tag = Paper.new(Paper.CORAL, Vector2(24, 7), 16.0)
+	_tag = Paper.new(Paper.TAG, Vector2(24, 7), 16.0)
 	_tag.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	_tag.offset_left = -466
 	_tag.offset_bottom = -188
 	_tag.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	_tag.rotation = -0.02
-	_name = Paper.label("", 24, Paper.CREAM)
+	_tag.rotation = -0.02 if Paper.style == "paper" else 0.0
+	_name = Paper.label("", 24, Paper.ON)
 	_tag.add_child(_name)
 	_box.add_child(_tag)
 	_more = Paper.label("E", 20, Paper.CORAL)
@@ -107,7 +107,20 @@ func close() -> void:
 	_box.hide()
 
 
+## the name and the answers sit on the edge of the strip, however high it has grown
+func _fit() -> void:
+	var more: float = maxf(0.0, _paper.size.y - 174.0)
+	_tag.offset_top = -188.0 - more - _tag.get_combined_minimum_size().y
+	_tag.offset_bottom = -188.0 - more
+	if Paper.style == "glass":
+		_tag.offset_right = _tag.offset_left + _tag.get_combined_minimum_size().x
+	_side.offset_top = -224.0 - more
+	_side.offset_bottom = -224.0 - more
+
+
 func _process(dt: float) -> void:
+	if open:
+		_fit()
 	if not open or _text.visible_ratio >= 1.0:
 		return
 	_shown += dt * FAST

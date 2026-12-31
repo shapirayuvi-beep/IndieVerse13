@@ -15,7 +15,7 @@ func _ready() -> void:
 	if not giving:
 		back_key = "pockets"
 	var head: HBoxContainer = Paper.row()
-	var t: Label = Paper.label(Words.t("talk.what_gift" if giving else "pockets"), 32)
+	var t: Control = Paper.head(Words.t("talk.what_gift" if giving else "pockets"), 32)
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(t)
 	head.add_child(Paper.label(Words.t("pockets.of", {"n": life.pockets.slots.size()}), 20, Paper.SOFT))

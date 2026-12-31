@@ -8,7 +8,7 @@ var more: PackedStringArray = ["bend"]  ## what else can be set in this place
 
 func _ready() -> void:
 	open_paper(760, 640)
-	body.add_child(Paper.label(Words.t("menu"), 32))
+	body.add_child(Paper.head(Words.t("menu"), 32))
 	for k: String in ["music", "nature", "things", "voices"]:
 		var r: HBoxContainer = Paper.row(20)
 		var l: Label = Paper.label(Words.t("menu." + k), 22)
@@ -30,6 +30,8 @@ func _ready() -> void:
 		_switch("menu.high", func() -> bool: return life.settings["high"], func(on: bool) -> void: life.settings["high"] = on)
 	if "bend" in more:
 		_switch("menu.bend", func() -> bool: return life.settings["bend"] > 0.5, func(on: bool) -> void: life.settings["bend"] = 1.0 if on else 0.3)
+	if "text" in more:
+		_switch("menu.text", func() -> bool: return life.settings["text"] > 1.0, func(on: bool) -> void: life.settings["text"] = 1.4 if on else 1.0)
 	_switch("menu.hints", func() -> bool: return life.settings["hints"], func(on: bool) -> void: life.settings["hints"] = on)
 	_switch("menu.full", func() -> bool: return DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN, func(on: bool) -> void: DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if on else DisplayServer.WINDOW_MODE_WINDOWED))
 	var two: HBoxContainer = Paper.row(16)

@@ -50,7 +50,7 @@ func _input(e: InputEvent) -> void:
 
 
 func _today() -> void:
-	_leaf.add_child(Paper.label(Words.t("journal.day", {"n": life.days + 1, "village": life.me["village"]}), 30, Paper.CORAL))
+	_leaf.add_child(Paper.head(Words.t("journal.day", {"n": life.days + 1, "village": life.me["village"]}), 30, Paper.CORAL))
 	_leaf.add_child(Paper.label(Words.t("journal.sky", {"sky": Words.t("sky." + sky)}), 22))
 	if life.step == "over":
 		_leaf.add_child(Paper.label(Words.t("journal.later", {"sky": Words.t("sky." + later)}), 22))
@@ -104,7 +104,7 @@ func _finds() -> void:
 			two.add_child(Paper.label(when, 17, Paper.TEAL))
 			two.add_child(Paper.long(" ".join(PackedStringArray((r["facts"] as Array).slice(0, int(life.finds[r["id"]]["n"])))) + ("  " + (r["joke"] as String) if int(life.finds[r["id"]]["n"]) > 3 else ""), 820, 18, Paper.SOFT))
 		else:
-			p.modulate = Color(0.0, 0.0, 0.0, 0.22)
+			p.modulate = Color(0.0, 0.0, 0.0, 0.22 if Paper.style == "paper" else 0.75)
 			two.add_child(Paper.label(Words.t("journal.unknown"), 21, Paper.SOFT))
 			two.add_child(Paper.label(Words.t("journal." + (r["kind"] as String)), 17, Paper.SOFT))
 		line.add_child(two)

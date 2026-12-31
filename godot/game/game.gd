@@ -35,6 +35,7 @@ func _ready() -> void:
 	Words.use(world.texts())
 	Cast.use(world.cast())
 	Shelf.use(world.finds(), world.look())
+	Paper.use(world.pages())
 	world.hour = 18.7
 	add_child(world)
 	hud = Hud.new()
@@ -62,8 +63,7 @@ func open_title() -> void:
 	var old: Dictionary = file.read()
 	world.who.hide()
 	hud.hide()
-	look(world.on_land(world.hearth(), 0.4), Vector2(20.0, 11.0))
-	world.eye.look = world.eye.close
+	world.front(self, old)
 	var t: Title = Title.new(sounds, file.told, not old.is_empty())
 	add_child(t)
 	var how: String = await t.chosen
@@ -84,6 +84,7 @@ func open_title() -> void:
 func begin(l: Life) -> void:
 	life = l
 	look_away()
+	world.behind()
 	world.who.wear(life.me["kind"], life.me["coat"], life.me["scarf"])
 	world.who.at = world.come(life.at)
 	world.who.show()
@@ -114,7 +115,10 @@ func begin(l: Life) -> void:
 func settings() -> void:
 	sounds.loud(life.settings)
 	world.set_up(life.settings)
-	Paper.big = life.settings["text"]
+	if Paper.big != life.settings["text"]:
+		Paper.big = life.settings["text"]
+		Paper.again(hud)
+		Paper.again(strip)
 
 
 func free_now() -> bool:

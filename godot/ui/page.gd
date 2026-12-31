@@ -25,6 +25,8 @@ func open_paper(wide: float, tall: float, tape: Color = Paper.TEAL) -> void:
 	var mid: CenterContainer = CenterContainer.new()
 	mid.set_anchors_preset(Control.PRESET_FULL_RECT)
 	mid.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if Paper.style == "glass":
+		mid.theme = Paper.look()
 	add_child(mid)
 	paper = Paper.new(Paper.CREAM, Vector2(52, 40), 24.0)
 	paper.tape = Color(tape, 0.75)

@@ -137,7 +137,7 @@ func music() -> String:
 
 
 func switches() -> PackedStringArray:
-	return ["high"]
+	return ["high", "text"]
 
 
 func set_up(settings: Dictionary) -> void:
@@ -153,6 +153,32 @@ func new_life() -> Life:
 
 func story(g: Game) -> Evening:
 	return NeonEvening.new(g)
+
+
+func pages() -> String:
+	return "glass"
+
+
+## the seat in the window of our own house, at the hour it is, with rain on the street behind it
+func front(_g: Game, old: Dictionary) -> void:
+	hour = Clock.new().hour()
+	sky = Vector3(0.55, 0.8, 1.0)
+	fire = 1.0
+	var mine: Dictionary = old.get("tent", {})
+	light_up(int(mine.get("light", 0)), 1.0)
+	shot = [Vector3(11.75, 1.62, -17.05), Vector3(8.9, 1.42, -16.95)]
+	var d: int = 1                          # behind the title it always sleeps in the window
+	while NeonCat.wants(hour, 0.0, d, true) != "window":
+		d += 1
+	cat.live(0.0, hour, 0.0, d, true, Vector2.INF)
+	_look_in()
+	eye.jump(who.position)
+
+
+func behind() -> void:
+	shot = []
+	street.home_glow = 0.0
+	cat.where = ""
 
 
 func hearth() -> Vector2:

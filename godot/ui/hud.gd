@@ -24,7 +24,7 @@ func _ready() -> void:
 	_hour = Paper.label("", 23)
 	_card(Control.PRESET_TOP_LEFT, Vector2(26, 22)).add_child(_hour)
 	_note_paper = _card(Control.PRESET_TOP_LEFT, Vector2(26, 86))
-	_note_paper.colour = Color(0.99, 0.90, 0.68)
+	_note_paper.colour = Paper.NOTE
 	_note = Paper.label("", 20)
 	_note_paper.add_child(_note)
 	_note_paper.hide()
@@ -35,7 +35,7 @@ func _ready() -> void:
 	_tool.add_child(_tool_line)
 	_tool.hide()
 	_sign = Paper.new(Paper.WOOD, Vector2(18, 8), 12.0)
-	_sign_text = Paper.label("", 21, Paper.CREAM)
+	_sign_text = Paper.label("", 21, Paper.ON)
 	_sign.add_child(_sign_text)
 	add_child(_sign)
 	_sign.hide()
@@ -52,7 +52,7 @@ func _ready() -> void:
 	_dark.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_dark.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	top.add_child(_dark)
-	_middle = Paper.long("", 900, 30, Paper.CREAM)
+	_middle = Paper.long("", 900, 30, Paper.ON)
 	_middle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_middle.set_anchors_preset(Control.PRESET_CENTER)
 	_middle.grow_horizontal = Control.GROW_DIRECTION_BOTH
@@ -78,6 +78,7 @@ func hour(h: float, sky: String) -> void:
 	var text: String = "%02d:%02d   %s,  %s" % [int(h), int(fmod(h, 1.0) * 60.0), Words.t("part." + Clock.part(h)), Words.t("sky." + sky)]
 	if _hour.text != text:
 		_hour.text = text
+		(_hour.get_parent() as Control).size = Vector2.ZERO
 
 
 func note(text: String) -> void:

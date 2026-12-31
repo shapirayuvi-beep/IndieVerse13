@@ -21,7 +21,7 @@ func _ready() -> void:
 	world = game.world
 	for a: String in args:
 		var p: PackedStringArray = a.trim_prefix("--").split("=")
-		if p[0] in ["shots", "bench", "evening", "day", "title", "walk"]:
+		if p[0] in ["shots", "bench", "evening", "day", "title", "walk", "pages"]:
 			folder = p[1] if p.size() > 1 else ""
 			game.file.folder += "_%d" % OS.get_process_id()
 			if p[0] != "title":
@@ -99,17 +99,18 @@ func _title(to: String) -> void:
 	l.me.merge({"name": "Robin", "village": "Teapot"}, true)
 	l.step = "over"
 	l.clock.story = -1.0
-	l.tent = {"x": 17.5, "z": 33.9, "turn": 0.6}
+	l.tent = _home()
+	l.at = _middle()
 	game.file.write(l.to_dict())
 	game.open_title()
 	await _wait(2.0)
 	await _picture(to, "title")
 	if "--new" in args:
-		await _click(_button("A new village"))
+		await _click(_button(Words.t("title.new")))
 		await _wait(0.4)
 		await _picture(to, "title-sure")
 		check(game.life == null, "one click does not begin anew")
-		await _click(_button("Yes, begin"))
+		await _click(_button(Words.t("title.yes")))
 		await _wait(6.0)
 		check(game.life.step == "land" and game.life.me["name"] == "", "a new village begins")
 		check(Array(DirAccess.get_files_at(game.file.folder)).any(func(n: String) -> bool: return n.begins_with("before-")), "and the old one is put aside")
@@ -117,7 +118,7 @@ func _title(to: String) -> void:
 		await _tap(KEY_E)
 		await _wait(3.0)
 		await _picture(to, "go-on")
-		check(game.life.me["name"] == "Robin" and game.free_now() and game.company.folks.size() == 3, "we go on where we were")
+		check(game.life.me["name"] == "Robin" and game.free_now() and game.company.folks.size() == Cast.all().size(), "we go on where we were")
 	folder = ""
 	_end()
 
@@ -398,6 +399,11 @@ func _talk_over(to: String) -> void:
 
 ## every page of the journal, and the menu
 func _journal(to: String) -> void:
+	await _tap(KEY_TAB)
+	await _wait(0.6)
+	await _picture(to, "39-pockets")
+	await _tap(KEY_TAB)
+	await _wait(0.4)
 	for i: int in 4:
 		if i == 0:
 			await _tap(KEY_J)
@@ -413,6 +419,90 @@ func _journal(to: String) -> void:
 	await _tap(KEY_ESCAPE)
 	await _wait(0.4)
 	check(game.busy == 0, "all pages closed")
+
+
+## every page once:  --pages=FOLDER [--clock=22] [--text=1.4]
+func _pages(to: String) -> void:
+	_watchdog(80.0)
+	Engine.time_scale = 2.0
+	_village()
+	var life: Life = game.life
+	var clock: float = 12.0
+	for a: String in args:
+		if a.begins_with("--clock="):
+			clock = float(a.trim_prefix("--clock="))
+		elif a.begins_with("--text="):
+			life.settings["text"] = float(a.trim_prefix("--text="))
+	_hour(clock)
+	game.settings()
+	life.at = _middle()
+	world.who.at = _middle()
+	life.tools = ["rod", "net", "spade"]
+	world.who.hold("spade")
+	for r: Dictionary in Shelf.rows("items"):
+		if r["kind"] in ["water", "air", "ground"]:
+			life.finds[r["id"]] = {"n": 4}
+			life.pockets.put(r["id"])
+		elif r["kind"] == "stuff":
+			for i: int in 3:
+				life.pockets.put(r["id"])
+	for id: String in Cast.all():
+		life.person(id)["met"] = true
+		life.person(id)["points"] = 300
+		life.person(id)["gifts"] = ["apple", "shell"]
+	for g: String in life.finder.catalog.games.keys().slice(0, 4):
+		life.finder.memory["wish"].append(g)
+	await _wait(0.6)
+	game.evening.set_process(false)
+	game.hud.note(Words.t("note.dig"))
+	game.hud.tell(Words.t("catch.new"), "apple", 9.0)
+	game.hud.tell("Two at a time", "shell", 9.0)
+	game.hud.bubble("x", "One says something to somebody", world.on_land(world.who.at + Vector2(1.2, -1.0), 1.4))
+	await _wait(0.5)
+	await _picture(to, "1-hud")
+	game.hud.bubble("x", "", Vector3.ZERO)
+	game.busy += 1
+	game.strip.say(Cast.all()[0], "This is a long thing to say, because the longest things that anybody says in this place are about as long as this one here, and no longer.", ["How are things?", "Can I help?", "I have something for you", "See you later"], "branch")
+	await _wait(4.0)
+	await _picture(to, "2-strip")
+	game.strip.close()
+	game.busy -= 1
+	var all: Array[Page] = [PocketsPage.new(life, game.sounds), Welcome.new(life, game.sounds), Menu.new(life, game.sounds)]
+	(all[1] as Welcome).who = world.who
+	(all[2] as Menu).more = world.switches()
+	for t: int in 4:
+		var j: Journal = Journal.new(life, game.sounds)
+		j.tab = t
+		all.append(j)
+	for more: bool in [false, true]:
+		var v: LetterView = LetterView.new(life, game.sounds)
+		v.game = life.finder.catalog.games.keys()[2]
+		v.why = "Because you like quiet things that take their time, and this one has a lot of it."
+		v.surprise = true
+		v._more = more
+		all.append(v)
+	all.append_array(_own_pages())
+	for i: int in all.size():
+		game.page(all[i])
+		await _wait(0.7)
+		var out: Array = all[i].find_children("*", "Control", true, false).filter(func(c: Control) -> bool: return c.is_visible_in_tree() and c.size.x > 0.0 and not _in_scroll(c) and not Rect2(Vector2.ZERO, get_viewport().get_visible_rect().size).grow(1.0).encloses(c.get_global_rect()))
+		check(out.is_empty(), "page %d (%s) stays on the screen: %s" % [i, (all[i].get_script() as Script).get_global_name(), out.slice(0, 2)])
+		await _picture(to, "%d-page" % (10 + i))
+		all[i].shut()
+		await _wait(0.2)
+	_end()
+
+
+func _own_pages() -> Array[Page]:
+	return []
+
+
+func _in_scroll(c: Node) -> bool:
+	while c != null:
+		if c is ScrollContainer:
+			return true
+		c = c.get_parent()
+	return false
 
 
 func _end() -> void:

@@ -20,7 +20,7 @@ func _ready() -> void:
 		words = l["words"]
 	var two: HBoxContainer = Paper.row(44)
 	body.add_child(two)
-	var left: Paper = Paper.new(Color(1, 1, 1), Vector2(12, 12), 8.0)
+	var left: Paper = Paper.new(Color(1, 1, 1) if Paper.style == "paper" else Paper.FIELD, Vector2(12, 12), 8.0)
 	var cover: TextureRect = TextureRect.new()
 	cover.texture = load("res://art/covers/%s.png" % game)
 	cover.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
