@@ -25,6 +25,7 @@ func run() -> void:
 	_an_evening()
 	_finds()
 	_the_cat()
+	_the_air()
 	Cast.use(Cast.HEARTH)
 	Words.use("")
 
@@ -525,4 +526,24 @@ func _the_cat() -> void:
 	check.call(city.cat.where == was, "it does not go while we stand beside it")
 	city.cat.live(0.1, 12.0, 0.6, 3, true, Vector2(0.0, -27.0))
 	check.call(city.cat.where == "noodles" and city.cat.act.at == NeonCat.PLACES["noodles"][0], "in the rain it is on the counter")
+	_away(g)
+
+
+func _the_air() -> void:
+	var g: Game = _game(22.0)
+	var city: NeonWorld = g.world as NeonWorld
+	var a: NeonSound = city.air
+	for q: Array in [[4.0, "neon"], [5.0, "neon_day"], [12.0, "neon_day"], [16.0, "neon_evening"], [21.5, "neon"]]:
+		city.hour = q[0]
+		check.call(city.music() == q[1] and ResourceLoader.exists("res://audio/music_%s.ogg" % q[1]), "music at %s: %s" % [q[0], city.music()])
+	a.live(0.0, Vector3(0.0, 1.5, 0.0), Basis.IDENTITY, false, 0.6, 1.0)
+	check.call(a.how_loud("rain") > 0.2 and a.how_loud("city_window") < 0.001, "outside the rain falls on the street")
+	var canal: float = a.how_loud("canal")
+	a.live(0.0, Vector3(12.0, 1.5, -17.0), Basis.IDENTITY, true, 0.6, 1.0)
+	check.call(a.how_loud("rain") < 0.001 and a.how_loud("city_window") > 0.3, "inside it falls on the window")
+	check.call(a.how_loud("canal") < canal * 0.4, "and the canal is behind a wall")
+	a.live(0.0, Vector3.ZERO, Basis.IDENTITY, false, 0.0, 0.0)
+	check.call(a.how_loud("rain") < 0.001 and a.how_loud("core") < 0.001, "no rain, and a core asleep: neither is heard")
+	var cracks: Array[Dictionary] = g.wilds.things.filter(func(t: Dictionary) -> bool: return t["id"] == "crack")
+	check.call(not cracks.is_empty() and a.near_stone((cracks[0]["at"] as Vector2) + Vector2(0.1, 0.0)) == cracks[0]["at"], "a loose stone hums where it lies")
 	_away(g)

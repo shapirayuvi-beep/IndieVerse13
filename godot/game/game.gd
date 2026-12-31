@@ -64,6 +64,7 @@ func open_title() -> void:
 	world.who.hide()
 	hud.hide()
 	world.front(self, old)
+	sounds.loud((Life.from_dict(old) if not old.is_empty() else world.new_life()).settings)
 	var t: Title = Title.new(sounds, file.told, not old.is_empty())
 	add_child(t)
 	var how: String = await t.chosen

@@ -8,6 +8,8 @@ var _free: Array[AudioStreamPlayer] = []
 var _music: AudioStreamPlayer
 var _pause: float = 6.0
 var _next: int = 0
+var _piece: String = ""                ## what plays now
+var _going: Tween                      ## it is being faded
 
 
 static func make_buses() -> void:
@@ -49,15 +51,21 @@ func play(sound: String, db: float = -8.0, pitch: float = 1.0, bus: String = "Th
 ## music comes and goes: one piece, then a while of nothing but the evening
 func music(piece: String, dt: float) -> void:
 	if _music.playing:
+		if piece != _piece and _going == null:          # another part of the day has its own piece
+			hush(6.0)
+			_pause = 9.0
 		return
+	_going = null
 	_pause -= dt
 	if _pause > 0.0:
 		return
 	_pause = randf_range(35.0, 80.0)
+	_piece = piece
 	_music.stream = load("res://audio/music_%s.ogg" % piece)
 	_music.volume_db = -6.0
 	_music.play()
 
 
-func hush() -> void:
-	create_tween().tween_property(_music, "volume_db", -50.0, 2.0).finished.connect(_music.stop)
+func hush(seconds: float = 2.0) -> void:
+	_going = create_tween()
+	_going.tween_property(_music, "volume_db", -50.0, seconds).finished.connect(_music.stop)

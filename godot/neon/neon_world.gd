@@ -30,7 +30,7 @@ var _day: int = 0
 var _pink: StandardMaterial3D
 var seat: String = ""                  ## what we sit on
 var _above: Array[Act] = []            ## what one can do on the loft
-var _airs: Dictionary[String, AudioStreamPlayer] = {}
+var air: NeonSound
 var _letter: MeshInstance3D
 var cat: NeonCat = NeonCat.new()
 
@@ -70,7 +70,7 @@ func live(dt: float) -> void:
 	eye.follow(who.position, who.going, dt)
 	street.reflect(who.at, dt)
 	street.live(dt)
-	_airs["rain"].volume_db = linear_to_db(0.0001 + sky.x * (0.10 if indoors() else 0.40))
+	_listen(dt)
 
 
 func show_hour(dt: float) -> void:
@@ -133,7 +133,8 @@ func weather() -> Dictionary:
 
 
 func music() -> String:
-	return "neon"
+	var part: String = super()
+	return "neon" if part == "night" else "neon_" + part
 
 
 func switches() -> PackedStringArray:
@@ -383,6 +384,13 @@ func _to_bed(g: Game) -> void:
 
 # ------------------------------------------------------------------ the street
 func places(g: Game) -> void:
+	air.stones = func() -> Array[Vector2]:
+		var out: Array[Vector2] = []
+		if g.wilds != null:
+			for t: Dictionary in g.wilds.things:
+				if t["id"] == "crack":
+					out.append(t["at"])
+		return out
 	cat.act = add_act(Vector2.INF, func() -> String: return Words.t("act.cat") if who.busy != "sit" else "", func() -> void:
 		var to: Vector2 = cat.act.at - who.at
 		who.act("idle", atan2(to.x, to.y))
@@ -502,11 +510,12 @@ func _card() -> MeshInstance3D:
 
 
 func _sounds() -> void:
-	var s: AudioStreamOggVorbis = load("res://audio/rain.ogg")
-	s.loop = true
-	var p: AudioStreamPlayer = AudioStreamPlayer.new()
-	p.stream = s
-	p.bus = "Nature"
-	add_child(p)
-	p.play()
-	_airs["rain"] = p
+	air = NeonSound.new(JSON.parse_string(FileAccess.get_file_as_string("res://neon/signs.json"))["signs"])
+	add_child(air)
+
+
+## one hears from where the figure stands; in a scene, from the eye
+func _listen(dt: float) -> void:
+	var own: bool = not shot.is_empty()
+	var ear: Vector3 = eye.global_position if own else who.position + Vector3.UP * 1.5
+	air.live(dt, ear, eye.global_transform.basis.orthonormalized(), ear.x > 8.9, sky.x, fire)

@@ -21,7 +21,7 @@ func _ready() -> void:
 	world = game.world
 	for a: String in args:
 		var p: PackedStringArray = a.trim_prefix("--").split("=")
-		if p[0] in ["shots", "bench", "evening", "day", "title", "walk", "pages"]:
+		if p[0] in ["shots", "bench", "evening", "day", "title", "walk", "pages", "sound"]:
 			folder = p[1] if p.size() > 1 else ""
 			game.file.folder += "_%d" % OS.get_process_id()
 			if p[0] != "title":

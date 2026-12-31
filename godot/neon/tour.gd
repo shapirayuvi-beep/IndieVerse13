@@ -580,3 +580,28 @@ func _own_pages() -> Array[Page]:
 	var p: LightPage = LightPage.new(game.life, game.sounds)
 	p.colours = NeonWorld.LIGHTS
 	return [p]
+
+
+## what comes out of the speakers at each place, written down as sound:  --sound=FOLDER --audio-driver Dummy
+func _sound(to: String) -> void:
+	_watchdog(80.0)
+	_village()
+	var rec: AudioEffectRecord = AudioEffectRecord.new()
+	AudioServer.add_bus_effect(0, rec)
+	var city: NeonWorld = world as NeonWorld
+	var hood: Array = [["noodles-noon", 12.0, Vector2(-2.5, 0.0), 0.0], ["square-evening", 18.0, Vector2(0.0, -13.0), 0.0], ["canal-night", 23.0, Vector2(0.0, -27.0), 0.0], ["street-rain", 23.0, Vector2(0.0, 4.0), 1.0], ["house-rain", 23.0, Vector2(12.0, -17.0), 1.0], ["the-line", 23.0, Vector2(0.0, 0.0), 0.0]]
+	for h: Array in hood:
+		_hour(h[1])
+		world.who.at = h[2]
+		game.sounds.hush(0.05)
+		await _wait(0.4)
+		game.sounds._pause = 0.0
+		for i: int in 40:
+			world.sky.x = h[3]
+			if i == 8:
+				rec.set_recording_active(true)
+				city.air.line_in = 0.0 if h[0] == "the-line" else 99.0
+			await _wait(0.2 if h[0] != "the-line" else 0.4)
+		rec.set_recording_active(false)
+		rec.get_recording().save_to_wav(to.path_join(h[0] + ".wav"))
+	_end()
