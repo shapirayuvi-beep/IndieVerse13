@@ -7,6 +7,7 @@ signal changed(i: int)
 var colours: Array[Color] = []
 var colour: int = 0
 var _word: Label
+var _was: int = 0
 
 
 func _ready() -> void:
@@ -30,13 +31,14 @@ func _ready() -> void:
 			b.add_theme_stylebox_override(k, f)
 		b.custom_minimum_size = Vector2(64, 64)
 		r.add_child(b)
-		if i == 0:
+		if i == colour:
 			b.grab_focus.call_deferred()
 	body.add_child(r)
 	_word = Paper.label("", 21, Paper.SOFT)
 	body.add_child(_word)
 	body.add_child(Paper.button(Words.t("light.done"), func() -> void: shut(colour), 26))
-	_choose(0)
+	_was = colour
+	_choose(colour)
 
 
 func _choose(i: int) -> void:
@@ -49,3 +51,4 @@ func _choose(i: int) -> void:
 func _input(e: InputEvent) -> void:
 	if e.is_action_pressed("leave"):
 		get_viewport().set_input_as_handled()
+		shut(_was)

@@ -18,7 +18,7 @@ static var SPOTS: Dictionary[String, Array] = {
 	"stool_pixel": [Vector2(-3.83, 1.3), -90.0, 0.22], "stool_heron": [Vector2(-3.83, 0.2), -90.0, 0.22], "stool_oswin": [Vector2(-3.83, -0.9), -90.0, 0.22], "stool": [Vector2(-3.83, -2.0), -90.0, 0.22],
 	"quay": [Vector2(1.6, -27.8), 180.0], "bench": [Vector2(4.0, -26.05), 180.0, 0.0], "repairs": [Vector2(3.7, -7.3), 90.0], "rail": [Vector2(3.2, -22.7), 180.0], "rail_oswin": [Vector2(-3.4, -22.7), 180.0], "stop": [Vector2(-6.2, -13.75), 180.0],
 }
-## the homes that come during the first evening: model, place, what stands in the way then
+## the homes of those who live in one: model, place, what stands in the way then
 const HOMES: Dictionary[String, Array] = {"heron": ["neon_boat", Vector3(-4.1, -1.75, -29.45), Rect2()], "oswin": ["neon_bus", Vector3(-6.5, 0.0, -12.4), BUS_WALL]}
 const BUS_WALL: Rect2 = Rect2(-8.5, -13.36, 4.0, 1.92)
 
@@ -148,12 +148,33 @@ func set_up(settings: Dictionary) -> void:
 
 func new_life() -> Life:
 	var l: Life = super()
-	l.at = START
+	l.at = NeonMap.DOOR_IN
+	open_to(l)
+	l.day = l.clock.day()
+	l.post()                                # the first game already waits on the desk
 	return l
 
 
+## nothing has to be earned here: the house, the tools, the light and everybody in the street are there from the first moment
+func open_to(l: Life) -> void:
+	l.step = "over"
+	l.clock.story = -1.0
+	l.wood = 3
+	l.comet = {}
+	l.tools = ["rod", "net", "spade"]
+	if not l.tent.has("light"):
+		l.tent = {"x": NeonMap.DOOR.x, "z": NeonMap.DOOR.y, "turn": 0.0, "light": 0}
+	for id: String in Cast.all():
+		l.person(id)["met"] = true
+		l.person(id)["favour"] = {}
+
+
+func asks() -> bool:
+	return false
+
+
 func story(g: Game) -> Evening:
-	return NeonEvening.new(g)
+	return NeonStart.new(g)
 
 
 func pages() -> String:
@@ -329,16 +350,30 @@ func home_acts(g: Game) -> void:
 	_above.append(_way(NeonMap.STAIRS_UP, "act.down", _climb.bind(false, g), 0.7, 1.3 + NeonMap.FLOOR_UP))
 	for id: String in ["window", "chair_a", "chair_b"]:
 		_way(NeonMap.AT_HOME[id][1], "act." + id.get_slice("_", 0), _rest.bind(id, g), 0.82)
-	for id: String in ["fire", "kettle"]:
-		_way(NeonMap.AT_HOME[id][0], "act." + id, func() -> void:
-			who.act("idle", NeonMap.AT_HOME[id][2])
-			g.tell_of(id), 0.65)
+	_way(NeonMap.AT_HOME["fire"][0], "act.fire", _light.bind(g), 0.65)
+	_way(NeonMap.AT_HOME["kettle"][0], "act.kettle", func() -> void:
+		who.act("idle", NeonMap.AT_HOME["kettle"][2])
+		g.tell_of("kettle"), 0.65)
 	add_act(letters_at(), func() -> String: return "" if who.busy == "sit" else Words.t("act.letter" if g.life.reached("over") and not g.life.unread().is_empty() else "act.desk"), func() -> void:
 		var post: bool = g.life.reached("over") and not g.life.unread().is_empty()
 		_rest("desk", g, not post)
 		if post:
 			g.open_box(), 0.82)
 	_above.append(add_act(home_door(), func() -> String: return Words.t("act.bed") if who.busy != "sit" and g.life.reached("bed") else "", _to_bed.bind(g), 0.8, 1.2 + NeonMap.FLOOR_UP))
+
+
+## the colour of the house is chosen at the stove, as often as one likes
+func _light(g: Game) -> void:
+	who.act("idle", NeonMap.AT_HOME["fire"][2])
+	var page: LightPage = LightPage.new(g.life, g.sounds)
+	page.colours = LIGHTS
+	page.colour = int(g.life.tent["light"])
+	page.changed.connect(func(i: int) -> void: light_up(i, 1.0))
+	var i: Variant = await g.page(page)
+	if i is int:
+		g.life.tent["light"] = i
+		g.save()
+	light_up(int(g.life.tent["light"]), 1.0)
 
 
 ## something one does standing, or by sitting down
@@ -405,11 +440,11 @@ func places(g: Game) -> void:
 	for i: int in 8:
 		var a: float = (i + 0.5) / 8.0 * TAU
 		var out: Vector2 = Vector2.from_angle(a)
-		add_act(CORE + out * 2.0, func() -> String: return Words.t("act.sit") if who.busy != "sit" and _free(CORE + out * 1.68) and not (g.life.step == "wood" and g.life.pockets.count("branch") > 0) else "", g.sit.bind(CORE + out * 1.68, atan2(out.x, out.y), 0.12, CORE + out * 2.15), 0.8, 1.0)
+		add_act(CORE + out * 2.0, func() -> String: return Words.t("act.sit") if who.busy != "sit" and _free(CORE + out * 1.68) else "", g.sit.bind(CORE + out * 1.68, atan2(out.x, out.y), 0.12, CORE + out * 2.15), 0.8, 1.0)
 
 
 	for i: int in 4:
-		add_act(CORE + Vector2.from_angle(i / 4.0 * TAU) * 2.1, func() -> String: return Words.t("act.wood") if g.life.reached("wood") and g.life.pockets.count("branch") > 0 and fire < 1.15 and who.busy != "sit" else "", g.evening.feed, 1.7 if g.life.step == "wood" else 0.6, 1.3)
+		add_act(CORE + Vector2.from_angle(i / 4.0 * TAU) * 2.1, func() -> String: return Words.t("act.wood") if g.life.reached("wood") and g.life.pockets.count("branch") > 0 and fire < 1.15 and who.busy != "sit" else "", g.evening.feed, 0.6, 1.3)
 
 
 func _eat(z: float, g: Game) -> void:
@@ -441,7 +476,7 @@ const LIE: Dictionary[String, Array] = {
 
 func lies(l: Life) -> Array[Dictionary]:
 	_day = l.day
-	var off: Array[Vector2] = [NeonMap.DOOR, NeonEvening.FELL, Vector2(0.0, -23.6), Vector2(0.0, -25.4)]
+	var off: Array[Vector2] = [NeonMap.DOOR, Vector2(0.5, -27.1), Vector2(0.0, -23.6), Vector2(0.0, -25.4)]
 	for i: int in 16:
 		off.append(CORE + Vector2.from_angle(i / 16.0 * TAU) * 2.4)
 	for k: String in SPOTS:

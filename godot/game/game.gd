@@ -83,6 +83,7 @@ func open_title() -> void:
 
 ## puts this village into the world
 func begin(l: Life) -> void:
+	world.open_to(l)
 	life = l
 	look_away()
 	world.behind()
@@ -225,6 +226,8 @@ func _unhandled_input(e: InputEvent) -> void:
 		var j: Journal = Journal.new(life, sounds)
 		j.sky = sky_name()
 		j.later = sky_name(Weather.BLOCK)
+		j.lists = world.asks()
+		j.tab = 0 if j.lists else Journal.TABS.find("games")
 		page(j)
 	elif e.is_action("leave"):
 		menu()

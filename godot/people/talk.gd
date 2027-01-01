@@ -153,16 +153,16 @@ static func finish(life: Life, id: String) -> Dictionary:
 	return f
 
 
-## would they speak of a game now? Who comes from a game speaks only of that one, and not before we talk for the second time
+## would they speak of a game now? Who comes from a game speaks only of that one, and whenever we like, until we said yes or no
 static func may_game(life: Life, id: String) -> bool:
 	var p: Dictionary = life.person(id)
 	var own: String = Cast.one(id).get("game", "")
-	if p["offer_day"] == life.day or not life.finder.may_offer(life.clock.seconds()):
-		return false
-	return own == "" or (int(p.get("talks", 0)) >= 2 and own not in life.finder.memory["wish"] and own not in life.finder.memory["passed"] and own not in life.finder.memory["owned"])
+	if own != "":
+		return not ["wish", "passed", "owned"].any(func(k: String) -> bool: return own in life.finder.memory[k])
+	return p["offer_day"] != life.day and life.finder.may_offer(life.clock.seconds())
 
 
-## a game they have been playing, or the one they come from: once a day for each of them, and never sooner than ten minutes after another offer
+## a game they have been playing: once a day for each of them, and never sooner than ten minutes after another offer. Or the one they come from: always
 static func game(life: Life, id: String, dice: RandomNumberGenerator) -> Dictionary:
 	if not may_game(life, id):
 		return {}

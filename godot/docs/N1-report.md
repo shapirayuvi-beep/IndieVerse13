@@ -1,5 +1,7 @@
 # N1, the street lives
 
+> **Changed on 2027-01-01, by Yuval's wish: no tasks.** The first evening described below is gone. A new life begins in one's own room: choose who you are, and everything is there at once: house, three tools, the lit core, all four neighbours, a first letter with a game. Neighbours ask for nothing and tell of their own game whenever asked. The journal opens on Games and lists only what one has found. The light of the house is changed at the stove. Older saves, wherever they stopped, open the same way. Played by script: `sh tests/part.sh FOLDER` with `STAGE=neon` (start, day).
+
 Built 2026-12-31. Opened with `PLAY-NEON.bat`. Pictures from the running game: `docs/neon/n1/`.
 
 ## What one can do

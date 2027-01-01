@@ -22,7 +22,7 @@ func run() -> void:
 	_a_fifth()
 	_make_way()
 	_a_day()
-	_an_evening()
+	_all_open()
 	_finds()
 	_the_cat()
 	_the_air()
@@ -259,20 +259,11 @@ func _own_games() -> void:
 		for turn: int in 8:
 			var l: Life = _life()
 			Talk.hello(l, id, around, _dice(turn))
-			check.call(not Talk.may_game(l, id) and Talk.game(l, id, _dice(turn)).is_empty(), id + " does not begin with it")
-			Talk.hello(l, id, around, _dice(turn))
 			var o: Dictionary = Talk.game(l, id, _dice(turn))
 			check.call(o.get("id") == from[id] and (o["words"] as String).contains("where I come from") and (o["words"] as String).contains(l.finder.catalog.games[from[id]]["title"]), "%s: %s" % [id, o.get("words")])
-			var other: String = "heron" if id != "heron" else "pixel"
-			for i: int in 2:
-				Talk.hello(l, other, around, _dice(i))
-			check.call(Talk.game(l, other, _dice(turn)).is_empty(), "nobody else within ten minutes")
-			var was: Callable = l.clock.now
-			l.clock.now = func() -> float: return was.call() + 601.0
-			check.call(Talk.game(l, other, _dice(turn)).get("id") == from[other], "and then they may")
-			l.clock.now = func() -> float: return was.call() + 86400.0 * 3
-			l.day += 3
-			check.call(Talk.may_game(l, id), "who said 'later' is asked again another day")
+			for other: String in from:
+				check.call(Talk.game(l, other, _dice(turn)).get("id") == from[other], "%s may tell of theirs at once, too" % other)
+			check.call(Talk.may_game(l, id), "who said 'later' can ask again whenever they like")
 			l.finder.memory["wish" if turn % 2 else "passed"].append(from[id])
 			check.call(not Talk.may_game(l, id) and Talk.game(l, id, _dice(turn)).is_empty(), "and after a yes or a no never again")
 	var w: Life = _life()
@@ -425,45 +416,41 @@ func _a_day() -> void:
 		_away(g)
 
 
-## the window is closed in the middle of the first evening: whatever the step, it goes on there, and everybody is where they belong
-func _an_evening() -> void:
-	var here: Dictionary = {"tent": ["ember"], "wood": ["ember"], "heron": ["ember", "pixel"], "oswin": ["ember", "pixel", "heron"], "comet": ["ember", "pixel", "heron", "oswin"], "dig": ["ember", "pixel", "heron", "oswin"], "letter": ["ember", "pixel", "heron", "oswin"], "bed": ["ember", "pixel", "heron", "oswin"]}
-	for step: String in here:
-		var l: Life = Life.new()
-		l.step = step
-		l.at = Vector2(1.0, -21.0)
-		l.clock.story = {"tent": 16.6, "wood": 16.9, "heron": 17.4, "oswin": 18.0, "comet": 20.0}.get(step, 21.2)
-		l.wood = 3 if l.reached("heron") else (1 if step == "wood" else 0)
-		if step != "tent":
-			l.tent = {"x": NeonMap.DOOR.x, "z": NeonMap.DOOR.y, "turn": 0.0, "light": 3}
-		for round_: int in 2:
-			var g: Game = (load("res://neon/neon.tscn") as PackedScene).instantiate()
-			g.alone = "user://test_neon_%d" % OS.get_process_id()
-			tree.root.add_child(g)
-			if round_ == 1:
-				l = Life.from_dict(g.file.read())
-			g.begin(l)
-			g.set_process(false)
-			g.world.set_process(false)
-			var city: NeonWorld = g.world as NeonWorld
-			var all: Array = g.company.folks.keys()
-			all.sort()
-			var want: Array = here[step]
-			want.sort()
-			check.call(all == want and l.step == step, "%s, opened %d times: %s are here" % [step, round_ + 1, all])
-			check.call(city.ours == (step != "tent") and city.homes.has("heron") == l.reached("oswin") and city.homes.has("oswin") == l.reached("comet"), step + ": the homes that belong to it")
-			check.call(city.who.at.distance_to(Vector2(1.0, -21.0)) < 0.1, "%s: we stand where we stood: %s" % [step, city.who.at])
-			check.call(want.all(func(id: String) -> bool: return city.paths.can_reach(city.who.at, g.company.folks[id].at) or g.company.folks[id].inside or g.company.folks[id].at.distance_to(NeonWorld.CORE) < 1.9), step + ": nobody is in a wall")
-			check.call(g.evening.note() == Words.t("note." + step, {"n": l.wood}), step + ": and it says what to do")
-			var signs: Array = city.acts.map(func(a: Place.Act) -> String: return a.what.call())
-			check.call((Words.t("act.key") in signs) == (step == "tent") and (Words.t("act.open") in signs) == (step == "letter") and (Words.t("act.bed") in signs) == (step == "bed"), step + ": and one can do it")
-			if step == "wood":
-				check.call(g.wilds.things.filter(func(t: Dictionary) -> bool: return t["id"] == "branch").size() >= 3, "sparks lie about")
-			g.save()
-			if round_ == 0:
-				g.free()
-			else:
-				_away(g)
+## nothing has to be earned: a new life, and every older one wherever it stopped, has everything and everybody
+func _all_open() -> void:
+	for step: String in ["new", "land", "tent", "wood", "heron", "oswin", "comet", "dig", "letter", "bed", "over"]:
+		var g: Game = (load("res://neon/neon.tscn") as PackedScene).instantiate()
+		g.alone = "user://test_neon_%d" % OS.get_process_id()
+		tree.root.add_child(g)
+		var l: Life = g.world.new_life() if step == "new" else Life.new()
+		if step == "new":
+			check.call(l.letters.size() == 1 and l.me["name"] == "" and l.days == 0, "a new life: a letter with a game, and no name yet")
+		else:
+			l.step = step
+			l.at = Vector2(1.0, -21.0)
+			l.clock.story = -1.0 if step == "over" else 18.0
+			l.person("heron")["favour"] = {"id": "x"}
+			if step not in ["land", "tent"]:
+				l.tent = {"x": NeonMap.DOOR.x, "z": NeonMap.DOOR.y, "turn": 0.0, "light": 3}
+		l.me["name"] = "Robin"
+		g.begin(l)
+		g.set_process(false)
+		g.world.set_process(false)
+		var city: NeonWorld = g.world as NeonWorld
+		var all: Array = g.company.folks.keys()
+		all.sort()
+		check.call(all == ["ember", "heron", "oswin", "pixel"] and city.homes.size() == 2, "%s: everybody is here: %s" % [step, all])
+		check.call(city.ours and l.step == "over" and l.tools.size() == 3 and city.fire == 1.0 and l.clock.story < 0.0, step + ": a house, the tools, the light, the real hour")
+		check.call(int(l.tent["light"]) == (0 if step in ["new", "land", "tent"] else 3), step + ": the chosen light stays")
+		check.call(city.indoors() == (step == "new") and (step == "new" or city.who.at.distance_to(Vector2(1.0, -21.0)) < 0.1), "%s: we stand where we should: %s" % [step, city.who.at])
+		check.call(g.evening.note() == "" and g.busy == 0, step + ": nobody tells us what to do")
+		for id: String in all:
+			var ways: PackedStringArray = g.company._ways(id)
+			check.call("help" not in ways and "here" not in ways and "game" in ways, "%s: %s wants nothing, and has a game: %s" % [step, id, ways])
+		var signs: Array = city.acts.map(func(a: Place.Act) -> String: return a.what.call())
+		for k: String in ["act.in", "act.bed", "act.fire", "act.shake"]:
+			check.call(Words.t(k) in signs, "%s: %s" % [step, k])
+		_away(g)
 
 
 ## a whole year in the city: everything can be found, and everything has a home that is there

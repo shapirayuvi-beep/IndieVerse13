@@ -10,6 +10,8 @@ This plan changes **how the game looks, sounds and is told**. What one does in i
 
 You arrive in a city that nobody can find on a map, because it is inside a computer. It rains, and the rain is warm. A small crooked house between two towers has its lamp on: it is yours. Everybody who lives here comes from a computer game, and gladly tells you about it. They cook noodles, water trees made of pixels and argue about whose jump was higher.
 
+**No tasks (decided by Yuval, 2027-01-01).** The player gets the house, the tools and the whole street at once and simply explores the world and its games. No quests, no errands, no story that must be followed, no lists of what is missing, nothing that has to be earned or unlocked. Wherever a later chapter, or the cozy book, still speaks of quests, favours, points, prices, rooms that come one by one or places that open later, this rule wins: it is there from the start, or it is left out. Activities stay as things one *can* do, never as things one is told to do.
+
 There is nothing to save here. You live here, you make friends, you make your corner of the city your own, and every day somebody tells you about the game they come from.
 
 **Three words for every choice: warm, wet, alive.** The city is big and dark, the street is small and full of light. Where people are, it is warm.
@@ -23,10 +25,10 @@ There is nothing to save here. You live here, you make friends, you make your co
 | Stays exactly | Gets a new look and new words | New |
 |---|---|---|
 | Real clock, days, seasons, "nothing is lost by staying away" | Every place, person, animal, thing, screen | Every person comes from one game of the catalogue and recommends it |
-| Talk, friendship in six steps, gifts, favours, stories told by several people | Music and most sounds | The city itself: signs, trains of light, rain on glass |
-| Pockets, journal, finds, letters, saving | The first evening | Skins of matter: pixel, cube, line, paper, glass, clay |
+| Talk, friendship in six steps, gifts, stories told by several people | Music and most sounds | The city itself: signs, trains of light, rain on glass |
+| Pockets, journal, finds, letters, saving | | Skins of matter: pixel, cube, line, paper, glass, clay |
 | Finding games, and every rule of an honest offer | Travelling | The low camera of the sample, close behind the player |
-| Points, prices, all 99 activities with their rules and numbers | The nine worlds: nine quarters of one net | |
+| The 99 activities, as things one can do (no points, no prices, no quests) | The nine worlds: nine quarters of one net | |
 | Names of people, worlds, cities, places | | |
 
 **The round horizon goes.** In a street between towers nobody sees it. All neon ground is flat with steps, stairs and lifts, so everything that struggled with the bending becomes simpler.
@@ -123,7 +125,7 @@ Wanted by Yuval: **the player has a real house, warm and cozy, in the style of t
 
 **Outside:** two crooked floors, dark wood and painted metal, a round door with a ring of light in your colour, one big window with rain running down, a cloth roof over the step, cables with small lanterns, pots with plants, a letter flap that glows when there is post, a chimney with warm steam, a tiny roof terrace.
 
-**Inside, from the first evening** (one room, everything in it works):
+**Inside, from the first moment** (one room, everything in it works):
 - a lamp-fire: a small core of your own behind glass, with two soft chairs
 - a deep window seat with cushions, the wet street outside
 - a kitchen corner with kettle and a noodle pot
@@ -135,7 +137,7 @@ Wanted by Yuval: **the player has a real house, warm and cozy, in the style of t
 
 **How it grows:**
 1. The room and the loft (N1).
-2. The rooms of the cabin come back, one by one: lounge, library, gallery, kitchen, workshop, sleeping loft, glass room, cellar (N2). Each is ready the next morning; no debt.
+2. The rooms of the cabin come back: lounge, library, gallery, kitchen, workshop, sleeping loft, glass room, cellar (N2). All are open from the start; nothing is earned or paid.
 3. The roof garden with a view over the city (N2).
 4. The street before it: lamps, signs with your own words in dot letters, stalls, benches, plants, cables with lanterns, paving with lines of light. Neighbours have wishes about their own doors.
 
@@ -151,7 +153,7 @@ The Archive becomes a hall of lit cases in Hearth, run by Miss Pane and Inkling,
 
 ## 7. Finding games
 
-Unchanged in every rule (cozy book, chapter 15): true reasons, once, at most one offer in ten minutes outside the places for choosing, "not now" costs nothing, no points for looking, labelled if ever paid. The new world makes it more natural: these people *come from* games. Two rules are added:
+Unchanged in every rule (cozy book, chapter 15): true reasons, once, at most one unasked offer in ten minutes outside the places for choosing (whoever is asked about their own game may always answer), "not now" costs nothing, no points for looking, labelled if ever paid. The new world makes it more natural: these people *come from* games. Two rules are added:
 
 - Whoever recommends their own game says so openly: "this is where I come from".
 - Big screens in the streets show trailers and covers of catalogue games without sound until one steps closer. A screen says "a game somebody here comes from" and never pretends to be news.
@@ -234,9 +236,9 @@ Size limit of the ZIP stays 300 MB. **Today the folder `godot/` holds about 138 
 | Phase | What | Ready when |
 |---|---|---|
 | **N0** | The sample street | Done, liked 2026-12-31 |
-| **N1 The street lives** | Speed. Day and night, weather, seasons' first signs. The whole first evening told anew: arriving, the key to one's own house, three sparks for the core, Heron's boat in the canal, Oswin's night bus in the rain, the falling file, the card with a game, bed, morning. Sir Pixel, Old Ember, Heron, Oswin with a day each, talk, friendship, favours, gifts. Net, rod, hook; the twelve finds of Hearth. Each of the four comes from one of the sample games and recommends it. Pockets, journal, saving | One can live in the street for some days, and it is lovely at noon as well as at night. Detailed: `godot/docs/plans/N1-the-street-lives.md` |
+| **N1 The street lives** | Speed. Day and night, weather, seasons' first signs. (The first evening as a story was built and taken out again on 2027-01-01: one begins in one's own room and everything is open.) Sir Pixel, Old Ember, Heron, Oswin with a day each, talk, friendship, gifts. Net, rod, hook; the twelve finds of Hearth. Each of the four comes from one of the sample games and recommends it. Pockets, journal, saving | One can live in the street for some days, and it is lovely at noon as well as at night. Detailed: `godot/docs/plans/N1-the-street-lives.md` |
 | **N2 Home** | The house grows: rooms, upper floor, roof; furniture that works, own signs, building in the street, workbench, 40 recipes, plants and roof garden, Astra's stall; arcade, potion shop and robot care get doors; four more neighbours, each from a game | A player makes a corner they want to show |
-| **N3 The reason to come back** | Daily journey and postcards, sky of taste, compass, Archive with two wings, four seasons, first three festivals, quests at the core, a simulated year | 14 simulated and 7 real days without repetition |
+| **N3 The reason to come back** | Daily journey and postcards, sky of taste, compass, Archive with two wings, four seasons, first three festivals, a simulated year | 14 simulated and 7 real days without repetition |
 | **N4 Out into the net** | The Line, flyers, free flight, Bazaar with the Star Shop, Lumen, welcome films of all nine quarters | A visit is worth it without buying anything |
 | **N5 Kettleton** | The first whole city: every district, place, person, story, activity | Time and size of a city are known; the plan for the others is corrected by it |
 | **N6 Hollow Town** | the same | the same |
@@ -253,7 +255,7 @@ If a phase proves too big it is split, and the report says so.
 All 99 come along with the rules, numbers and points in `data/activities.json`.
 
 - **N1**: Small things to collect, A letter with a game, The mystery comet, The cat by the fire.
-- **N3**: Quests at the campfire.
+- Left out: Quests at the campfire.
 - **N4**: Game Match, The catalogue monolith, The hidden gems cave, The taste telescope, Free flight, The twelve Starlights, The welcome films, The Star Shop, The hangar, The kite of stars, Bernard, a star.
 - **N5**: Hidden games of a city, Perfect Cup, The Tea Round, Delivery Dash, The Runaway Teapot, The cats of Kettleton, Trailers at The Little Moon, Sorting the post, Bake your own game, Bake bread with Poppy, Nine Cushions, The great flower, The giant ball of yarn, Gerald the train, The five bells, A vase on the wheel, Stir the great pot, A page from the middle, The little tram.
 - **N6**: Candle Run, Candle Night, Lantern Dash, The Lost Black Cat, Your fortune, The five leaning candles, The bean under three cups, Three clocks and a riddle, Dip a candle, The three ropes, Up The Patient Bell, The puppet that dances, The great lamp, Drawers of jokes, Cups that pour themselves, Books that fly and whisper, The oven that is the moon, A waltz with room four, The lamplighter's cart.
@@ -284,7 +286,7 @@ Stay in force: 0 (rules), 3, 4, 6, 8, 10 to 19, 21 to 24. Replaced here: 1, 2, 5
 
 ## 14. Choices made here that Yuval can overturn
 
-0. (Decided by Yuval: a cozy house of one's own; every character from a game.)
+0. (Decided by Yuval: a cozy house of one's own; every character from a game; no tasks, everything open from the first moment.)
 1. The city follows the **real clock, with day**, instead of eternal night.
 2. **Names stay** (Hearth, Lumen, Kettleton, Heron, Oswin and all others).
 3. **All nine quarters** are built, one after the other, instead of fewer and bigger ones.

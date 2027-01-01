@@ -117,7 +117,9 @@ func talk(id: String) -> void:
 func _ways(id: String) -> PackedStringArray:
 	var life: Life = g.life
 	var out: PackedStringArray = ["chat"]
-	if Talk.can_finish(life, id):
+	if not g.world.asks():
+		pass
+	elif Talk.can_finish(life, id):
 		out.append("here")
 	elif not Talk.favour(life, id).is_empty():
 		out.append("help")

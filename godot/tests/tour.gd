@@ -19,9 +19,10 @@ const VIEWS: Array[Array] = [
 
 func _ready() -> void:
 	world = game.world
+	DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_NO_FOCUS, true)      # whoever works at this computer keeps their keyboard
 	for a: String in args:
 		var p: PackedStringArray = a.trim_prefix("--").split("=")
-		if p[0] in ["shots", "bench", "evening", "day", "title", "walk", "pages", "sound", "two"]:
+		if p[0] in ["shots", "bench", "evening", "day", "title", "walk", "pages", "sound", "two", "start"]:
 			folder = p[1] if p.size() > 1 else ""
 			game.file.folder += "_%d" % OS.get_process_id()
 			if p[0] != "title":
@@ -112,7 +113,7 @@ func _title(to: String) -> void:
 		check(game.life == null, "one click does not begin anew")
 		await _click(_button(Words.t("title.yes")))
 		await _wait(6.0)
-		check(game.life.step == "land" and game.life.me["name"] == "", "a new village begins")
+		check(game.life.step == world.new_life().step and game.life.me["name"] == "", "a new village begins")
 		check(Array(DirAccess.get_files_at(game.file.folder)).any(func(n: String) -> bool: return n.begins_with("before-")), "and the old one is put aside")
 	else:
 		await _tap(KEY_E)
@@ -370,12 +371,14 @@ func _talk_over(to: String) -> void:
 		said[game.strip._text.text] = true
 	await _until(ways, true)
 	check(said.size() >= 5, "six times 'how are things' and hardly a line twice: %d" % said.size())
-	await _answer("Can I help?")
-	await _all_words()
-	await _picture(to, "33-favour")
-	await _answer("Of course")
-	await _all_words()
-	check(not (life.person("heron")["favour"] as Dictionary).is_empty(), "a promise")
+	check((_button("Can I help?") != null) == world.asks(), "asks for something: %s" % world.asks())
+	if world.asks():
+		await _answer("Can I help?")
+		await _all_words()
+		await _picture(to, "33-favour")
+		await _answer("Of course")
+		await _all_words()
+		check(not (life.person("heron")["favour"] as Dictionary).is_empty(), "a promise")
 	await _until(func() -> bool: return game.strip.open and game.strip._side.get_child_count() > 0, true)
 	if _button("What are you playing?"):
 		await _answer("What are you playing?")
@@ -473,6 +476,7 @@ func _pages(to: String) -> void:
 	for t: int in 4:
 		var j: Journal = Journal.new(life, game.sounds)
 		j.tab = t
+		j.lists = world.asks()
 		all.append(j)
 	for more: bool in [false, true]:
 		var v: LetterView = LetterView.new(life, game.sounds)
@@ -694,6 +698,7 @@ func _type(text: String) -> void:
 	for c: String in text:
 		for down: bool in [true, false]:
 			var e: InputEventKey = InputEventKey.new()
+			e.set_meta("ours", true)
 			e.keycode = OS.find_keycode_from_string(c.to_upper())
 			e.physical_keycode = e.keycode
 			e.unicode = c.unicode_at(0)
@@ -729,6 +734,14 @@ func _wait(s: float) -> void:
 	await get_tree().create_timer(s).timeout
 
 
+## a key that somebody really pressed has no business in here
+func _input(e: InputEvent) -> void:
+	if e is InputEventKey and not e.has_meta("ours"):
+		get_viewport().set_input_as_handled()
+		if e.is_pressed() and not e.is_echo():
+			print("         a key from outside was kept out")
+
+
 func _key(k: Key, down: bool) -> void:
 	if Input.is_physical_key_pressed(k) == down:
 		return
@@ -736,6 +749,7 @@ func _key(k: Key, down: bool) -> void:
 	e.physical_keycode = k
 	e.keycode = k
 	e.pressed = down
+	e.set_meta("ours", true)
 	Input.parse_input_event(e)
 	Input.flush_buffered_events()
 

@@ -93,9 +93,9 @@ func offer(now: float, wants: Array = [], genre: String = "", skip: Array = []) 
 	return {"id": id, "why": why(id, wants), "surprise": surprise}
 
 
-## one named game, offered by somebody who comes from it: {} when it may not be offered now. After a yes or a no they never ask again
+## one named game, offered by somebody who comes from it, because we asked them: no waiting. After a yes or a no they never ask again
 func offer_this(id: String, now: float) -> Dictionary:
-	if not may_offer(now) or id in memory["wish"] or id in memory["passed"] or id not in _allowed([]):
+	if id in memory["wish"] or id in memory["passed"] or id not in _allowed([]):
 		return {}
 	_remember(id, now)
 	return {"id": id, "why": why(id), "surprise": false}

@@ -250,6 +250,16 @@ func places(_g: Game) -> void:
 	pass
 
 
+## makes a life ready for this stage, whatever it was like when it was saved
+func open_to(_l: Life) -> void:
+	pass
+
+
+## do neighbours ask for things, and does the journal list what is still missing?
+func asks() -> bool:
+	return true
+
+
 func story(g: Game) -> Evening:
 	return Evening.new(g)
 

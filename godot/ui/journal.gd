@@ -5,6 +5,7 @@ extends Page
 const TABS: PackedStringArray = ["today", "people", "finds", "games"]
 
 var tab: int = 0
+var lists: bool = true                 ## also what is still missing, or only what one has
 var sky: String = "clear"
 var later: String = "clear"
 var _tabs: HBoxContainer
@@ -90,7 +91,12 @@ func _people() -> void:
 func _finds() -> void:
 	var all: Array = Shelf.rows("items").filter(func(r: Dictionary) -> bool: return r["kind"] in ["water", "air", "ground"])
 	var n: int = all.filter(func(r: Dictionary) -> bool: return life.finds.has(r["id"])).size()
-	_leaf.add_child(Paper.label(Words.t("journal.found", {"n": n, "all": all.size()}), 24, Paper.CORAL))
+	if lists:
+		_leaf.add_child(Paper.label(Words.t("journal.found", {"n": n, "all": all.size()}), 24, Paper.CORAL))
+	else:
+		all = all.filter(func(r: Dictionary) -> bool: return life.finds.has(r["id"]))
+		if all.is_empty():
+			_leaf.add_child(Paper.label(Words.t("journal.no_finds"), 22))
 	for r: Dictionary in all:
 		var line: HBoxContainer = Paper.row(20)
 		var p: TextureRect = Paper.picture(r["id"], 82)
