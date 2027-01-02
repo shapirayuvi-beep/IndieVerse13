@@ -19,7 +19,7 @@ static func hang(all: Dictionary, one: Dictionary) -> NeonSign:
 	var dots: Vector2 = Vector2(img.get_size())
 	q.size = Vector2(dots.x / dots.y, 1.0) * float(one["high"])
 	s.mesh = q
-	s.material_override = NeonPaint.paint("sign", str(one["at"]), {"art": ImageTexture.create_from_image(img), "dots": dots, "own": float(one["at"][2]) * 0.37, "strength": float(one.get("glow", 0.85))})
+	s.material_override = NeonPaint.paint("sign", str(one["at"]) + str(one.get("words", "")) + str(one.get("ink", "")), {"art": ImageTexture.create_from_image(img), "dots": dots, "own": float(one["at"][2]) * 0.37, "strength": float(one.get("glow", 0.85))})
 	s.position = Vector3(one["at"][0], one["at"][1], one["at"][2])
 	s.rotation_degrees.y = one["looks"]
 	s.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

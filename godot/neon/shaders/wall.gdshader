@@ -4,6 +4,7 @@ render_mode specular_schlick_ggx;
 // walls and things of the neon street: painted by corner, dirty and wet from one picture. alpha of the corner: how rough
 uniform sampler2D grunge : filter_linear_mipmap, repeat_enable;
 uniform sampler2D grunge_nrm : hint_normal, filter_linear_mipmap, repeat_enable;
+uniform vec3 dye : source_color = vec3(1.0);   // the colour a piece of furniture was given
 varying vec3 world;
 varying vec3 flat_n;
 void vertex() {
@@ -14,7 +15,7 @@ void fragment() {
 	vec3 g = texture(grunge, UV * 0.23 + floor(COLOR.a * 40.0) * 0.137).rgb;
 	float drip = texture(grunge, vec2(UV.x * 0.37, UV.y * 0.05)).b;
 	float rough = COLOR.a, up = clamp(flat_n.y, 0.0, 1.0), old = smoothstep(0.3, 0.9, rough);
-	vec3 c = COLOR.rgb * mix(1.0, 0.55 + 0.75 * g.r, 0.35 + 0.5 * old);
+	vec3 c = COLOR.rgb * dye * mix(1.0, 0.55 + 0.75 * g.r, 0.35 + 0.5 * old);
 	c *= mix(1.0, 0.78 + 0.3 * drip, old * (1.0 - up));
 	vec2 seam = abs(fract(UV / vec2(1.45, 1.1) + vec2(0.5 * floor(mod(UV.y / 1.1, 2.0)), 0.0)) - 0.5);
 	vec2 sw = fwidth(UV) / vec2(1.45, 1.1);

@@ -274,5 +274,10 @@ func cast() -> String:
 	return "res://data/neighbours"
 
 
+## the key for setting up furniture
+func arrange(_g: Game) -> void:
+	pass
+
+
 func show_hour(_dt: float) -> void:
 	pass

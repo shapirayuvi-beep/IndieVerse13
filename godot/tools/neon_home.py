@@ -197,19 +197,11 @@ def desk(k):
     k.turn((u - .1, .17, b + 1.12), [(.24, 0), (.24, .02), (.04, .05), (.04, .3), (.22, .33), (.25, .38), (.22, .42), (0, .43)], SOFT[3], .9, n=22)
     for i in range(5): k.box(u - .7 + i * .3, 1.62 + .12 * (i % 2), b + .02, .2, .15, .008, [CREAM, rgb('ffd08a'), rgb('a8d8d0'), rgb('f0b0b8')][i % 4], .9, 0)
 def shelves(k):
-    """on the back wall, right of the desk: for what we find"""
-    b = -DEEP; u0, u1 = 3.25, 4.75
-    for s in (u0, u1): k.box(s, 1.25, b + .18, .05, 2.2, .34, OAK, .6, .01)
-    for j in range(5):
-        y = .22 + j * .5; k.box((u0 + u1) / 2, y, b + .18, u1 - u0, .04, .34, HONEY, .5, .01)
-        if j == 4: break
-        u = u0 + .1
-        while u < u1 - .15:
-            q = int(m.R.integers(5)); c = SOFT[int(m.R.integers(7))]
-            if q < 3: n = int(m.R.integers(3, 6)); [k.box(u + i * .05, y + .15 + .02 * (i % 2), b + .17, .042, .26 + .04 * (i % 2), .2, tint(SOFT[(i * 3 + n) % 7], m.R.uniform(.6, 1)), .8, .005) for i in range(n)]; u += n * .05 + .06
-            elif q == 3: plantpot(k, u + .08, y + .02, b + .18, .6); u += .24
-            else: k.turn((u + .08, y + .02, b + .18), [(.04, 0), (.075, .05), (.06, .13), (.03, .17), (.04, .2), (0, .2)], c, .25, n=14); u += .22
-    lit(k, (u0 + u1) / 2, 2.19, b + .33, u1 - u0 - .1, .015, .015, 1.2)
+    """on the back wall, right of the desk: a round door to the rooms behind (neon_rooms.py), with a small board over it"""
+    import neon_rooms; M, o = k.M.copy(), k.o.copy(); k.o = o + M @ np.array([4.0, .03, -DEEP + .03]); neon_rooms.round_door(k, rgb('3f7a84'), .8); k.M, k.o = M, o
+    k.soft((4.0, .185, -DEEP + .75), (1.2, .03, .7), SOFT[3], .98, 5, n=26)
+    y = 2.24; k.box(4.0, y, -DEEP + .16, 1.7, .04, .26, HONEY, .5, .01)
+    for i in range(7): u = 3.3 + i * .23; plantpot(k, u, y + .02, -DEEP + .16, .55) if i % 3 == 0 else [k.box(u - .05 + j * .05, y + .13, -DEEP + .15, .042, .2 + .03 * (j % 2), .17, tint(SOFT[(i + j * 3) % 7], .85), .8, .005) for j in range(3)]
 def loft(k):
     """the bed under the slanted window; steep stairs along the right wall"""
     y, f = 2.78, -3.05; k.box(2.55, y - .05, (f - DEEP) / 2, 4.7, .12, DEEP + f, tint(OAK, .9), .6, .01)

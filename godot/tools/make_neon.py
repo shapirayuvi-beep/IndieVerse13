@@ -440,8 +440,18 @@ def street(k):
         k.box(x + s * .38, .35, z, .03, .22, .6, DARK, .3)
     vend(3.95, -1.42, -1, rgb('b8354a'), PINK); vend(3.95, -.29, -1, rgb('2c5f9a'), CYAN); vend(3.95, -2.55, -1, rgb('2f7a6a'), LIME); bin_(-3.9, -3.7, TEAL); bin_(3.9, -10.4, PLUM)
     for x, z, t in ((-3.2, 6.8, 0), (3.2, .6, 0), (-3.2, -7.8, 0), (3.2, -9.5, 0)): lamp(k, x, z, -1 if x > 0 else 1)
-    for x, z in ((3.75, 8.6), (-3.75, 11.0), (-6.6, -20.6), (6.8, -20.8), (8.1, -11.4), (8.2, -12.3)): plantpot(k, x, 0, z, 2.3, leaf=pick([rgb('4fae7a'), rgb('3f9aa0'), rgb('b05aa8')]))
+    for x, z in ((3.75, 8.6), (-3.75, 11.0), (-6.6, -20.6), (8.35, -13.45), (8.1, -11.4), (8.2, -12.3)): plantpot(k, x, 0, z, 2.3, leaf=pick([rgb('4fae7a'), rgb('3f9aa0'), rgb('b05aa8')]))
     for x, z in ((3.95, 4.7), (3.65, 5.2), (4.0, 5.4)): h = R.uniform(.4, .6); k.crate(x, h / 2, z, h, pick([RUST, rgb('8a7a55'), TEAL]))
+    # the stall where furniture is given away; what stands on it comes from the game (neon/neon_house.gd)
+    wood = rgb('a8683f'); k.box(7.15, .48, -20.34, 2.6, .92, .5, tint(wood, .75), .7, .04); k.box(7.15, .97, -20.34, 2.76, .07, .68, wood, .4, .03); k.glow(7.15, .9, -20.0, 2.5, .025, .025, AMBER, 1.5)
+    for i in range(9): k.box(6.03 + i * .28, .47, -20.07, .24, .84, .03, tint(wood, 1.0 + .2 * (i % 2)), .7, .01)
+    for x in (5.86, 8.44):
+        for z in (-20.05, -22.0): k.tube([(x, 0, z), (x, 2.72 if z > -21 else 3.1, z)], .045, tint(wood, .7), .6, n=8)
+    for y in (.5, 1.1, 1.7): k.box(7.3, y, -21.88, 2.3, .05, .4, tint(wood, 1.1), .6, .015); k.glow(7.3, y - .035, -21.68, 2.2, .015, .015, AMBER, 1.0)
+    k.box(7.3, 1.2, -22.1, 2.4, 2.3, .05, tint(wood, .6), .8, .01); awning(k, 7.15, 3.12, -22.05, 2.9, 1.1, rgb('3f8f8a'), rgb('f3dcc0')); awning(k, 7.15, 2.74, -21.0, 2.9, 1.15, rgb('3f8f8a'), rgb('f3dcc0'))
+    for i in range(4): lantern(k, 6.1 + i * .7, 2.2 + .05 * (i % 2), -20.35, .1, [AMBER, rgb('ff7a5a'), AMBER, rgb('ff9ac0')][i], 1.2)
+    k.box(7.3, .15, -21.2, 2.6, .3, 1.0, tint(wood, .9), .7, .02)
+    for i in range(3): k.tube([(8.62, .05, -20.9 - i * .12), (8.56, 1.5 + .2 * i, -20.85 - i * .12)], .035, tint(wood, 1.2 - .15 * i), .7, n=6)
     # a scooter that floats a little
     x, z = 3.0, 6.5; paint, dark = rgb('ff7a4a'), rgb('2a2b3d')
     k.soft((x, .62, z + .36), (.36, .36, .80), paint, .22, 2.8); k.soft((x, .56, z + .74), (.26, .22, .2), dark, .5); k.soft((x, .86, z + .40), (.30, .15, .66), dark, .7, 3.2); k.soft((x, .34, z - .22), (.34, .10, .92), dark, .5, 3.6)
@@ -498,6 +508,8 @@ def city(k):
     for i in range(60):                                                                       # behind and beside us as well, only simple
         a = R.uniform(-.5, 3.64); r = R.uniform(48, 90); x, z = math.cos(a) * r, math.sin(a) * r * .9 + 5
         if z > -10: tower(x, z, R.uniform(7, 14), R.uniform(8, 34), spire=False)
+    for near, far, n, w, h in ((40, 62, 15, (6, 10), (-9, 12)), (66, 100, 26, (8, 14), (4, 30)), (105, 165, 36, (12, 20), (16, 52))):      # and what one sees from the roof of the house, towards the east
+        for i in range(n): a = -1.15 + 2.3 * (i + R.uniform(.1, .9)) / n; r = R.uniform(near, far); tower(12 + math.cos(a) * r, -3 + math.sin(a) * r, R.uniform(*w), R.uniform(*h), spire=i % 3 == 0)
 def flyer(k):
     k.on('flyer'); c = rgb('8a93b8'); k.tube([(0, 0, -1.6), (0, .02, -1.2), (0, .1, -.3), (0, .12, .5), (0, .08, 1.3), (0, .06, 1.6)], [.1, .42, .6, .62, .5, .3], c, .2, n=16, curve=20); k.ball((0, .42, -.15), .48, DARK, .05, n=16, squash=.75)
     for s in (-1, 1):
@@ -573,7 +585,7 @@ def light(k):
 
 X = 4.45
 def main():
-    todo = set(sys.argv[1:]) or {'grunge', 'street', 'home', 'canal', 'boat', 'bus', 'city', 'flyer', 'koi', 'ember', 'bolt', 'finds', 'light'}
+    todo = set(sys.argv[1:]) or {'grunge', 'street', 'home', 'rooms', 'furniture', 'canal', 'boat', 'bus', 'city', 'flyer', 'koi', 'ember', 'bolt', 'finds', 'light'}
     if 'grunge' in todo: grunge()
     for f in (city, flyer, koi, bolt):
         if f.__name__ in todo: q = Kit(); f(q); q.save('neon_' + f.__name__)
@@ -582,11 +594,13 @@ def main():
         for n, made_ in (('ember', e.ember), ('pip', lambda q: e.small(q, 0)), ('moss', lambda q: e.small(q, 1))): q = Kit(); made_(q); q.save('neon_' + n)
     if 'finds' in todo:
         import neon_finds; neon_finds.build()
-    import neon_home as h
-    parts = dict(street=whole_street, home=lambda: made(h.outside, h.inside), canal=lambda: made(h.canal), boat=lambda: made(h.boat), bus=lambda: made(h.bus)); keep = pathlib.Path(tempfile.gettempdir()) / 'neon_parts'; keep.mkdir(exist_ok=True)
+    import neon_home as h, neon_rooms as r
+    if 'furniture' in todo:
+        import neon_furniture as f; q = Kit(); f.furniture(q); q.save('neon_furniture')
+    parts = dict(street=whole_street, home=lambda: made(h.outside, h.inside), rooms=lambda: made(r.rooms), canal=lambda: made(h.canal), boat=lambda: made(h.boat), bus=lambda: made(h.bus)); keep = pathlib.Path(tempfile.gettempdir()) / 'neon_parts'; keep.mkdir(exist_ok=True)
     for n in parts:
-        if n in todo or ('light' in todo and n in ('street', 'home', 'canal') and not (keep / n).exists()): q = parts[n](); q.save('neon_' + n); (keep / n).write_bytes(pickle.dumps(q.d))
-    if 'light' in todo: q = Kit(); q.d = {(n + '.' + c, t): v for n in ('street', 'home', 'canal') for (c, t), v in pickle.loads((keep / n).read_bytes()).items()}; light(q)
+        if n in todo or ('light' in todo and n in ('street', 'home', 'rooms', 'canal') and not (keep / n).exists()): q = parts[n](); q.save('neon_' + n); (keep / n).write_bytes(pickle.dumps(q.d))
+    if 'light' in todo: q = Kit(); q.d = {(n + '.' + c, t): v for n in ('street', 'home', 'rooms', 'canal') for (c, t), v in pickle.loads((keep / n).read_bytes()).items()}; light(q)
 def made(*how):
     k = Kit()
     for f in how: f(k)

@@ -19,6 +19,9 @@ var _low: float = 0.0                  ## are we down at the canal? 0 to 1
 var _core: Node3D
 var _koi: Node3D
 var _flyers: Array[Node3D] = []
+var _near: Array[Node] = []           ## what nobody can see from the rooms behind the house
+var _east: Array[MeshInstance3D] = []  ## the towers beside the garden on the roof
+var _far: bool = false
 
 
 func _init(eye: Camera3D) -> void:
@@ -49,7 +52,8 @@ func reflect(at: Vector2, dt: float) -> void:
 	mirror.high = NeonMap.WET if _low > 0.5 else 0.0
 	NeonPaint.paint("ground").set_shader_parameter("mirror_on", clampf(1.0 - _low * 2.0, 0.0, 1.0))
 	NeonPaint.paint("canal").set_shader_parameter("mirror_on", clampf(_low * 2.0 - 1.0, 0.0, 1.0))
-	mirror.follow()
+	if not _far:
+		mirror.follow()
 
 
 # ------------------------------------------------------------------ the light of this hour in this weather
@@ -147,6 +151,9 @@ func _build() -> void:
 	g.material_override = NeonPaint.paint("ground")
 	g.layers = NeonMirror.UNDER
 	add_child(g)
+	for m: MeshInstance3D in Art.meshes(all):
+		(_east if m.name.begins_with("east") else _near).append(m)
+	_near.append_array([w, g, home, mirror])
 	var signs: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://neon/signs.json"))
 	for s: Dictionary in signs["signs"]:
 		add_child(NeonSign.hang(signs, s))
@@ -178,6 +185,25 @@ func _build() -> void:
 	_bits(130, Rect2(-7.0, 15.5, 14.0, 9.0), -2.5, 0.0, 9.0, Color(0.3, 1.5, 1.9), Color(1.5, 0.4, 1.3))
 	_bits(90, Rect2(-8.0, -30.0, 16.0, 6.0), -5.0, 0.0, 14.0, Color(0.3, 1.4, 1.9), Color(1.4, 0.5, 1.6))
 	_drops()
+
+
+## in the rooms behind the house only the towers of the city are drawn: the street lies behind our back
+func only_far(on: bool) -> void:
+	if on == _far:
+		return
+	_far = on
+	for n: Node in _near:
+		if n is NeonMirror:
+			(n as NeonMirror).render_target_update_mode = SubViewport.UPDATE_DISABLED if on else SubViewport.UPDATE_ALWAYS
+		else:
+			(n as Node3D).visible = not on
+
+
+## this hangs on the street as well
+func hide_too(n: Node3D) -> void:
+	_near = _near.filter(func(q: Variant) -> bool: return is_instance_valid(q) and not (q as Node).is_queued_for_deletion())
+	_near.append(n)
+	n.visible = not _far
 
 
 func _beam(at: Vector3, r0: float, r1: float, long: float, c: Color, k: float) -> void:

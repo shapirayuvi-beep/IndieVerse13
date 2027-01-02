@@ -60,6 +60,40 @@ static func thing(name: String) -> Node3D:
 	return n
 
 
+static var _pieces: Dictionary[String, Array] = {}       ## furniture: id -> [mesh, material] of its parts
+
+
+## a piece of furniture in the colour it was given (tools/neon_furniture.py)
+static func piece(id: String, dye: Color, on: bool = true) -> Node3D:
+	if _pieces.is_empty():
+		var all: Node3D = (load(Art.MODELS % "neon_furniture") as PackedScene).instantiate()
+		for m: MeshInstance3D in Art.meshes(all):
+			var of: String = String(m.name).get_slice("-", 0)
+			if not _pieces.has(of):
+				_pieces[of] = []
+			_pieces[of].append([m.mesh, m.mesh.surface_get_material(0).resource_name])
+		all.free()
+	var n: Node3D = Node3D.new()
+	n.name = id
+	for q: Array in _pieces[id]:
+		var m: MeshInstance3D = MeshInstance3D.new()
+		m.mesh = q[0]
+		var kind: String = q[1]
+		match kind:
+			"dye":
+				m.material_override = paint("wall", "dye" + dye.to_html(), {"dye": dye})
+			"lampdye":
+				m.material_override = paint("lamp", dye.to_html() + str(on), {"dye": dye, "on": float(on)})
+			"light":
+				m.material_override = paint("lamp", "light" + str(on), {"dye": Color(1.0, 0.9, 0.7), "on": float(on)})
+			_:
+				m.material_override = paint(kind)
+		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if kind in ["wall", "voxel", "dye"] else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		m.lod_bias = 8.0
+		n.add_child(m)
+	return n
+
+
 ## somebody with a skeleton, dyed in two colours
 static func someone(name: String, a: Color, b: Color) -> Node3D:
 	var n: Node3D = (load(Art.MODELS % name) as PackedScene).instantiate()

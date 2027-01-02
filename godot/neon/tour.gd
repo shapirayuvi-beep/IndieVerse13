@@ -6,6 +6,7 @@ const SIGHTS: Array[Array] = [          ## name, x, z, facing, turn, level
 	["street", 0.4, 7.6, PI, 0, 1], ["noodles", -2.2, 1.6, -1.9, -1, 1], ["mid", 0.6, -2.0, PI, 0, 2], ["square", 0.8, -11.6, PI, 0, 1], ["edge", 0.0, -21.8, PI, 0, 1], ["back", 0.3, -4.0, 0.0, 6, 1],
 	["cat_core", 0.0, -12.0, PI, 0, 0, Vector3(3.0, 1.25, -17.0), Vector3(1.33, 0.6, -16.55)], ["cat_counter", 0.0, -5.0, PI, 0, 0, Vector3(-2.6, 1.8, -1.6), Vector3(-4.2, 1.2, -2.7)], ["cat_window", 12.9, -16.4, -1.0, 0, 0, Vector3(10.7, 1.45, -16.5), Vector3(9.4, 0.85, -17.6)], ["fish", 3.0, -27.4, PI, 0, 0, Vector3(0.0, 0.9, -27.6), Vector3(0.0, -1.75, -30.4)],
 	["face", 0.6, 3.0, 0.3, 0, 0], ["knight", 1.6, -13.2, 2.4, 1, 0], ["capsules", 2.0, 3.0, 1.4, -2, 1], ["koi", -1.5, -8.5, PI, 0, 0], ["home", 10.6, -16.9, 1.3, 0, 1], ["window", 10.4, -17.2, -1.9, 1, 1], ["loft", 12.5, -17.0, 1.0, 0, 1], ["house", 4.6, -13.4, 2.3, -2, 1], ["arcade", -6.9, 6.3, -1.57, 0, 1], ["potion", -7.36, -6.3, -1.57, 0, 1], ["repair", 6.2, -7.4, 1.57, 0, 1], ["shopfronts", 1.2, -2.6, 2.6, 0, 1], ["arcade_out", -1.5, 8.6, -1.57, -2, 1], ["steps", 0.3, -21.0, PI, 0, 1], ["quay", 1.8, -27.3, PI, 0, 1], ["quayback", -1.0, -27.0, 0.0, 6, 1],
+	["stall", 5.4, -17.6, PI, 0, 1], ["library", 11.0, -7.4, 1.2, 0, 1], ["workshop", 12.0, -2.2, 1.57, 0, 1], ["gallery", 11.5, 4.6, 1.57, 0, 1], ["own", 11.2, 10.2, 1.2, 0, 1], ["roof", 12.0, -7.0, 1.3, 0, 1], ["roof_mid", 12.9, -2.05, -1.57, 0, 1], ["roof_end", 11.6, 1.8, 1.57, 0, 1],
 ]
 
 var city: NeonWorld
@@ -51,7 +52,7 @@ func _still() -> void:
 
 func _put(v: Array) -> void:
 	city.shot.assign(v.slice(6))
-	who.map = city.loft if v[0] == "loft" else city.map
+	who.map = city.loft if v[0] == "loft" or v[0].begins_with("roof") else city.map
 	who.rise()
 	who.busy = ""
 	who.at = Vector2(v[1], v[2])
@@ -136,7 +137,7 @@ func _bench(_file: String) -> void:
 		if x.begins_with("--hours="):
 			city.hour = float(x.trim_prefix("--hours="))
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
-	for v: Array in SIGHTS.filter(func(q: Array) -> bool: return q[0] in ["street", "noodles", "square", "back", "arcade", "potion"]):
+	for v: Array in SIGHTS.filter(func(q: Array) -> bool: return q[0] in ["street", "square", "arcade", "potion", "library", "own", "roof_mid"]):
 		_put(v)
 		var all: PackedFloat32Array = []
 		var was: int = Time.get_ticks_usec()
@@ -562,10 +563,148 @@ func _shops(to: String) -> void:
 	_end()
 
 
+## through all rooms, up to the roof, and furniture moved about with the keys:  --house=FOLDER
+func _house(to: String) -> void:
+	_watchdog(95.0)
+	Engine.time_scale = 2.5
+	_village()
+	var life: Life = game.life
+	life.clock.now = func() -> float: return 20000.0 * 86400.0 + 21.0 * 3600.0 + Time.get_ticks_msec() * 0.001
+	await _wait(0.5)
+	# the stall
+	await _use_sign(Vector2(6.15, -19.62), Words.t("act.stall"))
+	await _until(func() -> bool: return _page() is FurnishPage)
+	await _wait(0.9)
+	await _picture(to, "70-stall")
+	var had: int = life.me["things"].size()
+	await _tap(KEY_E)
+	await _wait(0.4)
+	check(life.me["things"].size() == had + 1, "one piece is sent home: %d" % life.me["things"].size())
+	await _tap(KEY_ESCAPE)
+	await _until(func() -> bool: return game.free_now())
+	# through the round door
+	await _use_sign(NeonMap.DOOR, Words.t("act.in"))
+	await _wait(0.6)
+	await _use_sign(NeonMap.BACK_DOOR, Words.t("act.rooms"))
+	await _wait(0.8)
+	check(city.map.room_at(who.at) == "library", "in the library")
+	await _picture(to, "71-library")
+	await _use_sign(Vector2(14.05, -8.85), Words.t("act.book"))
+	await _until(func() -> bool: return _page() is LetterView)
+	await _wait(0.6)
+	await _click(_button("I would like that"))
+	await _until(func() -> bool: return game.free_now(), true)
+	# the bench: put up a new piece
+	await _use_sign(Vector2(13.6, -3.1), Words.t("act.bench_work"))
+	await _until(func() -> bool: return _page() is FurnishPage)
+	await _wait(0.6)
+	await _picture(to, "72-look")
+	var f: FurnishPage = _page() as FurnishPage
+	had = life.me["things"].size()
+	await _tap(KEY_Q)
+	await _wait(0.6)
+	await _tap(KEY_X)
+	await _tap(KEY_X)
+	await _wait(0.6)
+	await _picture(to, "73-list")
+	await _tap(KEY_E)
+	await _wait(0.5)
+	check(not f.held.is_empty() and f.held["id"] == "floorlamp", "a lamp in our hands: %s" % [f.held])
+	for i: int in 3:
+		await _tap(KEY_C)
+	await _tap(KEY_Z)
+	await _wait(0.3)
+	await _picture(to, "74-hold")
+	await _hold(KEY_S, 0.8)
+	var n: int = 0
+	while f.why_not() != "" and n < 12:
+		await _hold(KEY_S if n < 6 else KEY_A, 0.15)
+		n += 1
+	await _tap(KEY_E)
+	await _wait(0.4)
+	check(life.me["things"].size() == had + 1 and f.held.is_empty(), "it stands: %d" % life.me["things"].size())
+	await _picture(to, "75-stands")
+	await _tap(KEY_U)
+	await _wait(0.3)
+	check(life.me["things"].size() == had, "and is taken back")
+	await _tap(KEY_B)
+	await _until(func() -> bool: return game.free_now())
+	# the sign
+	await _use_sign(Vector2(12.95, -3.25), Words.t("act.sign"))
+	await _until(func() -> bool: return _page() is SignPage)
+	await _wait(0.5)
+	for i: int in 6:
+		await _tap(KEY_BACKSPACE)
+	await _type("My nest")
+	await _wait(0.5)
+	await _picture(to, "76-sign")
+	await _tap(KEY_ENTER)
+	await _until(func() -> bool: return game.free_now())
+	check(life.me["sign"]["words"] == "MY NEST", "our own sign: %s" % [life.me["sign"]])
+	# the gallery
+	await _use_sign(NeonHouse.picture_at(1), Words.t("act.picture"))
+	await _until(func() -> bool: return _page() is LetterView)
+	await _wait(0.5)
+	await _picture(to, "77-picture")
+	await _tap(KEY_ESCAPE)
+	await _until(func() -> bool: return game.free_now(), true)
+	# the roof
+	await _use_sign(NeonMap.ROOF_STAIRS, Words.t("act.roof"))
+	await _wait(0.8)
+	check(city.upstairs() and absf(who.position.y - NeonMap.FLOOR_ROOF) < 0.1, "on the roof")
+	await _picture(to, "78-roof")
+	var grows: String = life.me["beds"][1]
+	await _use_sign(NeonHouse.bed_at(1), Words.t("act.bed_garden"), true)
+	await _wait(0.8)
+	check(life.me["beds"][1] != grows, "something else grows: " + life.me["beds"][1])
+	await _use_sign(Vector2(13.55, -4.15), Words.t("act.telescope"), true)
+	await _wait(1.0)
+	await _picture(to, "79-telescope")
+	await _until(func() -> bool: return game.free_now(), true)
+	await _use_sign(NeonMap.ROOF_DOOR, Words.t("act.down"), true)
+	await _wait(0.6)
+	check(not city.upstairs() and city.map.room_at(who.at) == "workshop", "down again")
+	await _go(Vector2(12.0, 10.4))
+	await _picture(to, "80-own")
+	await _use_sign(NeonMap.BACK_DOOR_IN, Words.t("act.back"))
+	await _wait(0.6)
+	check(city.map.room_at(who.at) == "home", "and back by the fire")
+	game.save()
+	var back: Life = Life.from_dict(game.file.read())
+	check(back.me["things"].size() == life.me["things"].size() and back.me["sign"]["words"] == "MY NEST", "everything is saved")
+	_end()
+
+
+## how we sit on everything one can sit on, seen from the side:  --seats=FOLDER
+func _seats(to: String) -> void:
+	_village()
+	_still()
+	game.hud.hide()
+	_weather()
+	var side: Camera3D = Camera3D.new()
+	city.add_child(side)
+	side.fov = 42.0
+	side.look_at_from_position(Vector3(11.9, 1.3, 13.1), Vector3(12.8, 0.75, 10.5))
+	for id: String in NeonHouse.catalogue():
+		var row: Dictionary = NeonHouse.catalogue()[id]
+		if row["does"] != "sit":
+			continue
+		who.busy = ""
+		game.life.me["things"] = [{"id": id, "x": 12.8, "z": 10.5, "turn": 3, "dye": 1, "up": 0, "on": true}]
+		city.house.build()
+		_put(["own", 11.4, 10.5, 0.0, 0, 1])
+		city.house._do(game.life.me["things"][0], city.house._nodes[0])
+		await _rest(24)
+		side.make_current()
+		await _picture(to, id)
+	folder = ""
+	_end()
+
+
 func _own_pages() -> Array[Page]:
 	var p: LightPage = LightPage.new(game.life, game.sounds)
 	p.colours = NeonWorld.LIGHTS
-	return [p]
+	return [p, SignPage.new(game.life, game.sounds), FurnishPage.new(game.life, game.sounds, city.house, true), FurnishPage.new(game.life, game.sounds, city.house)]
 
 
 ## what comes out of the speakers at each place, written down as sound:  --sound=FOLDER --audio-driver Dummy
@@ -638,7 +777,7 @@ func _two(to: String) -> void:
 			var all: Array = game.company.folks.values()
 			for a: Neighbour in all:
 				for b: Neighbour in all:
-					if a.id < b.id and not a.inside and not b.inside:
+					if a.id < b.id and not a.inside and not b.inside and a.there() and b.there():      # who walks may brush past somebody in a narrow place
 						check(a.at.distance_to(b.at) > 0.4, "%s and %s do not stand in each other at %.1f" % [a.id, b.id, h])
 			await _picture(to, "%d-%d" % [day + 1, int(h)])
 		await _use_sign(NeonMap.DOOR, Words.t("act.in"))

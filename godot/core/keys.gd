@@ -5,9 +5,9 @@ extends RefCounted
 const KEYS: Dictionary[String, Array] = {
 	"left": [KEY_A, KEY_LEFT], "right": [KEY_D, KEY_RIGHT], "up": [KEY_W, KEY_UP], "down": [KEY_S, KEY_DOWN],
 	"run": [KEY_SHIFT], "act": [KEY_E, KEY_ENTER], "turn_left": [KEY_Z], "turn_right": [KEY_X], "tilt": [KEY_C], "help": [KEY_H], "leave": [KEY_ESCAPE],
-	"use": [KEY_SPACE], "next_tool": [KEY_Q], "pockets": [KEY_TAB], "journal": [KEY_J], "tool1": [KEY_1], "tool2": [KEY_2], "tool3": [KEY_3], "tool4": [KEY_4],
+	"use": [KEY_SPACE], "next_tool": [KEY_Q], "pockets": [KEY_TAB], "journal": [KEY_J], "arrange": [KEY_B], "undo": [KEY_U], "away": [KEY_R, KEY_DELETE], "tool1": [KEY_1], "tool2": [KEY_2], "tool3": [KEY_3], "tool4": [KEY_4],
 }
-const BUTTONS: Dictionary[String, int] = {"run": JOY_BUTTON_B, "act": JOY_BUTTON_A, "use": JOY_BUTTON_X, "next_tool": JOY_BUTTON_LEFT_SHOULDER, "pockets": JOY_BUTTON_Y, "journal": JOY_BUTTON_START, "leave": JOY_BUTTON_BACK, "tilt": JOY_BUTTON_RIGHT_STICK, "turn_left": JOY_BUTTON_DPAD_LEFT, "turn_right": JOY_BUTTON_DPAD_RIGHT, "help": JOY_BUTTON_DPAD_UP}
+const BUTTONS: Dictionary[String, int] = {"run": JOY_BUTTON_B, "act": JOY_BUTTON_A, "use": JOY_BUTTON_X, "next_tool": JOY_BUTTON_LEFT_SHOULDER, "pockets": JOY_BUTTON_Y, "journal": JOY_BUTTON_START, "leave": JOY_BUTTON_BACK, "tilt": JOY_BUTTON_RIGHT_STICK, "turn_left": JOY_BUTTON_DPAD_LEFT, "turn_right": JOY_BUTTON_DPAD_RIGHT, "help": JOY_BUTTON_DPAD_UP, "arrange": JOY_BUTTON_DPAD_DOWN}
 const STICKS: Dictionary[String, Array] = {"left": [JOY_AXIS_LEFT_X, -1.0], "right": [JOY_AXIS_LEFT_X, 1.0], "up": [JOY_AXIS_LEFT_Y, -1.0], "down": [JOY_AXIS_LEFT_Y, 1.0]}
 
 

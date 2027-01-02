@@ -134,14 +134,14 @@ func _room(aim: Vector3, way: Vector3) -> float:
 	return minf(free, _far)
 
 
-var _mode: int = -1                   ## how the keys lead: -1 as the street lies before us, 0 to 2 in the house, 3 and 4 in a shop on the left and on the right
+var _mode: int = -1                   ## how the keys lead: -1 as the street lies before us, 0 to 2 in the house, 3 and 4 in a shop on the left and on the right, 5 in the rooms behind, 6 on the roof
 var _last: Vector2 = Vector2.ZERO
 
 
 ## whoever holds a key keeps going the same way when the eye jumps to another place; the next key counts from there
 func on_map(push: Vector2) -> Vector2:
 	var now: int = 3 if shop < 0 else (4 if shop > 0 else room)
-	if room >= 0 or _mode in [0, 1, 2] or push.length() < 0.12 or _last == Vector2.ZERO or absf(push.angle_to(_last)) > 0.5:
+	if room >= 0 or _mode in [0, 1, 2, 5, 6] or push.length() < 0.12 or _last == Vector2.ZERO or absf(push.angle_to(_last)) > 0.5:
 		_mode = now
 	_last = push if push.length() >= 0.12 else Vector2.ZERO
 	match _mode:                                          # in the house and in the shops we look along the room, not at our back

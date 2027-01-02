@@ -1,0 +1,189 @@
+{
+ "id": "astra",
+ "name": "Astra",
+ "kind": "neon_astra",
+ "coat": "3f8f8a",
+ "scarf": "f08a5a",
+ "hum": "reed",
+ "pitch": 0.95,
+ "birthday": "05-21",
+ "game": "tangram",
+ "manner": "quick, warm, measures everything with her paws first, forgets where the pencil is",
+ "about": "An otter who builds furniture and gives it away. Says \"it will hold\" about nearly everything.",
+ "knows": [
+  "Looks for the pencil several times a day. It is behind the ear.",
+  "Never throws an offcut away. Each of them is the corner of something later.",
+  "Has sat on every chair in this street, and could tell them apart in the dark."
+ ],
+ "loves": [
+  "branch",
+  "cabin_nail",
+  "shell"
+ ],
+ "likes": [
+  "stone",
+  "acorn",
+  "probe_screw",
+  "feather"
+ ],
+ "dislikes": [
+  "boot"
+ ],
+ "home": [
+  7.1,
+  -21.25
+ ],
+ "home_turn": 0,
+ "day": [
+  [
+   0,
+   "stall",
+   "stand"
+  ],
+  [
+   11,
+   "trying",
+   "look"
+  ],
+  [
+   13,
+   "stall",
+   "stand"
+  ],
+  [
+   19,
+   "trying",
+   "look"
+  ],
+  [
+   20,
+   "stall",
+   "stand"
+  ]
+ ],
+ "rain": [
+  [
+   0,
+   "stall",
+   "stand"
+  ]
+ ],
+ "hello": {
+  "dawn": [
+   "Up already? So is the glue. It sets best before breakfast."
+  ],
+  "morning": [
+   "Good morning! Sit down. No, on that one. How is it?",
+   "Morning! Mind the shavings. They are softer than they look."
+  ],
+  "midday": [
+   "Noon! I have built three legs. Something will turn up that needs three."
+  ],
+  "afternoon": [
+   "Hello! You have walked past eleven chairs to get here. I am flattered.",
+   "There you are! Hold this. Thank you. You may let go again."
+  ],
+  "evening": [
+   "Good evening. This is the hour when people find out what their sofa is worth."
+  ],
+  "night": [
+   "Still awake? Me too. A table asked to be finished."
+  ]
+ },
+ "chat": {
+  "any": [
+   "Everything here is for you. Take it, put it somewhere, change your mind. Furniture likes to travel.",
+   "There is no wrong place for a lamp. There are only places that have not got used to it.",
+   "Measure twice, then do what you like. That is the whole trade.",
+   "Have you seen my pencil? No, do not tell me. I want to find it myself this time.",
+   "A chair is a promise with four legs.",
+   "Somebody asked me for a bed that looks like a cloud. I said: do you know how they creak?",
+   "I built a shelf for Tock. Everything on it stands in order of how lonely it was.",
+   "People think that a room is made of walls. A room is made of where you put the lamp.",
+   "The egg chair was a mistake. I have made eleven more of them, and I regret nothing.",
+   "If it wobbles, fold a piece of paper under it. If it still wobbles, call it a rocking chair.",
+   "I do not sell things. Selling needs a till, and where the till would stand I have put a plant.",
+   "Two pieces that do not fit are only waiting for a third.",
+   "You can always put it back. I have never met a sofa that took offence."
+  ],
+  "morning": [
+   "In the morning the wood smells of what it wants to be."
+  ],
+  "midday": [
+   "At noon I try everything on. It is called lunch."
+  ],
+  "evening": [
+   "In the evening I walk past the windows and look at where they have put my lamps. Do not tell anyone. I wave at the lamps."
+  ],
+  "night": [
+   "At night one hears which joints are good. The good ones say nothing."
+  ],
+  "rain": [
+   "Rain! Listen to the roof of the stall. I cut it so that it plays in thirds."
+  ],
+  "wind": [
+   "The wind has taken my drawing. Good. It was the boring one."
+  ],
+  "spade": [
+   "A fine handle. Somebody has sanded that with love, or with a great deal of time."
+  ],
+  "rod": [
+   "Is it for fishing? I thought it was a very hopeful curtain rail."
+  ],
+  "game": [
+   "Seven pieces, one boat, and then the water comes and has an opinion.",
+   "At home I once built a boat out of seven shapes that went only to the left. It was the happiest boat of all. It saw a lot of left.",
+   "You would be surprised what floats. You would be surprised what does not, too. I was. I was wet."
+  ],
+  "level2": [
+   "I have put a cushion aside for you. It is not special. That is a lie, it is very special."
+  ],
+  "level3": [
+   "I always build a small drawer that nobody notices. In your things, there is a drawing of you in it. You are holding a lamp."
+  ],
+  "level4": [
+   "Do you know what I do when I am not sure of a piece? I ask whether you would sit in it with a book until late. If yes, I am done."
+  ]
+ },
+ "gifts": {
+  "love": [
+   "Oh! Oh, look at it. It is already a something! Quiet, I must listen what.",
+   "For me? I shall build it into the thing I love most, and then not give that away. For once."
+  ],
+  "like": [
+   "Lovely. That is a handle. Or a foot. Or a very small roof.",
+   "Good piece! Into the apron with it."
+  ],
+  "fine": [
+   "I will find it a place. Everything has got one."
+  ],
+  "dislike": [
+   "It is wet, and it is single. I cannot build a stool from that. I did think about it just now, though."
+  ]
+ },
+ "favours": [
+  {
+   "id": "leg",
+   "want": "branch",
+   "n": 2,
+   "ask": "There is a stool here with one leg. It is proud, but it falls over. Would you look for two branches?",
+   "thanks": "There! It stands. Look at it. It has never been so tall.",
+   "back": "shell"
+  }
+ ],
+ "story": [
+  {
+   "level": 1,
+   "pages": [
+    "Where I grew up everything was made of seven pieces. Houses, boats, soup spoons. One learned early to turn things round and look again.",
+    "One evening I had built a boat, and a piece was left over. That had never happened. Seven is seven. But there it lay, warm, and glowing a little.",
+    "So I went to look for what it belonged to. I have built four hundred chairs on the way. I think now that it was never left over. It was the first piece of here."
+   ]
+  }
+ ],
+ "own_game": [
+  "Where I come from, everything is made of seven shapes, and then it has to float. {game}. That is where I come from. Shall I show it to you?",
+  "Do you see what I carry on my back? That is a boat. It is from where I come from. It is called {game}. Would you like to build one?",
+  "I did not learn on chairs. I learned on boats, seven pieces each. {game}, that is where I come from. Will you have a look?"
+ ]
+}

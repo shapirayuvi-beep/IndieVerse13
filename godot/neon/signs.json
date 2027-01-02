@@ -37,6 +37,7 @@
 		{"picture": "star", "at": [-8.1, 6.6, -13.0], "high": 2.0, "looks": 60},
 		{"words": "LEVEL 1", "ink": "a", "at": [0, 7.35, -9.2], "high": 1.0, "looks": 0},
 		{"picture": "cat", "at": [-13.0, 17.0, -68.0], "high": 13.0, "looks": 8, "glow": 0.8},
-		{"picture": "heart", "at": [23.0, 17.0, -64.0], "high": 8.0, "looks": -14, "glow": 0.8}
+		{"picture": "heart", "at": [23.0, 17.0, -64.0], "high": 8.0, "looks": -14, "glow": 0.8},
+		{"words": "FURNITURE", "ink": "a", "at": [7.15, 2.98, -19.95], "high": 0.4, "looks": 0, "glow": 1.25}
 	]
 }

@@ -229,6 +229,8 @@ func _unhandled_input(e: InputEvent) -> void:
 		j.lists = world.asks()
 		j.tab = 0 if j.lists else Journal.TABS.find("games")
 		page(j)
+	elif e.is_action("arrange"):
+		world.arrange(self)
 	elif e.is_action("leave"):
 		menu()
 

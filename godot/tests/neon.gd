@@ -27,6 +27,7 @@ func run() -> void:
 	_the_cat()
 	_the_air()
 	_the_shops()
+	_the_house()
 	_hops()
 	Cast.use(Cast.HEARTH)
 	Words.use("")
@@ -224,8 +225,8 @@ func _words() -> void:
 
 
 const HERE: String = "res://data/neon/neighbours"
-const ALL: Array = ["bix", "clover", "crease", "crumb", "ember", "heron", "juniper", "oswin", "pixel", "tock"]
-const FROM: Dictionary = {"pixel": "rookruin", "heron": "saltwind", "oswin": "moths", "ember": "snowdrop", "bix": "hopcomet", "juniper": "teacup", "tock": "clockgarden", "clover": "rabbit", "crease": "foldlight", "crumb": "ring9"}
+const ALL: Array = ["astra", "bix", "clover", "crease", "crumb", "ember", "heron", "juniper", "oswin", "pixel", "tock"]
+const FROM: Dictionary = {"pixel": "rookruin", "heron": "saltwind", "oswin": "moths", "ember": "snowdrop", "bix": "hopcomet", "juniper": "teacup", "tock": "clockgarden", "clover": "rabbit", "crease": "foldlight", "crumb": "ring9", "astra": "tangram"}
 
 
 ## who lives here: the files alone
@@ -235,7 +236,7 @@ func _files() -> void:
 	Cast.use(Cast.HEARTH)
 	var much: int = DataCheck.lines(Cast.one("heron")).size()
 	Cast.use(HERE)
-	check.call(Cast.all() == PackedStringArray(ALL), "ten live here: %s" % [Cast.all()])
+	check.call(Cast.all() == PackedStringArray(ALL), "eleven live here: %s" % [Cast.all()])
 	var no: RegEx = RegEx.create_from_string("(?i)\\b(meadow|forest|sea|tent|ship|campfire)s?\\b")
 	for id: String in Cast.all():
 		var all: PackedStringArray = DataCheck.lines(Cast.one(id))
@@ -553,6 +554,79 @@ func _the_air() -> void:
 
 
 ## the open shops: real games in the machines, drinks that end, a robot that comes along, and keys that keep their way
+func _the_house() -> void:
+	Cast.use(HERE)
+	var rows: Dictionary = NeonHouse.catalogue()
+	check.call(rows.size() >= 40, "%d pieces in the catalogue" % rows.size())
+	for id: String in rows:
+		var r: Dictionary = rows[id]
+		check.call(["family", "name", "act", "does", "size", "says"].all(func(k: String) -> bool: return r.has(k)) and r["family"] in FurnishPage.FAMILIES, id + " is whole")
+		check.call(r["does"] != "sit" or r.has("seat"), id + ": one knows how high one sits")
+		var n: Node3D = NeonPaint.piece(id, Color.WHITE)
+		var leaves: float = 0.55 if r["family"] == "green" else 0.26
+		var box: AABB = AABB()
+		for m: MeshInstance3D in n.get_children():
+			box = m.get_aabb() if box.size == Vector3.ZERO else box.merge(m.get_aabb())
+		check.call(n.get_child_count() > 0 and box.size.x <= float(r["size"][0]) + leaves and box.size.z <= float(r["size"][1]) + leaves and box.position.y > -0.06, "%s is as large as it says: %s" % [id, box])
+		n.free()
+	var g: Game = _game(12.0)
+	var w: NeonWorld = g.world as NeonWorld
+	var h: NeonHouse = w.house
+	var all: Array = g.life.me["things"]
+	check.call(all.size() == NeonHouse.begins().size() and all.size() > 20, "a new home is furnished: %d" % all.size())
+	for t: Dictionary in all:
+		var others: Array = all.filter(func(o: Dictionary) -> bool: return not is_same(o, t))
+		var why: String = h.why_not(t, others)
+		check.call(why == "", "%s at %s, %s may stand there: '%s'" % [t["id"], t["x"], t["z"], why])
+	for p: String in NeonHouse.WAYS:
+		check.call(h.ways_open(p, all), "one gets everywhere in " + p)
+	# the things of ours that are walls are walls, once, and go away with the things
+	var many: int = w.map.walls.size()
+	h.build()
+	check.call(w.map.walls.size() == many, "built twice, still the same walls")
+	var acts: int = w.acts.size()
+	h.build()
+	check.call(w.acts.size() == acts, "and the same signs")
+	# what must not be
+	var sofa: Dictionary = {"id": "sofa", "x": 12.3, "z": -9.75, "turn": 0, "dye": 0, "up": 0, "on": true}
+	check.call(h.why_not(sofa, []) != "", "not before the round door")
+	sofa.merge({"x": 30.0}, true)
+	check.call(h.why_not(sofa, []) == "wall", "not outside")
+	sofa.merge({"x": 12.9, "z": -4.35}, true)
+	check.call(h.why_not(sofa, []) == "wall", "not in a wall")
+	sofa.merge({"x": 11.0, "z": 4.0}, true)
+	check.call(h.why_not(sofa, []) == "", "in the middle of a room")
+	check.call(h.why_not({"id": "stool", "x": 11.2, "z": 4.0, "turn": 0, "dye": 0, "up": 0, "on": true}, [sofa]) == "thing", "not in the sofa")
+	check.call(h.why_not({"id": "roundrug", "x": 11.2, "z": 4.0, "turn": 0, "dye": 0, "up": 0, "on": true}, [sofa]) == "", "but a rug goes under it")
+	var bar: Array = []
+	for i: int in 3:
+		bar.append({"id": "bookcase", "x": 10.52 + i * 1.23, "z": 4.0, "turn": 0, "dye": 0, "up": 0, "on": true})
+	check.call(not h.ways_open("rooms", bar), "three bookcases across the whole room shut off the rest")
+	var table: Dictionary = {"id": "desk", "x": 11.0, "z": 4.0, "turn": 0, "dye": 0, "up": 0, "on": true}
+	var cactus: Dictionary = {"id": "cactus", "x": 11.0, "z": 4.0, "turn": 0, "dye": 0, "up": 0, "on": true}
+	check.call(h.why_not(cactus, [table]) == "" and h.height(cactus, [table]) > 0.9 and h.why_not(cactus, [sofa]) == "thing", "a small thing stands on a table, not on a sofa")
+	# a house as full as it can be, and a broken line in the save
+	var sent: int = 0
+	for i: int in 100:
+		sent += int(h.send("stool", i % 8))
+	check.call(all.size() <= NeonHouse.MOST and sent > 5, "%d more were sent, then it is full: %d" % [sent, all.size()])
+	check.call(h.ways_open("rooms", all), "and one still gets everywhere")
+	all.append({"id": "nothing_like_that", "x": 0.0, "z": 0.0, "turn": 0, "dye": 0, "up": 0, "on": true})
+	var was: Dictionary = JSON.parse_string(JSON.stringify(g.life.to_dict()))
+	_away(g)
+	var back: Life = Life.from_dict(was)
+	check.call(back.me["things"].size() == sent + NeonHouse.begins().size() + 1, "kept")
+	var g2: Game = _game(12.0)
+	var hh: NeonHouse = (g2.world as NeonWorld).house
+	g2.life.me["things"] = back.me["things"].filter(func(t: Dictionary) -> bool: return NeonHouse.catalogue().has(t["id"]))
+	hh.build()
+	check.call(hh._nodes.size() == back.me["things"].size() - 1, "a piece nobody knows any more is left out")
+	g2.life.me["sign"] = {"words": "", "ink": "a"}
+	hh._write()
+	check.call(hh._sign == null, "no words, no sign")
+	_away(g2)
+
+
 func _the_shops() -> void:
 	var g: Game = _game(12.0)
 	var city: NeonWorld = g.world as NeonWorld

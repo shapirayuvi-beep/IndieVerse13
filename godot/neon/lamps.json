@@ -1,8 +1,4 @@
-{
-"_what": "lamps that never move. kind: neon (signs) or warm (lamps, windows). room: shines only inside that room, and nothing from outside gets in home: the lamps of the player's house, their colour is chosen in the game",
-"from": [-10, -2.4, -38], "to": [15, 9.6, 14], "step": [0.25, 0.4, 0.25],
-"rooms": {"home": [8.95, 0, -20.45, 14.65, 6.3, -14.55]},
-"lamps": [
+{"_what": "lamps that never move. kind: neon (signs) or warm (lamps, windows). room: shines only inside that room, and nothing from outside gets in home: the lamps of the player's house, their colour is chosen in the game", "from": [-10, -2.4, -38], "to": [15, 9.6, 14], "step": [0.25, 0.4, 0.25], "rooms": {"home": [8.95, 0, -20.45, 14.65, 6.3, -14.55], "rooms": [9.7, 0, -10.4, 14.95, 3.62, 13.6]}, "lamps": [
 {"at": [-3.3, 2.7, 7.8], "ink": "ff4fb8", "power": 3.2, "reach": 7.5, "kind": "neon"},
 {"at": [-6.0, 2.6, 7.6], "ink": "c46bff", "power": 2.6, "reach": 5.0, "kind": "neon"},
 {"at": [-8.0, 2.7, 9.6], "ink": "ff6ac0", "power": 1.8, "reach": 4.4, "kind": "neon"},
@@ -46,5 +42,32 @@
 {"at": [-6.4, -0.6, -33], "ink": "ff5fb0", "power": 1.8, "reach": 5.5, "kind": "neon"},
 {"at": [6.4, -0.6, -33], "ink": "45d8ff", "power": 1.8, "reach": 5.5, "kind": "neon"},
 {"at": [0, 1.8, -36.6], "ink": "ffa050", "power": 2.0, "reach": 6, "kind": "warm"},
-{"at": [-6.5, 2.4, -12.4], "ink": "ff9a6a", "power": 1.2, "reach": 4.5, "kind": "warm"}
+{"at": [-6.5, 2.4, -12.4], "ink": "ff9a6a", "power": 1.2, "reach": 4.5, "kind": "warm"},
+{"at": [11.95, 2.4, -7.4], "power": 2.0, "reach": 5.0, "kind": "home", "room": "rooms"},
+{"at": [14.05, 2.9, -8.8], "power": 0.8, "reach": 2.6, "kind": "home", "room": "rooms"},
+{"at": [14.05, 2.9, -5.4], "power": 0.8, "reach": 2.6, "kind": "home", "room": "rooms"},
+{"at": [13.95, 2.5, -7.25], "power": 0.7, "reach": 2.4, "kind": "home", "room": "rooms"},
+{"at": [11.85, 2.45, -2.35], "power": 1.5, "reach": 4.2, "kind": "home", "room": "rooms"},
+{"at": [11.85, 2.45, 0.05], "power": 1.4, "reach": 4.2, "kind": "home", "room": "rooms"},
+{"at": [14.35, 2.6, -2.45], "power": 1.2, "reach": 3.0, "kind": "home", "room": "rooms"},
+{"at": [14.25, 3.2, 0.4], "power": 0.8, "reach": 2.6, "kind": "home", "room": "rooms"},
+{"at": [12.9, 1.5, -3.65], "power": 0.5, "reach": 2.0, "kind": "neon", "room": "rooms", "ink": "ff7ad0"},
+{"at": [11.75, 2.6, 2.9], "power": 1.4, "reach": 4.2, "kind": "home", "room": "rooms"},
+{"at": [11.75, 2.6, 6.2], "power": 1.4, "reach": 4.2, "kind": "home", "room": "rooms"},
+{"at": [14.25, 2.7, 2.5], "power": 0.8, "reach": 2.4, "kind": "home", "room": "rooms"},
+{"at": [14.25, 2.7, 4.55], "power": 0.8, "reach": 2.4, "kind": "home", "room": "rooms"},
+{"at": [14.25, 2.7, 6.6], "power": 0.8, "reach": 2.4, "kind": "home", "room": "rooms"},
+{"at": [11.95, 2.45, 9.15], "power": 1.5, "reach": 4.4, "kind": "home", "room": "rooms"},
+{"at": [11.95, 2.45, 11.9], "power": 1.5, "reach": 4.4, "kind": "home", "room": "rooms"},
+{"at": [14.45, 2.9, 10.52], "power": 0.8, "reach": 2.8, "kind": "home", "room": "rooms"},
+{"at": [14.35, 6.2, -8.7], "power": 1.5, "reach": 4.2, "kind": "home"},
+{"at": [14.35, 6.2, -5.7], "power": 1.5, "reach": 4.2, "kind": "home"},
+{"at": [14.35, 6.2, -2.6], "power": 1.5, "reach": 4.2, "kind": "home"},
+{"at": [14.35, 6.2, 0.4], "power": 1.5, "reach": 4.2, "kind": "home"},
+{"at": [13.65, 4.3, -7.3], "power": 0.8, "reach": 2.6, "kind": "home"},
+{"at": [13.35, 5.7, -2.05], "power": 1.0, "reach": 2.8, "kind": "home"},
+{"at": [13.55, 5.7, 2.1], "power": 1.9, "reach": 4.2, "kind": "home"},
+{"at": [11.1, 4.4, -8.55], "power": 0.5, "reach": 2.0, "kind": "neon", "ink": "35e8ff"},
+{"at": [10.95, 5.6, -4.3], "power": 0.9, "reach": 4.0, "kind": "home"},
+{"at": [7.1, 2.15, -20.7], "power": 1.5, "reach": 4.0, "kind": "home"}
 ]}

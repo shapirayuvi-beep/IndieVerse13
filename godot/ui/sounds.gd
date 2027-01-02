@@ -50,6 +50,10 @@ func play(sound: String, db: float = -8.0, pitch: float = 1.0, bus: String = "Th
 
 ## music comes and goes: one piece, then a while of nothing but the evening
 func music(piece: String, dt: float) -> void:
+	if piece == "":                          # somebody wants it quiet
+		if _music.playing and _going == null:
+			hush(1.5)
+		return
 	if _music.playing:
 		if piece != _piece and _going == null:          # another part of the day has its own piece
 			hush(6.0)

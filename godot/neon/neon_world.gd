@@ -14,6 +14,10 @@ const HOME_EYES: Array[Array] = [[Vector3(5.75, 2.75, -17.5), Vector3(12.0, 1.30
 ## and into the three shops: how high, how far in and how deep we look; the eye goes a little to the side with us
 const SHOP_EYE: Array[float] = [0.95, 2.45, 8.0, 0.9]
 
+## the rooms behind, as into a doll's house, and the garden over them: from, to, how near things may come. z counts from where we are
+const ROOMS_EYE: Array = [Vector3(5.75, 2.5, 0.0), Vector3(12.5, 1.55, 0.0), 3.8]
+const GARDEN_EYE: Array = [Vector3(4.9, 6.75, 0.0), Vector3(12.6, 4.95, 0.0), 4.3]
+
 const NO_BONES: PackedStringArray = ["neon_ember", "neon_pip", "neon_moss"]
 static var SPOTS: Dictionary[String, Array] = {
 	"keeper": [Vector2(2.1, -18.0), -46.0], "watch": [Vector2(2.8, -13.3), -20.0], "arcade": [Vector2(-3.7, 8.7), -90.0], "tree_pixel": [Vector2(-3.5, -14.6), -138.0], "tree": [Vector2(-3.95, -16.05), 73.0, -0.02],
@@ -25,7 +29,8 @@ static var SPOTS: Dictionary[String, Array] = {
 	"bar": [Vector2(-8.8, -6.7), 90.0], "table_crease": [Vector2(-5.95, -4.32), 180.0, 0.22], "table": [Vector2(-5.95, -5.68), 0.0, 0.22],
 	"workbench": [Vector2(7.0, -8.6), -75.0], "mend": [Vector2(6.35, -4.55), 90.0],
 	# and who came later, in the street
-	"stool_crumb": [Vector2(-3.83, 2.4), -90.0, 0.22], "quay_crumb": [Vector2(4.3, -27.75), 180.0], "core_clover": _cushion(6), "rail_clover": [Vector2(5.7, -22.7), 180.0], "rail_juniper": [Vector2(-5.5, -22.7), 180.0], "square": [Vector2(4.4, -18.9), -58.0], "start": [Vector2(-2.3, 9.9), 120.0],
+	"stool_crumb": [Vector2(-3.83, 2.4), -90.0, 0.22], "quay_crumb": [Vector2(4.3, -27.75), 180.0], "core_clover": _cushion(6), "rail_clover": [Vector2(4.9, -22.7), 180.0], "rail_juniper": [Vector2(-5.5, -22.7), 180.0], "square": [Vector2(4.4, -18.9), -58.0], "start": [Vector2(-2.3, 9.9), 120.0],
+	"stall": [Vector2(7.1, -21.2), 0.0], "trying": [Vector2(5.25, -19.0), 180.0],
 }
 ## the homes of those who live in one: model, place, what stands in the way then
 const HOMES: Dictionary[String, Array] = {"heron": ["neon_boat", Vector3(-4.1, -1.75, -29.45), Rect2()], "oswin": ["neon_bus", Vector3(-6.5, 0.0, -12.4), BUS_WALL]}
@@ -43,6 +48,8 @@ var air: NeonSound
 var _letter: MeshInstance3D
 var cat: NeonCat = NeonCat.new()
 var shops: NeonShops
+var house: NeonHouse
+var pointer: Vector2 = Vector2.INF       ## while we set up furniture the eye follows that, not us
 var shop: String = ""                  ## the open shop we are in
 
 
@@ -64,6 +71,8 @@ func _ready() -> void:
 	add_child(cat)
 	shops = NeonShops.new(self)
 	add_child(shops)
+	house = NeonHouse.new(self)
+	add_child(house)
 	trees = [Vector2(-5.1, -16.4)]
 	tree_nodes = [street.tree]
 	tree_reach = 2.05
@@ -84,6 +93,7 @@ func live(dt: float) -> void:
 	street.reflect(who.at, dt)
 	street.live(dt)
 	shops.live(dt)
+	house.live(dt)
 	_listen(dt)
 
 
@@ -106,16 +116,30 @@ func upstairs() -> bool:
 func _look_in() -> void:
 	var e: NeonEye = eye as NeonEye
 	var look: int = -1 if not indoors() or not shot.is_empty() else (2 if upstairs() else (1 if seat == "window" else posmod(e.turn, 2)))
+	var at: Vector2 = who.at if pointer == Vector2.INF else pointer
+	var far_in: bool = look >= 0 and at.y > -11.0         # behind the round door, or over it
+	if far_in:
+		look = 6 if upstairs() else 5
 	e.room = look
+	house.visible = look >= 0
+	house.show_part(look)
+	street.only_far(far_in)
 	_in_a_shop(e)
 	for m: MeshInstance3D in Art.meshes(street.home):
 		if m.name.begins_with("house_front") or m.name.begins_with("door") or m.name.begins_with("flap"):
 			m.visible = look != 0 and look != 2
 	street.rain.visible = sky.x > 0.02 and ((look < 0 and shop == "") or look == 1)
+	house.rain(sky.x if look == 6 else 0.0)
 	e.near = NeonEye.CLOSE
 	var here: Array[Vector3] = shot.duplicate()
 	if not here.is_empty():
 		pass
+	elif far_in:
+		var v: Array = GARDEN_EYE if look == 6 else ROOMS_EYE
+		var z: float = clampf(at.y, NeonMap.GARDEN.position.y + 2.6, NeonMap.GARDEN.end.y - 2.6) if look == 6 else lerpf(-10.3 + NeonMap.ROOM_LONG * (clampi(floori((at.y + 10.3) / NeonMap.ROOM_LONG), 0, 3) + 0.5), at.y, 0.3)
+		var high: Vector3 = Vector3.ZERO if pointer == Vector2.INF else Vector3(0.0, 0.5, 0.0)      # a little from above, to see where things stand
+		here = [(v[0] as Vector3) + Vector3(0.0, 0.0, z) + high, (v[1] as Vector3) + Vector3(0.0, 0.0, z) - high * 0.5]
+		e.near = v[2]
 	elif look >= 0:
 		var v: Array = HOME_EYES[look]
 		var side: Vector3 = Vector3(0.0, 0.0, clampf(who.at.y + 17.5, -2.0, 2.0) * (0.22 if look == 0 else 0.12))
@@ -164,6 +188,8 @@ func weather() -> Dictionary:
 
 
 func music() -> String:
+	if house.tune != "" and indoors():        # a record lies on
+		return house.tune if house.tune != "quiet" else ""
 	var part: String = super()
 	return "neon" if part == "night" else "neon_" + part
 
@@ -324,7 +350,7 @@ func settle(l: Life) -> bool:
 		return false
 	light_up(int(l.tent["light"]), 1.0)
 	ours = true
-	if NeonMap.HOUSE.has_point(l.at):       # the game asks where we stand before it knows about the house
+	if l.at.x > 8.9:       # the game asks where we stand before it knows about the house
 		who.at = NeonMap.DOOR_IN
 	return true
 
@@ -377,6 +403,7 @@ func _petal() -> StandardMaterial3D:
 func home_acts(g: Game) -> void:
 	_way(NeonMap.DOOR, "act.in", _through.bind(true, g), 1.0)
 	_way(NeonMap.DOOR_IN, "act.out", _through.bind(false, g), 0.75)
+	house.acts(g)
 	_way(NeonMap.STAIRS, "act.loft", _climb.bind(true, g), 0.7)
 	_above.append(_way(NeonMap.STAIRS_UP, "act.down", _climb.bind(false, g), 0.7, 1.3 + NeonMap.FLOOR_UP))
 	for id: String in ["window", "chair_a", "chair_b"]:
@@ -416,6 +443,18 @@ func _through(in_: bool, g: Game) -> void:
 	who.at = NeonMap.DOOR_IN if in_ else NeonMap.DOOR
 	who.act("", PI / 2 if in_ else -PI / 2)
 	_arrive(g, 1.3)
+
+
+## through the round door, and up to the garden: where to, which way we look then, on the roof?
+func go_to(at: Vector2, towards: float, up: bool, g: Game) -> void:
+	who.map = loft if up else map
+	who.at = at
+	who.act("", towards)
+	_arrive(g, 1.15)
+
+
+func arrange(_g: Game) -> void:
+	house.arrange()
 
 
 func _climb(up: bool, g: Game) -> void:
@@ -585,4 +624,4 @@ func _sounds() -> void:
 func _listen(dt: float) -> void:
 	var own: bool = not shot.is_empty()
 	var ear: Vector3 = eye.global_position if own else who.position + Vector3.UP * 1.5
-	air.live(dt, ear, eye.global_transform.basis.orthonormalized(), ear.x > 8.9, sky.x, fire)
+	air.live(dt, ear, eye.global_transform.basis.orthonormalized(), ear.x > 8.9 and not (upstairs() and who.at.y > -11.0), sky.x, fire)

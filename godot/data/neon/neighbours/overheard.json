@@ -18,5 +18,8 @@
 {"id": "claw", "who": ["bix", "crumb"], "when": "any", "lines": [["bix", "You are looking at the claw again."], ["crumb", "It is looking at me."], ["bix", "It likes you! It drops things when you come!"]]},
 {"id": "roll", "who": ["crumb", "pixel"], "when": "any", "lines": [["crumb", "Square or round?"], ["pixel", "I did not know that one could ask."], ["crumb", "Square, then."]]},
 {"id": "list", "who": ["crumb", "heron"], "when": "any", "lines": [["heron", "What did you catch this morning?"], ["crumb", "A cold, nearly."], ["heron", "I shall put it under fish."]]},
-{"id": "ticks", "who": ["tock", "heron"], "when": "any", "lines": [["heron", "What is wrong with the big one?"], ["tock", "Nothing."], ["heron", "And when will that be mended?"], ["tock", "I hope never."]]}
+{"id": "ticks", "who": ["tock", "heron"], "when": "any", "lines": [["heron", "What is wrong with the big one?"], ["tock", "Nothing."], ["heron", "And when will that be mended?"], ["tock", "I hope never."]]},
+{"id": "pencil", "who": ["astra", "tock"], "when": "any", "lines": [["astra", "Where is my pencil?"], ["tock", "Behind your ear. Click."], ["astra", "Do not help. I nearly had it."]]},
+{"id": "sofa", "who": ["astra", "ember"], "when": "any", "lines": [["ember", "How long does a sofa last?"], ["astra", "Until everybody has cried on it once."], ["ember", "Then make it a large one."]]},
+{"id": "wobble", "who": ["bix", "astra"], "when": "any", "lines": [["bix", "Can you build one that bounces?"], ["astra", "A chair?"], ["bix", "Anything!"], ["astra", "Give me an hour."]]}
 ]}

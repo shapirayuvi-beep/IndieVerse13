@@ -22,7 +22,7 @@ func _ready() -> void:
 	DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_NO_FOCUS, true)      # whoever works at this computer keeps their keyboard
 	for a: String in args:
 		var p: PackedStringArray = a.trim_prefix("--").split("=")
-		if p[0] in ["shots", "bench", "evening", "day", "title", "walk", "pages", "sound", "two", "start", "shops"]:
+		if p[0] in ["shots", "bench", "evening", "day", "title", "walk", "pages", "sound", "two", "start", "shops", "house", "seats"]:
 			folder = p[1] if p.size() > 1 else ""
 			game.file.folder += "_%d" % OS.get_process_id()
 			if p[0] != "title":
