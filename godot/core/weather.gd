@@ -31,11 +31,16 @@ static func at(village: int, clock: Clock, table: Dictionary = KINDS) -> Vector3
 
 ## how thick the fog is, 0 to 1
 static func fog(village: int, clock: Clock, table: Dictionary = KINDS) -> float:
+	return share(village, clock, table, {"fog": 1.0})
+
+
+## how much there is of something that only some kinds of weather have: which names them
+static func share(village: int, clock: Clock, table: Dictionary, which: Dictionary) -> float:
 	if clock.story >= 0.0:
 		return 0.0
 	var b: float = clock.seconds() / BLOCK
 	var i: int = floori(b)
-	return lerpf(float(kind(village, i, table) == "fog"), float(kind(village, i + 1, table) == "fog"), smoothstep(0.84, 1.0, b - i))
+	return lerpf(which.get(kind(village, i, table), 0.0), which.get(kind(village, i + 1, table), 0.0), smoothstep(0.84, 1.0, b - i))
 
 
 static func _of(row: Array) -> Vector3:

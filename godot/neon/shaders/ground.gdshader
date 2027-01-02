@@ -29,6 +29,10 @@ void fragment() {
 	vec3 c = mix(vec3(0.085, 0.088, 0.13) * stone * (1.0 - 0.6 * clamp(joint, 0.0, 1.0)), vec3(0.03, 0.032, 0.05), road);
 	c = mix(c, vec3(0.16, 0.16, 0.21), kerb) * (0.6 + 0.8 * s.g);
 	float pool = smoothstep(0.50, 0.66, g.r + 0.12 * s.r - 0.10 * joint * (1.0 - road));          // where water stands
+	float way = max(smoothstep(2.3, 0.5, abs(p.x + 0.35 * sin(p.y * 0.7))) * smoothstep(-21.0, -19.0, p.y), smoothstep(5.2, 3.4, length(p - vec2(0.0, -16.0))));      // where everybody walks it is thinner
+	float snow = snow_on(vec3(p.x, 0.0, p.y), 1.0, g.r * 0.7 + s.r * 0.5 - 2.3 * way * (0.25 + g.b + 0.5 * s.r) - 0.12 * clamp(joint, 0.0, 1.0));
+	c = mix(c, SNOW * (0.72 + 0.35 * s.g) * (1.0 - 0.45 * city_top.w), snow);
+	pool *= 1.0 - snow;
 	pool *= smoothstep(0.05, 0.5, city_wet + 0.4 * g.r - 0.35);
 	float near = smoothstep(26.0, 6.0, far) * step(0.02, city_rain);
 	c *= 1.0 + 1.1 * city_top.w + 0.5 * (1.0 - city_wet);
@@ -46,7 +50,8 @@ void fragment() {
 	up *= 0.2 * mirror_on;
 	float f = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 2.2);
 	ALBEDO = c * mix(1.0, 0.45, pool);
-	ROUGHNESS = mix(0.55, 0.12, pool);
+	up *= 1.0 - 0.85 * snow;
+	ROUGHNESS = mix(mix(0.55, 0.95, snow), 0.12, pool);
 	NORMAL = normalize(NORMAL + mat3(VIEW_MATRIX) * vec3(rough_n.x * 0.5 + n.x * 0.5, 0.0, rough_n.y * 0.5 + n.y * 0.5));
 	vec3 shine;
 	EMISSION = ALBEDO * lamps(world, vec3(0.0, 1.0, 0.0), vec3(0.0, 1.0, 0.0), 1.0, shine) + up * mix(mix(0.17, 0.30, city_wet), 0.78, pool) * (1.0 - 0.45 * city_top.w * (1.0 - pool)) * (0.45 + 0.65 * f);

@@ -166,6 +166,27 @@
   ],
   "level4": [
    "I had a small window up there, and every evening I looked down and picked out one light, and hoped they had had supper. I think it may have been yours."
+  ],
+  "spring": [
+   "In spring the yeast gets ideas. I let it."
+  ],
+  "summer": [
+   "In summer one bakes at night and sleeps by the window. Both taste good."
+  ],
+  "autumn": [
+   "Autumn is a whole season that smells of crust."
+  ],
+  "winter": [
+   "Snow on the roof, oven on. If somebody asks me what happiness is, I point."
+  ],
+  "feast_table": [
+   "I have waited all year for a table that is long enough. Sit. Sit! There is a second end."
+  ],
+  "feast_letters": [
+   "Somebody wrote that my bread tastes like being picked up from school. I had to go and knead something."
+  ],
+  "feast_swap": [
+   "I have put out my tea trolley. I have walked past it six times. It looks happy there. All right. All right."
   ]
  },
  "gifts": {
@@ -208,5 +229,11 @@
   "My first oven stood on a space station. {game}. It is where I come from. Every planet brings new flour. Would you like a slice of it?",
   "You want to know where I come from? {game}. Nobody shoots at anybody there. They are far too full. Shall I show you?",
   "If you like the smell of this street at five, you would like where I come from. It is called {game}. Shall I put it on your plate?"
+ ],
+ "moment": [
+  "The dough has to rest for an hour. So do I. Come, we will rest next to each other.",
+  "Somebody should sit here and have a piece of something. I thought of us.",
+  "No hurry. There is a place I go to when the oven is full. Sit down.",
+  "I brought nothing today but time. It is fresh."
  ]
 }

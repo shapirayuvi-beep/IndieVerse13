@@ -5,6 +5,7 @@ uniform sampler3D lamp_warm : filter_linear, repeat_disable;
 uniform sampler3D lamp_way : filter_linear, repeat_disable;
 uniform vec3 lamp_from = vec3(0.0);
 uniform vec3 lamp_size = vec3(1.0);
+#include "res://neon/shaders/snow.gdshaderinc"
 global uniform float city_neon;            // how strongly the signs burn, 0 to 1
 global uniform float city_windows;         // the same for lamps and windows
 global uniform float city_wet;             // 0 dry ground, 1 puddles
@@ -16,6 +17,15 @@ global uniform vec4 city_top;              // the sky above. w: how much of it i
 global uniform vec4 city_fall;             // what falls from the sky into the streets, by day
 global uniform vec4 city_sun;              // the sun, colour times strength
 global uniform vec4 city_sun_way;          // where it stands. w: a clock of our own, in seconds
+
+// how much snow lies here: only on what looks up and sees the sky. bumps: 0 to 1, from a picture
+float snow_on(vec3 at, float up, float bumps) {
+	if (city_snow.x < 0.01 || up < 0.35) return 0.0;
+	float open = texture(lamp_way, (at + vec3(0.0, 0.3, 0.0) - lamp_from) / lamp_size).a;
+	float much = city_snow.x * smoothstep(0.10, 0.34, open) * smoothstep(0.35, 0.8, up);
+	return smoothstep(0.42, 0.62, much + 0.35 * (bumps - 0.5));
+}
+const vec3 SNOW = vec3(0.34, 0.38, 0.50);
 
 // what falls on a face that looks along n (all in the world); shine: what a smooth face gives back
 vec3 lamps(vec3 at, vec3 n, vec3 view, float rough, out vec3 shine) {

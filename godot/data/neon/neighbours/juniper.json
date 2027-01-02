@@ -143,6 +143,27 @@
   ],
   "level4": [
    "When I shut the old shop I thought that was that. And then you came in, and sat down as if it had never been shut. Thank you, dear."
+  ],
+  "spring": [
+   "Spring wants mint, dear. It always has. I only carry the cups."
+  ],
+  "summer": [
+   "In summer I leave the pot in the window and the sun does the rest."
+  ],
+  "autumn": [
+   "In autumn everything I make turns the colour of the street. I do not do it on purpose, dear."
+  ],
+  "winter": [
+   "When it snows, people hold the cup with both hands. I could watch that for hours."
+  ],
+  "feast_table": [
+   "Look at them, dear. Nobody has asked for the bill. There is none, but nobody has even asked."
+  ],
+  "feast_letters": [
+   "Somebody wrote that the bell on my door sounds like 'oh, good'. I have been opening and closing it all morning."
+  ],
+  "feast_swap": [
+   "I put the lava lamp out, dear. It and the kettle have said goodbye. There was steam."
   ]
  },
  "gifts": {
@@ -185,5 +206,11 @@
   "You ask where the cups are from? They are from where I come from, dear. It is called {game}. A tiny shop, and boats in the morning. Would you like to see?",
   "I still hear the harbour bell sometimes. {game}, that is where I come from. Nobody hurries there. Shall I pour you a look at it?",
   "Each morning smells different in {game}, dear, because each boat brings other leaves. That is where I come from. May I show you?"
+ ],
+ "moment": [
+  "I have turned the kettle down, dear. Come along before it notices.",
+  "You look like somebody who could do with a place to put their eyes, dear. I know one.",
+  "There is a pause in every evening, dear. It is just here. Mind the step.",
+  "I do not want to talk, dear, and I want to do it with you."
  ]
 }

@@ -28,6 +28,7 @@ var tune: String = ""                   ## the record that lies on, "quiet", or 
 var _rooms: Array[MeshInstance3D] = []
 var _garden: Array[MeshInstance3D] = []
 var _rain: MultiMeshInstance3D
+var _snow: MultiMeshInstance3D
 var _nodes: Array[Node3D] = []          ## for every thing its node, in the same order
 var _walls: Dictionary[String, Array] = {"down": [], "up": []}       ## what our things added to the two maps
 var _acts: Array[Place.Act] = []
@@ -545,6 +546,7 @@ func _stars() -> void:
 	city._look_in()
 	city.eye.jump(city.who.position)
 	await g.tell_of("telescope")
+	await g.page(SkyPage.new(g.life, g.sounds))
 	city.shot = []
 	city._look_in()
 	city.eye.jump(city.who.position)
@@ -644,8 +646,9 @@ func live(dt: float) -> void:
 		near[i].light_energy = move_toward(near[i].light_energy, 1.25 if i < LAMPS else 0.0, dt * 4.0 if dt > 0.0 else 9.0)
 
 
-func rain(much: float) -> void:
+func rain(much: float, snow: float) -> void:
 	_rain.visible = much > 0.02
+	_snow.visible = snow > 0.02
 
 
 func _drops() -> void:
@@ -664,6 +667,9 @@ func _drops() -> void:
 	_rain.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_rain.visible = false
 	add_child(_rain)
+	_snow = Street.snow(Rect2(9.0, -14.0, 12.0, 22.0), 420, NeonMap.FLOOR_ROOF)
+	_snow.visible = false
+	add_child(_snow)
 
 
 # ------------------------------------------------------------------ pictures of all pieces, taken once when the page is first opened

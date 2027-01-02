@@ -22,6 +22,7 @@
 	"_what": "at: x, y, z of the middle. high: metres. looks: where it faces in degrees (0 towards us). words go across, or down when down is true. glow: how strong",
 	"signs": [
 		{"picture": "stick", "at": [-3.5, 6.1, 9.0], "high": 2.4, "looks": 0},
+		{"words": "ARCHIVE", "ink": "c", "at": [-8.5, 2.95, -18.8], "high": 0.42, "looks": 90, "glow": 1.2},
 		{"words": "ARCADE", "ink": "p", "at": [-3.93, 3.42, 7.7], "high": 0.62, "looks": 90, "glow": 1.25},
 		{"picture": "bowl", "at": [-3.45, 5.6, 2.4], "high": 1.9, "looks": 0},
 		{"words": "NOODLES", "ink": "a", "down": true, "at": [-3.75, 7.2, -2.9], "high": 5.2, "looks": 0},

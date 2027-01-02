@@ -96,6 +96,18 @@ city_sun={
 "type": "vec4",
 "value": Vector4(0, 0, 0, 0)
 }
+city_snow={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+city_leaf_a={
+"type": "vec4",
+"value": Vector4(0.4, 0.03, 0.2, 0)
+}
+city_leaf_b={
+"type": "vec4",
+"value": Vector4(1, 0.3, 0.6, 0)
+}
 city_sun_way={
 "type": "vec4",
 "value": Vector4(0, 1, 0, 0)

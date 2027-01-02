@@ -11,26 +11,25 @@ func _init(t: SceneTree, c: Callable) -> void:
 	check = c
 
 
-func run() -> void:
-	_hours()
-	_ground()
-	_looks()
-	_skies()
-	_a_life()
-	_files()
-	_own_games()
-	_a_fifth()
-	_make_way()
-	_a_day()
-	_all_open()
-	_finds()
-	_the_cat()
-	_the_air()
-	_the_shops()
-	_the_house()
-	_hops()
+## part: nothing for everything; one, two, three: a third of it, to run them side by side
+func run(part: PackedStringArray = []) -> void:
+	for k: String in PARTS:
+		if Array(PARTS.keys()).any(func(q: String) -> bool: return q in part) and k not in part:
+			continue
+		for f: Callable in PARTS[k].map(func(n: String) -> Callable: return Callable(self, n)):
+			var t: int = Time.get_ticks_msec()
+			f.call()
+			if "time" in part:
+				print("  %s: %d ms" % [f.get_method(), Time.get_ticks_msec() - t])
 	Cast.use(Cast.HEARTH)
 	Words.use("")
+
+
+const PARTS: Dictionary[String, Array] = {
+	"one": ["_hours", "_ground", "_looks", "_skies", "_seasons", "_feasts", "_a_life", "_files"],
+	"two": ["_a_year", "_the_sky", "_a_moment", "_celebrating", "_own_games", "_a_fifth", "_make_way", "_a_day", "_all_open", "_finds", "_the_cat", "_the_air"],
+	"three": ["_the_shops", "_the_house", "_hops"],
+}
 
 
 func _hours() -> void:
@@ -122,19 +121,25 @@ func _looks() -> void:
 func _skies() -> void:
 	var sum: int = 0
 	var many: Dictionary = {}
-	for k: String in NeonWorld.WEATHER:
-		sum += int(NeonWorld.WEATHER[k][3])
+	var all: Dictionary = Season.WEATHER[0]
+	Words.use("res://data/neon/text")
+	for t: Dictionary in Season.WEATHER:
+		sum = 0
+		for k: String in t:
+			sum += int(t[k][3])
+			check.call(Words.table().has("sky." + k), "the weather %s has a name" % k)
+		check.call(sum == 100, "the weather of a season is whole: %d" % sum)
 	for i: int in 4000:
-		var k: String = Weather.kind(7, i, NeonWorld.WEATHER)
+		var k: String = Weather.kind(7, i, all)
 		many[k] = int(many.get(k, 0)) + 1
-	check.call(sum == 100 and NeonWorld.WEATHER.keys().all(func(k: String) -> bool: return absf(many[k] / 40.0 - float(NeonWorld.WEATHER[k][3])) < 2.5), "weather as often as it should be: %s" % [many])
+	check.call(sum == 100 and all.keys().all(func(k: String) -> bool: return absf(many[k] / 40.0 - float(all[k][3])) < 2.5), "weather as often as it should be: %s" % [many])
 	var c: Clock = Clock.new()
 	var worst: float = 0.0
 	var last: float = -1.0
 	var most: float = 0.0
 	for i: int in 6 * 24 * 60:
 		c.now = func() -> float: return 20000.0 * 86400.0 + i * 60.0
-		var f: float = Weather.fog(7, c, NeonWorld.WEATHER)
+		var f: float = Weather.fog(7, c, Season.WEATHER[3])
 		worst = maxf(worst, 0.0 if last < 0.0 else absf(f - last))
 		most = maxf(most, f)
 		last = f
@@ -142,6 +147,127 @@ func _skies() -> void:
 
 
 ## the whole game on this stage: begin, save, open, a night that passes while we talk. Never near the village
+func _at(date: String, hour: int = 12) -> float:
+	return float(Time.get_unix_time_from_datetime_string("%sT%02d:00:00" % [date, hour]))
+
+
+func _seasons() -> void:
+	for t: Array in [["2027-04-01", "spring"], ["2027-07-15", "summer"], ["2027-10-02", "autumn"], ["2027-01-02", "winter"], ["2027-12-31", "winter"]]:
+		var w: Array[float] = Season.weights(_at(t[0]))
+		check.call(Season.name_of(w) == t[1] and w.max() > 0.99, "%s is %s: %s" % [t[0], t[1], w])
+		check.call(Season.name_of(Season.weights(_at(t[0]), true)) == Season.NAMES[(Season.NAMES.find(t[1]) + 2) % 4], "and the other half of the world has the opposite")
+		check.call(Season.name_of(Season.weights(_at(t[0]), false, "autumn")) == "autumn", "whoever has chosen stays there")
+	var was: Array[float] = Season.weights(_at("2027-01-01", 0))
+	var worst: float = 0.0
+	for h: int in range(3, 366 * 24, 3):
+		var w: Array[float] = Season.weights(_at("2027-01-01", 0) + h * 3600.0)
+		for i: int in 4:
+			worst = maxf(worst, absf(w[i] - was[i]))
+		worst = maxf(worst, absf(w[0] + w[1] + w[2] + w[3] - 1.0))
+		was = w
+	check.call(worst < 0.03, "one season flows into the next: %f" % worst)
+	var back: int = 0
+	for i: int in range(1, 241):
+		for d: float in [-1.1, 1.1]:
+			back += int(Season.light_hour(i / 10.0, d) < Season.light_hour((i - 1) / 10.0, d))
+	check.call(back == 0 and absf(Season.light_hour(24.0, 1.1) - 24.0) < 0.01 and Season.light_hour(18.0, 1.1) > 18.9 and Season.light_hour(6.5, 1.1) < 5.6 and Season.light_hour(0.0, 1.1) == 0.0, "in winter it is dark sooner, and no hour runs backwards: %d" % back)
+
+
+func _feasts() -> void:
+	var days: Dictionary = {}
+	for i: int in 365:
+		var d: int = floori(_at("2027-01-01") / 86400.0) + i
+		var id: String = Feasts.of_day(d)
+		if id != "":
+			days[id] = (days.get(id, []) as Array) + [d]
+	check.call(days.size() == Feasts.rows().size() and days.values().all(func(a: Array) -> bool: return a.size() == 2 and a[1] == a[0] + 1), "every festival comes once in a year, for two days: %s" % [days])
+	check.call(Feasts.of_day(floori(_at("2027-01-02") / 86400.0)) == "table" and Feasts.of_day(floori(_at("2027-01-01") / 86400.0)) == "", "the long table stands on the first Saturday of January")
+	var l: Life = _life()
+	l.day = floori(_at("2027-06-15") / 86400.0)
+	check.call(Feasts.today(l) == "", "nothing in the middle of June")
+	Feasts.choose(l, "letters")
+	check.call(Feasts.today(l) == "letters", "but one celebrates whenever one likes")
+	l.day += 1
+	check.call(Feasts.today(l) == "", "and the next day it is over")
+	l.me["kind"] = "rabbit"
+	var who: Dictionary = {}
+	for i: int in Feasts.one("letters")["letters"].size():
+		l.day += 1
+		var three: PackedStringArray = Feasts.three(l)
+		who[Feasts.letter(l)["from"]] = true
+		check.call(three.size() == 3 and Feasts.letter(l)["from"] in three and three[0] != three[1] and three[1] != three[2], "three to guess from: %s" % three)
+	check.call(who.size() == Feasts.one("letters")["letters"].size() and l.me["kind"] == "rabbit", "everybody writes before anybody writes twice, and we stay who we are")
+	Cast.use("res://data/neon/neighbours")
+	for id: String in Cast.all():
+		check.call(Feasts.one("table")["dishes"].has(id) and Feasts.one("letters")["letters"].has(id), id + " has a dish and a letter")
+		var q: Dictionary = Cast.one(id)
+		check.call((q.get("moment", []) as Array).size() == 4 and ["spring", "summer", "autumn", "winter", "feast_table", "feast_letters", "feast_swap"].all(func(k: String) -> bool: return (q["chat"] as Dictionary).has(k)), id + " has something to say about every season and festival")
+	var pieces: Array = (JSON.parse_string(FileAccess.get_file_as_string("res://data/neon/furniture.json"))["rows"] as Array).map(func(r: Dictionary) -> String: return r["id"])
+	for id: String in Feasts.one("swap")["boxes"]:
+		check.call(id in Cast.all() and Feasts.one("swap")["boxes"][id][0] in pieces, id + " gives a piece away")
+
+
+## a year of mornings: nothing comes back too soon, nobody is asked twice, and it can be saved in between
+func _a_year() -> void:
+	Cast.use("res://data/neon/neighbours")
+	var l: Life = _life()
+	var places: Array = []
+	var hosts: Array = []
+	var lines: Dictionary = {}
+	var asked: Dictionary = {}
+	var early: int = 0
+	var twice: int = 0
+	var again: int = 0
+	var start: int = floori(_at("2027-01-02") / 86400.0)
+	for i: int in 365:
+		l.day = start + i
+		l.finder.today = l.day
+		var m: Dictionary = Moments.today(l)
+		again += int(Moments.today(l) != m)
+		early += int(m["place"] in places.slice(-Moments.PLACES))
+		twice += int(not hosts.is_empty() and hosts[-1] == m["host"])
+		var line: String = "%s:%d" % [m["host"], m["line"]]
+		early += int(lines.has(line) and i - int(lines[line]) < 14)
+		lines[line] = i
+		again += int(m["ask"] and asked.has(m["game"]))
+		if i % 5 != 3:                       # some days we are not there
+			if m["ask"] and i % 7 != 5:
+				asked[m["game"]] = true
+				l.finder.answer(m["game"], "wish" if i % 2 == 0 else "no")
+			Moments.lived(l, m, 0, "", "")
+		places.append(m["place"])
+		hosts.append(m["host"])
+		if i % 60 == 30:
+			l = Life.from_dict(JSON.parse_string(JSON.stringify(l.to_dict())))
+			again += int(Moments.today(l)["place"] != m["place"])
+	check.call(early == 0 and twice == 0 and again == 0, "no place within %d days, no line within 14, nobody two days in a row, no game asked about twice: %d, %d, %d" % [Moments.PLACES, early, twice, again])
+	check.call(asked.size() >= 20, "and nearly every game had its day: %d" % asked.size())
+	check.call(Moments.book(l)["wait"].size() <= Moments.WAIT and Moments.book(l)["cards"].size() + Moments.book(l)["wait"].size() >= 364, "none was lost")
+	var many: Dictionary = {}
+	for h: String in hosts:
+		many[h] = int(many.get(h, 0)) + 1
+	check.call(many.size() == Cast.all().size() and many.values().min() >= 12, "everybody has their turn: %s" % many)
+
+
+## every answer is a star, and when one is put out nobody remembers it
+func _the_sky() -> void:
+	var f: Finder = _life().finder
+	var id: String = f.catalog.games.keys()[0]
+	var g: String = f.catalog.games[id]["genre"]
+	var was: float = f.memory["taste"].get(g, 0.0)
+	f.today = 77
+	f.answer(id, "wish")
+	f.answer(id, "no")
+	check.call(f.stars()[id]["how"] == "no" and int(f.stars()[id]["day"]) == 77 and f.stars().size() == 1, "the last answer counts, one star for each game")
+	f.put_out(id)
+	check.call(absf(float(f.memory["taste"].get(g, 0.0)) - was) < 0.001 and f.stars().is_empty() and id not in f.memory["wish"] and id not in f.memory["passed"], "put out, and nothing of it is left")
+	for i: int in 60:                          # up to the edge, where the taste goes no further
+		f.answer(f.catalog.games.keys()[i % 12], "wish" if i % 5 else "no")
+	for s: String in f.stars():
+		f.put_out(s)
+	check.call(f.memory["taste"].values().all(func(v: float) -> bool: return absf(v) < 0.001), "a whole sky put out is no taste at all: %s" % [f.memory["taste"]])
+
+
 func _a_life() -> void:
 	var village: String = "user://test_village"
 	DirAccess.make_dir_recursive_absolute(village)
@@ -225,8 +351,8 @@ func _words() -> void:
 
 
 const HERE: String = "res://data/neon/neighbours"
-const ALL: Array = ["astra", "bix", "clover", "crease", "crumb", "ember", "heron", "juniper", "oswin", "pixel", "tock"]
-const FROM: Dictionary = {"pixel": "rookruin", "heron": "saltwind", "oswin": "moths", "ember": "snowdrop", "bix": "hopcomet", "juniper": "teacup", "tock": "clockgarden", "clover": "rabbit", "crease": "foldlight", "crumb": "ring9", "astra": "tangram"}
+const ALL: Array = ["astra", "bix", "clover", "crease", "crumb", "ember", "heron", "inkling", "juniper", "oswin", "pane", "pixel", "tock"]
+const FROM: Dictionary = {"pixel": "rookruin", "heron": "saltwind", "oswin": "moths", "ember": "snowdrop", "bix": "hopcomet", "juniper": "teacup", "tock": "clockgarden", "clover": "rabbit", "crease": "foldlight", "crumb": "ring9", "astra": "tangram", "pane": "mirrorlane", "inkling": "paperskies"}
 
 
 ## who lives here: the files alone
@@ -236,7 +362,7 @@ func _files() -> void:
 	Cast.use(Cast.HEARTH)
 	var much: int = DataCheck.lines(Cast.one("heron")).size()
 	Cast.use(HERE)
-	check.call(Cast.all() == PackedStringArray(ALL), "eleven live here: %s" % [Cast.all()])
+	check.call(Cast.all() == PackedStringArray(ALL), "thirteen live here: %s" % [Cast.all()])
 	var no: RegEx = RegEx.create_from_string("(?i)\\b(meadow|forest|sea|tent|ship|campfire)s?\\b")
 	for id: String in Cast.all():
 		var all: PackedStringArray = DataCheck.lines(Cast.one(id))
@@ -262,6 +388,63 @@ func _dice(n: int) -> RandomNumberGenerator:
 	var d: RandomNumberGenerator = RandomNumberGenerator.new()
 	d.seed = n
 	return d
+
+
+## every place of a moment: both stand somewhere, and one can get up again
+func _a_moment() -> void:
+	var g: Game = _game(15.0)
+	var city: NeonWorld = g.world
+	for id: String in Moments.rows():
+		var r: Dictionary = Moments.rows()[id]
+		var up: bool = int(r["up"]) == 1
+		var m: LandMap = city.loft if up else city.map
+		var us: Vector2 = Vector2(r["us"][0], r["us"][1])
+		var them: Vector2 = Vector2(r["them"][0], r["them"][1])
+		check.call(us.distance_to(them) > 0.6, "%s: not in each other" % id)
+		check.call(m.ground(us, 0.05) and m.ground(them, 0.05), "%s: on the ground" % id)
+		var b: Vector2 = NeonMoment._beside(us, m, null if up else city.paths)
+		check.call(m.step(b, Vector2(0.06, 0.0), Traveller.WIDE) != b or m.step(b, Vector2(-0.06, 0.0), Traveller.WIDE) != b, "%s: one gets away again from %s" % [id, b])
+		if not up:
+			check.call(b != us and NeonMoment.DOORS.any(func(d: Vector2) -> bool: return city.paths.can_reach(d, b)), "%s: and home: %s" % [id, b])
+		check.call((r["answers"] as Array).size() == (r["replies"] as Array).size() and (r["answers"] as Array).size() >= 2, "%s: every answer is answered" % id)
+		check.call(Words.t("place." + id) != "place." + id, "%s has a name" % id)
+	var host: String = city.scene.of_today()["host"]
+	check.call(g.company._ways(host).has("show") and g.company.folks.keys().filter(func(q: String) -> bool: return g.company._ways(q).has("show")).size() == 1, "one of them has something to show: " + host)
+	for id: String in g.company.folks:
+		var n: Neighbour = g.company.folks[id]
+		if not n.inside:
+			check.call(city.scene._before(n).distance_to(n.at) < 2.6, "the compass finds a place before %s" % id)
+	for game: String in g.life.finder.catalog.games:
+		check.call(g.company.folks.has(city.scene._who_tells(game)), "somebody tells of " + game)
+	_away(g)
+
+
+## the festivals in the real street: everybody comes, nobody stands in anybody, one can do something, and afterwards the street is as before
+func _celebrating() -> void:
+	var g: Game = _game(15.0)
+	var city: NeonWorld = g.world
+	var walls: int = city.map.walls.size()
+	var acts: int = city.acts.size()
+	for what: String in ["table", "letters", "swap", ""]:
+		city.party.celebrate(what)
+		if what == "":
+			check.call(city.map.walls.size() == walls and city.acts.size() == acts and city.party.where("heron", 15.0).is_empty(), "the street is as it was")
+			break
+		var at: Dictionary = {}
+		for id: String in Cast.all():
+			var w: Array = city.where(id, 15.0, false)
+			if (w[0] as String).begins_with("feast_"):
+				at[id] = NeonWorld.SPOTS["%s_%s" % [w[0], id]][0]
+				check.call(city.map.ground(at[id], 0.05), "%s: %s stands on something" % [what, id])
+				check.call(not (city.where(id, 23.5, false)[0] as String).begins_with("feast_"), "%s: %s goes home at night" % [what, id])
+		check.call(at.size() == {"table": 13, "letters": 7, "swap": 8}[what], "%s: who comes: %d" % [what, at.size()])
+		for a: String in at:
+			for b: String in at:
+				check.call(a >= b or (at[a] as Vector2).distance_to(at[b]) > 0.65, "%s: %s and %s have room" % [what, a, b])
+		check.call(city.acts.size() > acts, "%s: one can take part" % what)
+		for p: Vector2 in [Vector2(0, 10.5), Vector2(0, -27.4), Vector2(-3.2, 1.3), Vector2(0, -13.6), NeonMap.ARCH_DOOR]:
+			check.call(city.paths.can_reach(NeonMap.DOOR, p), "%s: nothing is shut off: %s" % [what, p])
+	_away(g)
 
 
 ## each speaks only of the game they come from

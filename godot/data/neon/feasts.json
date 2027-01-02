@@ -1,0 +1,200 @@
+{
+ "about": "Festivals of our own. dishes: name and what they say about it; boxes: piece of furniture, colour, why they pass it on; letters: what they write to us and what gives them away",
+ "rows": [
+  {
+   "id": "table",
+   "month": 1,
+   "name": "The Long Table",
+   "when": "the first Saturday in January, and the Sunday",
+   "about": "A table as long as the street. Everybody brings one dish, and nobody is asked how they made it unless they look as if they wanted to be.",
+   "dishes": {
+    "astra": [
+     "Seven dumplings",
+     "Seven shapes, one filling. They fit together on the plate. One feels bad for a second, and then one does not."
+    ],
+    "bix": [
+     "Bouncing jelly",
+     "It is on the table. It is off the table. It is on the table."
+    ],
+    "clover": [
+     "Carrots that glow",
+     "Roasted, with honey. You will be able to read in the dark until about Tuesday."
+    ],
+    "crease": [
+     "Folded pancakes",
+     "A pancake crane, a pancake boat, and a pancake that is only a pancake, for contrast."
+    ],
+    "crumb": [
+     "The long bread",
+     "It had to be baked round two corners. It tastes of both."
+    ],
+    "ember": [
+     "Baked apples",
+     "They have been lying next to the core since morning, little one. They are mostly patience."
+    ],
+    "heron": [
+     "List soup",
+     "Everything that was on the list is in the soup. Including, by mistake, a corner of the list."
+    ],
+    "inkling": [
+     "Black rice, white rice",
+     "Together they spell something, if you start at the right end. It says 'eat'."
+    ],
+    "juniper": [
+     "Pear tea in a bowl",
+     "Not soup, dear. Tea that wanted to sit down with the others."
+    ],
+    "oswin": [
+     "Half a pie",
+     "There was a whole one. I had a thought on the way here, and it was a long one."
+    ],
+    "pane": [
+     "Glass noodles",
+     "You can see right through them, and what you see is the plate, and it is a very good plate."
+    ],
+    "pixel": [
+     "Square potatoes",
+     "Sixty-four of them, on a board. Every time you take one, I bow."
+    ],
+    "tock": [
+     "Clockwork biscuits",
+     "Baked for eleven minutes, and not for twelve. Click."
+    ]
+   }
+  },
+  {
+   "id": "letters",
+   "month": 2,
+   "name": "Letters Without Names",
+   "when": "the first Saturday in February, and the Sunday",
+   "about": "Write something kind to anybody and do not sign it. And open the one that is there for you.",
+   "letters": {
+    "astra": [
+     "You always push the chair back in. The chairs have noticed. I have noticed, too.",
+     "It smells faintly of wood glue."
+    ],
+    "bix": [
+     "I saw you trip and laugh. That was the best thing that happened all week! All week!",
+     "The letter has been folded into a ball, and unfolded again."
+    ],
+    "clover": [
+     "You were in nobody's way, and then you held the door. I was past before I could say it. So: thank you.",
+     "There is a small carrot-coloured paw print in the corner."
+    ],
+    "crease": [
+     "When you listen, people get a little straighter. I do not think that you know.",
+     "The envelope is the letter. You find that out at the third attempt."
+    ],
+    "crumb": [
+     "You look like somebody who should have the end piece. The crunchy one. I mean it kindly, and I mean it every day.",
+     "There are crumbs in it. Good ones."
+    ],
+    "ember": [
+     "The lamps burn a little better when you have gone past. I have looked after them for a long time. I would know.",
+     "The paper is warm, and one edge is slightly brown."
+    ],
+    "heron": [
+     "1. You came. 2. You stayed. 3. It is better now. That is the whole list.",
+     "It is numbered."
+    ],
+    "inkling": [
+     "I had drawn this street without you. Then you walked into it, and I did not have to rub out a single line.",
+     "The letters move a little when you are not looking."
+    ],
+    "juniper": [
+     "You once asked how I was, and then you waited for the answer. People forget the second part, dear.",
+     "There is a ring on it, from a cup."
+    ],
+    "oswin": [
+     "I began a thought about you last Thursday. It is a good one. I will tell you when I",
+     "It stops there. There is a feather in the envelope."
+    ],
+    "pane": [
+     "If you were a book I would put you where one can reach you without a ladder.",
+     "The handwriting is so clear that you can see the other side through it."
+    ],
+    "pixel": [
+     "I would trust you with the key. If I had it. I do not have it. Do you, by chance? Forgive me.",
+     "Every letter has been written in a small square."
+    ],
+    "tock": [
+     "I have measured it: the day is longer when you are in it. Not slower. Longer. Click.",
+     "It has been posted at exactly nine."
+    ]
+   },
+   "begin": [
+    "I have wanted to say this for a while.",
+    "You do not know who this is, and that is the best part.",
+    "Just a small thing, and it is true.",
+    "Please read this on a day that could be better."
+   ],
+   "middle": [
+    "The street is friendlier since you stand in it.",
+    "I hear you laughing sometimes, and then I walk more slowly.",
+    "You do a great many small things that nobody mentions. I am mentioning them.",
+    "When you are not there, somebody always asks where you are."
+   ],
+   "end": [
+    "Stay just as odd as you are.",
+    "That was all. It is quite a lot, I think.",
+    "With a wave from across the street.",
+    "Do not look for me. Look at the lamps, they are in on it."
+   ],
+   "thanks": [
+    "Somebody has written to me. Without a name! I have read it eleven times. Do not tell anyone.",
+    "I got a letter. It was so kind that I looked at the address twice.",
+    "Whoever wrote to me: I have put it where I keep the good things.",
+    "Do you know who writes letters like that? No? Then I shall just have to be nice to everybody."
+   ]
+  },
+  {
+   "id": "swap",
+   "month": 3,
+   "name": "The Great Unpacking",
+   "when": "the first Saturday in March, and the Sunday",
+   "about": "Everybody puts a box before their door with something they have loved long enough. Take what you like.",
+   "boxes": {
+    "astra": [
+     "eggchair",
+     5,
+     "The first egg chair. The one before I knew how. It is the most comfortable of all, and I cannot explain it."
+    ],
+    "bix": [
+     "beanbag",
+     1,
+     "I have jumped on it four thousand times. It is now EXACTLY right."
+    ],
+    "clover": [
+     "roundrug",
+     3,
+     "It used to lie where I land. Now I land somewhere else."
+    ],
+    "crumb": [
+     "teatrolley",
+     0,
+     "It has carried every loaf I was ever proud of. It should have somebody new to be proud with."
+    ],
+    "heron": [
+     "globe",
+     5,
+     "I have drawn in everything that was missing. Now it is somebody else's turn to find mistakes."
+    ],
+    "juniper": [
+     "lavalamp",
+     7,
+     "It bubbles more slowly than the kettle, dear. It taught the kettle manners."
+    ],
+    "oswin": [
+     "lantern",
+     3,
+     "It has been awake with me. It deserves somebody who goes to bed."
+    ],
+    "tock": [
+     "radio",
+     4,
+     "It plays one station, and the station is called 'nearly'. I have mended it. It was not broken."
+    ]
+   }
+  }
+ ]
+}

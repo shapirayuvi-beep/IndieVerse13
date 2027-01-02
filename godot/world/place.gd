@@ -274,8 +274,52 @@ func cast() -> String:
 	return "res://data/neighbours"
 
 
+## has somebody something to show us today? And then they do
+func wants_to_show(_id: String) -> bool:
+	return false
+
+
+func show_us(_id: String) -> void:
+	pass
+
+
+## the book that J opens, when this place has one of its own
+func journal(_g: Game) -> bool:
+	return false
+
+
 ## the key for setting up furniture
 func arrange(_g: Game) -> void:
+	pass
+
+
+## where somebody is now and what they do there: [place, movement]. By their own day, or because something is going on
+func where(id: String, at_hour: float, rain: bool) -> Array:
+	return Cast.now(id, at_hour, rain)
+
+
+## what is going on in the street, or ""
+func feast() -> String:
+	return ""
+
+
+## the season people speak of, or ""
+func season_name() -> String:
+	return ""
+
+
+## something they must tell us before anything else, or ""
+func news(_l: Life, _id: String, _dice: RandomNumberGenerator) -> String:
+	return ""
+
+
+## how somebody gets from one place to another
+func way(from: Vector2, to: Vector2) -> PackedVector2Array:
+	return paths.way(from, to)
+
+
+## which day it is: season, festival
+func today(_l: Life) -> void:
 	pass
 
 

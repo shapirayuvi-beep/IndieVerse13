@@ -17,6 +17,12 @@ const BACK_DOOR: Vector2 = Vector2(14.05, -16.6)         ## the round door in th
 const BACK_DOOR_IN: Vector2 = Vector2(12.3, -9.75)
 const ROOF_STAIRS: Vector2 = Vector2(13.4, -0.75)
 const ROOF_DOOR: Vector2 = Vector2(13.4, -2.05)
+## the Archive on the other side of the square (tools/neon_archive.py): wings, hall, water, and the two ways between them
+const HALLS: Array[Rect2] = [Rect2(-13.55, -9.95, 3.15, 7.8), Rect2(-14.8, -17.95, 4.4, 7.9), Rect2(-13.15, -25.85, 2.75, 7.8), Rect2(-13.05, -10.5, 2.65, 1.0), Rect2(-13.05, -18.5, 2.65, 1.0)]
+const PASSAGE: Rect2 = Rect2(-10.9, -19.4, 2.75, 1.2)       ## neighbours walk through its round door, we press a key
+const ARCH_DOOR: Vector2 = Vector2(-7.95, -18.8)
+const ARCH_DOOR_IN: Vector2 = Vector2(-10.95, -18.8)
+const WEST: float = -9.95               ## further left than this is the Archive
 const LOFT: Rect2 = Rect2(11.95, -20.3, 2.6, 4.55)
 const DOOR: Vector2 = Vector2(8.05, -15.7)              ## on the step before the door
 const DOOR_IN: Vector2 = Vector2(9.65, -15.72)
@@ -37,6 +43,7 @@ const WET: float = -1.75                ## and the water before it
 ## three shops that are open to the street: one walks in from the pavement
 const SHOPS: Dictionary[String, Rect2] = {"arcade": Rect2(-9.85, 4.2, 5.45, 7.0), "potion": Rect2(-9.65, -10.4, 5.25, 6.6), "repair": Rect2(4.4, -10.4, 4.25, 7.0)}
 
+static var WEST_SIDE: Array[Rect2] = OPEN + HALLS + ([PASSAGE] as Array[Rect2])
 const INSIDE: Array[Rect2] = [HOUSE, ROOMS]
 const ABOVE: Array[Rect2] = [LOFT, GARDEN]
 
@@ -76,6 +83,10 @@ func _init() -> void:
 		walls.append(Rect2(12.03, -10.3 + ROOM_LONG * (i + 1) - 0.13, 2.9, 0.26))
 	walls.append_array([Rect2(14.42, -9.4, 0.5, 4.85), Rect2(13.95, -8.35, 0.95, 2.2), Rect2(14.0, -3.85, 0.9, 2.9), Rect2(12.25, -4.3, 1.4, 0.72), Rect2(13.9, -0.85, 1.0, 2.1), Rect2(13.2, 0.72, 0.7, 0.8), Rect2(14.18, 2.0, 0.7, 5.1)])
 	stops.append(Vector3(14.35, -9.78, 0.3))
+	# the Archive: counter, ladder, the two long seats
+	walls.append_array([Rect2(-13.35, -16.25, 0.8, 2.6), Rect2(-14.75, -13.8, 0.45, 0.5), Rect2(-12.5, -23.3, 0.5, 2.3), Rect2(-12.5, -8.0, 0.5, 2.3)])
+	stops.append_array([Vector3(-11.25, -10.75, 0.25), Vector3(-11.25, -17.45, 0.25), Vector3(-13.2, -18.5, 0.3), Vector3(-11.0, -25.5, 0.3), Vector3(-12.5, -2.45, 0.35), Vector3(-13.3, -9.5, 0.3), Vector3(-11.3, -8.9, 0.25),
+			Vector3(-8.44, -17.38, 0.26), Vector3(-8.44, -20.22, 0.26), Vector3(-8.28, -16.85, 0.3), Vector3(-8.28, -20.75, 0.3)])
 	for s: Vector3 in [Vector3(0, -16, 1.8), Vector3(-5.1, -16.4, 1.4), Vector3(-3.2, 6.8, 0.15), Vector3(3.2, 0.6, 0.15), Vector3(-3.2, -7.8, 0.15), Vector3(3.2, -9.5, 0.15), Vector3(-3.9, -3.7, 0.38), Vector3(3.9, -10.4, 0.38),
 			Vector3(3.75, 8.6, 0.35), Vector3(-3.75, 11.0, 0.35), Vector3(-6.6, -20.6, 0.35), Vector3(8.35, -13.45, 0.3), Vector3(8.1, -11.4, 0.35), Vector3(8.2, -12.3, 0.35), Vector3(8.35, -16.85, 0.2), Vector3(8.35, -14.55, 0.3),
 			Vector3(-1.9, -28.0, 0.17), Vector3(5.4, -28.0, 0.17), Vector3(-7.6, -25.85, 0.12), Vector3(2.35, -25.85, 0.12), Vector3(7.7, -25.85, 0.12), Vector3(-8.0, -26.3, 0.35), Vector3(-6.9, -26.3, 0.3), Vector3(8.0, -26.3, 0.35), Vector3(6.9, -26.3, 0.3), Vector3(-7.9, -24.1, 0.42), Vector3(7.9, -24.1, 0.42), Vector3(-2.2, -23.95, 0.25), Vector3(2.2, -23.95, 0.25), Vector3(-6.9, -23.95, 0.3), Vector3(6.9, -23.95, 0.3),
@@ -87,7 +98,7 @@ func _init() -> void:
 
 
 func area() -> Rect2:
-	return Rect2(-10.0, -29.0, 25.0, 43.0)
+	return Rect2(-15.0, -29.0, 30.0, 43.0)
 
 
 func water() -> float:
@@ -97,6 +108,10 @@ func water() -> float:
 func floor_at(x: float, z: float) -> float:
 	if x > 8.9:
 		return (FLOOR_ROOF if z > -11.0 else FLOOR_UP) if up else FLOOR
+	if x < WEST:
+		return FLOOR
+	if x < -7.85 and absf(z + 18.8) < 1.45:
+		return 0.11
 	if z < -23.5:
 		return LOW if absf(x) > 1.5 else maxf(LOW, (z + 23.5) / 1.95 * -LOW)
 	if absf(x) > 4.45 and shop_at(Vector2(x, z)) != "":
@@ -154,7 +169,7 @@ func room_at(p: Vector2) -> String:
 
 ## is there ground for somebody as wide as r?
 func ground(p: Vector2, r: float) -> bool:
-	var rooms: Array[Rect2] = ABOVE if up else (INSIDE if p.x > 8.9 else OPEN)
+	var rooms: Array[Rect2] = ABOVE if up else (INSIDE if p.x > 8.9 else (WEST_SIDE if p.x < -8.0 and p.y < -1.9 else OPEN))
 	for d: Vector2 in [Vector2.ZERO, Vector2(r, 0), Vector2(-r, 0), Vector2(0, r), Vector2(0, -r)]:
 		if not rooms.any(func(q: Rect2) -> bool: return q.has_point(p + d)):
 			return false
@@ -162,4 +177,4 @@ func ground(p: Vector2, r: float) -> bool:
 
 
 func can_go(from: Vector2, to: Vector2, r: float) -> bool:
-	return ground(to, r) and super(from, to, r)
+	return ground(to, r) and not (to.x > WEST - 0.25 and to.x < -8.3 and absf(to.y + 18.8) < 1.0) and super(from, to, r)

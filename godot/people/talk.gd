@@ -32,6 +32,9 @@ static func _pools(life: Life, id: String, around: Dictionary) -> Array[String]:
 		out.append("rain")
 	elif float(around["wind"]) > 1.5:
 		out.append("wind")
+	for k: String in [around.get("season", ""), "feast_" + (around.get("feast", "") as String)]:
+		if Cast.one(id)["chat"].has(k):
+			out.append(k)
 	for t: String in life.tools:
 		out.append(t)
 	if life.person("heron")["met"] and life.person("oswin")["met"]:

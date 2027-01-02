@@ -4,8 +4,6 @@ extends Place
 
 const START: Vector2 = Vector2(0.4, 7.6)
 const CORE: Vector2 = Vector2(0.0, -16.0)
-## rain, cloud, wind, how often. It rains more here than on the meadow, and it is warm
-const WEATHER: Dictionary[String, Array] = {"clear": [0.0, 0.05, 0.8, 25], "clouds": [0.0, 0.55, 1.0, 27], "wind": [0.0, 0.35, 2.0, 5], "soft rain": [0.55, 0.8, 1.0, 30], "heavy rain": [1.0, 1.0, 1.5, 8], "fog": [0.0, 0.6, 0.5, 5]}
 ## the colours one can choose for the light of the house
 const LIGHTS: Array[Color] = [Color("ffb673"), Color("ff7eb0"), Color("6fdcff"), Color("a78bff"), Color("9be88a")]
 ## in the room: from the street through the wall that is not drawn then, from the back wall towards the window, and up on the loft. from, to, how near things may come
@@ -18,7 +16,10 @@ const SHOP_EYE: Array[float] = [0.95, 2.45, 8.0, 0.9]
 const ROOMS_EYE: Array = [Vector3(5.75, 2.5, 0.0), Vector3(12.5, 1.55, 0.0), 3.8]
 const GARDEN_EYE: Array = [Vector3(4.9, 6.75, 0.0), Vector3(12.6, 4.95, 0.0), 4.3]
 
-const NO_BONES: PackedStringArray = ["neon_ember", "neon_pip", "neon_moss"]
+## into the Archive, from the square through the wall that is not drawn then
+const ARCH_EYE: Array = [Vector3(-4.9, 2.9, 0.0), Vector3(-13.0, 1.75, 0.0), 5.1]
+
+const NO_BONES: PackedStringArray = ["neon_ember", "neon_pip", "neon_moss", "neon_inkling"]
 static var SPOTS: Dictionary[String, Array] = {
 	"keeper": [Vector2(2.1, -18.0), -46.0], "watch": [Vector2(2.8, -13.3), -20.0], "arcade": [Vector2(-3.7, 8.7), -90.0], "tree_pixel": [Vector2(-3.5, -14.6), -138.0], "tree": [Vector2(-3.95, -16.05), 73.0, -0.02],
 	"core_heron": _cushion(0), "core_pixel": _cushion(2), "core_oswin": _cushion(3), "core": _cushion(5),
@@ -30,6 +31,7 @@ static var SPOTS: Dictionary[String, Array] = {
 	"workbench": [Vector2(7.0, -8.6), -75.0], "mend": [Vector2(6.35, -4.55), 90.0],
 	# and who came later, in the street
 	"stool_crumb": [Vector2(-3.83, 2.4), -90.0, 0.22], "quay_crumb": [Vector2(4.3, -27.75), 180.0], "core_clover": _cushion(6), "rail_clover": [Vector2(4.9, -22.7), 180.0], "rail_juniper": [Vector2(-5.5, -22.7), 180.0], "square": [Vector2(4.4, -18.9), -58.0], "start": [Vector2(-2.3, 9.9), 120.0],
+	"pane": [Vector2(-14.0, -14.7), 90.0], "pane_water": [Vector2(-12.9, -24.6), -90.0], "pane_air": [Vector2(-12.9, -5.0), -90.0], "ink": [Vector2(-13.9, -12.7), 75.0], "ink_air": [Vector2(-12.6, -8.6), -60.0], "ink_water": [Vector2(-12.6, -19.6), -110.0],
 	"stall": [Vector2(7.1, -21.2), 0.0], "trying": [Vector2(5.25, -19.0), 180.0],
 }
 ## the homes of those who live in one: model, place, what stands in the way then
@@ -37,6 +39,8 @@ const HOMES: Dictionary[String, Array] = {"heron": ["neon_boat", Vector3(-4.1, -
 const BUS_WALL: Rect2 = Rect2(-8.5, -13.36, 4.0, 1.92)
 
 var street: Street
+var season: Array[float] = [1.0, 0.0, 0.0, 0.0]      ## how much of every season there is, see Season
+var falls: float = 0.0                 ## how much snow is falling
 var loft: NeonMap = NeonMap.new()      ## the same house one floor higher; only we go there
 var ours: bool = false                 ## the key of the house is in our pocket
 var shot: Array[Vector3] = []          ## a scene has an eye of its own: from where, to where
@@ -49,6 +53,10 @@ var _letter: MeshInstance3D
 var cat: NeonCat = NeonCat.new()
 var shops: NeonShops
 var house: NeonHouse
+var archive: NeonArchive
+var party: NeonFeast
+var scene: NeonMoment
+var in_shot: bool = false               ## the eye of a scene stands in the room with us, not somewhere outside
 var pointer: Vector2 = Vector2.INF       ## while we set up furniture the eye follows that, not us
 var shop: String = ""                  ## the open shop we are in
 
@@ -73,6 +81,13 @@ func _ready() -> void:
 	add_child(shops)
 	house = NeonHouse.new(self)
 	add_child(house)
+	archive = NeonArchive.new(self)
+	add_child(archive)
+	party = NeonFeast.new(self)
+	(eye as NeonEye).things.append(AABB(Vector3(-3.5, 2.3, -4.3), Vector3(0.75, 0.9, 8.6)))      # the lanterns of the noodle bar
+	add_child(party)
+	scene = NeonMoment.new(self)
+	add_child(scene)
 	trees = [Vector2(-5.1, -16.4)]
 	tree_nodes = [street.tree]
 	tree_reach = 2.05
@@ -94,6 +109,8 @@ func live(dt: float) -> void:
 	street.live(dt)
 	shops.live(dt)
 	house.live(dt)
+	archive.live(dt)
+	scene.live(dt)
 	_listen(dt)
 
 
@@ -101,7 +118,35 @@ func show_hour(dt: float) -> void:
 	wet = move_toward(wet, 1.0 if sky.x > 0.05 else 0.0, dt * (0.08 if sky.x > 0.05 else 1.0 / 600.0))      # puddles stay for about ten minutes
 	street.awake = fire
 	street.lit = smoothstep(0.30, 0.92, fire)
-	street.show_hour(hour, sky, wet, fog)
+	street.show_hour(Season.light_hour(hour, Season.darker(season)), sky, wet, fog)
+	street.show_season(season, season[3] * (0.72 + 0.28 * falls), falls)
+
+
+func today(l: Life) -> void:
+	season = Season.of(l)
+	falls = Weather.share(l.village, l.clock, weather(), Season.SNOW)
+	party.celebrate(Feasts.today(l))
+
+
+func feast() -> String:
+	return party.now
+
+
+func season_name() -> String:
+	return Season.NAMES[Season.strongest(season)]
+
+
+func where(id: String, at_hour: float, rain: bool) -> Array:
+	var there: Array = party.where(id, at_hour)
+	return there if not there.is_empty() else super(id, at_hour, rain)
+
+
+func news(l: Life, id: String, dice: RandomNumberGenerator) -> String:
+	return Feasts.glad(l, id, dice)
+
+
+func archived() -> bool:
+	return who.at.x < NeonMap.WEST
 
 
 func indoors() -> bool:
@@ -115,13 +160,17 @@ func upstairs() -> bool:
 ## the eye inside the house. It turns between two looks, and goes up with us
 func _look_in() -> void:
 	var e: NeonEye = eye as NeonEye
-	var look: int = -1 if not indoors() or not shot.is_empty() else (2 if upstairs() else (1 if seat == "window" else posmod(e.turn, 2)))
 	var at: Vector2 = who.at if pointer == Vector2.INF else pointer
+	var look: int = -1 if not indoors() or not shot.is_empty() and not (in_shot and at.y > -11.0) else (2 if upstairs() else (1 if seat == "window" else posmod(e.turn, 2)))
 	var far_in: bool = look >= 0 and at.y > -11.0         # behind the round door, or over it
 	if far_in:
 		look = 6 if upstairs() else 5
+	if archived() and (shot.is_empty() or in_shot):
+		look = 7
+		far_in = true
 	e.room = look
-	house.visible = look >= 0
+	house.visible = look >= 0 and look != 7
+	archive.show_part(look == 7)
 	house.show_part(look)
 	street.only_far(far_in)
 	_in_a_shop(e)
@@ -129,11 +178,16 @@ func _look_in() -> void:
 		if m.name.begins_with("house_front") or m.name.begins_with("door") or m.name.begins_with("flap"):
 			m.visible = look != 0 and look != 2
 	street.rain.visible = sky.x > 0.02 and ((look < 0 and shop == "") or look == 1)
-	house.rain(sky.x if look == 6 else 0.0)
+	street.flakes.visible = falls > 0.02 and ((look < 0 and shop == "") or look == 1)
+	house.rain(sky.x if look == 6 else 0.0, falls if look == 6 else 0.0)
 	e.near = NeonEye.CLOSE
 	var here: Array[Vector3] = shot.duplicate()
 	if not here.is_empty():
 		pass
+	elif look == 7:
+		var z: float = lerpf(-6.0 - 8.0 * clampi(floori((-2.0 - at.y) / 8.0), 0, 2), at.y, 0.45)
+		here = [(ARCH_EYE[0] as Vector3) + Vector3(0.0, 0.0, z), (ARCH_EYE[1] as Vector3) + Vector3(0.0, 0.0, z)]
+		e.near = ARCH_EYE[2] if e.close == Vector3.INF else 1.9
 	elif far_in:
 		var v: Array = GARDEN_EYE if look == 6 else ROOMS_EYE
 		var z: float = clampf(at.y, NeonMap.GARDEN.position.y + 2.6, NeonMap.GARDEN.end.y - 2.6) if look == 6 else lerpf(-10.3 + NeonMap.ROOM_LONG * (clampi(floori((at.y + 10.3) / NeonMap.ROOM_LONG), 0, 3) + 0.5), at.y, 0.3)
@@ -184,7 +238,7 @@ func tour() -> String:
 
 
 func weather() -> Dictionary:
-	return WEATHER
+	return Season.WEATHER[Season.strongest(season)]
 
 
 func music() -> String:
@@ -256,6 +310,7 @@ func front(_g: Game, old: Dictionary) -> void:
 
 func behind() -> void:
 	shot = []
+	in_shot = false
 	street.home_glow = 0.0
 	cat.where = ""
 
@@ -335,7 +390,7 @@ func bring_home(id: String) -> Node3D:
 
 
 func within(a: Act) -> bool:
-	return (a.at.x > 8.9) == indoors() and (a in _above) == upstairs()
+	return (a.at.x > 8.9) == indoors() and (a.at.x < NeonMap.WEST) == archived() and (a in _above) == upstairs()
 
 
 ## whoever was in the house stands behind its door; whoever was nowhere, at the beginning of the street
@@ -396,7 +451,7 @@ func _petal() -> StandardMaterial3D:
 	if _pink == null:
 		_pink = StandardMaterial3D.new()
 		_pink.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		_pink.albedo_color = Color(1.5, 0.55, 1.0)
+	_pink.albedo_color = street.leaves
 	return _pink
 
 
@@ -414,9 +469,11 @@ func home_acts(g: Game) -> void:
 		g.tell_of("kettle"), 0.65)
 	add_act(letters_at(), func() -> String: return "" if who.busy == "sit" else Words.t("act.letter" if g.life.reached("over") and not g.life.unread().is_empty() else "act.desk"), func() -> void:
 		var post: bool = g.life.reached("over") and not g.life.unread().is_empty()
-		_rest("desk", g, not post)
+		_rest("desk", g, false)
 		if post:
-			g.open_box(), 0.82)
+			g.open_box()
+		else:
+			_handheld(g), 0.82)
 	_above.append(add_act(home_door(), func() -> String: return Words.t("act.bed") if who.busy != "sit" and g.life.reached("bed") else "", _to_bed.bind(g), 0.8, 1.2 + NeonMap.FLOOR_UP))
 
 
@@ -451,6 +508,37 @@ func go_to(at: Vector2, towards: float, up: bool, g: Game) -> void:
 	who.at = at
 	who.act("", towards)
 	_arrive(g, 1.15)
+
+
+func wants_to_show(id: String) -> bool:
+	return scene.g != null and scene.of_today().get("host", "") == id
+
+
+func show_us(_id: String) -> void:
+	scene.play(scene.of_today())
+
+
+func journal(g: Game) -> bool:
+	_handheld(g)
+	return true
+
+
+## the handheld, and what we asked it for
+func _handheld(g: Game, tab: int = 0) -> void:
+	var j: NeonJournal = NeonJournal.new(g.life, g.sounds, self, g.file.folder)
+	j.sky = g.sky_name()
+	j.tab = tab
+	var got: Variant = await g.page(j)
+	g.save()
+	if not got is Dictionary:
+		return
+	if got.has("go"):
+		await scene.play(got["go"])
+	elif got.has("sky"):
+		await g.page(SkyPage.new(g.life, g.sounds))
+		g.save()
+	elif got.has("wants") and not await scene.lead(got["wants"]):
+		g.hud.tell(Words.t("compass.none"), "", 5.0)
 
 
 func arrange(_g: Game) -> void:
@@ -505,6 +593,9 @@ func places(g: Game) -> void:
 		g.tell_of("cat"), 1.0, 2.2)
 	cat.where = ""
 	shops.places(g)
+	archive.places(g)
+	party.places(g)
+	scene.g = g
 	for i: int in 5:
 		var z: float = 2.4 - i * 1.1
 		add_act(Vector2(-3.83, z), func() -> String: return Words.t("act.noodles") if who.busy != "sit" and _free(Vector2(-3.83, z)) else "", _eat.bind(z, g), 0.75)
@@ -547,7 +638,8 @@ const LIE: Dictionary[String, Array] = {
 
 func lies(l: Life) -> Array[Dictionary]:
 	_day = l.day
-	var off: Array[Vector2] = [NeonMap.DOOR, Vector2(0.5, -27.1), Vector2(0.0, -23.6), Vector2(0.0, -25.4)]
+	Moments.today(l)
+	var off: Array[Vector2] = [NeonMap.DOOR, NeonMap.ARCH_DOOR, Vector2(0.5, -27.1), Vector2(0.0, -23.6), Vector2(0.0, -25.4)]
 	for i: int in 16:
 		off.append(CORE + Vector2.from_angle(i / 16.0 * TAU) * 2.4)
 	for k: String in SPOTS:
@@ -624,4 +716,4 @@ func _sounds() -> void:
 func _listen(dt: float) -> void:
 	var own: bool = not shot.is_empty()
 	var ear: Vector3 = eye.global_position if own else who.position + Vector3.UP * 1.5
-	air.live(dt, ear, eye.global_transform.basis.orthonormalized(), ear.x > 8.9 and not (upstairs() and who.at.y > -11.0), sky.x, fire)
+	air.live(dt, ear, eye.global_transform.basis.orthonormalized(), (ear.x > 8.9 or ear.x < NeonMap.WEST) and not (upstairs() and who.at.y > -11.0), sky.x, fire)

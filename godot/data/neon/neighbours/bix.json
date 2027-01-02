@@ -153,6 +153,27 @@
   ],
   "level4": [
    "If I ever go flat, I would like you to be there. Not to do anything. You could just say \"pff\" with me."
+  ],
+  "spring": [
+   "Spring is when the ground gives back more. I have tested it!"
+  ],
+  "summer": [
+   "In summer I am softer. Everything goes higher and lands later!"
+  ],
+  "autumn": [
+   "Leaves are the only ones who land worse than me. I LOVE autumn."
+  ],
+  "winter": [
+   "Snow does not bounce. I have asked it. I have asked it many times."
+  ],
+  "feast_table": [
+   "One long table! I rolled along under it. Everybody has such nice shoes!"
+  ],
+  "feast_letters": [
+   "You can write to people and they do not know it is you! I have written eleven! I have signed four by mistake!"
+  ],
+  "feast_swap": [
+   "Boxes! With things in them! And you do not know what! That is the whole arcade, only for free! It was free before!"
   ]
  },
  "gifts": {
@@ -195,5 +216,11 @@
   "Want to know where I come from? It is called {game}, that is where I come from! You ride comets! You miss! You laugh! Want to see?",
   "This spring, this comet, all of me: {game}. It is where I come from. There is one button and one idea, and both are good. Shall I show you?",
   "Everybody there is a little bit round. {game}, it is where I come from. Should I bounce you the card?"
+ ],
+ "moment": [
+  "There you are! I was going to bounce over there, and then I thought: with somebody!",
+  "Shh. I have been still for a whole minute. It is WONDERFUL. Come and be still with me!",
+  "Quick question! Do you like looking at things? Good! Come on!",
+  "I have found a spot where I do not bounce. Nobody knows why. Look!"
  ]
 }

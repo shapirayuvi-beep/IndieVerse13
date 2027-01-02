@@ -159,6 +159,7 @@ func _pass_time(dt: float) -> void:
 		var rest: bool = world.who.busy == "sit" and life.step in ["oswin", "comet"]
 		life.clock.tick(dt * fast * (SITTING if rest else 1.0))
 	world.hour = life.clock.hour()
+	world.today(life)
 	world.sky = Weather.at(life.village, life.clock, world.weather())
 	world.fog = Weather.fog(life.village, life.clock, world.weather())
 	hud.hour(world.hour, sky_name())
@@ -222,6 +223,8 @@ func _unhandled_input(e: InputEvent) -> void:
 				hands.take("" if i == 0 else life.tools[i - 1])
 	elif e.is_action("pockets"):
 		page(PocketsPage.new(life, sounds))
+	elif e.is_action("journal") and world.journal(self):
+		pass
 	elif e.is_action("journal"):
 		var j: Journal = Journal.new(life, sounds)
 		j.sky = sky_name()

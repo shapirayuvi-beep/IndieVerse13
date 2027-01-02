@@ -1,0 +1,213 @@
+{
+ "id": "inkling",
+ "name": "Inkling",
+ "kind": "neon_inkling",
+ "coat": "2a2f5a",
+ "scarf": "fff3df",
+ "hum": "kalimba",
+ "pitch": 1.35,
+ "birthday": "08-17",
+ "game": "paperskies",
+ "manner": "a drop of ink that somebody drew a face on; small, serious, curious; rubs out a word now and then and takes a better one",
+ "about": "A drop of ink with a paper boat for a hat. Puts everything in the Archive in the order of who likes whom.",
+ "knows": [
+  "Was drawn with a pen that had almost run out. That is why the left foot is a little thin.",
+  "Can become quite flat. Only does it to make somebody laugh.",
+  "Leaves small footprints, and all of them together are a picture."
+ ],
+ "loves": [
+  "feather",
+  "acorn",
+  "campfire_moth"
+ ],
+ "likes": [
+  "shell",
+  "mushroom",
+  "stone"
+ ],
+ "dislikes": [
+  "boot"
+ ],
+ "home": [
+  -13.9,
+  -12.9
+ ],
+ "home_turn": 60,
+ "day": [
+  [
+   0,
+   "ink",
+   "stand"
+  ],
+  [
+   9,
+   "ink_air",
+   "stand"
+  ],
+  [
+   13,
+   "ink",
+   "stand"
+  ],
+  [
+   15,
+   "ink_water",
+   "stand"
+  ],
+  [
+   19,
+   "ink",
+   "stand"
+  ]
+ ],
+ "rain": [
+  [
+   0,
+   "ink",
+   "stand"
+  ]
+ ],
+ "hello": {
+  "dawn": [
+   "Morning. I am still a bit blurry. That goes away."
+  ],
+  "morning": [
+   "Good morning! I have put the moths next to the lamp. They wanted to sit there. So did the lamp.",
+   "Morning! Mind, I am still wet."
+  ],
+  "midday": [
+   "Hello! Noon is when I have the smallest shadow. It is hardly bigger than I am."
+  ],
+  "afternoon": [
+   "Hello! Do you know who likes whom? I am asking everybody.",
+   "Oh, it is you! I had just drawn you. Look, here. That is the nose."
+  ],
+  "evening": [
+   "Good evening. In the evening I am the same colour as the windows. One can lean on them and not be there."
+  ],
+  "night": [
+   "At night I am very large. Nobody can say where I stop."
+  ]
+ },
+ "chat": {
+  "any": [
+   "I put them in the order of who likes whom. The carp stands next to the lantern. That was easy.",
+   "Rubbing out is not taking away. It is making room, with crumbs.",
+   "I drew a door in the back wall once. Miss Pane knocked at it for a whole week, to be polite.",
+   "The slow perch likes everybody. I did not know where to put it. So it swims.",
+   "If you draw something badly enough it becomes something else, and then it is good.",
+   "I write all the plates. When I am sad the letters run. They dry again.",
+   "I have never been to school. I have been on a school bench, though, and in a pocket, and on a thumb.",
+   "Do you want a moustache? I can do moustaches.",
+   "My hat was a letter. Now it is a boat. It has never said which it liked better.",
+   "One line is enough to begin. Nobody has to know what of.",
+   "The polite wasp always asks before it lands. I have put it next to the door.",
+   "I can be a full stop. Look. ...That was me.",
+   "Somebody here likes you. I am not allowed to say who. It is the whole left shelf."
+  ],
+  "morning": [
+   "In the morning the paper is so white that it is loud."
+  ],
+  "afternoon": [
+   "In the afternoon I colour in what I forgot."
+  ],
+  "evening": [
+   "In the evening one can draw with a lamp. It only lasts as long as one holds still. That is the point."
+  ],
+  "night": [
+   "I am not afraid in the dark. I am made of it, and I am all right."
+  ],
+  "rain": [
+   "I do not go out when it rains. I came back once as a puddle with a hat."
+  ],
+  "wind": [
+   "The wind blew my hat away. It came back by itself. It is a boat, after all."
+  ],
+  "net": [
+   "A net! If you swing it slowly enough, it is a drawing."
+  ],
+  "spade": [
+   "Do you find things under stones? Under paper there is only more paper. I have checked."
+  ],
+  "game": [
+   "You wished for where I come from! There you can rub out a wall and walk through. Here I still bump into them, from habit."
+  ],
+  "level2": [
+   "I have written your name on the inside of my hat. So that it does not get wet."
+  ],
+  "level3": [
+   "When you are not here I draw you coming in at the door. It nearly always works."
+  ],
+  "level4": [
+   "I was made of the last drop there was. I used to think that this was sad. But it means that somebody wanted to finish the picture."
+  ],
+  "spring": [
+   "In spring I draw every leaf once. By the time I am done they are all different."
+  ],
+  "summer": [
+   "In summer I dry too quickly. I have to say everything in one go like this without a"
+  ],
+  "autumn": [
+   "The leaves come down and nobody rubs them out. I like autumn. It leaves things lying."
+  ],
+  "winter": [
+   "It has snowed! The whole street is paper! I do not know where to begin!"
+  ],
+  "feast_table": [
+   "I brought black rice and white rice. I have written something with it. Somebody has already eaten the verb."
+  ],
+  "feast_letters": [
+   "I have helped everybody with their letters. I am in nearly all of them. I am the letters."
+  ],
+  "feast_swap": [
+   "I have nothing to give away but lines. So I have drawn a box, and put them in."
+  ]
+ },
+ "gifts": {
+  "love": [
+   "For me? I shall draw it from every side, and then from the inside!",
+   "Oh! Wait. I have to put down the pen. I AM the pen. Wait."
+  ],
+  "like": [
+   "Lovely! I know exactly who it will like.",
+   "That has a good outline. Thank you!"
+  ],
+  "fine": [
+   "Thank you! I shall find it a friend."
+  ],
+  "dislike": [
+   "It is wet. I am a bit afraid of wet. But I will draw it a dry one, so that there are two."
+  ]
+ },
+ "favours": [
+  {
+   "id": "pen",
+   "want": "feather",
+   "n": 1,
+   "ask": "A feather is what one draws with. Would you happen to have one? I only want to see whether it is ticklish.",
+   "thanks": "It is. It is VERY ticklish. Look what it has drawn!",
+   "back": "acorn"
+  }
+ ],
+ "story": [
+  {
+   "level": 1,
+   "pages": [
+    "I come from a sky. Somebody had drawn all of it, and there was one drop left at the tip of the pen.",
+    "They did not wipe it off. They gave it two eyes and a foot, and then another foot, a thin one. And then the pen was empty.",
+    "So I am what there was no need for. Miss Pane says that the whole Archive is made of that, and that it is her favourite thing."
+   ]
+  }
+ ],
+ "own_game": [
+  "The whole world is drawn in pencil there, and if you rub out a wall you can walk through it. It is called {game}. It is where I come from! Shall I show you?",
+  "I was the last drop of ink in {game}. That is where I come from. There is a great deal of sky in it. Would you like to see?",
+  "If you ever want to walk about inside a drawing: {game}. I know it very well, it is where I come from. Look!"
+ ],
+ "moment": [
+  "I have drawn a cross on the floor. It is here. You have to stand on it, and then it is a place.",
+  "Can you come? I have found something that I do not want to draw alone.",
+  "I am leaving a bit of white in today. It is just here. Sit in it with me.",
+  "Quietly. It is not dry yet, this moment."
+ ]
+}

@@ -3,6 +3,7 @@ render_mode specular_schlick_ggx;
 #include "res://neon/shaders/city.gdshaderinc"
 // walls and things of the neon street: painted by corner, dirty and wet from one picture. alpha of the corner: how rough
 uniform sampler2D grunge : filter_linear_mipmap, repeat_enable;
+uniform float swept = 0.0;              // 1: somebody keeps it free of snow
 uniform sampler2D grunge_nrm : hint_normal, filter_linear_mipmap, repeat_enable;
 uniform vec3 dye : source_color = vec3(1.0);   // the colour a piece of furniture was given
 varying vec3 world;
@@ -22,6 +23,9 @@ void fragment() {
 	float cut = max(smoothstep(0.492 - sw.x * 1.2, 0.5, seam.x), smoothstep(0.49 - sw.y * 1.2, 0.5, seam.y)) * smoothstep(0.75, 0.88, rough) * (1.0 - up);
 	c *= 1.0 - 0.55 * cut;
 	c = mix(c, c * vec3(0.55, 0.62, 0.72), old * smoothstep(0.9, 0.0, world.y) * g.g);
+	float snow = snow_on(world, flat_n.y, texture(grunge, world.xz * 0.31).r) * (1.0 - swept);
+	c = mix(c, SNOW, snow);
+	old = mix(old, 1.0, snow);
 	// the small bumps, laid along the letters u and v without asking for tangents
 	vec3 dx = dFdx(VERTEX), dy = dFdy(VERTEX);
 	vec2 ux = dFdx(UV), uy = dFdy(UV);
@@ -32,6 +36,7 @@ void fragment() {
 	ALBEDO = c * 0.9;
 	float wetness = (0.35 + 0.65 * smoothstep(0.35, 0.75, drip)) * (0.3 + 0.7 * city_wet);
 	ROUGHNESS = clamp(mix(rough, rough * 0.42, wetness * 0.8) - 0.12 * up, 0.1, 1.0);
+	ROUGHNESS = mix(ROUGHNESS, 0.95, snow);
 	SPECULAR = 0.55;
 	METALLIC = 0.35 * (1.0 - old);
 	float rim = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 4.0);

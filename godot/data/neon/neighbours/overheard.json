@@ -1,25 +1,613 @@
-{"note": "What neighbours say to each other when they sit near each other and we come by. when: a word that must be true at that moment.", "rows": [
-{"id": "windows", "who": ["oswin", "heron"], "when": "evening", "lines": [["oswin", "Heron, how many windows are there?"], ["heron", "I have not counted. Shall I put it on the list?"], ["oswin", "No. Leave it off. Something should be left off."]]},
-{"id": "rope", "who": ["heron", "oswin"], "when": "any", "lines": [["heron", "Did you have a good rest?"], ["oswin", "I was holding your rope."], ["heron", "Yes. Did you have a good rest?"], ["oswin", "Very."]]},
-{"id": "fish", "who": ["oswin", "heron"], "when": "any", "lines": [["oswin", "Did you catch anything today?"], ["heron", "I caught the quay, my sleeve, and a tram ticket."], ["oswin", "So three."], ["heron", "Three! I had not looked at it like that."]]},
-{"id": "soup", "who": ["heron", "oswin"], "when": "evening", "lines": [["heron", "What is in this soup?"], ["oswin", "Time, mostly."], ["heron", "And the crunchy bit?"], ["oswin", "Ah. That will be the spoon."]]},
-{"id": "rain", "who": ["oswin", "heron"], "when": "rain", "lines": [["oswin", "It is raining."], ["heron", "Item one: yes."]]},
-{"id": "bird", "who": ["heron", "oswin"], "when": "any", "lines": [["heron", "What is it like, being a bird?"], ["oswin", "One is asked about it a great deal."], ["heron", "And the flying?"], ["oswin", "I prefer the bus. One can lie down in it."]]},
-{"id": "night", "who": ["heron", "oswin"], "when": "evening", "lines": [["heron", "You are falling asleep."], ["oswin", "I am not. I am leaning on the evening."], ["heron", "You are leaning on me."], ["oswin", "You were in front of it."]]},
-{"id": "new", "who": ["oswin", "heron"], "when": "any", "lines": [["oswin", "The new one is nice."], ["heron", "They brought sparks for the core without being asked."], ["oswin", "They were asked."], ["heron", "They brought them as if they had not been."]]},
-{"id": "key", "who": ["pixel", "heron"], "when": "any", "lines": [["pixel", "Do you have the key?"], ["heron", "Which one? I have a list of keys."], ["pixel", "Nobody has ever asked me that before."]]},
-{"id": "sides", "who": ["pixel", "oswin"], "when": "evening", "lines": [["pixel", "Oswin, are you guarding something?"], ["oswin", "My eyelids. They are heavily outnumbered."], ["pixel", "I shall take the left one."]]},
-{"id": "stay", "who": ["ember", "pixel"], "when": "any", "lines": [["ember", "Will you stay a while, little one?"], ["pixel", "I have stood here since seven."], ["ember", "Good. Then sit."]]},
-{"id": "squelch", "who": ["heron", "pixel"], "when": "rain", "lines": [["heron", "You squelch."], ["pixel", "In sixteen places."], ["heron", "I have a list for that. And a towel."]]},
-{"id": "saucer", "who": ["juniper", "crease"], "when": "any", "lines": [["juniper", "A little more, dear?"], ["crease", "I am full to the third fold."], ["juniper", "Then half a cup."]]},
-{"id": "sunday", "who": ["crumb", "crease"], "when": "any", "lines": [["crumb", "You should eat something."], ["crease", "I am made of paper."], ["crumb", "A light pastry, then."]]},
-{"id": "bounce", "who": ["bix", "clover"], "when": "any", "lines": [["bix", "How high today?"], ["clover", "Up to the noodle chair!"], ["bix", "Did you sit?"], ["clover", "One whole second!"]]},
-{"id": "still", "who": ["clover", "bix"], "when": "any", "lines": [["clover", "Let us stand still. Ready?"], ["bix", "Ready."], ["clover", "I won!"], ["bix", "No, I did, I was up in the air."]]},
-{"id": "claw", "who": ["bix", "crumb"], "when": "any", "lines": [["bix", "You are looking at the claw again."], ["crumb", "It is looking at me."], ["bix", "It likes you! It drops things when you come!"]]},
-{"id": "roll", "who": ["crumb", "pixel"], "when": "any", "lines": [["crumb", "Square or round?"], ["pixel", "I did not know that one could ask."], ["crumb", "Square, then."]]},
-{"id": "list", "who": ["crumb", "heron"], "when": "any", "lines": [["heron", "What did you catch this morning?"], ["crumb", "A cold, nearly."], ["heron", "I shall put it under fish."]]},
-{"id": "ticks", "who": ["tock", "heron"], "when": "any", "lines": [["heron", "What is wrong with the big one?"], ["tock", "Nothing."], ["heron", "And when will that be mended?"], ["tock", "I hope never."]]},
-{"id": "pencil", "who": ["astra", "tock"], "when": "any", "lines": [["astra", "Where is my pencil?"], ["tock", "Behind your ear. Click."], ["astra", "Do not help. I nearly had it."]]},
-{"id": "sofa", "who": ["astra", "ember"], "when": "any", "lines": [["ember", "How long does a sofa last?"], ["astra", "Until everybody has cried on it once."], ["ember", "Then make it a large one."]]},
-{"id": "wobble", "who": ["bix", "astra"], "when": "any", "lines": [["bix", "Can you build one that bounces?"], ["astra", "A chair?"], ["bix", "Anything!"], ["astra", "Give me an hour."]]}
-]}
+{
+ "note": "What neighbours say to each other when they sit near each other and we come by. when: a word that must be true at that moment.",
+ "rows": [
+  {
+   "id": "windows",
+   "who": [
+    "oswin",
+    "heron"
+   ],
+   "when": "evening",
+   "lines": [
+    [
+     "oswin",
+     "Heron, how many windows are there?"
+    ],
+    [
+     "heron",
+     "I have not counted. Shall I put it on the list?"
+    ],
+    [
+     "oswin",
+     "No. Leave it off. Something should be left off."
+    ]
+   ]
+  },
+  {
+   "id": "rope",
+   "who": [
+    "heron",
+    "oswin"
+   ],
+   "when": "any",
+   "lines": [
+    [
+     "heron",
+     "Did you have a good rest?"
+    ],
+    [
+     "oswin",
+     "I was holding your rope."
+    ],
+    [
+     "heron",
+     "Yes. Did you have a good rest?"
+    ],
+    [
+     "oswin",
+     "Very."
+    ]
+   ]
+  },
+  {
+   "id": "fish",
+   "who": [
+    "oswin",
+    "heron"
+   ],
+   "when": "any",
+   "lines": [
+    [
+     "oswin",
+     "Did you catch anything today?"
+    ],
+    [
+     "heron",
+     "I caught the quay, my sleeve, and a tram ticket."
+    ],
+    [
+     "oswin",
+     "So three."
+    ],
+    [
+     "heron",
+     "Three! I had not looked at it like that."
+    ]
+   ]
+  },
+  {
+   "id": "soup",
+   "who": [
+    "heron",
+    "oswin"
+   ],
+   "when": "evening",
+   "lines": [
+    [
+     "heron",
+     "What is in this soup?"
+    ],
+    [
+     "oswin",
+     "Time, mostly."
+    ],
+    [
+     "heron",
+     "And the crunchy bit?"
+    ],
+    [
+     "oswin",
+     "Ah. That will be the spoon."
+    ]
+   ]
+  },
+  {
+   "id": "rain",
+   "who": [
+    "oswin",
+    "heron"
+   ],
+   "when": "rain",
+   "lines": [
+    [
+     "oswin",
+     "It is raining."
+    ],
+    [
+     "heron",
+     "Item one: yes."
+    ]
+   ]
+  },
+  {
+   "id": "bird",
+   "who": [
+    "heron",
+    "oswin"
+   ],
+   "when": "any",
+   "lines": [
+    [
+     "heron",
+     "What is it like, being a bird?"
+    ],
+    [
+     "oswin",
+     "One is asked about it a great deal."
+    ],
+    [
+     "heron",
+     "And the flying?"
+    ],
+    [
+     "oswin",
+     "I prefer the bus. One can lie down in it."
+    ]
+   ]
+  },
+  {
+   "id": "night",
+   "who": [
+    "heron",
+    "oswin"
+   ],
+   "when": "evening",
+   "lines": [
+    [
+     "heron",
+     "You are falling asleep."
+    ],
+    [
+     "oswin",
+     "I am not. I am leaning on the evening."
+    ],
+    [
+     "heron",
+     "You are leaning on me."
+    ],
+    [
+     "oswin",
+     "You were in front of it."
+    ]
+   ]
+  },
+  {
+   "id": "new",
+   "who": [
+    "oswin",
+    "heron"
+   ],
+   "when": "any",
+   "lines": [
+    [
+     "oswin",
+     "The new one is nice."
+    ],
+    [
+     "heron",
+     "They brought sparks for the core without being asked."
+    ],
+    [
+     "oswin",
+     "They were asked."
+    ],
+    [
+     "heron",
+     "They brought them as if they had not been."
+    ]
+   ]
+  },
+  {
+   "id": "key",
+   "who": [
+    "pixel",
+    "heron"
+   ],
+   "when": "any",
+   "lines": [
+    [
+     "pixel",
+     "Do you have the key?"
+    ],
+    [
+     "heron",
+     "Which one? I have a list of keys."
+    ],
+    [
+     "pixel",
+     "Nobody has ever asked me that before."
+    ]
+   ]
+  },
+  {
+   "id": "sides",
+   "who": [
+    "pixel",
+    "oswin"
+   ],
+   "when": "evening",
+   "lines": [
+    [
+     "pixel",
+     "Oswin, are you guarding something?"
+    ],
+    [
+     "oswin",
+     "My eyelids. They are heavily outnumbered."
+    ],
+    [
+     "pixel",
+     "I shall take the left one."
+    ]
+   ]
+  },
+  {
+   "id": "stay",
+   "who": [
+    "ember",
+    "pixel"
+   ],
+   "when": "any",
+   "lines": [
+    [
+     "ember",
+     "Will you stay a while, little one?"
+    ],
+    [
+     "pixel",
+     "I have stood here since seven."
+    ],
+    [
+     "ember",
+     "Good. Then sit."
+    ]
+   ]
+  },
+  {
+   "id": "squelch",
+   "who": [
+    "heron",
+    "pixel"
+   ],
+   "when": "rain",
+   "lines": [
+    [
+     "heron",
+     "You squelch."
+    ],
+    [
+     "pixel",
+     "In sixteen places."
+    ],
+    [
+     "heron",
+     "I have a list for that. And a towel."
+    ]
+   ]
+  },
+  {
+   "id": "saucer",
+   "who": [
+    "juniper",
+    "crease"
+   ],
+   "when": "any",
+   "lines": [
+    [
+     "juniper",
+     "A little more, dear?"
+    ],
+    [
+     "crease",
+     "I am full to the third fold."
+    ],
+    [
+     "juniper",
+     "Then half a cup."
+    ]
+   ]
+  },
+  {
+   "id": "sunday",
+   "who": [
+    "crumb",
+    "crease"
+   ],
+   "when": "any",
+   "lines": [
+    [
+     "crumb",
+     "You should eat something."
+    ],
+    [
+     "crease",
+     "I am made of paper."
+    ],
+    [
+     "crumb",
+     "A light pastry, then."
+    ]
+   ]
+  },
+  {
+   "id": "bounce",
+   "who": [
+    "bix",
+    "clover"
+   ],
+   "when": "any",
+   "lines": [
+    [
+     "bix",
+     "How high today?"
+    ],
+    [
+     "clover",
+     "Up to the noodle chair!"
+    ],
+    [
+     "bix",
+     "Did you sit?"
+    ],
+    [
+     "clover",
+     "One whole second!"
+    ]
+   ]
+  },
+  {
+   "id": "still",
+   "who": [
+    "clover",
+    "bix"
+   ],
+   "when": "any",
+   "lines": [
+    [
+     "clover",
+     "Let us stand still. Ready?"
+    ],
+    [
+     "bix",
+     "Ready."
+    ],
+    [
+     "clover",
+     "I won!"
+    ],
+    [
+     "bix",
+     "No, I did, I was up in the air."
+    ]
+   ]
+  },
+  {
+   "id": "claw",
+   "who": [
+    "bix",
+    "crumb"
+   ],
+   "when": "any",
+   "lines": [
+    [
+     "bix",
+     "You are looking at the claw again."
+    ],
+    [
+     "crumb",
+     "It is looking at me."
+    ],
+    [
+     "bix",
+     "It likes you! It drops things when you come!"
+    ]
+   ]
+  },
+  {
+   "id": "roll",
+   "who": [
+    "crumb",
+    "pixel"
+   ],
+   "when": "any",
+   "lines": [
+    [
+     "crumb",
+     "Square or round?"
+    ],
+    [
+     "pixel",
+     "I did not know that one could ask."
+    ],
+    [
+     "crumb",
+     "Square, then."
+    ]
+   ]
+  },
+  {
+   "id": "list",
+   "who": [
+    "crumb",
+    "heron"
+   ],
+   "when": "any",
+   "lines": [
+    [
+     "heron",
+     "What did you catch this morning?"
+    ],
+    [
+     "crumb",
+     "A cold, nearly."
+    ],
+    [
+     "heron",
+     "I shall put it under fish."
+    ]
+   ]
+  },
+  {
+   "id": "ticks",
+   "who": [
+    "tock",
+    "heron"
+   ],
+   "when": "any",
+   "lines": [
+    [
+     "heron",
+     "What is wrong with the big one?"
+    ],
+    [
+     "tock",
+     "Nothing."
+    ],
+    [
+     "heron",
+     "And when will that be mended?"
+    ],
+    [
+     "tock",
+     "I hope never."
+    ]
+   ]
+  },
+  {
+   "id": "pencil",
+   "who": [
+    "astra",
+    "tock"
+   ],
+   "when": "any",
+   "lines": [
+    [
+     "astra",
+     "Where is my pencil?"
+    ],
+    [
+     "tock",
+     "Behind your ear. Click."
+    ],
+    [
+     "astra",
+     "Do not help. I nearly had it."
+    ]
+   ]
+  },
+  {
+   "id": "sofa",
+   "who": [
+    "astra",
+    "ember"
+   ],
+   "when": "any",
+   "lines": [
+    [
+     "ember",
+     "How long does a sofa last?"
+    ],
+    [
+     "astra",
+     "Until everybody has cried on it once."
+    ],
+    [
+     "ember",
+     "Then make it a large one."
+    ]
+   ]
+  },
+  {
+   "id": "wobble",
+   "who": [
+    "bix",
+    "astra"
+   ],
+   "when": "any",
+   "lines": [
+    [
+     "bix",
+     "Can you build one that bounces?"
+    ],
+    [
+     "astra",
+     "A chair?"
+    ],
+    [
+     "bix",
+     "Anything!"
+    ],
+    [
+     "astra",
+     "Give me an hour."
+    ]
+   ]
+  },
+  {
+   "id": "order",
+   "who": [
+    "pane",
+    "inkling"
+   ],
+   "when": "any",
+   "lines": [
+    [
+     "pane",
+     "Why does the beetle stand under 'B'?"
+    ],
+    [
+     "inkling",
+     "Under 'best friends'."
+    ],
+    [
+     "pane",
+     "...Yes. I see."
+    ]
+   ]
+  },
+  {
+   "id": "quiet",
+   "who": [
+    "inkling",
+    "pane"
+   ],
+   "when": "night",
+   "lines": [
+    [
+     "inkling",
+     "Do fish sleep?"
+    ],
+    [
+     "pane",
+     "With great dignity."
+    ],
+    [
+     "inkling",
+     "I can hear one snore."
+    ],
+    [
+     "pane",
+     "With SOME dignity."
+    ]
+   ]
+  },
+  {
+   "id": "hat",
+   "who": [
+    "pane",
+    "inkling"
+   ],
+   "when": "any",
+   "lines": [
+    [
+     "pane",
+     "Your hat is dripping."
+    ],
+    [
+     "inkling",
+     "That is me."
+    ]
+   ]
+  }
+ ]
+}

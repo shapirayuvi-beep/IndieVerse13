@@ -168,6 +168,27 @@
   ],
   "level4": [
    "There is a place on top of the bridge where one sees every window. I have never shown it to anybody. It has room for exactly two."
+  ],
+  "spring": [
+   "In spring the roofs are slippery with petals. I go round one corner on purpose every time."
+  ],
+  "summer": [
+   "The evenings are so long in summer that I deliver tomorrow's as well."
+  ],
+  "autumn": [
+   "In the autumn wind I save one jump in five."
+  ],
+  "winter": [
+   "In the snow one sees where I have been. It is embarrassing. It is mostly circles."
+  ],
+  "feast_table": [
+   "Everybody sits down at once. Do you know how rare that is? I have run round the table twice just to look."
+  ],
+  "feast_letters": [
+   "Today I have nothing but letters without names. I know who every one is from. I shall say nothing. I shall burst."
+  ],
+  "feast_swap": [
+   "I have carried half of these boxes. I know what rattles. I am not telling."
   ]
  },
  "gifts": {
@@ -210,5 +231,11 @@
   "Carrots! Chimneys! Jump! That is {game}, it is where I come from! It goes fast but nobody shouts at you! Want to see?",
   "You should see the roofs where I come from! It is called {game}, and every landing goes \"plop\". Shall I?",
   "I learned all my jumps in {game}. It is where I come from. You only have to be a little brave, forty times. Can I show you?"
+ ],
+ "moment": [
+  "I am four minutes early. I have never had four minutes before. Will you take two?",
+  "Stop. No, me, I mean. I have to stop. Stop with me, it is easier in twos.",
+  "On the way here I passed this three times. This time I want to see it standing still.",
+  "No parcel today. Only this. It does not fit in the bag."
  ]
 }

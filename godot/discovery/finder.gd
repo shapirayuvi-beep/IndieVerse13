@@ -12,8 +12,9 @@ const NO_STARS: float = 4.4     ## a game nobody has rated counts like a middlin
 
 var catalog: GameCatalog
 ## what the galaxy knows about you: plain values, goes into the save as it is
-var memory: Dictionary = {"taste": {}, "heard": [], "wish": [], "owned": [], "passed": [], "offered": [], "times": {}, "count": 0, "scary_ok": false, "genres_off": [], "last": -1.0e9}
+var memory: Dictionary = {"taste": {}, "heard": [], "wish": [], "owned": [], "passed": [], "offered": [], "times": {}, "count": 0, "scary_ok": false, "genres_off": [], "last": -1.0e9, "stars": {}}
 var dice: RandomNumberGenerator = RandomNumberGenerator.new()
+var today: int = 0              ## the day, for remembering when something was said
 
 
 func _init(from: GameCatalog, known: Dictionary = {}) -> void:
@@ -93,6 +94,21 @@ func offer(now: float, wants: Array = [], genre: String = "", skip: Array = []) 
 	return {"id": id, "why": why(id, wants), "surprise": surprise}
 
 
+## one that we have not answered yet, for somebody who will tell of it later: nothing is remembered as offered until then
+func choose(skip: Array, by: RandomNumberGenerator) -> Dictionary:
+	var pool: Array = _allowed(skip).filter(func(id: String) -> bool: return id not in memory["wish"] and id not in memory["passed"])
+	if pool.is_empty():
+		return {}
+	var offered: Array = memory["offered"]
+	pool.sort_custom(func(a: String, b: String) -> bool: return offered.rfind(a) < offered.rfind(b))
+	var fresh: Array = pool.filter(func(id: String) -> bool: return id not in offered.slice(-NOT_AGAIN))
+	var was: int = dice.seed
+	dice.seed = by.randi()
+	var id: String = _fair(fresh, [], "") if not fresh.is_empty() else pool[0]
+	dice.seed = was
+	return {"id": id, "why": why(id)}
+
+
 ## one named game, offered by somebody who comes from it, because we asked them: no waiting. After a yes or a no they never ask again
 func offer_this(id: String, now: float) -> Dictionary:
 	if id in memory["wish"] or id in memory["passed"] or id not in _allowed([]):
@@ -147,10 +163,10 @@ func answer(id: String, said: String) -> void:
 	if said == "wish" and id not in memory["wish"] and id not in memory["owned"]:
 		memory["wish"].append(id)
 		memory["passed"].erase(id)
-		_like(id, 0.5)
+		_star(id, "wish", 0.5)
 	elif said == "no" and id not in memory["passed"]:
 		memory["passed"].append(id)
-		_like(id, -0.2)
+		_star(id, "no", -0.2)
 
 
 ## Game Match counts a little more: there you came to choose
@@ -158,9 +174,39 @@ func swipe(id: String, yes: bool) -> void:
 	var list: Array = memory["wish"] if yes else memory["passed"]
 	if id not in list:
 		list.append(id)
-	_like(id, 1.0 if yes else -0.5)
+	_star(id, "wish" if yes else "no", 1.0 if yes else -0.5)
 
 
-func _like(id: String, by: float) -> void:
+func _like(id: String, by: float) -> float:
 	var g: String = catalog.games[id]["genre"]
-	memory["taste"][g] = clampf(_taste(g) + by, -3.0, 6.0)
+	var was: float = _taste(g)
+	memory["taste"][g] = clampf(was + by, -3.0, 6.0)
+	return _taste(g) - was
+
+
+# ------------------------------------------------------------------ the sky of taste: every answer is a star, and each can be put out
+func _star(id: String, how: String, by: float) -> void:
+	var s: Dictionary = memory["stars"].get(id, {"by": 0.0})
+	memory["stars"][id] = {"how": how, "day": today, "by": float(s["by"]) + _like(id, by)}
+
+
+## all stars. Answers from before there was a sky have no day
+func stars() -> Dictionary:
+	var out: Dictionary = (memory["stars"] as Dictionary).duplicate()
+	for q: Array in [["wish", 0.5], ["passed", -0.2]]:
+		for id: String in memory[q[0]]:
+			if not out.has(id) and catalog.games.has(id):
+				out[id] = {"how": "wish" if q[0] == "wish" else "no", "day": -1, "by": q[1]}
+	return out
+
+
+## forgets what was said about this game, as if it had never been asked
+func put_out(id: String) -> void:
+	var s: Dictionary = stars().get(id, {})
+	if s.is_empty():
+		return
+	_like(id, -float(s["by"]))
+	memory["stars"].erase(id)
+	for k: String in ["wish", "passed", "heard", "offered"]:
+		while id in memory[k]:
+			memory[k].erase(id)

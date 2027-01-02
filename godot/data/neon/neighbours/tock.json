@@ -153,6 +153,27 @@
   ],
   "level4": [
    "I have calculated how long I would run without being wound. Then I calculated how long with you in the street. The second number has no end. I checked."
+  ],
+  "spring": [
+   "Spring is a word for a part, as well. I find that... click... very tactful of it."
+  ],
+  "summer": [
+   "In summer metal is two hundredths longer. I feel quite tall."
+  ],
+  "autumn": [
+   "In autumn the days are wound down a little each evening. That is normal. It is not a fault."
+  ],
+  "winter": [
+   "Cold oil is slow oil. In winter I think everything twice. It is usually still true."
+  ],
+  "feast_table": [
+   "Thirteen dishes. Thirteen people. Nobody has counted but me. Click. It comes out exactly."
+  ],
+  "feast_letters": [
+   "The letter had no sender. I could have found out. I have decided not to. That was... new."
+  ],
+  "feast_swap": [
+   "I have mended everything in the boxes that was broken. Nothing was broken. They had only not been held for a while."
   ]
  },
  "gifts": {
@@ -195,5 +216,11 @@
   "My first garden was made of brass. {game}. It is where I come from. One winds the flowers, in the right ... click ... order. Would you like to see it?",
   "You wonder who made my hands? Nobody knows. But where I come from is known: {game}. It is quiet, and then it blooms. Shall I show you?",
   "Everything I know about patience is from where I come from. It is called {game}. May I wind it up for you?"
+ ],
+ "moment": [
+  "I am wound up until six. That leaves... click... some time over. Would you like half?",
+  "Something here is exactly right. I have measured it, and I want a second opinion.",
+  "Please stand here. Yes. Now it is complete.",
+  "I stop sometimes in the middle of a... this is a good place for it."
  ]
 }

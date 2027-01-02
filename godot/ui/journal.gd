@@ -12,6 +12,15 @@ var _tabs: HBoxContainer
 var _leaf: VBoxContainer
 
 
+func tabs() -> PackedStringArray:
+	return TABS
+
+
+## the line that tells which keys work here
+func how() -> String:
+	return "journal.how"
+
+
 func _ready() -> void:
 	back_key = "journal"
 	open_paper(1120, 690, Paper.GOLD)
@@ -24,22 +33,22 @@ func _ready() -> void:
 	_leaf = Paper.column(13)
 	_leaf.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(_leaf)
-	body.add_child(Paper.label(Words.t("journal.how"), 16, Paper.SOFT))
+	body.add_child(Paper.label(Words.t(how()), 16, Paper.SOFT))
 	_turn(tab)
 
 
 func _turn(to: int) -> void:
-	tab = posmod(to, TABS.size())
+	tab = posmod(to, tabs().size())
 	empty(_tabs)
-	for i: int in TABS.size():
-		var b: Button = Paper.button(Words.t("journal." + TABS[i]), _turn.bind(i), 23)
+	for i: int in tabs().size():
+		var b: Button = Paper.button(Words.t("journal." + tabs()[i]), _turn.bind(i), 23)
 		b.focus_mode = Control.FOCUS_NONE
 		b.mouse_entered.disconnect(b.grab_focus)
 		if i == tab:
 			b.add_theme_stylebox_override("normal", Paper.look().get_stylebox("hover", "Button"))
 		_tabs.add_child(b)
 	empty(_leaf)
-	call("_" + TABS[tab])
+	call("_" + tabs()[tab])
 
 
 func _input(e: InputEvent) -> void:

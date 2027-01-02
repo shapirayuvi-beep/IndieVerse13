@@ -28,6 +28,7 @@ var _towards: Vector2 = Vector2.INF     ## what they look at there
 var _smalls: Array[Vector2] = []        ## where the two small ones are
 var _aside: Vector2 = Vector2.INF       ## we were in the way and make room
 var _pushed: float = 0.0
+var _fixed: float = -INF               ## how high they are in a scene
 
 
 func _init(w: Place, who: String, start: Vector2) -> void:
@@ -89,6 +90,28 @@ func stay() -> void:
 	_spot = at
 	_way = []
 	_doing = "idle"
+
+
+## is at any place at once and stays there, whatever the hour: for a scene. floor_: how high they stand or sit
+func put(p: Vector2, towards: float, doing: String, floor_: float) -> void:
+	place = ""
+	_spot = p
+	_towards = Vector2.INF
+	at = p
+	facing = towards
+	_doing = doing
+	_way = []
+	_smalls = []
+	_aside = Vector2.INF
+	_fixed = floor_
+	_y = floor_
+	inside = false
+	show()
+
+
+func let_go() -> void:
+	_fixed = -INF
+	held = false
 
 
 ## the head of one of the two small ones
@@ -163,7 +186,7 @@ func _make_room(dt: float) -> bool:
 func live(dt: float, hour: float, rain: bool) -> void:
 	_t += dt
 	if not held:
-		var now: Array = Cast.now(id, hour, rain)
+		var now: Array = world.where(id, hour, rain)
 		if now[0] != place:
 			go(now[0], now[1])
 		_doing = now[1]
@@ -204,6 +227,8 @@ func live(dt: float, hour: float, rain: bool) -> void:
 	if _rod:
 		_rod.visible = clip == "wait"
 	_y = lerpf(_y, world.map.floor_at(at.x, at.y) + (_seat() if _way.is_empty() and not room else 0.0), 1.0 - exp(-dt * 14.0))
+	if _fixed > -INF:
+		_y = _fixed
 	position = Vector3(at.x, _y, at.y)
 	_body.rotation.y = facing
 	world.map.people[_people] = Vector3(at.x, at.y, 0.0 if inside else 0.26)

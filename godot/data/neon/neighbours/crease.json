@@ -149,6 +149,27 @@
   ],
   "level4": [
    "If ever you are far away, take any sheet of paper and fold it once. I shall feel it. Then we are on the same page."
+  ],
+  "spring": [
+   "In spring every bud is a piece of paper that has made up its mind."
+  ],
+  "summer": [
+   "Summer light goes through me. I am told that I look like a window then."
+  ],
+  "autumn": [
+   "Leaves fold themselves in autumn. I watch, and take notes."
+  ],
+  "winter": [
+   "A snowflake is folded six times and never complains."
+  ],
+  "feast_table": [
+   "A tablecloth is the largest piece of paper I have ever been allowed near. I was good."
+  ],
+  "feast_letters": [
+   "A letter is a thought that somebody folded so that it would not get cold."
+  ],
+  "feast_swap": [
+   "To give something away one only has to unfold one's hand. It is harder than a crane."
   ]
  },
  "gifts": {
@@ -191,5 +212,11 @@
   "One can bend the land like a page, where I come from. {game}. Two beams, one fold, and it is light. May I show it to you?",
   "Every one of my creases was learned in {game}. It is where I come from. It is very quiet there, and it fits together. Would you like to see?",
   "You ask who folded me. I think it was you, or somebody like you. {game} is where I come from, and somebody always has to do the folding. Shall I open it?"
+ ],
+ "moment": [
+  "There is a place today that folds the evening exactly in half. Would you stand on one side of it?",
+  "I would like to show you something. It is quite flat until one looks at it with somebody.",
+  "Sit with me for the length of one fold.",
+  "I have left a crease in the day here, so that we can find it again."
  ]
 }

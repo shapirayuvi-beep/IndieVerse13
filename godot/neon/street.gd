@@ -14,6 +14,8 @@ var tree: Node3D                        ## the tree of pixels without its bed
 var home_light: Color = Color("ffb673")
 var home_glow: float = 0.0             ## 0 until the key is ours
 var rain: MultiMeshInstance3D
+var flakes: MultiMeshInstance3D
+var leaves: Color = Color(1.5, 0.55, 1.0)      ## what falls when one shakes the tree
 var time: float = 0.0
 var _low: float = 0.0                  ## are we down at the canal? 0 to 1
 var _core: Node3D
@@ -48,7 +50,7 @@ func _ready() -> void:
 
 ## the picture in the puddles. at: where we are; the puddles hand the mirror over to the canal when we go down to it
 func reflect(at: Vector2, dt: float) -> void:
-	_low = move_toward(_low, 1.0 if at.y < -24.2 and at.x < 8.9 else 0.0, dt * 3.0)
+	_low = move_toward(_low, 1.0 if at.y < -24.2 and at.x < 8.9 and at.x > NeonMap.WEST else 0.0, dt * 3.0)
 	mirror.high = NeonMap.WET if _low > 0.5 else 0.0
 	NeonPaint.paint("ground").set_shader_parameter("mirror_on", clampf(1.0 - _low * 2.0, 0.0, 1.0))
 	NeonPaint.paint("canal").set_shader_parameter("mirror_on", clampf(_low * 2.0 - 1.0, 0.0, 1.0))
@@ -94,6 +96,26 @@ func show_hour(hour: float, sky: Vector3, wet: float, fog: float) -> void:
 
 var _shone: float = -9.0
 var _shone_grey: float = -9.0
+
+
+## dark and light leaves of every season; in spring they are as they were painted
+const LEAVES: Array[Array] = [["b8327f", "ff9ad0"], ["157a5c", "7dffb2"], ["b0301c", "ffc04a"], ["4a78c8", "d4f0ff"]]
+
+
+## w: how much of every season there is, as Season gives it. lies, falls: snow
+func show_season(w: Array[float], lies: float, falls: float) -> void:
+	RenderingServer.global_shader_parameter_set("city_snow", Vector4(lies, falls, 0.0, 0.0))
+	var a: Vector3 = Vector3.ZERO
+	var b: Vector3 = Vector3.ZERO
+	for i: int in 4:
+		var p: Color = Color(LEAVES[i][0] as String).srgb_to_linear()
+		var q: Color = Color(LEAVES[i][1] as String).srgb_to_linear()
+		a += Vector3(p.r, p.g, p.b) * w[i]
+		b += Vector3(q.r, q.g, q.b) * w[i]
+	var other: float = smoothstep(0.0, 0.1, 1.0 - w[0])
+	RenderingServer.global_shader_parameter_set("city_leaf_a", Vector4(a.x, a.y, a.z, other))
+	RenderingServer.global_shader_parameter_set("city_leaf_b", Vector4(b.x, b.y, b.z, other))
+	leaves = Color(1.5, 0.55, 1.0).lerp(Color(b.x, b.y, b.z) * 1.6, other)
 
 
 # ------------------------------------------------------------------ how it is built
@@ -185,6 +207,9 @@ func _build() -> void:
 	_bits(130, Rect2(-7.0, 15.5, 14.0, 9.0), -2.5, 0.0, 9.0, Color(0.3, 1.5, 1.9), Color(1.5, 0.4, 1.3))
 	_bits(90, Rect2(-8.0, -30.0, 16.0, 6.0), -5.0, 0.0, 14.0, Color(0.3, 1.4, 1.9), Color(1.4, 0.5, 1.6))
 	_drops()
+	flakes = snow(Rect2(-9.0, -36.0, 18.0, 48.0), 1500, 0.0)
+	flakes.layers = NeonMirror.UNDER
+	add_child(flakes)
 
 
 ## in the rooms behind the house only the towers of the city are drawn: the street lies behind our back
@@ -192,6 +217,7 @@ func only_far(on: bool) -> void:
 	if on == _far:
 		return
 	_far = on
+	_near = _near.filter(func(q: Variant) -> bool: return is_instance_valid(q))
 	for n: Node in _near:
 		if n is NeonMirror:
 			(n as NeonMirror).render_target_update_mode = SubViewport.UPDATE_DISABLED if on else SubViewport.UPDATE_ALWAYS
@@ -240,7 +266,7 @@ func _bits(n: int, where: Rect2, y: float, falls: float, high: float, one: Color
 	mm.custom_aabb = AABB(Vector3(where.position.x, y, where.position.y), Vector3(where.size.x, high, where.size.y)).grow(1.0)
 	var m: MultiMeshInstance3D = MultiMeshInstance3D.new()
 	m.multimesh = mm
-	m.material_override = NeonPaint.paint("bits", str(where), {"falls": falls, "high": high, "one": one, "two": two})
+	m.material_override = NeonPaint.paint("bits", str(where), {"leaves": falls, "falls": falls, "high": high, "one": one, "two": two})
 	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(m)
 
@@ -262,6 +288,23 @@ func _drops() -> void:
 	m.layers = NeonMirror.UNDER
 	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(m)
+
+
+static func snow(where: Rect2, n: int, ground: float) -> MultiMeshInstance3D:
+	var mm: MultiMesh = MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = QuadMesh.new()
+	mm.instance_count = n
+	var r: RandomNumberGenerator = RandomNumberGenerator.new()
+	r.seed = 9
+	for i: int in n:
+		mm.set_instance_transform(i, Transform3D(Basis(), Vector3(r.randf_range(where.position.x, where.end.x), 0.0, r.randf_range(where.position.y, where.end.y))))
+	mm.custom_aabb = AABB(Vector3(where.position.x - 1.0, -2.0, where.position.y - 1.0), Vector3(where.size.x + 2.0, 13.0, where.size.y + 2.0))
+	var m: MultiMeshInstance3D = MultiMeshInstance3D.new()
+	m.multimesh = mm
+	m.material_override = NeonPaint.paint("flakes", str(ground), {"ground": ground})
+	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return m
 
 
 # ------------------------------------------------------------------ what moves by itself

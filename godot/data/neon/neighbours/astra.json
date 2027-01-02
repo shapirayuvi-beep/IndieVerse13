@@ -143,6 +143,27 @@
   ],
   "level4": [
    "Do you know what I do when I am not sure of a piece? I ask whether you would sit in it with a book until late. If yes, I am done."
+  ],
+  "spring": [
+   "In spring every plank wants to be a tree again. One has to talk to them."
+  ],
+  "summer": [
+   "Summer! The glue dries while one is still deciding. It makes one brave."
+  ],
+  "autumn": [
+   "In autumn I build chairs for people who want to look out of a window. They are all a little lower."
+  ],
+  "winter": [
+   "In winter everything creaks. I tell people that it is the furniture stretching."
+  ],
+  "feast_table": [
+   "Thirteen people, one table, and it does not wobble. I have checked. Eight times."
+  ],
+  "feast_letters": [
+   "Somebody has written to me! On paper! Paper is just very thin wood, you know. It is the best wood I ever got."
+  ],
+  "feast_swap": [
+   "The day on which people give furniture away. I go from box to box and wave at old friends."
   ]
  },
  "gifts": {
@@ -185,5 +206,11 @@
   "Where I come from, everything is made of seven shapes, and then it has to float. {game}. That is where I come from. Shall I show it to you?",
   "Do you see what I carry on my back? That is a boat. It is from where I come from. It is called {game}. Would you like to build one?",
   "I did not learn on chairs. I learned on boats, seven pieces each. {game}, that is where I come from. Will you have a look?"
+ ],
+ "moment": [
+  "Come, quickly, before I start measuring it. Sit here. Or stand. I have tested both.",
+  "I found a place today that needs nothing. I thought, I must show that to somebody.",
+  "Do you have a moment? I have one left over, and it is just your size.",
+  "I have put down the saw. That does not happen often. Come and look at this with me."
  ]
 }

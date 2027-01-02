@@ -580,12 +580,12 @@ def light(k):
         if l['kind'] == 'home': out['warm'][..., 3] += kk
         else: out[l['kind']][..., :3] += kk[..., None] * c
         w = kk * float(c @ (.3, .5, .2)); total += w; out['way'][..., :3] += (w / np.maximum(r, .3))[..., None] * v
-    out['way'] /= total[..., None]; out['way'][..., 3] = heaven(k, a, s, n); f = HERE / 'art/light/street.bin'; f.write_bytes(np.array(n, '<i4').tobytes() + np.array([*a, *(n * s)], '<f4').tobytes() + b''.join(out[q].astype('<f2').tobytes() for q in ('neon', 'warm', 'way'))); print(f'light {n} from {len(d["lamps"])} lamps, {f.stat().st_size / 1e6:.1f} MB')
+    out['way'] /= total[..., None]; out['way'][..., 3] = heaven(k, a, s, n) * ~inside['archive']; f = HERE / 'art/light/street.bin'; f.write_bytes(np.array(n, '<i4').tobytes() + np.array([*a, *(n * s)], '<f4').tobytes() + b''.join(out[q].astype('<f2').tobytes() for q in ('neon', 'warm', 'way'))); print(f'light {n} from {len(d["lamps"])} lamps, {f.stat().st_size / 1e6:.1f} MB')
 
 
 X = 4.45
 def main():
-    todo = set(sys.argv[1:]) or {'grunge', 'street', 'home', 'rooms', 'furniture', 'canal', 'boat', 'bus', 'city', 'flyer', 'koi', 'ember', 'bolt', 'finds', 'light'}
+    todo = set(sys.argv[1:]) or {'grunge', 'street', 'home', 'rooms', 'furniture', 'canal', 'boat', 'bus', 'city', 'flyer', 'koi', 'ember', 'bolt', 'finds', 'feasts', 'archive', 'light'}
     if 'grunge' in todo: grunge()
     for f in (city, flyer, koi, bolt):
         if f.__name__ in todo: q = Kit(); f(q); q.save('neon_' + f.__name__)
@@ -594,6 +594,8 @@ def main():
         for n, made_ in (('ember', e.ember), ('pip', lambda q: e.small(q, 0)), ('moss', lambda q: e.small(q, 1))): q = Kit(); made_(q); q.save('neon_' + n)
     if 'finds' in todo:
         import neon_finds; neon_finds.build()
+    for n in ('feasts', 'archive'):
+        if n in todo: __import__('neon_' + n).build()
     import neon_home as h, neon_rooms as r
     if 'furniture' in todo:
         import neon_furniture as f; q = Kit(); f.furniture(q); q.save('neon_furniture')

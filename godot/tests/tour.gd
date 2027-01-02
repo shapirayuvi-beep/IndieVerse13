@@ -22,7 +22,7 @@ func _ready() -> void:
 	DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_NO_FOCUS, true)      # whoever works at this computer keeps their keyboard
 	for a: String in args:
 		var p: PackedStringArray = a.trim_prefix("--").split("=")
-		if p[0] in ["shots", "bench", "evening", "day", "title", "walk", "pages", "sound", "two", "start", "shops", "house", "seats"]:
+		if p[0] in ["shots", "bench", "evening", "day", "title", "walk", "pages", "sound", "two", "start", "shops", "house", "seats", "moment", "party"]:
 			folder = p[1] if p.size() > 1 else ""
 			game.file.folder += "_%d" % OS.get_process_id()
 			if p[0] != "title":
@@ -517,6 +517,9 @@ func _end() -> void:
 	if DirAccess.dir_exists_absolute(game.file.folder):
 		for n: String in DirAccess.get_files_at(game.file.folder):      # our own test folder, see _ready
 			DirAccess.remove_absolute(game.file.folder.path_join(n))
+		for n: String in (DirAccess.get_files_at(game.file.folder.path_join("cards")) if DirAccess.dir_exists_absolute(game.file.folder.path_join("cards")) else PackedStringArray()):
+			DirAccess.remove_absolute(game.file.folder.path_join("cards").path_join(n))
+		DirAccess.remove_absolute(game.file.folder.path_join("cards"))
 		DirAccess.remove_absolute(game.file.folder)
 	print("%d wrong" % wrong)
 	get_tree().quit(1 if wrong > 0 else 0)

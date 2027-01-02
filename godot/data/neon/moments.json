@@ -1,0 +1,998 @@
+{
+ "about": "Small moments of a day: where we are and they are (x, z, degrees, height of the seat), from where the eye looks, what one sees, what they say. Every one fits every hour and everybody",
+ "rows": [
+  {
+   "id": "bench",
+   "us": [
+    3.5,
+    -26.05,
+    180,
+    0.0
+   ],
+   "them": [
+    4.45,
+    -26.05,
+    180,
+    "sit",
+    0.0
+   ],
+   "eye": [
+    [
+     2.6,
+     0.15,
+     -29.7
+    ],
+    [
+     4.1,
+     -0.4,
+     -26.0
+    ]
+   ],
+   "up": 0,
+   "see": "The water is flat and full of windows. One of them goes out, and then, after a while, its picture in the water does too.",
+   "say": "I always think the lower city is the real one, and we are what it dreams when it looks up.",
+   "ask": "If you could knock on one of those windows, which one?",
+   "answers": [
+    "The one that is still lit",
+    "The one that has just gone out"
+   ],
+   "replies": [
+    "Yes. Somebody there cannot put something down either.",
+    "Gently, then. They might be just about to dream something good."
+   ],
+   "card": "We sat on the quay and chose a window."
+  },
+  {
+   "id": "noodles",
+   "us": [
+    -3.83,
+    1.3,
+    -90,
+    0.22
+   ],
+   "them": [
+    -3.83,
+    0.2,
+    -90,
+    "sit",
+    0.22
+   ],
+   "eye": [
+    [
+     -1.2,
+     1.75,
+     2.9
+    ],
+    [
+     -4.1,
+     1.05,
+     0.6
+    ]
+   ],
+   "up": 0,
+   "see": "Two bowls. For a while there is only the sound of two people being careful with hot soup.",
+   "say": "Everybody is the same age when they blow on soup.",
+   "ask": "Do you eat the best bit first, or last?",
+   "answers": [
+    "First, of course",
+    "I save it"
+   ],
+   "replies": [
+    "Then you have always had it, whatever happens next. Very sensible.",
+    "Then the whole bowl is on the way to something. I like that."
+   ],
+   "card": "Noodles for two. The soup was one pixel too hot."
+  },
+  {
+   "id": "core",
+   "us": [
+    -0.64,
+    -14.45,
+    -22.5,
+    0.12
+   ],
+   "them": [
+    0.64,
+    -14.45,
+    22.5,
+    "sit",
+    0.12
+   ],
+   "eye": [
+    [
+     1.6,
+     1.5,
+     -11.2
+    ],
+    [
+     -0.1,
+     0.85,
+     -14.9
+    ]
+   ],
+   "up": 0,
+   "see": "The core hums. If you lean back far enough, you hum too, and cannot tell who began.",
+   "say": "It does not burn anything. It only remembers being lit.",
+   "ask": "What does the hum sound like to you?",
+   "answers": [
+    "Like somebody cooking next door",
+    "Like the moment before music"
+   ],
+   "replies": [
+    "Next door is the best distance for cooking.",
+    "Then let us not clap yet."
+   ],
+   "card": "We leaned against the core until we hummed."
+  },
+  {
+   "id": "rail",
+   "us": [
+    -4.5,
+    -22.72,
+    180,
+    0
+   ],
+   "them": [
+    -3.5,
+    -22.72,
+    180,
+    "look",
+    0
+   ],
+   "eye": [
+    [
+     -3.2,
+     1.75,
+     -19.6
+    ],
+    [
+     -4.1,
+     1.15,
+     -24.5
+    ]
+   ],
+   "up": 0,
+   "see": "Far below the towers something very small and very bright crosses the whole city, and takes its time.",
+   "say": "I used to guess where they are all going. Now I only wish them a good seat.",
+   "ask": "Where would that one be going?",
+   "answers": [
+    "Home, by the long way",
+    "To somebody who is waiting"
+   ],
+   "replies": [
+    "The long way home is still home. Only with more in it.",
+    "Then it may go a little faster, just this once."
+   ],
+   "card": "At the railing. Something small crossed the whole city."
+  },
+  {
+   "id": "tree",
+   "us": [
+    -3.75,
+    -17.25,
+    80,
+    0
+   ],
+   "them": [
+    -3.95,
+    -16.05,
+    73,
+    "stand",
+    0
+   ],
+   "eye": [
+    [
+     -1.5,
+     1.6,
+     -18.6
+    ],
+    [
+     -4.3,
+     1.35,
+     -16.6
+    ]
+   ],
+   "up": 0,
+   "see": "You put a hand on the bark. It is warm, and a little square.",
+   "say": "It has never dropped the same leaf twice. I have tried to catch it at it.",
+   "ask": "Shall we stand quite still and see who it drops one on first?",
+   "answers": [
+    "Yes. Quite still",
+    "I would rather shake it"
+   ],
+   "replies": [
+    "There. On both of us. It is a diplomat.",
+    "Ha! It was hoping that somebody would."
+   ],
+   "card": "Under the tree of pixels, being chosen by leaves."
+  },
+  {
+   "id": "lights",
+   "us": [
+    -6.5,
+    7.4,
+    100,
+    0
+   ],
+   "them": [
+    -6.1,
+    8.4,
+    120,
+    "stand",
+    0
+   ],
+   "eye": [
+    [
+     -3.3,
+     1.75,
+     6.5
+    ],
+    [
+     -6.8,
+     1.05,
+     8.2
+    ]
+   ],
+   "up": 0,
+   "see": "The machines blink at each other across the room. It looks like a conversation in which everybody is right.",
+   "say": "None of them wants a coin. They only want somebody to stand where you stand now.",
+   "ask": "Which sound in here is the nicest?",
+   "answers": [
+    "The low one, like a cat",
+    "The one that goes up at the end"
+   ],
+   "replies": [
+    "That one is the oldest machine. It is allowed to sit.",
+    "That is hope. It costs nothing to run."
+   ],
+   "card": "In the arcade, listening to machines being kind.",
+   "not": [
+    "bix"
+   ]
+  },
+  {
+   "id": "table",
+   "us": [
+    -5.95,
+    -5.68,
+    0,
+    0.22
+   ],
+   "them": [
+    -5.95,
+    -4.32,
+    180,
+    "sit",
+    0.22
+   ],
+   "eye": [
+    [
+     -3.5,
+     1.7,
+     -6.6
+    ],
+    [
+     -6.3,
+     0.95,
+     -5.0
+    ]
+   ],
+   "up": 0,
+   "see": "The table wobbles to your side, and then, to be fair, to the other.",
+   "say": "You can say nothing at this table. It is very well known for it.",
+   "ask": "So, shall we say nothing for a moment?",
+   "answers": [
+    "Let us",
+    "Or tell me one small thing"
+   ],
+   "replies": [
+    "...  That was a good one. Nobody says nothing like you do.",
+    "The cups are older than the table. They only stay because of the view. There, now you know."
+   ],
+   "card": "A wobbly table, and two cups of something slow."
+  },
+  {
+   "id": "mirror",
+   "us": [
+    6.9,
+    -6.7,
+    90,
+    0
+   ],
+   "them": [
+    6.7,
+    -5.8,
+    75,
+    "look",
+    0
+   ],
+   "eye": [
+    [
+     4.2,
+     1.7,
+     -7.9
+    ],
+    [
+     7.6,
+     1.2,
+     -6.2
+    ]
+   ],
+   "up": 0,
+   "see": "The mirror shows both of you, a little better lit than usual.",
+   "say": "Look. That is how the others see us. They are luckier than we think.",
+   "ask": "What shall we do with our faces?",
+   "answers": [
+    "Something silly",
+    "Nothing. They are good"
+   ],
+   "replies": [
+    "Hold it. Hold it! The mirror will be telling everyone.",
+    "So they are. Good evening, faces."
+   ],
+   "card": "Two of us in the mirror, a little better lit than usual.",
+   "not": [
+    "tock"
+   ]
+  },
+  {
+   "id": "nook",
+   "us": [
+    14.35,
+    -7.25,
+    -90,
+    0.42
+   ],
+   "them": [
+    13.25,
+    -6.3,
+    -120,
+    "stand",
+    0
+   ],
+   "eye": [
+    [
+     10.3,
+     1.75,
+     -8.6
+    ],
+    [
+     14.2,
+     1.25,
+     -7.0
+    ]
+   ],
+   "up": 0,
+   "see": "The round window holds exactly one piece of city. Somebody has put just enough cushions in front of it.",
+   "say": "One ought to read here. One never does. One looks up.",
+   "ask": "Shall I read you the first sentence of something?",
+   "answers": [
+    "Yes, please",
+    "Only the last one"
+   ],
+   "replies": [
+    "'It began with somebody who was not in a hurry.' There. Now we can look out.",
+    "'And the lamp was still on.' That will do for a whole book."
+   ],
+   "card": "In the round window, with one sentence of a book."
+  },
+  {
+   "id": "pond",
+   "us": [
+    11.2,
+    -7.25,
+    180,
+    0
+   ],
+   "them": [
+    12.35,
+    -7.7,
+    -130,
+    "look",
+    0
+   ],
+   "eye": [
+    [
+     10.5,
+     5.95,
+     -4.3
+    ],
+    [
+     11.7,
+     4.5,
+     -8.6
+    ]
+   ],
+   "up": 1,
+   "see": "The garden is quiet up here. The rings in the pond go out to the edge and bring something back.",
+   "say": "It is a very small pond. But it has the whole sky in it, so it must be deep.",
+   "ask": "Shall we put a wish in, or take one out?",
+   "answers": [
+    "Put one in",
+    "Take one out"
+   ],
+   "replies": [
+    "Gone. Did you see how politely it took it?",
+    "It is a bit wet. It will be quite all right by tomorrow."
+   ],
+   "card": "By the pond on the roof. One wish changed hands."
+  },
+  {
+   "id": "telescope",
+   "us": [
+    13.4,
+    -4.5,
+    90,
+    0
+   ],
+   "them": [
+    12.9,
+    -3.6,
+    80,
+    "look",
+    0
+   ],
+   "eye": [
+    [
+     10.4,
+     5.5,
+     -6.4
+    ],
+    [
+     14.2,
+     5.2,
+     -3.6
+    ]
+   ],
+   "up": 1,
+   "see": "You take turns with one eye each. Somewhere behind the towers there are more towers, and a balcony with washing on it.",
+   "say": "There is always washing. However far you look. It makes me feel very calm.",
+   "ask": "Do you want to look for something, or just look?",
+   "answers": [
+    "For something",
+    "Just look"
+   ],
+   "replies": [
+    "Good. Then whatever we see first was it.",
+    "That is how all the good things were found."
+   ],
+   "card": "Through the telescope: towers, more towers, and washing."
+  },
+  {
+   "id": "glasshouse",
+   "us": [
+    13.45,
+    2.0,
+    90,
+    0
+   ],
+   "them": [
+    13.45,
+    3.0,
+    90,
+    "look",
+    0
+   ],
+   "eye": [
+    [
+     12.2,
+     5.5,
+     0.2
+    ],
+    [
+     13.9,
+     4.8,
+     3.2
+    ]
+   ],
+   "up": 1,
+   "see": "Under the glass it smells of earth. Twelve small leaves have turned to see who it is.",
+   "say": "They grow faster when somebody is pleased with them. I do not say that it is science.",
+   "ask": "What shall we say to the smallest one?",
+   "answers": [
+    "Well done",
+    "Take your time"
+   ],
+   "replies": [
+    "It has gone quite green.",
+    "Look, it has stopped trying so hard. That was the trouble."
+   ],
+   "card": "In the glasshouse, praising the smallest leaf."
+  },
+  {
+   "id": "fire",
+   "us": [
+    11.35,
+    -18.05,
+    196,
+    0.2
+   ],
+   "them": [
+    12.65,
+    -18.05,
+    164,
+    "sit",
+    0.2
+   ],
+   "eye": [
+    [
+     10.1,
+     1.55,
+     -20.0
+    ],
+    [
+     12.3,
+     0.95,
+     -18.0
+    ]
+   ],
+   "up": 0,
+   "see": "Two chairs, a stove, and rain or no rain, it makes no difference from here.",
+   "say": "You have a good room. It lets one be tired without having to explain it.",
+   "ask": "Shall I put one more spark on?",
+   "answers": [
+    "One more",
+    "Let it burn down slowly"
+   ],
+   "replies": [
+    "There. That one is called 'five more minutes'.",
+    "Yes. The slow part is the part one remembers."
+   ],
+   "card": "Two chairs by our own stove, and one more spark."
+  },
+  {
+   "id": "stop",
+   "us": [
+    -5.1,
+    -13.95,
+    180,
+    0
+   ],
+   "them": [
+    -6.1,
+    -13.95,
+    180,
+    "stand",
+    0
+   ],
+   "eye": [
+    [
+     -3.4,
+     1.6,
+     -16.6
+    ],
+    [
+     -5.8,
+     1.2,
+     -13.6
+    ]
+   ],
+   "up": 0,
+   "see": "The timetable at the stop has one line. It says: 'Yes.'",
+   "say": "I like waiting here. There is nothing that one should be doing instead.",
+   "ask": "If a bus came now, would you get in?",
+   "answers": [
+    "Yes, wherever it goes",
+    "Only if it comes back"
+   ],
+   "replies": [
+    "I thought so. You have shoes for it.",
+    "They all come back. It is a very small world with very long streets."
+   ],
+   "card": "Waiting at the stop for nothing at all."
+  },
+  {
+   "id": "stall",
+   "us": [
+    5.25,
+    -19.0,
+    180,
+    0
+   ],
+   "them": [
+    4.3,
+    -19.3,
+    160,
+    "stand",
+    0
+   ],
+   "eye": [
+    [
+     3.6,
+     1.7,
+     -16.6
+    ],
+    [
+     5.4,
+     1.15,
+     -20.2
+    ]
+   ],
+   "up": 0,
+   "see": "All the lamps on the stall are lit, so that one can see what it would be like to have them.",
+   "say": "Every one of these will be somebody's favourite. They do not know yet whose.",
+   "ask": "Which of them looks as if it were waiting for you?",
+   "answers": [
+    "The one at the back",
+    "The one that leans a little"
+   ],
+   "replies": [
+    "It always is. It did not want to push.",
+    "It is not leaning. It is listening."
+   ],
+   "card": "In front of the stall, being looked at by lamps.",
+   "not": [
+    "astra"
+   ]
+  },
+  {
+   "id": "vending",
+   "us": [
+    2.95,
+    -1.4,
+    90,
+    0
+   ],
+   "them": [
+    2.9,
+    -0.4,
+    90,
+    "look",
+    0
+   ],
+   "eye": [
+    [
+     0.6,
+     1.6,
+     -2.9
+    ],
+    [
+     3.5,
+     1.15,
+     -0.8
+    ]
+   ],
+   "up": 0,
+   "see": "The machine hums and offers sixty drinks. Fifty-nine of them are blue.",
+   "say": "I have never seen anybody choose the one that is not. It must be wondering.",
+   "ask": "Shall we?",
+   "answers": [
+    "The one that is not blue",
+    "Blue, like everybody"
+   ],
+   "replies": [
+    "It tastes of pear. All this time, pear!",
+    "Cold, and blue, and exactly right. Everybody is not always wrong."
+   ],
+   "card": "Sixty drinks in a machine, and one that is not blue."
+  },
+  {
+   "id": "edge",
+   "us": [
+    0.5,
+    10.6,
+    0,
+    0
+   ],
+   "them": [
+    -0.5,
+    10.6,
+    0,
+    "look",
+    0
+   ],
+   "eye": [
+    [
+     0.9,
+     1.9,
+     7.4
+    ],
+    [
+     -0.1,
+     1.2,
+     13.0
+    ]
+   ],
+   "up": 0,
+   "see": "Here the street stops. It comes apart into cubes, and the cubes go on for a bit without it.",
+   "say": "People are afraid of unfinished places. I find them the friendliest of all. There is still room.",
+   "ask": "What should they build there?",
+   "answers": [
+    "A garden",
+    "Nothing. It is good so"
+   ],
+   "replies": [
+    "With a gate that does not lock. I will tell the cubes.",
+    "Then it stays a place where one can think. We have not got too many."
+   ],
+   "card": "At the end of the street, where the world is not finished."
+  },
+  {
+   "id": "bridge",
+   "us": [
+    0.5,
+    -9.0,
+    180,
+    0
+   ],
+   "them": [
+    -0.5,
+    -8.9,
+    180,
+    "stand",
+    0
+   ],
+   "eye": [
+    [
+     0.9,
+     1.2,
+     -5.6
+    ],
+    [
+     -0.1,
+     2.3,
+     -10.5
+    ]
+   ],
+   "up": 0,
+   "see": "You look up at the bridge from below. Somebody has watered the plants up there, and a last drop is making up its mind.",
+   "say": "Under a bridge one always speaks more softly. Nobody has ever asked one to.",
+   "ask": "Say something, and it will say it back.",
+   "answers": [
+    "Hello?",
+    "Thank you"
+   ],
+   "replies": [
+    "'...lo,' says the bridge. It is shy about the beginning.",
+    "'...you,' says the bridge. Well. It has a point."
+   ],
+   "card": "Under the bridge, which answers a little late."
+  },
+  {
+   "id": "quay",
+   "us": [
+    0.6,
+    -27.8,
+    180,
+    0
+   ],
+   "them": [
+    1.6,
+    -27.8,
+    180,
+    "look",
+    0
+   ],
+   "eye": [
+    [
+     -0.6,
+     0.4,
+     -24.6
+    ],
+    [
+     1.5,
+     -0.5,
+     -29.5
+    ]
+   ],
+   "up": 0,
+   "see": "A fish of light comes up, looks at two pairs of feet, and tells the others.",
+   "say": "If you stand here long enough they stop swimming round you. That is as good as an invitation.",
+   "ask": "Shall we give it a name?",
+   "answers": [
+    "Yes, a grand one",
+    "It surely has one"
+   ],
+   "replies": [
+    "Sir Bubble of the Third Step. It has accepted.",
+    "You are right. We would only have got it wrong."
+   ],
+   "card": "On the edge of the quay. A fish told the others about us."
+  },
+  {
+   "id": "windows",
+   "us": [
+    0.5,
+    3.0,
+    180,
+    0
+   ],
+   "them": [
+    -0.5,
+    2.9,
+    180,
+    "look",
+    0
+   ],
+   "eye": [
+    [
+     1.5,
+     1.35,
+     6.4
+    ],
+    [
+     -0.3,
+     2.0,
+     -3.0
+    ]
+   ],
+   "up": 0,
+   "see": "You count the lit windows up to forty, and then one of them moves, because it was a lantern.",
+   "say": "Behind every one of those somebody is in the middle of something.",
+   "ask": "What are they doing behind the yellow one?",
+   "answers": [
+    "Looking for a sock",
+    "Teaching somebody to dance"
+   ],
+   "replies": [
+    "It is under the other sock. It always is.",
+    "Badly, I hope. The good ones close the curtains."
+   ],
+   "card": "Counting windows in the middle of the street."
+  },
+  {
+   "id": "gallery",
+   "us": [
+    13.3,
+    3.5,
+    90,
+    0
+   ],
+   "them": [
+    13.3,
+    4.6,
+    90,
+    "look",
+    0
+   ],
+   "eye": [
+    [
+     10.0,
+     1.7,
+     2.6
+    ],
+    [
+     14.4,
+     1.5,
+     4.4
+    ]
+   ],
+   "up": 0,
+   "see": "The picture hangs there and lets itself be looked at. It is very good at it.",
+   "say": "If I stand here long enough I hear it. Not music. More like a room in which somebody has just been laughing.",
+   "ask": "Would you go in, if it had a door?",
+   "answers": [
+    "At once",
+    "I would knock first"
+   ],
+   "replies": [
+    "Wait for me, then. I only need my hat.",
+    "That is why they would open."
+   ],
+   "card": "In front of a picture that would like to have a door."
+  },
+  {
+   "id": "claw",
+   "us": [
+    -7.05,
+    5.15,
+    90,
+    0
+   ],
+   "them": [
+    -7.05,
+    6.1,
+    115,
+    "look",
+    0
+   ],
+   "eye": [
+    [
+     -8.9,
+     1.8,
+     7.0
+    ],
+    [
+     -6.5,
+     1.2,
+     5.5
+    ]
+   ],
+   "up": 0,
+   "see": "The claw hangs there with its three fingers open. It looks like somebody trying to remember a word.",
+   "say": "It lets go of nearly everything. I think it is only that gentle.",
+   "ask": "Shall we cheer for it?",
+   "answers": [
+    "Come on, claw!",
+    "Quietly, so that it does not notice"
+   ],
+   "replies": [
+    "It heard you! It is holding on. It is... no. But what a try.",
+    "...There. Did you see? It did it because nobody was looking."
+   ],
+   "card": "Cheering for a claw that is too gentle."
+  },
+  {
+   "id": "tank",
+   "us": [
+    -12.2,
+    -21.7,
+    -90,
+    0
+   ],
+   "them": [
+    -12.2,
+    -22.6,
+    -90,
+    "sit",
+    0
+   ],
+   "eye": [
+    [
+     -9.9,
+     1.9,
+     -20.0
+    ],
+    [
+     -14.2,
+     1.25,
+     -22.9
+    ]
+   ],
+   "up": 0,
+   "see": "The whole wall is water, and the water looks back. Something with a moustache swims by and nods.",
+   "say": "They come closer when one breathes slowly. Then one does, and then one goes on doing it.",
+   "ask": "Do you think they know that there is a glass?",
+   "answers": [
+    "They think that we are in it",
+    "They are too polite to mention it"
+   ],
+   "replies": [
+    "Poor things, they will say. So little room, and no fins.",
+    "That would be very like them. I shall not mention it, either."
+   ],
+   "card": "Before the wall of water, breathing slowly."
+  },
+  {
+   "id": "leaves",
+   "us": [
+    -12.2,
+    -6.4,
+    -90,
+    0
+   ],
+   "them": [
+    -12.2,
+    -7.3,
+    -90,
+    "sit",
+    0
+   ],
+   "eye": [
+    [
+     -9.9,
+     1.9,
+     -4.9
+    ],
+    [
+     -14.0,
+     1.35,
+     -7.7
+    ]
+   ],
+   "up": 0,
+   "see": "It is warm under the leaves. A moth tries out your sleeve, and finds it good.",
+   "say": "Nobody brought them. Somebody left a window open with a lamp behind it, and that was all.",
+   "ask": "Hold out a hand. It may take a moment.",
+   "answers": [
+    "I have time",
+    "What if none comes?"
+   ],
+   "replies": [
+    "There. It weighs nothing. And now try to move.",
+    "Then your hand has had a nice rest in the warm. But look."
+   ],
+   "card": "Under the leaves, with a moth on one sleeve."
+  }
+ ]
+}

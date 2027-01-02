@@ -174,6 +174,7 @@ static func lines(q: Dictionary) -> PackedStringArray:
 	for s: Dictionary in q["story"]:
 		out.append_array(PackedStringArray(s["pages"]))
 	out.append_array(PackedStringArray(q.get("own_game", [])))
+	out.append_array(PackedStringArray(q.get("moment", [])))
 	return out
 
 

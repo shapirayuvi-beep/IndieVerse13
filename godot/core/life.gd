@@ -71,6 +71,7 @@ func morning() -> bool:
 		return false
 	var later: bool = d > day               # a clock that was turned back brings no second letter
 	day = d
+	finder.today = d
 	taken = []
 	days += 1
 	if later and not tent.is_empty() and letters.filter(func(l: Dictionary) -> bool: return not l["read"]).size() < 7:
@@ -134,5 +135,6 @@ static func from_dict(d: Dictionary) -> Life:
 	l.heard = d["heard"]
 	l.at = Vector2(d["at"][0], d["at"][1])
 	l.finder = Finder.new(GameCatalog.samples(), d["games"] as Dictionary)
+	l.finder.today = l.day
 	l.settings.merge(d["settings"] as Dictionary, true)
 	return l

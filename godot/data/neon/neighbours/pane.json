@@ -1,0 +1,214 @@
+{
+ "id": "pane",
+ "name": "Miss Pane",
+ "kind": "neon_pane",
+ "coat": "5fa8b8",
+ "scarf": "f2e2c4",
+ "hum": "glass",
+ "pitch": 1.1,
+ "birthday": "11-09",
+ "game": "mirrorlane",
+ "manner": "an owl of frosted glass; speaks quietly and exactly, and is much kinder than she means to sound",
+ "about": "An owl of frosted glass who looks after the Archive. Nothing in it is locked, and nothing has ever left.",
+ "knows": [
+  "Knows what is in every drawer, and is surprised each time all the same.",
+  "Polishes her own spectacles, and then looks over them.",
+  "Says good night to each of the fish by name, when she thinks that nobody is there."
+ ],
+ "loves": [
+  "feather",
+  "shell",
+  "lantern_carp"
+ ],
+ "likes": [
+  "cabin_nail",
+  "stone",
+  "acorn",
+  "probe_screw"
+ ],
+ "dislikes": [
+  "boot"
+ ],
+ "home": [
+  -14.0,
+  -14.7
+ ],
+ "home_turn": 90,
+ "day": [
+  [
+   0,
+   "pane",
+   "stand"
+  ],
+  [
+   10,
+   "pane_water",
+   "look"
+  ],
+  [
+   12,
+   "pane",
+   "stand"
+  ],
+  [
+   16,
+   "pane_air",
+   "look"
+  ],
+  [
+   18,
+   "pane",
+   "stand"
+  ]
+ ],
+ "rain": [
+  [
+   0,
+   "pane",
+   "stand"
+  ]
+ ],
+ "hello": {
+  "dawn": [
+   "You are early. So are the moths. They are about to go to bed, be gentle."
+  ],
+  "morning": [
+   "Good morning. Do come in, please think lightly. Some of us are made of glass.",
+   "Good morning. The fish have asked after you. They ask after everybody, but still."
+  ],
+  "midday": [
+   "Good day. It is the quiet hour. Well. It is the quieter hour."
+  ],
+  "afternoon": [
+   "There you are. I had not put you down for today. I have now.",
+   "Good afternoon. You may touch the glass. It likes to be asked first."
+  ],
+  "evening": [
+   "Good evening. In a moment I shall turn the lamps down, and then it is at its best."
+  ],
+  "night": [
+   "We are open. We are always open. I simply never found the key, and then I stopped looking."
+  ]
+ },
+ "chat": {
+  "any": [
+   "Nothing here is kept. It may leave whenever it likes. It has not wanted to.",
+   "People ask me how many we have. I say: enough. They are always pleased with that.",
+   "The moustache fish has read everything that lies close enough to the glass.",
+   "An archive is only a place where somebody has said: wait, let us not throw that away.",
+   "Inkling puts things in the order of who likes whom. I was against it. One finds everything at once.",
+   "I have one rule: no running. Clover comes in on tiptoe, at full speed.",
+   "Everything here was found by somebody who stopped. That is all that one has to do.",
+   "If your name stands on a plate, then only to say thank you.",
+   "I see right through most people. In you I see a bit of supper, and good intentions.",
+   "One of the lamps over the water flickers. It is not broken. The carp answers it.",
+   "You do not have to bring me anything. Bring yourself, and wipe your feet.",
+   "I once wrote down what everything is worth. I rubbed it out again. It was nonsense.",
+   "The best shelf is the one at the height of a small person's nose."
+  ],
+  "morning": [
+   "In the morning I open the window in the glasshouse a little, in case somebody would like to go. Then I make tea and do not look."
+  ],
+  "afternoon": [
+   "In the afternoon the light comes through the water and writes on the floor. I have never caught the end of a sentence."
+  ],
+  "evening": [
+   "In the evening they all swim a little lower. I think that they are sitting down."
+  ],
+  "night": [
+   "At night one hears the bubbles. They are saying 'so', and then, after a while, 'so' again."
+  ],
+  "rain": [
+   "Rain on the glasshouse. The moths think that it is applause."
+  ],
+  "wind": [
+   "When the wind blows I ring a little. Please do not be alarmed, and do not answer."
+  ],
+  "net": [
+   "A net? If you catch somebody, ask them whether they were going somewhere."
+  ],
+  "rod": [
+   "Ah, a line of light. They tell me about you. They say that you have a very light hand."
+  ],
+  "game": [
+   "You wished for the place where I come from. I have looked at my reflection, and it has winked. It never does that."
+  ],
+  "level2": [
+   "You may call me Pane. 'Miss' is only there so that the plate on the door looks full."
+  ],
+  "level3": [
+   "I will tell you what I have never put into a case. The sound of the door when somebody comes back."
+  ],
+  "level4": [
+   "There is an empty case at the very back. It has your name on it. Not for you to be in, for heaven's sake. For whatever you would like to put there and not say why."
+  ],
+  "spring": [
+   "In spring I count the glasshouse again, and there are always more. Nobody admits to anything."
+  ],
+  "summer": [
+   "In summer I let the evening in through the roof. It does not pay. It never has."
+  ],
+  "autumn": [
+   "Autumn is my favourite. Everything out there is putting itself away."
+  ],
+  "winter": [
+   "It is warm in here in winter. I do not say it to advertise. I say it because you have snow on your head."
+  ],
+  "feast_table": [
+   "I have brought glass noodles. Everybody says that they look empty. Everybody has had two helpings."
+  ],
+  "feast_letters": [
+   "I have been sent a letter. I have catalogued it under 'impossible', and then I moved it to 'mine'."
+  ],
+  "feast_swap": [
+   "A whole street giving things away! I have come only to look. I have a very large bag with me, in order to look."
+  ]
+ },
+ "gifts": {
+  "love": [
+   "Oh. Oh, that is... I need to sit down. No, I need to stand up, and find it a light.",
+   "You found this, and thought of me? I shall write that on the plate. In very small letters. They are the important ones."
+  ],
+  "like": [
+   "How sensible. I know exactly where that belongs, and who it would like to stand next to.",
+   "Thank you. That will fill a gap that I had been walking around."
+  ],
+  "fine": [
+   "Thank you. I shall put it somewhere with a view."
+  ],
+  "dislike": [
+   "A boot. It is full of water, and the water is full of opinions. I shall keep the opinions."
+  ]
+ },
+ "favours": [
+  {
+   "id": "shelf",
+   "want": "shell",
+   "n": 2,
+   "ask": "There is a small case without anything in it, and it looks at me. Would you have two shells?",
+   "thanks": "There. Now it looks at the shells.",
+   "back": "feather"
+  }
+ ],
+ "story": [
+  {
+   "level": 1,
+   "pages": [
+    "Where I come from there are two of every street. One walks in the one, and is seen in the other.",
+    "One day I stood at a window, and on the other side nobody stood. I waited. I am very patient. Still nobody.",
+    "So I stepped through, to see where I was. And I was here. I have tidied up ever since. One likes to have a reason."
+   ]
+  }
+ ],
+ "own_game": [
+  "There are two of every street where I come from, and one walks through both at the same time. {game}. Would you care to look?",
+  "You have seen my reflection wave, and I did not. I must explain. It comes from {game}, and that is where I come from, too. May I show you?",
+  "It is not easy to be made of glass in a street of mirrors. But it is very pretty. {game} is where I come from. Have a look, if you like."
+ ],
+ "moment": [
+  "I have closed nothing, and told nobody. Come, I should like to see something that is not in a case.",
+  "I have a place for everything. This is the place for this moment. Do sit.",
+  "Please think lightly, and come along. It is not far.",
+  "I have looked over my spectacles at this for an hour. Now I should like to look at it with somebody."
+ ]
+}

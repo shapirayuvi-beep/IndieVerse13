@@ -32,7 +32,7 @@ func come(id: String, at: Vector2) -> Neighbour:
 func day_begins() -> void:
 	for id: String in folks:
 		if not folks[id].held:
-			var now: Array = Cast.now(id, g.world.hour, g.world.sky.x > 0.2)
+			var now: Array = g.world.where(id, g.world.hour, g.world.sky.x > 0.2)
 			folks[id].jump(now[0], now[1])
 
 
@@ -46,7 +46,7 @@ func live(dt: float) -> void:
 
 
 func around() -> Dictionary:
-	return {"hour": g.world.hour, "rain": g.world.sky.x, "wind": g.world.sky.z}
+	return {"hour": g.world.hour, "rain": g.world.sky.x, "wind": g.world.sky.z, "season": g.world.season_name(), "feast": g.world.feast()}
 
 
 func knock(id: String) -> void:
@@ -76,12 +76,19 @@ func talk(id: String) -> void:
 	face(id)
 	var life: Life = g.life
 	var text: String = Talk.hello(life, id, around(), _dice)
+	var glad: String = g.world.news(life, id, _dice)
+	if glad != "":
+		text = glad
+	var shows: bool = false
 	while true:
 		var ways: PackedStringArray = _ways(id)
 		var n: int = await g.strip.say(id, text, PackedStringArray(Array(ways).map(func(k: String) -> String: return Words.t("answer." + k))))
 		var was: int = life.level(id)
 		match ways[n]:
 			"bye":
+				break
+			"show":
+				shows = true
 				break
 			"chat":
 				text = Talk.chat(life, id, around(), _dice)
@@ -111,12 +118,16 @@ func talk(id: String) -> void:
 	part(id)
 	g.busy -= 1
 	g.save()
+	if shows:
+		g.world.show_us(id)
 
 
 ## what we can answer now: never more than four things
 func _ways(id: String) -> PackedStringArray:
 	var life: Life = g.life
 	var out: PackedStringArray = ["chat"]
+	if g.world.wants_to_show(id):
+		out.append("show")
 	if not g.world.asks():
 		pass
 	elif Talk.can_finish(life, id):

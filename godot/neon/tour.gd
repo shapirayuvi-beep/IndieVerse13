@@ -6,6 +6,8 @@ const SIGHTS: Array[Array] = [          ## name, x, z, facing, turn, level
 	["street", 0.4, 7.6, PI, 0, 1], ["noodles", -2.2, 1.6, -1.9, -1, 1], ["mid", 0.6, -2.0, PI, 0, 2], ["square", 0.8, -11.6, PI, 0, 1], ["edge", 0.0, -21.8, PI, 0, 1], ["back", 0.3, -4.0, 0.0, 6, 1],
 	["cat_core", 0.0, -12.0, PI, 0, 0, Vector3(3.0, 1.25, -17.0), Vector3(1.33, 0.6, -16.55)], ["cat_counter", 0.0, -5.0, PI, 0, 0, Vector3(-2.6, 1.8, -1.6), Vector3(-4.2, 1.2, -2.7)], ["cat_window", 12.9, -16.4, -1.0, 0, 0, Vector3(10.7, 1.45, -16.5), Vector3(9.4, 0.85, -17.6)], ["fish", 3.0, -27.4, PI, 0, 0, Vector3(0.0, 0.9, -27.6), Vector3(0.0, -1.75, -30.4)],
 	["face", 0.6, 3.0, 0.3, 0, 0], ["knight", 1.6, -13.2, 2.4, 1, 0], ["capsules", 2.0, 3.0, 1.4, -2, 1], ["koi", -1.5, -8.5, PI, 0, 0], ["home", 10.6, -16.9, 1.3, 0, 1], ["window", 10.4, -17.2, -1.9, 1, 1], ["loft", 12.5, -17.0, 1.0, 0, 1], ["house", 4.6, -13.4, 2.3, -2, 1], ["arcade", -6.9, 6.3, -1.57, 0, 1], ["potion", -7.36, -6.3, -1.57, 0, 1], ["repair", 6.2, -7.4, 1.57, 0, 1], ["shopfronts", 1.2, -2.6, 2.6, 0, 1], ["arcade_out", -1.5, 8.6, -1.57, -2, 1], ["steps", 0.3, -21.0, PI, 0, 1], ["quay", 1.8, -27.3, PI, 0, 1], ["quayback", -1.0, -27.0, 0.0, 6, 1],
+	["portal", -4.9, -18.4, -1.57, 3, 1], ["water", -11.6, -20.6, -1.57, 0, 1], ["hall", -11.6, -13.4, -1.57, 0, 1], ["wings", -11.6, -5.2, -1.57, 0, 1],
+	["table", 1.9, 4.9, PI, 0, 1], ["dishes", 1.7, 0.6, PI, 0, 1, Vector3(1.9, 2.3, 3.6), Vector3(-0.1, 0.8, 0.4)], ["letters", -2.5, -18.7, PI, 0, 1], ["boxes", -1.0, 7.0, PI, 0, 1], ["boxes_square", 0.6, -18.6, PI, 0, 1],
 	["stall", 5.4, -17.6, PI, 0, 1], ["library", 11.0, -7.4, 1.2, 0, 1], ["workshop", 12.0, -2.2, 1.57, 0, 1], ["gallery", 11.5, 4.6, 1.57, 0, 1], ["own", 11.2, 10.2, 1.2, 0, 1], ["roof", 12.0, -7.0, 1.3, 0, 1], ["roof_mid", 12.9, -2.05, -1.57, 0, 1], ["roof_end", 11.6, 1.8, 1.57, 0, 1],
 ]
 
@@ -73,6 +75,12 @@ func _weather() -> void:
 			city.sky = Vector3(r, 0.9 if r > 0.0 else 0.1, 1.0)
 		elif x.begins_with("--fog="):
 			city.fog = float(x.trim_prefix("--fog="))
+		elif x.begins_with("--season="):
+			city.season = Season.weights(0.0, false, x.trim_prefix("--season="))
+		elif x.begins_with("--feast="):
+			city.party.celebrate(x.trim_prefix("--feast="))
+		elif x.begins_with("--snow="):
+			city.falls = float(x.trim_prefix("--snow="))
 	city.wet = 1.0 if city.sky.x > 0.0 else 0.0
 
 
@@ -123,6 +131,22 @@ func _shots(to: String) -> void:
 				await get_tree().process_frame
 			await _picture(to, id + "-" + h)
 			game.company.part(id)
+	var turn: int = 0
+	for place: String in Moments.rows():                       # --only=m_bench: the picture of a moment, each with somebody else
+		turn += 1
+		if not only.has("m_" + place):
+			continue
+		city.hour = float(hours[0]) if hours[0] != "" else 18.5
+		game.company.day_begins()
+		var host: String = Cast.all()[turn % Cast.all().size()]
+		if host in Moments.rows()[place].get("not", []):
+			host = "heron"
+		var aside: Array[Node3D] = city.scene._sit_down(Moments.rows()[place], game.company.folks[host])
+		for i: int in 24:
+			_step(Vector2.ZERO, false, 0.03)
+			await get_tree().process_frame
+		await _picture(to, "m_" + place)
+		city.scene._get_up(game.company.folks[host], aside)
 	folder = ""
 	_end()
 
@@ -137,7 +161,7 @@ func _bench(_file: String) -> void:
 		if x.begins_with("--hours="):
 			city.hour = float(x.trim_prefix("--hours="))
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
-	for v: Array in SIGHTS.filter(func(q: Array) -> bool: return q[0] in ["street", "square", "arcade", "potion", "library", "own", "roof_mid"]):
+	for v: Array in SIGHTS.filter(func(q: Array) -> bool: return q[0] in ["street", "square", "arcade", "potion", "library", "own", "roof_mid", "hall", "water"]):
 		_put(v)
 		var all: PackedFloat32Array = []
 		var was: int = Time.get_ticks_usec()
@@ -319,7 +343,7 @@ func _steer(d: Vector2) -> void:
 	if mode == -1:
 		super(d.rotated(e._yaw))
 	else:
-		super(Vector2(-d.y, d.x) if mode in [1, 3] else Vector2(d.y, -d.x))
+		super(Vector2(-d.y, d.x) if mode in [1, 3, 7] else Vector2(d.y, -d.x))
 
 
 func _face(d: Vector2) -> void:
@@ -490,6 +514,174 @@ func _day(to: String) -> void:
 
 
 ## into each of the three shops with the keys, and everything in them once:  --shops=FOLDER
+## a moment from the handheld, its card, the album, the year, the compass and our own sky, all with the keys:  --moment=FOLDER
+func _moment(to: String) -> void:
+	_watchdog(92.0)
+	Engine.time_scale = 2.5
+	_village()
+	var life: Life = game.life
+	life.clock.now = func() -> float: return 20000.0 * 86400.0 + 17.0 * 3600.0 + Time.get_ticks_msec() * 0.001
+	await _wait(0.8)
+	var m: Dictionary = city.scene.of_today()
+	check(not m.is_empty(), "today has a moment: %s" % m)
+	await _tap(KEY_J)
+	await _until(func() -> bool: return _page() is NeonJournal)
+	await _wait(0.6)
+	await _picture(to, "70-today")
+	await _tap(KEY_E)
+	await _until(func() -> bool: return city.scene.running and game.strip.open)
+	await _wait(1.2)
+	await _picture(to, "71-there")
+	var cards: bool = false
+	var t: float = 0.0
+	while city.scene.running and t < 60.0:
+		if _page() is CardPage:
+			if not cards:
+				await _wait(0.6)
+				await _picture(to, "73-card")
+			cards = true
+			await _tap(KEY_E)
+		elif _page() is LetterView:
+			await _wait(0.5)
+			await _click(_button("I would like that"))
+		elif _page() == null and game.strip.open:
+			if game.strip._side.get_child_count() > 0:
+				await _picture(to, "72-question")
+				await _tap(KEY_2)
+			else:
+				await _tap(KEY_E)
+		await get_tree().process_frame
+		t += get_process_delta_time()
+	check(cards and m["lived"] and m["said"] == 1 and m["how"] == "wish", "lived, with a card: %s" % m)
+	check(FileAccess.file_exists(game.file.folder.path_join("cards").path_join(m["picture"])) and m["picture"] != "", "there is a picture")
+	check(city.scene.of_today().is_empty() and game.busy == 0 and not city.in_shot, "and we are back in the street")
+	await _wait(0.4)
+	var was: Vector2 = who.at
+	for k: Key in [KEY_S, KEY_A, KEY_D, KEY_W]:
+		await _hold(k, 0.3)
+	check(who.at != was or who.busy == "", "and can walk")
+	# the album and the year
+	await _tap(KEY_J)
+	await _until(func() -> bool: return _page() is NeonJournal)
+	await _click(_button(Words.t("journal.album")))
+	await _wait(0.5)
+	await _picture(to, "74-album")
+	await _click(_button(Words.t("journal.year")))
+	await _wait(0.5)
+	await _picture(to, "75-year")
+	await _click(_button("○  " + Words.t("season.winter")))
+	await _wait(0.3)
+	check(life.settings["season"] == "winter", "winter because we want it")
+	await _click(_button(Words.t("journal.compass")))
+	await _wait(0.4)
+	await _picture(to, "76-compass")
+	for w: String in ["calm", "any", "any"]:
+		await _click(_button(Words.t("compass." + w)))
+		await _wait(0.3)
+	await _click(_button(Words.t("compass.go")))
+	await _until(func() -> bool: return city.scene.running and game.strip.open)
+	await _wait(0.8)
+	await _picture(to, "77-led")
+	await _until(func() -> bool: return _page() is LetterView, true)
+	var led: String = (_page() as LetterView).game
+	check("calm" in life.finder.catalog.tags(led), "something calm: " + led)
+	await _wait(0.5)
+	await _click(_button("I would like that"))
+	await _until(func() -> bool: return game.free_now(), true)
+	# our own sky
+	await _tap(KEY_J)
+	await _until(func() -> bool: return _page() is NeonJournal)
+	await _click(_button(Words.t("journal.games")))
+	await _wait(0.5)
+	await _click(_button(Words.t("act.sky")))
+	await _until(func() -> bool: return _page() is SkyPage)
+	await _wait(1.0)
+	await _picture(to, "78-sky")
+	var stars: int = life.finder.stars().size()
+	check(stars == 2, "two stars: %d" % stars)
+	await _tap(KEY_R)
+	check(life.finder.stars().size() == stars - 1, "one is put out")
+	await _wait(0.3)
+	await _tap(KEY_ESCAPE)
+	await _until(func() -> bool: return game.free_now(), true)
+	var all: Array = life.finder.catalog.games.keys()     # and after some months
+	for i: int in 17:
+		life.finder.answer(all[i], "wish" if i % 3 else "no")
+	game.page(SkyPage.new(life, game.sounds))
+	await _until(func() -> bool: return _page() is SkyPage)
+	await _wait(0.8)
+	await _tap(KEY_D)
+	await _tap(KEY_S)
+	await _wait(0.3)
+	await _picture(to, "79-sky-full")
+	await _tap(KEY_ESCAPE)
+	await _until(func() -> bool: return game.free_now(), true)
+	_end()
+
+
+## the Archive and the three festivals with the keys:  --party=FOLDER
+func _party(to: String) -> void:
+	_watchdog(92.0)
+	Engine.time_scale = 2.5
+	_village()
+	var life: Life = game.life
+	life.clock.now = func() -> float: return 20000.0 * 86400.0 + 14.0 * 3600.0 + Time.get_ticks_msec() * 0.001
+	await _wait(0.5)
+	await _use_sign(NeonMap.ARCH_DOOR, Words.t("act.archive"))
+	await _wait(1.2)
+	check(city.archived(), "in the Archive: %s" % who.at)
+	await _picture(to, "80-hall")
+	var id: String = (city.archive.get("FISH") as Array)[0] if city.archive.get("FISH") else ""
+	var at: Vector2 = NeonArchive.plate(0, true)
+	await _go(at)
+	await _wait(0.3)
+	check(_near().begins_with(Words.t("act.plate", {"name": ""})), "a plate to read: %s %s" % [_near(), id])
+	await _tap(KEY_E)
+	await _until(func() -> bool: return game.strip.open)
+	await _picture(to, "81-plate")
+	await _until(func() -> bool: return game.free_now(), true)
+	await _use_sign(NeonMap.ARCH_DOOR_IN, Words.t("act.archive_out"))
+	await _wait(1.2)
+	check(not city.archived(), "out again")
+	Feasts.choose(life, "letters")
+	await _wait(0.6)
+	await _use_sign(NeonFeast.STAND + Vector2(-0.45, 0.72), Words.t("act.write"))
+	await _until(func() -> bool: return _page() is KindPage)
+	await _wait(0.5)
+	await _picture(to, "82-whom")
+	for i: int in 4:
+		await _tap(KEY_E)
+		await _wait(0.4)
+	await _picture(to, "83-letter")
+	await _tap(KEY_E)
+	await _until(func() -> bool: return game.free_now(), true)
+	check((life.me.get("glad", []) as Array) == ["astra"], "a letter has flown off")
+	await _use_sign(NeonFeast.STAND + Vector2(0.5, 0.72), Words.t("act.open"))
+	await _until(func() -> bool: return game.strip._side.get_child_count() > 0, true)
+	await _wait(0.3)
+	await _picture(to, "84-guess")
+	await _tap(KEY_1)
+	await _until(func() -> bool: return game.free_now(), true)
+	Feasts.choose(life, "swap")
+	await _wait(0.6)
+	await _use_sign(Vector2(-3.55, -6.3), Words.t("act.unpack", {"name": Cast.one("juniper")["name"]}))
+	await _until(func() -> bool: return game.strip._side.get_child_count() > 0, true)
+	await _wait(0.3)
+	await _picture(to, "85-box")
+	await _tap(KEY_1)
+	await _until(func() -> bool: return game.free_now(), true)
+	check((life.me.get("swap", {}).get("got", []) as Array) == ["juniper"], "their thing is ours now")
+	Feasts.choose(life, "table")
+	await _wait(0.6)
+	await _use_sign(Vector2(1.75, 0.94), Words.t("act.feast_sit"))
+	await _wait(0.5)
+	check(who.busy == "sit", "we sit at the table")
+	await _picture(to, "86-sit")
+	await _hold(KEY_D, 0.4)
+	check(who.busy != "sit", "and get up")
+	_end()
+
+
 func _shops(to: String) -> void:
 	_watchdog(92.0)
 	Engine.time_scale = 2.5
@@ -659,7 +851,10 @@ func _house(to: String) -> void:
 	check(life.me["beds"][1] != grows, "something else grows: " + life.me["beds"][1])
 	await _use_sign(Vector2(13.55, -4.15), Words.t("act.telescope"), true)
 	await _wait(1.0)
+	await _until(func() -> bool: return _page() is SkyPage, true)
+	await _wait(0.5)
 	await _picture(to, "79-telescope")
+	await _tap(KEY_ESCAPE)
 	await _until(func() -> bool: return game.free_now(), true)
 	await _use_sign(NeonMap.ROOF_DOOR, Words.t("act.down"), true)
 	await _wait(0.6)
