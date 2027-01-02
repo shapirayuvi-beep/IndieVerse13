@@ -4,6 +4,7 @@ extends LandMap
 ## Four pieces of ground hang together: street and square, steps, quay. The house is a piece of its own, one gets in by its door; its loft lies over the room.
 
 const OUT: Array[Rect2] = [Rect2(-8.6, -23.1, 17.2, 34.6), Rect2(-1.35, -26.0, 2.7, 3.2), Rect2(-8.6, -28.15, 17.2, 2.95), Rect2(-8.6, -25.4, 6.85, 1.6), Rect2(1.75, -25.4, 6.85, 1.6)]
+static var OPEN: Array[Rect2] = OUT + (SHOPS.values() as Array[Rect2])
 const WATER: Rect2 = Rect2(-7.0, -40.0, 14.0, 11.65)
 const BUS: Rect2 = Rect2(-8.55, -13.45, 4.1, 2.1)       ## kept free for the night bus
 const BOAT: Rect2 = Rect2(-6.4, -30.6, 4.6, 2.2)        ## and for the house boat
@@ -24,6 +25,9 @@ const FLOOR_UP: float = 2.83
 const LOW: float = -1.2                 ## the quay
 const WET: float = -1.75                ## and the water before it
 
+## three shops that are open to the street: one walks in from the pavement
+const SHOPS: Dictionary[String, Rect2] = {"arcade": Rect2(-9.85, 4.2, 5.45, 7.0), "potion": Rect2(-9.65, -10.4, 5.25, 6.6), "repair": Rect2(4.4, -10.4, 4.25, 7.0)}
+
 const INSIDE: Array[Rect2] = [HOUSE]
 const ABOVE: Array[Rect2] = [LOFT]
 
@@ -42,10 +46,15 @@ var _other_stops: Array[Vector3] = []
 
 
 func _init() -> void:
-	for r: Rect2 in [Rect2(-9.5, -10.8, 5.05, 24.0), Rect2(4.45, -10.8, 5.0, 24.8)]:
+	# the houses, with room left for the shops in them
+	for r: Rect2 in [Rect2(-10.2, 11.2, 5.75, 2.0), Rect2(-10.2, -3.8, 5.75, 8.0), Rect2(-10.2, -10.8, 5.75, 0.4), Rect2(4.45, -3.4, 5.0, 17.4), Rect2(4.45, -10.8, 5.0, 0.4)]:
 		walls.append(r)
+	# arcade: machines, claw, counter. Potions: shelves, bar. Robots: bench, mirror, the big one, crates
+	walls.append_array([Rect2(-9.85, 4.2, 0.92, 7.0), Rect2(-6.65, 4.2, 1.15, 1.2), Rect2(-7.3, 10.6, 1.7, 0.6)])
+	walls.append_array([Rect2(-9.65, -10.4, 0.45, 6.6), Rect2(-8.42, -9.42, 0.76, 4.64)])
+	walls.append_array([Rect2(7.72, -10.4, 0.93, 3.1), Rect2(8.4, -6.95, 0.25, 1.3), Rect2(6.95, -5.25, 0.95, 1.5), Rect2(4.9, -10.4, 1.1, 0.95)])
 	# what stands on the pavements
-	walls.append_array([Rect2(-4.45, -6.35, 0.95, 2.35), Rect2(3.5, -3.1, 0.95, 1.1), Rect2(2.72, 5.45, 0.56, 2.1), Rect2(3.0, -5.5, 1.1, 1.5), Rect2(-4.45, -2.6, 0.5, 5.7)])
+	walls.append_array([Rect2(3.5, -3.1, 0.95, 3.35), Rect2(2.72, 5.45, 0.56, 2.1), Rect2(3.35, 4.4, 1.1, 1.3), Rect2(-4.45, -2.6, 0.5, 5.7)])
 	# the quay: bench, crates, posts
 	walls.append_array([Rect2(3.0, -26.35, 2.0, 0.6), Rect2(-5.9, -26.35, 1.1, 0.6)])
 	# the room: window seat, stove, kitchen, stairs, desk, shelves
@@ -55,12 +64,13 @@ func _init() -> void:
 			Vector3(-1.9, -28.0, 0.17), Vector3(5.4, -28.0, 0.17), Vector3(-7.6, -25.85, 0.12), Vector3(2.35, -25.85, 0.12), Vector3(7.7, -25.85, 0.12), Vector3(-8.0, -26.3, 0.35), Vector3(-6.9, -26.3, 0.3), Vector3(8.0, -26.3, 0.35), Vector3(6.9, -26.3, 0.3), Vector3(-7.9, -24.1, 0.42), Vector3(7.9, -24.1, 0.42), Vector3(-2.2, -23.95, 0.25), Vector3(2.2, -23.95, 0.25), Vector3(-6.9, -23.95, 0.3), Vector3(6.9, -23.95, 0.3),
 			Vector3(11.35, -17.98, 0.4), Vector3(12.65, -17.98, 0.4), Vector3(12.0, -18.0, 0.25), Vector3(13.52, -18.65, 0.15), Vector3(11.92, -15.75, 0.08)]:
 		stops.append(s)
+	stops.append_array([Vector3(-5.95, -5.0, 0.42), Vector3(-5.95, -4.32, 0.2), Vector3(-5.95, -5.68, 0.2), Vector3(-6.45, -9.5, 0.52)])      # the table for two and the kettle
 	for i: int in 5:                         # stools
 		stops.append(Vector3(-3.83, 2.4 - i * 1.1, 0.2))
 
 
 func area() -> Rect2:
-	return Rect2(-9.0, -29.0, 24.0, 41.0)
+	return Rect2(-10.0, -29.0, 25.0, 41.0)
 
 
 func water() -> float:
@@ -72,6 +82,10 @@ func floor_at(x: float, z: float) -> float:
 		return FLOOR_UP if up else FLOOR
 	if z < -23.5:
 		return LOW if absf(x) > 1.5 else maxf(LOW, (z + 23.5) / 1.95 * -LOW)
+	if absf(x) > 4.45 and shop_at(Vector2(x, z)) != "":
+		if x < -8.42 and z < -4.9 and z > -9.3:             # behind the bar it is higher, or one would not see who pours
+			return 0.34
+		return 0.09 if Vector2(x - 7.65, z + 6.3).length() < 0.58 else 0.03
 	return 0.12 if x > 7.8 and z > -16.7 and z < -14.7 else 0.0
 
 
@@ -102,9 +116,17 @@ func shore_at(x: float, z: float) -> float:
 	return minf(minf(x - WATER.position.x, WATER.end.x - x), minf(z - WATER.position.y, WATER.end.y - z))
 
 
+## in which of the shops this is, or ""
+static func shop_at(p: Vector2) -> String:
+	for k: String in SHOPS:
+		if SHOPS[k].has_point(p):
+			return k
+	return ""
+
+
 ## is there ground for somebody as wide as r?
 func ground(p: Vector2, r: float) -> bool:
-	var rooms: Array[Rect2] = ABOVE if up else (INSIDE if p.x > 8.9 else OUT)
+	var rooms: Array[Rect2] = ABOVE if up else (INSIDE if p.x > 8.9 else OPEN)
 	for d: Vector2 in [Vector2.ZERO, Vector2(r, 0), Vector2(-r, 0), Vector2(0, r), Vector2(0, -r)]:
 		if not rooms.any(func(q: Rect2) -> bool: return q.has_point(p + d)):
 			return false

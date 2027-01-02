@@ -5,7 +5,7 @@ extends "res://tests/tour.gd"
 const SIGHTS: Array[Array] = [          ## name, x, z, facing, turn, level
 	["street", 0.4, 7.6, PI, 0, 1], ["noodles", -2.2, 1.6, -1.9, -1, 1], ["mid", 0.6, -2.0, PI, 0, 2], ["square", 0.8, -11.6, PI, 0, 1], ["edge", 0.0, -21.8, PI, 0, 1], ["back", 0.3, -4.0, 0.0, 6, 1],
 	["cat_core", 0.0, -12.0, PI, 0, 0, Vector3(3.0, 1.25, -17.0), Vector3(1.33, 0.6, -16.55)], ["cat_counter", 0.0, -5.0, PI, 0, 0, Vector3(-2.6, 1.8, -1.6), Vector3(-4.2, 1.2, -2.7)], ["cat_window", 12.9, -16.4, -1.0, 0, 0, Vector3(10.7, 1.45, -16.5), Vector3(9.4, 0.85, -17.6)], ["fish", 3.0, -27.4, PI, 0, 0, Vector3(0.0, 0.9, -27.6), Vector3(0.0, -1.75, -30.4)],
-	["face", 0.6, 3.0, 0.3, 0, 0], ["knight", 1.6, -13.2, 2.4, 1, 0], ["capsules", 2.0, 3.0, 1.4, -2, 1], ["koi", -1.5, -8.5, PI, 0, 0], ["home", 10.6, -16.9, 1.3, 0, 1], ["window", 10.4, -17.2, -1.9, 1, 1], ["loft", 12.5, -17.0, 1.0, 0, 1], ["house", 4.6, -13.4, 2.3, -2, 1], ["steps", 0.3, -21.0, PI, 0, 1], ["quay", 1.8, -27.3, PI, 0, 1], ["quayback", -1.0, -27.0, 0.0, 6, 1],
+	["face", 0.6, 3.0, 0.3, 0, 0], ["knight", 1.6, -13.2, 2.4, 1, 0], ["capsules", 2.0, 3.0, 1.4, -2, 1], ["koi", -1.5, -8.5, PI, 0, 0], ["home", 10.6, -16.9, 1.3, 0, 1], ["window", 10.4, -17.2, -1.9, 1, 1], ["loft", 12.5, -17.0, 1.0, 0, 1], ["house", 4.6, -13.4, 2.3, -2, 1], ["arcade", -6.9, 6.3, -1.57, 0, 1], ["potion", -7.36, -6.3, -1.57, 0, 1], ["repair", 6.2, -7.4, 1.57, 0, 1], ["shopfronts", 1.2, -2.6, 2.6, 0, 1], ["arcade_out", -1.5, 8.6, -1.57, -2, 1], ["steps", 0.3, -21.0, PI, 0, 1], ["quay", 1.8, -27.3, PI, 0, 1], ["quayback", -1.0, -27.0, 0.0, 6, 1],
 ]
 
 var city: NeonWorld
@@ -136,7 +136,7 @@ func _bench(_file: String) -> void:
 		if x.begins_with("--hours="):
 			city.hour = float(x.trim_prefix("--hours="))
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
-	for v: Array in [SIGHTS[0], SIGHTS[1], SIGHTS[3], SIGHTS[5]]:
+	for v: Array in SIGHTS.filter(func(q: Array) -> bool: return q[0] in ["street", "noodles", "square", "back", "arcade", "potion"]):
 		_put(v)
 		var all: PackedFloat32Array = []
 		var was: int = Time.get_ticks_usec()
@@ -311,10 +311,14 @@ func _steer(d: Vector2) -> void:
 	var e: NeonEye = city.eye as NeonEye
 	if d == Vector2.ZERO:
 		super(d)
-	elif e.room >= 0:
-		super(Vector2(d.y, -d.x) * (1.0 if e.room != 1 else -1.0))
-	else:
+		return
+	var mode: int = e._mode                                 # as the keys lead while one is held; else as the place has it
+	if e._last == Vector2.ZERO or e.room >= 0:
+		mode = 3 if e.shop < 0 else (4 if e.shop > 0 else e.room)
+	if mode == -1:
 		super(d.rotated(e._yaw))
+	else:
+		super(Vector2(-d.y, d.x) if mode in [1, 3] else Vector2(d.y, -d.x))
 
 
 func _face(d: Vector2) -> void:
@@ -481,6 +485,80 @@ func _day(to: String) -> void:
 	await _until(func() -> bool: return game.free_now(), true)
 	check("tree0" in life.taken, "the tree is shaken")
 	await _journal(to)
+	_end()
+
+
+## into each of the three shops with the keys, and everything in them once:  --shops=FOLDER
+func _shops(to: String) -> void:
+	_watchdog(92.0)
+	Engine.time_scale = 2.5
+	_village()
+	var life: Life = game.life
+	life.clock.now = func() -> float: return 20000.0 * 86400.0 + 13.0 * 3600.0 + Time.get_ticks_msec() * 0.001
+	await _wait(0.5)
+	# the arcade
+	await _use_sign(NeonShops.machine(1), Words.t("act.machine"))
+	check(city.shop == "arcade" and city.eye.shop == -1, "in the arcade")
+	await _until(func() -> bool: return _page() is LetterView)
+	await _wait(0.8)
+	await _picture(to, "60-machine")
+	await _click(_button("I would like that"))
+	await _until(func() -> bool: return game.free_now(), true)
+	check(city.shops.games[1] in life.finder.memory["wish"], "this one we wish for")
+	await _use_sign(NeonShops.machine(NeonShops.PLAY), Words.t("act.play"))
+	await _until(func() -> bool: return _page() is HopPage)
+	var p: HopPage = _page() as HopPage
+	var t: float = 0.0
+	while p.here < 6 and t < 40.0:
+		var q: Vector3 = p.planets[p.here + 1]
+		if p.flies == Vector2.ZERO and not p.home and absf(Vector2.from_angle(p.angle).angle_to(Vector2(q.x, q.y) - p.at)) < 0.25:
+			await _tap(KEY_SPACE)
+		await get_tree().process_frame
+		t += get_process_delta_time()
+	check(p.here >= 6, "six planets with the space key: %d" % p.here)
+	await _picture(to, "61-hop")
+	await _tap(KEY_ESCAPE)
+	await _wait(0.4)
+	check(game.free_now(), "and back in the arcade")
+	await _use_sign(Vector2(-6.05, 5.85), Words.t("act.claw"))
+	await _until(func() -> bool: return game.strip.open)
+	await _wait(0.8)
+	await _picture(to, "62-claw")
+	await _until(func() -> bool: return game.free_now(), true)
+	check(life.pockets.slots.size() > 0, "something is in the pockets")
+	# the potions
+	await _use_sign(NeonShops.glass(0), Words.t("act.drink.small"))
+	await _wait(1.0)
+	check(city.shop == "potion" and who.scale.x < 0.6, "small: %s" % who.scale.x)
+	await _picture(to, "63-small")
+	await _use_sign(NeonShops.glass(3), Words.t("act.drink.glow"))
+	await _wait(1.0)
+	await _picture(to, "64-glow")
+	check(who.scale.x > 0.95, "as tall as before, and it glows")
+	await _use_sign(Vector2(-5.85, -9.1), Words.t("act.kettle_big"))
+	await _wait(0.5)
+	check(city.shops.drunk not in ["", "glow"], "the kettle: " + city.shops.drunk)
+	# the robots
+	await _use_sign(Vector2(7.4, -9.5), Words.t("act.bolt"))
+	await _wait(0.8)
+	check(city.shop == "repair" and life.me.get("bolt") == true, "the small one is awake")
+	await _use_sign(Vector2(6.5, -5.35), Words.t("act.big"))
+	await _wait(0.8)
+	await _picture(to, "65-big")
+	await _until(func() -> bool: return game.free_now(), true)
+	await _use_sign(NeonShops.STAND, Words.t("act.mirror"))
+	await _until(func() -> bool: return _page() is Welcome)
+	await _wait(0.8)
+	await _click(_button("Fox"))
+	await _wait(0.8)
+	await _picture(to, "66-mirror")
+	await _click(_button("That is me"))
+	await _until(func() -> bool: return game.free_now())
+	check(life.me["kind"] == "fox" and life.me["name"] == "Tester", "another body, the same name: %s" % [life.me["kind"]])
+	await _go(Vector2(1.5, -8.0))
+	await _wait(1.2)
+	check(city.shop == "" and city.shops._bolt.position.distance_to(who.position) < 2.5, "out again, and the small one comes along")
+	await _picture(to, "67-along")
 	_end()
 
 

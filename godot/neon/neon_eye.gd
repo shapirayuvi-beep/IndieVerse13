@@ -8,6 +8,7 @@ const TALL: Array[Vector2] = [Vector2(4.0, 4.3), Vector2(9.0, 7.4), Vector2(24.0
 const CLOSE: float = 0.12
 
 var room: int = -1                    ## in a house: which of its looks we have, or -1
+var shop: int = 0                     ## in an open shop: -1 on the left of the street, 1 on the right. There we look in from the street
 var fixed: Array[Vector3] = []         ## from where, to where: a place with an eye of its own
 var things: Array[AABB] = []           ## what came later and is large: a bus, a boat
 var _back: float = 0.0                ## seconds in which we glide back from such a place
@@ -51,7 +52,9 @@ func follow(who: Vector3, _going: Vector2, dt: float) -> void:
 	var from: Vector3
 	if fixed.size() == 2:
 		from = fixed[0]
-		aim = fixed[1] if close == Vector3.INF else fixed[1].lerp(close + Vector3(0.0, 0.7, 0.0), 0.55)
+		aim = fixed[1] if close == Vector3.INF else fixed[1].lerp(close + Vector3(0.0, 0.7, 0.0), 0.55 if shop == 0 else 0.85)
+		if shop != 0 and close != Vector3.INF:            # a shop is deep: nearer to those who talk
+			from = from.lerp(close + Vector3(0.0, 1.2, 0.0), 0.36)
 	else:
 		var want: Vector2 = TALL[level] if close == Vector3.INF else Vector2(pose.x * 0.5, pose.y * 0.72)      # this lens is wider, and it stands lower
 		look = look.lerp(who if close == Vector3.INF else close, soft)
@@ -131,10 +134,22 @@ func _room(aim: Vector3, way: Vector3) -> float:
 	return minf(free, _far)
 
 
+var _mode: int = -1                   ## how the keys lead: -1 as the street lies before us, 0 to 2 in the house, 3 and 4 in a shop on the left and on the right
+var _last: Vector2 = Vector2.ZERO
+
+
+## whoever holds a key keeps going the same way when the eye jumps to another place; the next key counts from there
 func on_map(push: Vector2) -> Vector2:
-	if room >= 0:                                         # in the house we look along the room, not at our back
-		return Vector2(-push.y, push.x) * (1.0 if room != 1 else -1.0)
-	return push.rotated(-_yaw)
+	var now: int = 3 if shop < 0 else (4 if shop > 0 else room)
+	if room >= 0 or _mode in [0, 1, 2] or push.length() < 0.12 or _last == Vector2.ZERO or absf(push.angle_to(_last)) > 0.5:
+		_mode = now
+	_last = push if push.length() >= 0.12 else Vector2.ZERO
+	match _mode:                                          # in the house and in the shops we look along the room, not at our back
+		-1:
+			return push.rotated(-_yaw)
+		1, 3:
+			return Vector2(push.y, -push.x)
+	return Vector2(-push.y, push.x)
 
 
 ## the city is flat

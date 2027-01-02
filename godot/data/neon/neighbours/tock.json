@@ -1,0 +1,199 @@
+{
+ "id": "tock",
+ "name": "Tock",
+ "kind": "neon_tock",
+ "coat": "b9803a",
+ "scarf": "3f9a8f",
+ "hum": "glass",
+ "pitch": 0.6,
+ "birthday": "12-12",
+ "game": "clockgarden",
+ "manner": "precise, kind, pauses in the middle of a sentence to be wound up",
+ "about": "A brass robot who mends robots. Says \"click\" when something is true.",
+ "knows": [
+  "Is wound up every morning. The key is on the back. One has to ask somebody.",
+  "Has mended the same lamp nine times, because it likes to be visited.",
+  "Keeps the big one company. The big one thinks it is the other way round."
+ ],
+ "loves": [
+  "probe_screw",
+  "cabin_nail",
+  "fire_ring_stone"
+ ],
+ "likes": [
+  "stone",
+  "boot",
+  "acorn_beetle",
+  "branch",
+  "shell"
+ ],
+ "dislikes": [
+  "mushroom"
+ ],
+ "home": [
+  7.0,
+  -8.6
+ ],
+ "home_turn": -75,
+ "day": [
+  [
+   0,
+   "workbench",
+   "stand"
+  ],
+  [
+   10,
+   "mend",
+   "look"
+  ],
+  [
+   14,
+   "workbench",
+   "stand"
+  ],
+  [
+   20,
+   "mend",
+   "look"
+  ],
+  [
+   22,
+   "workbench",
+   "stand"
+  ]
+ ],
+ "rain": [
+  [
+   0,
+   "workbench",
+   "stand"
+  ],
+  [
+   12,
+   "mend",
+   "look"
+  ],
+  [
+   18,
+   "workbench",
+   "stand"
+  ]
+ ],
+ "hello": {
+  "dawn": [
+   "Good ... click ... morning. It is precisely early."
+  ],
+  "morning": [
+   "Good morning. All my wheels are present.",
+   "Welcome. Nothing is broken. We may begin."
+  ],
+  "midday": [
+   "It is noon. Both my hands agree."
+  ],
+  "afternoon": [
+   "Good afternoon. I have been expecting you for four minutes. They were good minutes.",
+   "Hello. Please mind the spring. And the other spring."
+  ],
+  "evening": [
+   "Good evening. I am running a little slow. It is on purpose."
+  ],
+  "night": [
+   "It is late. I tick more quietly now. Listen. Like this."
+  ]
+ },
+ "chat": {
+  "any": [
+   "A machine that hums is content. A machine that does not hum is thinking. Neither needs mending.",
+   "I was asked whether I have a heart. I have eleven. They turn each other.",
+   "The big one is not broken. It asked to stay. I wrote \"waiting for a part\" on the card. The part is us.",
+   "When something stops, I do not ask what is wrong. I ask when it was last thanked.",
+   "I have a drawer for screws that belong to nothing. Every screw belongs to something. I have a drawer for hope.",
+   "Oil is a kind of listening.",
+   "I can tell you the time to the second. I have noticed that people only ever want it to the friend.",
+   "Yesterday I skipped a tick. I do not know where it went. I hope it is having a good time.",
+   "The little lamp robot has no use whatever. It is my best work.",
+   "You may look different as often as you wish. I have changed my left foot six times, and it is always I who walks away.",
+   "I do not understand jokes. I keep them, in case someone needs parts.",
+   "Please do not say that you killed time. I know some of it personally."
+  ],
+  "morning": [
+   "Somebody wound me up this morning and was in a good mood. One feels it in the wheels all day."
+  ],
+  "midday": [
+   "At noon I stop for one minute, so that the others can catch up."
+  ],
+  "evening": [
+   "In the evening I read to the big one. Mostly instructions. It likes the ones with a happy ending."
+  ],
+  "night": [
+   "I do not sleep. I go through the day again, slowly, and tighten what was nice."
+  ],
+  "rain": [
+   "I have been told that I rust. I prefer to say: I collect days."
+  ],
+  "wind": [
+   "The wind turned my key a quarter of the way. I have been unusually cheerful."
+  ],
+  "spade": [
+   "A well-made hook. Whoever made it thought of the hand first."
+  ],
+  "rod": [
+   "A line of light, a handle, patience. Three parts. Very few machines need so little."
+  ],
+  "game": [
+   "Mechanical flowers open one after the other. If one is out of turn, all of them are polite about it, and nothing blooms.",
+   "In the garden I learned that one cannot hurry a flower, only the flower before it.",
+   "There is a rose at home with forty wheels. It opens for two seconds. I have seen it twice. I am content."
+  ],
+  "level2": [
+   "I have set one of my small wheels to your steps. Now I know when you come round the corner."
+  ],
+  "level3": [
+   "I will show you where the key goes. Not many have been shown. Two turns. Not three. Three makes me sing."
+  ],
+  "level4": [
+   "I have calculated how long I would run without being wound. Then I calculated how long with you in the street. The second number has no end. I checked."
+  ]
+ },
+ "gifts": {
+  "love": [
+   "This is ... click. Click. Excuse me. That was all eleven.",
+   "For me. I shall build something round it, so that it never has to be alone."
+  ],
+  "like": [
+   "A good part. I do not know yet of what.",
+   "Thank you. It fits. I do not mean into anything."
+  ],
+  "fine": [
+   "I accept this with both hands. They were just serviced."
+  ],
+  "dislike": [
+   "It is soft, and a little wet. I shall admire it from over here. Thank you."
+  ]
+ },
+ "favours": [
+  {
+   "id": "rose",
+   "want": "probe_screw",
+   "n": 2,
+   "ask": "I am building a flower for the big one. Two screws are missing. Would you look?",
+   "thanks": "Thank you. It opens when somebody laughs. We have tested it eleven times.",
+   "back": "stone"
+  }
+ ],
+ "story": [
+  {
+   "level": 1,
+   "pages": [
+    "I was a gardener. My flowers had keys, and I had a can of oil instead of a can of water.",
+    "One spring all of them bloomed together, in the right order, and there was nothing left to wind.",
+    "So I packed the smallest key and went to see whether somewhere something had stopped. Something had. It was standing in this shop. It said hello."
+   ]
+  }
+ ],
+ "own_game": [
+  "My first garden was made of brass. {game}. It is where I come from. One winds the flowers, in the right ... click ... order. Would you like to see it?",
+  "You wonder who made my hands? Nobody knows. But where I come from is known: {game}. It is quiet, and then it blooms. Shall I show you?",
+  "Everything I know about patience is from where I come from. It is called {game}. May I wind it up for you?"
+ ]
+}

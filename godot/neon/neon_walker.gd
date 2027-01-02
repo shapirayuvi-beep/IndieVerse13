@@ -7,6 +7,22 @@ const JACKETS: Array[Color] = [Color(0.95, 0.42, 0.20), Color(0.90, 0.26, 0.42),
 const LININGS: Array[Color] = [Color(0.20, 0.62, 0.66), Color(0.98, 0.50, 0.72), Color(1.0, 0.78, 0.36), Color(0.62, 0.90, 0.46), Color(0.70, 0.54, 1.0), Color(0.42, 0.70, 1.0), Color(0.98, 0.46, 0.36), Color(0.95, 0.93, 0.88)]
 
 
+var floats: float = 0.0                ## how high over the ground, from a drink in the potion shop
+var shine: Material                    ## and how it glows from another
+
+
+func _show(dt: float) -> void:
+	super(dt)
+	_body.position.y = lerpf(_body.position.y, floats, 1.0 - exp(-dt * 3.0))
+
+
+## a light that lies over us; null takes it away
+func glow(m: Material) -> void:
+	shine = m
+	for b: MeshInstance3D in Art.meshes(_body):
+		b.material_overlay = m
+
+
 func kinds() -> PackedStringArray:
 	return PackedStringArray(BODIES.keys())
 
@@ -29,3 +45,4 @@ func wear(kind: String, coat: int, scarf: int) -> void:
 	(_body.find_children("*", "Skeleton3D", true, false)[0] as Node).add_child(_hand)
 	_hand.bone_name = "handR"
 	hold(tool)
+	glow(shine)

@@ -1,0 +1,214 @@
+{
+ "id": "clover",
+ "name": "Clover",
+ "kind": "neon_clover",
+ "coat": "e0662f",
+ "scarf": "57c7c0",
+ "hum": "kalimba",
+ "pitch": 1.3,
+ "birthday": "04-01",
+ "game": "rabbit",
+ "manner": "quick, breathless, always on the way somewhere; never late, which surprises everybody",
+ "about": "A rabbit with goggles who brings carrots over the roofs. The carrots glow so that one finds the chimney.",
+ "knows": [
+  "Knows every roof of the city, and only three of the doors.",
+  "Practises landing on the floor of light in the arcade.",
+  "Delivers carrots to people who have not ordered any. Nobody has complained yet."
+ ],
+ "loves": [
+  "feather",
+  "apple",
+  "blue_hour_butterfly"
+ ],
+ "likes": [
+  "acorn",
+  "branch",
+  "campfire_moth",
+  "mushroom",
+  "shell"
+ ],
+ "dislikes": [
+  "boot"
+ ],
+ "home": [
+  -8.2,
+  -22.0
+ ],
+ "home_turn": 90,
+ "day": [
+  [
+   6.5,
+   "rail",
+   "look"
+  ],
+  [
+   10,
+   "floor",
+   "stand"
+  ],
+  [
+   13,
+   "start",
+   "stand"
+  ],
+  [
+   17,
+   "rail",
+   "look"
+  ],
+  [
+   18.5,
+   "core",
+   "sit"
+  ],
+  [
+   22,
+   "floor",
+   "stand"
+  ],
+  [
+   23.5,
+   "home",
+   "in"
+  ]
+ ],
+ "rain": [
+  [
+   7,
+   "floor",
+   "stand"
+  ],
+  [
+   10,
+   "machines",
+   "look"
+  ],
+  [
+   13,
+   "floor",
+   "stand"
+  ],
+  [
+   22.5,
+   "home",
+   "in"
+  ]
+ ],
+ "hello": {
+  "dawn": [
+   "You too? The roofs are still pink! Quick, before they notice!"
+  ],
+  "morning": [
+   "Morning! Three chimneys done, nine to go!",
+   "Hi! I was just up there! Did you see? No? Good, it was not my best landing."
+  ],
+  "midday": [
+   "Midday! The tiles are warm, one has to hop a bit faster!"
+  ],
+  "afternoon": [
+   "Oh, hello! I have exactly as long as you need!",
+   "There you are! I saw you from the big antenna!"
+  ],
+  "evening": [
+   "Evening! This is when the whole city looks like a landing strip!"
+  ],
+  "night": [
+   "Shh, night round! One foot at a time. I have two, so it goes quickly."
+  ]
+ },
+ "chat": {
+  "any": [
+   "From up there you are all hats. Very nice hats!",
+   "There is one chimney that sneezes. I bring that one two carrots.",
+   "I do not look down. I look across! Down is only across that gave up.",
+   "The goggles are for the wind. And for looking as if I had planned it.",
+   "Somebody left a chair on the roof of the noodle shop. I think it was for me. I sit in it for one second every day.",
+   "I have fallen off eleven roofs and landed in eleven laundry lines. This is a very well dressed city.",
+   "Nobody orders carrots. But everybody is home when they come!",
+   "The trick is to jump before you are sure. If you are sure, you are too late.",
+   "I know a shortcut from here to here. It is long, but the view!",
+   "My ears are not antennas. But I did once get the weather.",
+   "Do you want one? They glow, but they are quite ordinary inside. Like most of us!",
+   "I was on time today. I stood there and did not know what to do with the rest of it."
+  ],
+  "morning": [
+   "First round is best. The pigeons are still in their dressing gowns."
+  ],
+  "midday": [
+   "I rest at noon. Like this. That was it."
+  ],
+  "evening": [
+   "Listen, when the signs come on, the roofs go \"mmm\". You have to lie flat."
+  ],
+  "night": [
+   "At night I put the carrots down very quietly. In the morning people think it was the moon. I let them."
+  ],
+  "rain": [
+   "Wet tiles! It is the same as flying, only with more bottom."
+  ],
+  "wind": [
+   "Wind from behind! I delivered to next Thursday by mistake!"
+  ],
+  "net": [
+   "Ooh, can one jump into that? From how high?"
+  ],
+  "rod": [
+   "You stand still? On purpose? For how long? Ten MINUTES?"
+  ],
+  "game": [
+   "There is a town where every chimney is waiting. You run, you jump, you drop the carrot, plop! And the smoke comes out happy.",
+   "The widest gap is between the baker and the church clock. You have to go when it strikes. It pushes!",
+   "My record is forty chimneys. My favourite is one. You get to stay for the soup."
+  ],
+  "level2": [
+   "I have put your roof on my round! I know you live in the small house. I bring it to the small roof."
+  ],
+  "level3": [
+   "Can I say something while standing still? I run so that nobody has to wait. I used to wait a lot."
+  ],
+  "level4": [
+   "There is a place on top of the bridge where one sees every window. I have never shown it to anybody. It has room for exactly two."
+  ]
+ },
+ "gifts": {
+  "love": [
+   "Light as anything! I can take it up with me! Right now! No, after this hug!",
+   "For me? I have never been delivered to before!"
+  ],
+  "like": [
+   "Fits in the bag! I shall put it next to the best carrot!",
+   "Thanks! It is going to see the whole city today!"
+  ],
+  "fine": [
+   "Oh, thank you! I know a chimney that will love to hear about it!"
+  ],
+  "dislike": [
+   "One boot? I need two, and lighter! But I know a pigeon without a house. Thank you!"
+  ]
+ },
+ "favours": [
+  {
+   "id": "wind",
+   "want": "feather",
+   "n": 1,
+   "ask": "I need something to see where the wind is going. A feather would do! Have you got one?",
+   "thanks": "It says north! Everything says north from up there! Brilliant!",
+   "back": "apple"
+  }
+ ],
+ "story": [
+  {
+   "level": 1,
+   "pages": [
+    "At home I had a round. Forty chimneys, every morning, before the smoke.",
+    "One day I jumped and the next roof was not there. Just lights, very far down. And I thought: oh well, now I am up here anyway.",
+    "I landed on the noodle shop. The cook put a bowl in front of me and said: \"You are late.\" I had never been late in my life! I stayed to find out how it works."
+   ]
+  }
+ ],
+ "own_game": [
+  "Carrots! Chimneys! Jump! That is {game}, it is where I come from! It goes fast but nobody shouts at you! Want to see?",
+  "You should see the roofs where I come from! It is called {game}, and every landing goes \"plop\". Shall I?",
+  "I learned all my jumps in {game}. It is where I come from. You only have to be a little brave, forty times. Can I show you?"
+ ]
+}

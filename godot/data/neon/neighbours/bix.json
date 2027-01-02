@@ -1,0 +1,199 @@
+{
+ "id": "bix",
+ "name": "Bix",
+ "kind": "neon_bix",
+ "coat": "e8443f",
+ "scarf": "ffb52e",
+ "hum": "glass",
+ "pitch": 1.35,
+ "birthday": "05-05",
+ "game": "hopcomet",
+ "manner": "made of rubber; cheerful, short, bounces off subjects and comes back to them",
+ "about": "A rubber ball who keeps the arcade. Has never once landed the same way twice.",
+ "knows": [
+  "Keeps the arcade open all night, because balls do not sleep, they only stop.",
+  "Cannot sit. Has tried. It turns into a small jump.",
+  "The comet on the spring is a real one. It is on holiday."
+ ],
+ "loves": [
+  "apple",
+  "acorn",
+  "campfire_moth"
+ ],
+ "likes": [
+  "stone",
+  "fire_ring_stone",
+  "shell",
+  "boot",
+  "mushroom"
+ ],
+ "dislikes": [
+  "cabin_nail"
+ ],
+ "home": [
+  -6.45,
+  10.15
+ ],
+ "home_turn": 150,
+ "day": [
+  [
+   0,
+   "counter",
+   "stand"
+  ],
+  [
+   9,
+   "machines",
+   "look"
+  ],
+  [
+   11,
+   "counter",
+   "stand"
+  ],
+  [
+   16,
+   "floor",
+   "stand"
+  ],
+  [
+   18,
+   "counter",
+   "stand"
+  ]
+ ],
+ "rain": [
+  [
+   0,
+   "counter",
+   "stand"
+  ],
+  [
+   15,
+   "machines",
+   "look"
+  ],
+  [
+   17,
+   "counter",
+   "stand"
+  ]
+ ],
+ "hello": {
+  "dawn": [
+   "You are up early! Or late! Both bounce!"
+  ],
+  "morning": [
+   "Morning! Everything works! I have pressed it all!",
+   "Hop in! Mind the floor, it likes you."
+  ],
+  "midday": [
+   "Hello hello! Lunch is when I stop going up."
+  ],
+  "afternoon": [
+   "You came! The machines were just talking about you. In beeps.",
+   "Hi! Press anything! Except me! No, go on, press me."
+  ],
+  "evening": [
+   "Best hour! The lights think they are stars and nobody tells them."
+  ],
+  "night": [
+   "Night shift! It is the day shift, with better colours."
+  ]
+ },
+ "chat": {
+  "any": [
+   "I tried to walk in a straight line once. The floor and I agreed never to speak of it.",
+   "No coins here! I used to take coins. Then I thought: what does a ball want with coins?",
+   "The third machine hums when it is happy. The fifth one hums when the third one is.",
+   "People say \"what goes up must come down\". Nobody says how much fun the middle is.",
+   "I lost a game to a toaster yesterday. It was a very good toaster.",
+   "If you miss, you get another go. That is the whole secret of everything here.",
+   "My head is round so that my thoughts can change direction.",
+   "There is a high score on the old machine from someone called AAA. I would love to meet them. They must be so calm.",
+   "I do not fall. I visit the floor.",
+   "I put the soft prizes in a new order every day, so that nobody has to sit next to a stranger for long.",
+   "Do you want to hear a joke about a ball? It keeps coming back.",
+   "I wanted to hug the claw machine. We are still working out who lets go first."
+  ],
+  "morning": [
+   "First I wake the machines, one by one, and I say their names. They flicker. That is good morning."
+  ],
+  "midday": [
+   "The sun comes in as far as the second tile. We let it win."
+  ],
+  "evening": [
+   "In the evening the floor remembers where everybody has been. Look at it. That was you!"
+  ],
+  "night": [
+   "At night I play against myself. I am very good. I am also very bad. It is close every time."
+  ],
+  "rain": [
+   "Rain! Every drop bounces once! They are family!"
+  ],
+  "wind": [
+   "I had to hold on to the door today. I went round it twice. Wonderful."
+  ],
+  "net": [
+   "A net! Please do not. I would only come out the other side."
+  ],
+  "rod": [
+   "You could catch the little comet with that. It would be delighted."
+  ],
+  "game": [
+   "Comets are very good to ride. They do not ask where you want to go. That is the good part, and the other part.",
+   "Once I missed a comet and went round a small moon for nine days. We write to each other.",
+   "Between two planets there is a moment where nothing holds you. Do not look for the brakes. Wave."
+  ],
+  "level2": [
+   "You are on my list of people I bounce towards."
+  ],
+  "level3": [
+   "Can I tell you something slowly? When nobody is here I lie in the corner and do not move at all. It is nice. Do not tell the floor."
+  ],
+  "level4": [
+   "If I ever go flat, I would like you to be there. Not to do anything. You could just say \"pff\" with me."
+  ]
+ },
+ "gifts": {
+  "love": [
+   "FOR ME? I am going to put it where I can bounce past it!",
+   "Oh! Oh! That is exactly as round as my feelings!"
+  ],
+  "like": [
+   "Good one! It goes on the shelf with the other good ones!",
+   "I like it! I shall show the claw."
+  ],
+  "fine": [
+   "Thank you! What does it do? Nothing? Perfect, somebody has to."
+  ],
+  "dislike": [
+   "A nail. I shall keep it. Over there. Far over there. But with love!"
+  ]
+ },
+ "favours": [
+  {
+   "id": "round",
+   "want": "apple",
+   "n": 2,
+   "ask": "I want to teach the claw to juggle. Could you find two apples?",
+   "thanks": "It dropped both of them and bowed! It is a natural!",
+   "back": "acorn"
+  }
+ ],
+ "story": [
+  {
+   "level": 1,
+   "pages": [
+    "I did not always have an arcade, you know. I used to have a whole sky.",
+    "There was a comet every ten seconds. Then one day I got off to look at one of them properly.",
+    "And it stayed. It sits on my head. That is how one finds out who one's friends are."
+   ]
+  }
+ ],
+ "own_game": [
+  "Want to know where I come from? It is called {game}, that is where I come from! You ride comets! You miss! You laugh! Want to see?",
+  "This spring, this comet, all of me: {game}. It is where I come from. There is one button and one idea, and both are good. Shall I show you?",
+  "Everybody there is a little bit round. {game}, it is where I come from. Should I bounce you the card?"
+ ]
+}

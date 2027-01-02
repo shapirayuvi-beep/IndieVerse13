@@ -1,0 +1,195 @@
+{
+ "id": "crease",
+ "name": "Crease",
+ "kind": "neon_crease",
+ "coat": "3fa7c9",
+ "scarf": "f0705a",
+ "hum": "kalimba",
+ "pitch": 0.8,
+ "birthday": "09-09",
+ "game": "foldlight",
+ "manner": "made of one sheet of paper; speaks softly and exactly, and sees everything as something that could be folded",
+ "about": "A fox folded from a single sheet. There is a light inside, and nobody put it there.",
+ "knows": [
+  "Has forty-one folds and can name them all.",
+  "Never goes out in heavy rain without asking it first.",
+  "Carries a lighthouse on the belt. It works. It is for very small boats."
+ ],
+ "loves": [
+  "feather",
+  "shell",
+  "polite_wasp"
+ ],
+ "likes": [
+  "acorn",
+  "branch",
+  "letter",
+  "stone",
+  "blue_hour_butterfly"
+ ],
+ "dislikes": [
+  "slow_perch"
+ ],
+ "home": [
+  -8.2,
+  -22.0
+ ],
+ "home_turn": 90,
+ "day": [
+  [
+   8,
+   "square",
+   "read"
+  ],
+  [
+   12,
+   "table",
+   "sit"
+  ],
+  [
+   15,
+   "square",
+   "read"
+  ],
+  [
+   19,
+   "table",
+   "sit"
+  ],
+  [
+   23,
+   "home",
+   "in"
+  ]
+ ],
+ "rain": [
+  [
+   9,
+   "table",
+   "sit"
+  ],
+  [
+   23,
+   "home",
+   "in"
+  ]
+ ],
+ "hello": {
+  "dawn": [
+   "So quiet. The day has not been unfolded yet."
+  ],
+  "morning": [
+   "Good morning. I have been smoothing out the corners of it.",
+   "Hello. You have a nice edge in this light."
+  ],
+  "midday": [
+   "Midday. My shadow has the same folds as I have. It is a comfort."
+  ],
+  "afternoon": [
+   "Good afternoon. Would you stand there a moment? You complete the line.",
+   "Ah. I was thinking about you, and then about triangles."
+  ],
+  "evening": [
+   "Good evening. The light inside can be seen now. Please do not mind it."
+  ],
+  "night": [
+   "Hush. At night even paper lies flat."
+  ]
+ },
+ "chat": {
+  "any": [
+   "If you fold this street in the middle, the noodle shop lies exactly on your house. I think about that when I am hungry.",
+   "A mistake is a fold that one has not found the use of yet.",
+   "I was a letter once. I do not know what I said. I hope it was kind.",
+   "Somebody asked me whether it hurts. No. It is like remembering something.",
+   "Everything has a front and a back. Most people only tell you about the front.",
+   "Two places are never far apart. One only needs to know where to bend.",
+   "I do not like scissors. We nod to each other.",
+   "When I am sad I become smaller by half. Seven times, and then it does not go any further. That is true of all paper.",
+   "The light? It was there when I was finished. I leave the window open, in case it wants to go. It has not.",
+   "Juniper puts a saucer under my cup, and a saucer under me.",
+   "I like you. You do not crumple.",
+   "A crane came by yesterday. A real one. We were both embarrassed."
+  ],
+  "morning": [
+   "In the morning I stand in the sun until all my folds are warm. Then I know where I am."
+  ],
+  "afternoon": [
+   "I read by the core. I turn the page, and a little of me turns as well."
+  ],
+  "evening": [
+   "When the signs light up I can see every one of my own lines. It is a map. It leads here."
+  ],
+  "night": [
+   "Good night is only good morning, seen from the back."
+  ],
+  "rain": [
+   "I do not fear the rain. I have asked it to fall beside me. Mostly it does.",
+   "Inside, please. I have been a puddle once. One loses the thread."
+  ],
+  "wind": [
+   "I have put a stone in each pocket. Otherwise you would be talking to a kite."
+  ],
+  "net": [
+   "You let them go again, do you not? I thought so. It shows in your corners."
+  ],
+  "spade": [
+   "Under every stone is the other side of the stone. I envy you."
+  ],
+  "game": [
+   "There is a lighthouse whose beam ends in the middle of nothing. One folds the world once, and it arrives.",
+   "The best moment is before the fold. Everything could still touch everything.",
+   "I learned there that a wall is only a place where nobody has bent the page yet."
+  ],
+  "level2": [
+   "I have added a fold for you. It is here, over the heart. Number forty-two."
+  ],
+  "level3": [
+   "I found out what stood on the letter. One can read it when I stand before a strong lamp. It says \"come soon\". I came as soon as I could."
+  ],
+  "level4": [
+   "If ever you are far away, take any sheet of paper and fold it once. I shall feel it. Then we are on the same page."
+  ]
+ },
+ "gifts": {
+  "love": [
+   "How light. It weighs what a thought weighs. Thank you.",
+   "You found something that is already folded perfectly. I have nothing to add."
+  ],
+  "like": [
+   "It has a beautiful edge. I shall keep it flat, in a book I like.",
+   "Thank you. It goes into the third pocket. That is the one near the light."
+  ],
+  "fine": [
+   "I shall make a small box for it. It deserves an inside."
+  ],
+  "dislike": [
+   "It is very ... wet. I shall hold it with somebody else's hands. But I saw that you meant it well."
+  ]
+ },
+ "favours": [
+  {
+   "id": "harbour",
+   "want": "shell",
+   "n": 2,
+   "ask": "My lighthouse has no harbour. Two shells would be a good one. Do you come by the water?",
+   "thanks": "Now the very small boats know where to go. One has already thanked me. It was a crumb.",
+   "back": "acorn"
+  }
+ ],
+ "story": [
+  {
+   "level": 1,
+   "pages": [
+    "I come from a world that is thin. One can see the sun through the hills.",
+    "There was a beam of light that I had to bring to the other side. I folded and folded, and always something was in between.",
+    "In the end I folded myself. The light went in, and it stayed. Since then I do not have to look for the other side. I take it along."
+   ]
+  }
+ ],
+ "own_game": [
+  "One can bend the land like a page, where I come from. {game}. Two beams, one fold, and it is light. May I show it to you?",
+  "Every one of my creases was learned in {game}. It is where I come from. It is very quiet there, and it fits together. Would you like to see?",
+  "You ask who folded me. I think it was you, or somebody like you. {game} is where I come from, and somebody always has to do the folding. Shall I open it?"
+ ]
+}

@@ -31,5 +31,21 @@
 "light.ask": "Which light shall your house have?",
 "light.done": "This one",
 "light.names": ["Amber, like tea", "Rose, like the sky at six", "Ice, like a clear morning", "Violet, like a long evening", "Mint, like a new leaf"],
-"bed.dream": ["You dream that the city turns over in its sleep and pulls you a little closer.", "You dream of a list on which every single thing is ticked.", "You dream in the colour of your window.", "You dream that somebody waves from another screen, very far away, and you wave back."]
+"bed.dream": ["You dream that the city turns over in its sleep and pulls you a little closer.", "You dream of a list on which every single thing is ticked.", "You dream in the colour of your window.", "You dream that somebody waves from another screen, very far away, and you wave back."],
+"act.machine": "See which game this is", "act.play": "Play: Let Go", "act.claw": "Work the claw", "act.prizes": "Look at the prizes",
+"act.drink.small": "Drink the green one", "act.drink.tall": "Drink the amber one", "act.drink.light": "Drink the blue one", "act.drink.glow": "Drink the white one", "act.drink.petals": "Drink the pink one",
+"act.kettle_big": "Taste what is in the kettle", "act.table": "Sit at the little table", "act.mirror": "Look different", "act.big": "Say hello to the big one", "act.bolt": "Wake the small robot", "act.bolt.rest": "Let the small robot sleep",
+"machine.from": "the machine, blinking",
+"machine": ["PRESS NOTHING. JUST LOOK. SOMEBODY THOUGHT THIS UP AT NIGHT, AND THEN MADE IT.", "HELLO. I SHOW A DIFFERENT GAME EVERY DAY. TODAY I AM PROUD OF THIS ONE.", "NO COINS. COINS MAKE ME COUGH. HERE IS A GAME.", "I HAVE BEEN HUMMING THIS ONE ALL MORNING.", "SOMEBODY STOOD HERE YESTERDAY AND SMILED. IT WAS ABOUT THIS.", "TOMORROW I SHALL BE SOMETHING ELSE. TODAY I AM THIS."],
+"machine.dark": ["The screen shows a small sleeping face. It has run out of games you do not know yet."],
+"prizes": ["Every one of them has a name tag. They are all called 'Kevin'.", "A row of soft things, waiting to be chosen. They are in no hurry at all.", "The sign says: 'Prizes. Ask nicely.' Somebody has added: 'Or do not ask, and wave.'"],
+"claw.got": "The claw thinks about it, and gives you: {name}.", "claw.full": "The claw holds up: {name}. Your pockets are full, so it waves with it instead.",
+"drink.small": "Tastes of mint and of being under a table. Everything is suddenly very tall.", "drink.tall": "Tastes of toast and high shelves. The lamps are at eye level now.", "drink.light": "Tastes of almost nothing. Your feet have let go of the floor, in a friendly way.", "drink.glow": "Tastes of milk and lamplight. It shines through your sleeves.", "drink.petals": "Tastes of spring. You have begun to blossom a little as you walk.",
+"drink.over": "The drink has gone. You are exactly as large and as bright as you always were.",
+"kettle_big": ["The spoon stands up by itself. Better not ask, better taste.", "It tastes of five things, and then it decides for one.", "The kettle burps, politely. Something happens to you."],
+"table": ["Two cups. One is for whoever comes.", "The table wobbles in exactly one direction. One gets used to it.", "From here one sees everybody who goes past, and they see the lamps."],
+"big": ["It has been here for repairs for eleven years. Nothing is wrong with it. It likes the company.", "It raises one hand, very slowly. By the time it waves, you have had a nice moment.", "'HELLO,' it says, so low that the cups ring. Then it is shy for a while."],
+"bolt.wakes": "Two blue eyes, a small spin, and it is beside you. It is coming along.", "bolt.rests": "It turns round three times and goes out like a little lamp. It sleeps here until you want it.",
+"hop.how": "Space or a click: let go. The next planet catches you.", "hop.done": "Enough for now",
+"knock.juniper": "Something bubbles. A voice says: 'Not that one, dear, that one bites.'", "knock.clover": "Quick feet on the ceiling. Then a polite silence.", "knock.crumb": "It smells of warm bread, and somebody is snoring in the shape of a loaf.", "knock.crease": "The door is folded shut. A corner of it waves."
 }

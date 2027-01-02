@@ -1,0 +1,212 @@
+{
+ "id": "crumb",
+ "name": "Crumb",
+ "kind": "neon_crumb",
+ "coat": "f0a03c",
+ "scarf": "8f6ae0",
+ "hum": "reed",
+ "pitch": 0.7,
+ "birthday": "10-16",
+ "game": "ring9",
+ "manner": "a big slow bear; comfort, bread, and no hurry; measures everything in loaves",
+ "about": "A baker in a padded space suit. The oven on the chest is real, and there is usually something in it.",
+ "knows": [
+  "Gets up before the city to ask the dough how it slept.",
+  "Has baked for people who had not seen ground for nine years. They wanted crusts.",
+  "The ring on the hat is from a planet. It was going to throw it away."
+ ],
+ "loves": [
+  "apple",
+  "acorn",
+  "lantern_carp"
+ ],
+ "likes": [
+  "mushroom",
+  "button_minnow",
+  "shell",
+  "root_like_you",
+  "branch"
+ ],
+ "dislikes": [
+  "polite_wasp"
+ ],
+ "home": [
+  -8.2,
+  -15.6
+ ],
+ "home_turn": 90,
+ "day": [
+  [
+   5.5,
+   "quay",
+   "wait"
+  ],
+  [
+   8,
+   "stool",
+   "sit"
+  ],
+  [
+   11,
+   "claw",
+   "look"
+  ],
+  [
+   14,
+   "table",
+   "sit"
+  ],
+  [
+   17,
+   "stool",
+   "sit"
+  ],
+  [
+   20.5,
+   "home",
+   "in"
+  ]
+ ],
+ "rain": [
+  [
+   7,
+   "stool",
+   "sit"
+  ],
+  [
+   11,
+   "table",
+   "sit"
+  ],
+  [
+   16,
+   "claw",
+   "look"
+  ],
+  [
+   20.5,
+   "home",
+   "in"
+  ]
+ ],
+ "hello": {
+  "dawn": [
+   "Morning. Well. Nearly morning. The dough is up, so I am up."
+  ],
+  "morning": [
+   "Good morning. Have you eaten? Have you eaten enough?",
+   "Hello there. You look like a fresh roll today. That is the best I can say of anybody."
+  ],
+  "midday": [
+   "Midday. I have brought lunch. I have always brought lunch."
+  ],
+  "afternoon": [
+   "Afternoon. Sit down. We are not in orbit, nothing will float off.",
+   "Hello. I was just thinking about butter. Now about you. It was a short way."
+  ],
+  "evening": [
+   "Good evening. The crumbs of a day are the best part of it."
+  ],
+  "night": [
+   "Late, is it not? I only came back for my hat. I am wearing it."
+  ]
+ },
+ "chat": {
+  "any": [
+   "Bread is easy. Flour, water, and then you leave it alone. Most things want to be left alone, in a warm place, with somebody nearby.",
+   "In space a loaf rises in every direction. We had to catch it.",
+   "I do not trust a recipe without a stain on it.",
+   "Seven is a good number of rolls. Six for the others, and one for whoever says \"no thank you\".",
+   "They asked me what I miss about the station. The quiet. And what I like here? That it is not quiet.",
+   "The oven is warm, if your hands are cold. Go on. Everybody does.",
+   "A day old is not old. It is toast that does not know it yet.",
+   "Once I salted the jam. We ate it all the same, and now people ask for it.",
+   "I fish in the morning. I do not mind if nothing comes. I have bread with me. Sometimes they mind more than I do.",
+   "Big people should walk slowly. It gives the small ones time to be big as well.",
+   "I have baked Pixel a square loaf. He cried a little. In cubes.",
+   "If you do not know what to say to somebody, give them the end piece."
+  ],
+  "morning": [
+   "The best smell of the day is at five. I am sorry that you were all asleep. I have kept you some."
+  ],
+  "midday": [
+   "I have tried every noodle in this street. As a baker I respect it. It is bread that went for a walk."
+  ],
+  "afternoon": [
+   "The claw and I have an understanding. I look at it, and it gets nervous."
+  ],
+  "evening": [
+   "I go to bed with the sun lamps. Dough does not wait for people with hobbies."
+  ],
+  "night": [
+   "You should sleep. I say that to everybody, and then I give them a roll, so it takes longer."
+  ],
+  "rain": [
+   "Rain on the window and a loaf in the oven. If you have that, you can call off the rest."
+  ],
+  "wind": [
+   "On the station there was no wind. I used to open the fridge and pretend."
+  ],
+  "rod": [
+   "Ah, you fish as well. Sit beside me. We can not catch anything together."
+  ],
+  "spade": [
+   "Found anything under there? I once found a biscuit. I knew the baker."
+  ],
+  "game": [
+   "Every planet brought another flour. Red flour, blue flour, one that giggled. You find out what it wants to be.",
+   "The captain wanted white bread for the landing. I made rye. She has thanked me ever since.",
+   "A whole crew, and every one of them has a favourite crust. You learn people from the outside in."
+  ],
+  "level2": [
+   "I have started to make one roll more in the morning. I did not decide that. My hands did."
+  ],
+  "level3": [
+   "On the station nobody knew what day it was, so I baked a different bread for each one. Yours is the Sunday bread."
+  ],
+  "level4": [
+   "I had a small window up there, and every evening I looked down and picked out one light, and hoped they had had supper. I think it may have been yours."
+  ]
+ },
+ "gifts": {
+  "love": [
+   "Oh my. Come here. That is a hug, mind the oven.",
+   "That goes into something good. And the first slice of it goes to you."
+  ],
+  "like": [
+   "Very nice. That will want a crust round it.",
+   "Thank you, little roll. I have a tin for exactly this."
+  ],
+  "fine": [
+   "How kind. I do not know if one can bake it, but I shall tell it that it is welcome."
+  ],
+  "dislike": [
+   "A wasp. We know each other. From the jam. Well. Thank you, both of you."
+  ]
+ },
+ "favours": [
+  {
+   "id": "pie",
+   "want": "apple",
+   "n": 3,
+   "ask": "I would like to make a pie for the whole street. It needs three apples. Would you look about?",
+   "thanks": "It has seven slices. Do not worry. I have a way of cutting.",
+   "back": "mushroom"
+  }
+ ],
+ "story": [
+  {
+   "level": 1,
+   "pages": [
+    "I had an oven with a window, and behind the window was a planet.",
+    "The crew changed every half year. They came pale and went home round. That was my work, and it was good.",
+    "One evening everybody had eaten, really everybody. I hung up the apron and looked down, and here a light was still on. I thought: that one has not had supper."
+   ]
+  }
+ ],
+ "own_game": [
+  "My first oven stood on a space station. {game}. It is where I come from. Every planet brings new flour. Would you like a slice of it?",
+  "You want to know where I come from? {game}. Nobody shoots at anybody there. They are far too full. Shall I show you?",
+  "If you like the smell of this street at five, you would like where I come from. It is called {game}. Shall I put it on your plate?"
+ ]
+}

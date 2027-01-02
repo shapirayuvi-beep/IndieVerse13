@@ -251,43 +251,86 @@ def cabinet(k, u, w, col, face, s=1.0):
         k.put('glow' if top else ('screen' if scr else 'wall'), [np.array(q[t]) - nn * (.0 if not scr else .03) for t in (0, 1, 2, 0, 2, 3)], [nn] * 6, (1.6, .5) if top else ([(0, 0), (1, 0), (1, 1), (0, 0), (1, 1), (0, 1)] if scr else (.5, .5)), np.append(face if top or scr else tint(col, .7), R.random() if scr else .4))
     k.tube([(u - .12 * s, .97 * s, w + .63 * s), (u - .12 * s, 1.08 * s, w + .66 * s)], .012, STEEL, n=6); k.ball((u - .12 * s, 1.1 * s, w + .665 * s), .035 * s, RED, .1, n=10)
     for i in range(4): k.turn((u + (.03 + .07 * (i % 2 + (i // 2) * .8)) * s, (.985 - .03 * (i // 2)) * s, w + (.6 + .05 * (i // 2)) * s), [(.024, 0), (.024, .014), (0, .018)], [CYAN, PINK, AMBER, LIME][i], 1, 'glow', (.9, 0), 8)
+DOTS = dict(star=('...#...', '...#...', '#######', '.#####.', '..###..', '.##.##.', '.#...#.'), heart=('.##.##.', '#######', '#######', '.#####.', '..###..', '...#...'), cat=('#.....#', '##...##', '#######', '#.###.#', '#######', '.#####.'),
+            comet=('......##', '....###.', '..###...', '.####...', '#####...', '####....', '.##.....'))
+def dots(k, u, v, w, what, s, col, t=0.0):
+    """a picture of small lights on a wall; u, v: its middle"""
+    g = DOTS[what]
+    for j, line_ in enumerate(g):
+        for i, c in enumerate(line_):
+            if c == '#': k.glow(u + (i - (len(line_) - 1) / 2) * s, v - (j - (len(g) - 1) / 2) * s, w, s * .84, s * .84, .03, tint(col, .85 + .15 * ((i + j) % 2)), 1.15, t)
+def bottle(k, u, v, w, s, col, q=None, strong=.62):
+    q = int(R.integers(3)) if q is None else q
+    pr = [[(.05, 0), (.085, .03), (.095, .1), (.07, .16), (.025, .2), (.025, .27), (.034, .28), (0, .28)], [(.07, 0), (.075, .02), (.03, .2), (.025, .3), (.034, .31), (0, .31)], [(.06, 0), (.065, .01), (.065, .22), (.03, .26), (.03, .3), (0, .3)]][q]; k.turn((u, v, w), np.array(pr) * s, col, 1, 'glow', (strong, u * .7 + v), 14 if s > 1.3 else 10)
+def seat_table(k, u, w, top, edge, seats=()):
+    k.turn((u, 0, w), [(.24, 0), (.24, .03), (.05, .07), (.05, .66), (.4, .69), (.46, .71), (.46, .75), (0, .76)], top, .35, n=26); k.turn((u, .73, w), [(.462, -.012), (.475, 0), (.462, .012), (.45, 0), (.462, -.012)], edge, 1, 'glow', (1.4, .3), 30)
+    for q, c in seats: stool(k, u, w + q, c)
+MACHINES = [.95 + .98 * i for i in range(7)]                                                  # where the arcade machines stand; neon/neon_shops.gd knows them too
 def arcade(k, W, d):
-    for i in range(4): cabinet(k, 1.05 + i * .95, -d + .05, [NAVY, PLUM, TEAL, RUST][i], [CYAN, PINK, LIME, AMBER][i])
-    for i in range(2): cabinet(k, W - 1.0 - i * 1.0, -d + .05, [PLUM, NAVY][i], [AMBER, CYAN][i])
-    u = W - 1.55; k.box(u, .45, -.75, 1.15, .9, 1.0, rgb('c03a78'), .3, .06)                     # the machine with the claw
+    """one walks in here: seven machines along the back, the claw on the right, a counter with small prizes on the left, and a floor that lights up under the feet (that part is made in the game)"""
+    for i, u in enumerate(MACHINES): cabinet(k, u, -d + .05, [NAVY, PLUM, TEAL, rgb('5a2a66'), RUST, NAVY, PLUM][i], [CYAN, PINK, LIME, AMBER, VIOLET, CYAN, PINK][i], 1.12 if i == 3 else 1.0)
+    dots(k, MACHINES[3], 2.62, -d + .03, 'comet', .11, AMBER, .1)
+    for u, q, c in ((1.45, 'heart', PINK), (2.55, 'star', CYAN), (5.3, 'cat', LIME), (6.4, 'star', VIOLET)): dots(k, u, 2.55, -d + .03, q, .085, c, u * .2)
+    u, q = 6.75, -1.6; k.box(u, .45, q, 1.15, .9, 1.0, rgb('c03a78'), .3, .06)                   # the machine with the claw
     for a in (-1, 1):
-        for b in (-1, 1): k.box(u + a * .54, 1.45, -.75 + b * .46, .05, 1.1, .05, rgb('ffd0ea'), .3)
-    k.box(u, 2.1, -.75, 1.2, .3, 1.05, rgb('c03a78'), .3, .06); k.glow(u, 2.1, -.21, 1.0, .16, .02, PINK, 1.6); k.box(u, 1.45, -.75, 1.06, 1.08, .9, CYAN, .1, 0, 'glass')
-    for i in range(26): k.ball((u + R.uniform(-.42, .42), .98 + R.uniform(0, .3), -.75 + R.uniform(-.34, .34)), R.uniform(.07, .11), pick([AMBER, CYAN, PINK, LIME, CREAM, VIOLET]) * .9, .7, n=9)
-    k.tube([(u + .1, 1.95, -.75), (u + .1, 1.6, -.75)], .015, STEEL, n=6)
-    for i in range(3): a = i * TAU / 3; k.tube([(u + .1, 1.62, -.75), (u + .1 + math.cos(a) * .13, 1.54, -.75 + math.sin(a) * .13), (u + .1 + math.cos(a) * .05, 1.43, -.75 + math.sin(a) * .05)], .013, STEEL, n=5)
-    for i in range(3): k.glow(W / 2, 3.12, -.6 - i * .8, W - 1.6, .04, .06, [PINK, VIOLET, CYAN][i], 1.4, i * .3)
+        for b in (-1, 1): k.box(u + a * .54, 1.45, q + b * .46, .05, 1.1, .05, rgb('ffd0ea'), .3)
+    k.box(u, 2.1, q, 1.2, .3, 1.05, rgb('c03a78'), .3, .06); k.glow(u, 2.1, q + .54, 1.0, .16, .02, PINK, 1.6); k.glow(u - .61, 2.1, q, .02, .16, .9, PINK, 1.6); k.box(u, 1.45, q, 1.06, 1.08, .9, CYAN, .1, 0, 'glass')
+    for i in range(34): k.ball((u + R.uniform(-.42, .42), .98 + R.uniform(0, .3), q + R.uniform(-.34, .34)), R.uniform(.07, .11), pick([AMBER, CYAN, PINK, LIME, CREAM, VIOLET]) * .9, .7, n=9)
+    k.box(u - .6, .62, q, .04, .3, .4, DARK, .3, .01); k.glow(u - .625, .8, q, .01, .03, .4, AMBER, 1.6); k.tube([(u - .58, .92, q + .3), (u - .72, 1.0, q + .3)], .014, STEEL, n=6); k.ball((u - .73, 1.02, q + .3), .04, RED, .2, n=10)
+    k.box(.68, .5, -2.0, .54, 1.0, 1.6, PLUM * 1.2, .5, .05); k.box(.7, 1.03, -2.0, .62, .07, 1.7, rgb('d9a8ff'), .3, .02); k.glow(.96, .52, -2.0, .02, .05, 1.5, CYAN, 1.5)      # the counter
+    for i in range(6): c = pick([CYAN, PINK, AMBER, LIME]); k.soft((.68 + R.uniform(-.1, .1), 1.16, -1.35 - i * .26), (.2, .2, .2), c * .8, .8, 2.4, n=12); k.ball((.74, 1.31, -1.35 - i * .26), .07, c * .8, .8, n=9)
+    for i in range(3): k.box(.44, 1.55 + i * .42, -2.0, .1, .04, 1.5, STEEL, .4); [k.soft((.5, 1.66 + i * .42, -1.45 - j * .28), (.14, .17, .16), pick([AMBER, PINK, CYAN, LIME, CREAM]) * .8, .8, 2.3, n=10) for j in range(5)]
+    for i in range(5): k.glow(W / 2, 3.12, -.5 - i * 1.05, W - 1.6, .04, .06, [PINK, VIOLET, CYAN][i % 3], 1.2, i * .3)
+    for s in (-1, 1): k.glow(W / 2 + s * (W / 2 - .42), .09, -d / 2, .03, .04, d - .3, PINK if s < 0 else CYAN, 1.3, .4)
     for i in range(8):
-        for j in range(4):
-            if (i + j) % 2: k.box(.75 + (i + .5) * (W - 1.5) / 8, .035, -(j + .5) * d / 4, (W - 1.5) / 8, .012, d / 4, PLUM * .9, .15)
+        for j in range(6):
+            if (i + j) % 2 and not (2 <= i <= 5 and 1 <= j <= 3): k.box(.75 + (i + .5) * (W - 1.5) / 8, .035, -(j + .5) * d / 6, (W - 1.5) / 8, .012, d / 6, PLUM * .9, .15)
 def potions(k, W, d):
-    wood = rgb('4a3350'); k.box(W / 2, .5, -1.1, W * .6, 1.0, .55, wood, .5, .05); k.box(W / 2, 1.03, -1.1, W * .63, .08, .65, tint(wood, 1.5), .3, .02); k.glow(W / 2, .5, -.81, W * .56, .03, .02, LIME, 1.4)
+    """a bar with five large bottles to drink from, a wall full of small ones, a kettle as big as a bath, and a table for two"""
+    wood = rgb('4a3350'); q = -3.6; k.box(W / 2, .5, q, W * .6, 1.0, .55, wood, .5, .05); k.box(W / 2, 1.03, q, W * .63, .08, .72, tint(wood, 1.5), .3, .02); k.glow(W / 2, .93, q + .3, W * .58, .03, .02, LIME, 1.4)
+    k.box(W / 2, .17, q - .74, W * .63, .34, .86, tint(wood, .9), .6, .02)                        # a step behind it, to look over the top
+    for i in range(9): k.box(W / 2 + (i - 4) * .48, .47, q + .285, .4, .74, .03, tint(wood, 1.25), .5, .015)
+    for i, c in enumerate([LIME, AMBER, CYAN, WHITE, PINK]):                                    # the five: small, tall, light, glowing, petals
+        u = 2.1 + .8 * i; k.turn((u, 1.07, q + .05), [(.15, 0), (.16, .02), (.12, .04), (0, .04)], STEEL, .2, n=18); bottle(k, u, 1.11, q + .05, 1.65, c, i % 3, 1.0); k.turn((u + .2, 1.07, q + .17), [(.03, 0), (.045, .09), (.04, .09), (.027, .01), (0, .01)], tint(c, .8), .1, n=12)
     for j in range(5):
         y = .55 + j * .5; k.box(W / 2, y, -d + .22, W - 1.2, .05, .4, tint(wood, 1.3), .5, .01); k.glow(W / 2, y + .44, -d + .06, W - 1.3, .02, .02, [VIOLET, LIME, CYAN, PINK, AMBER][j], .8)
-        for i in range(int((W - 1.6) / .26)):
-            u = .9 + i * .26 + R.uniform(-.03, .03); c = pick([LIME, PINK, CYAN, AMBER, VIOLET, RED]); q = int(R.integers(3)); s = R.uniform(.8, 1.15)
-            pr = [[(.05, 0), (.085, .03), (.095, .1), (.07, .16), (.025, .2), (.025, .27), (.034, .28), (0, .28)], [(.07, 0), (.075, .02), (.03, .2), (.025, .3), (.034, .31), (0, .31)], [(.06, 0), (.065, .01), (.065, .22), (.03, .26), (.03, .3), (0, .3)]][q]; k.turn((u, y + .03, -d + .24), np.array(pr) * s, c, 1, 'glow', (.62, u * .7 + j), 10)
-    k.turn((W / 2 - .7, 1.07, -1.1), [(.1, 0), (.22, .06), (.27, .2), (.22, .33), (.2, .34), (.2, .3), (0, .29)], tint(DARK, 1.6), .3, n=22); k.turn((W / 2 - .7, 1.37, -1.1), [(.2, 0), (0, .02)], LIME, 1, 'glow', (1.5, .3), 16)
-    for i in range(5): lantern(k, 1.0 + i * (W - 2) / 4, 2.8 - .12 * (i % 2), -.35, .11, [VIOLET, LIME, PINK, CYAN, AMBER][i], 1.1)
-    for i in range(3): plantpot(k, .75 + i * .35, .03, .42 + .1 * (i % 2), 1.4 - .2 * i, leaf=[LIME * .8, VIOLET, CYAN * .8][i])
+        for i in range(int((W - 1.6) / .26)): bottle(k, .9 + i * .26 + R.uniform(-.03, .03), y + .03, -d + .24, R.uniform(.8, 1.15), pick([LIME, PINK, CYAN, AMBER, VIOLET, RED]))
+    u, q = 6.1, -2.0                                                                         # the kettle; what is in it moves (neon/neon_shops.gd)
+    k.turn((u, .16, q), [(.2, 0), (.44, .1), (.56, .34), (.5, .6), (.47, .64), (.52, .7), (.56, .7), (.56, .74), (.46, .74), (.43, .64), (0, .6)], tint(DARK, 1.7), .3, n=30)
+    for i in range(3): a = i * TAU / 3 + .5; k.tube([(u + math.cos(a) * .36, .3, q + math.sin(a) * .36), (u + math.cos(a) * .46, .0, q + math.sin(a) * .46)], [.06, .045], DARK, .4, n=8)
+    for i in range(7): a = i * TAU / 7; k.glow(u + math.cos(a) * .2, .06, q + math.sin(a) * .2, .12, .05, .12, AMBER, 1.5, i * .14)
+    k.tube([(u + .3, .8, q - .1), (u + .5, 1.55, q - .25)], .022, tint(wood, 1.9), .6, n=8)
+    seat_table(k, 1.6, -1.5, tint(wood, 1.7), VIOLET); stool(k, .92, -1.5, VIOLET * .8); stool(k, 2.28, -1.5, TEAL * 1.4); k.turn((1.5, .76, -1.42), [(.035, 0), (.055, .09), (.05, .09), (.033, .01), (0, .01)], CREAM, .2, n=14); k.turn((1.72, .76, -1.6), [(.035, 0), (.055, .09), (.05, .09), (.033, .01), (0, .01)], PINK, .2, n=14)
+    for i in range(7): lantern(k, .95 + i * (W - 1.9) / 6, 2.72 - .14 * (i % 2), [-.9, -2.3, -1.4, -2.7, -1.2, -2.3, -.8][i], .11, [VIOLET, LIME, PINK, CYAN, AMBER, VIOLET, LIME][i], 1.1)
+    for i in range(4): plantpot(k, .68 if i < 2 else W - .68, .03, -.35 - .45 * (i % 2), 1.5 - .25 * (i % 2), leaf=[LIME * .8, VIOLET, CYAN * .8, PINK * .8][i])
+    for s in (.75, W - .75):                                                                  # herbs hang on the walls to dry
+        for i in range(4): k.tube([(s, 2.9, -2.9 - i * .5), (s, 2.5, -2.9 - i * .5)], [.01, .07], pick([LIME, VIOLET, PINK]) * .6, .9, n=7)
 def repairs(k, W, d):
-    k.box(W * .36, .82, -d + .5, W * .5, .08, .8, rgb('9a6a45'), .5, .02)
-    for i in range(4): k.box(W * .36 + (i - 1.5) * W * .155, .4, -d + .5, .08, .8, .7, STEEL, .4)
-    for i in range(16): greeble(k, W * .36 + (i % 8 - 3.5) * .5, 1.5 + (i // 8) * .75, -d + .02, .45, .5, pick([STEEL, RUST, TEAL, AMBER * .6]))
-    for i in range(7): u = W * .15 + i * .55; s = R.uniform(.7, 1.2); k.box(u, .86 + .12 * s, -d + .5, .3 * s, .24 * s, .3 * s, pick([RUST, TEAL, STEEL, AMBER * .7]), .45, .03); k.glow(u, .86 + .14 * s, -d + .5 + .155 * s, .12 * s, .05 * s, .01, pick([CYAN, LIME, AMBER]), 1.3, R.random())
-    u = W * .78                                                                              # a big friendly robot that is being mended
-    k.soft((u, .95, -1.35), (1.06, 1.0, .74), rgb('e0a03c'), .35, 3.4, n=36); k.soft((u, 1.72, -1.35), (.78, .56, .6), CREAM, .3, 3.2, n=32); k.box(u, 1.73, -1.06, .56, .3, .03, DARK, .1, .03); k.box(u, .32, -1.35, .7, .3, .5, DARK, .5, .06); k.box(u, .12, -1.35, 1.0, .2, .9, tint(STEEL, .6), .6, .05)
+    """a bench full of small things, a mirror with a stand for whoever wants to look different, and the big friendly robot that is being mended"""
+    c0 = 1.95; k.box(c0, .82, -d + .5, 3.0, .08, .8, rgb('9a6a45'), .5, .02)
+    for i in range(4): k.box(c0 + (i - 1.5) * .92, .4, -d + .5, .08, .8, .7, STEEL, .4)
+    for i in range(16): greeble(k, c0 + (i % 8 - 3.5) * .38, 1.5 + (i // 8) * .75, -d + .02, .4, .5, pick([STEEL, RUST, TEAL, AMBER * .6]))
+    for i in range(5): u = 1.5 + i * .48; s = R.uniform(.7, 1.15); k.box(u, .86 + .12 * s, -d + .42, .3 * s, .24 * s, .3 * s, pick([RUST, TEAL, STEEL, AMBER * .7]), .45, .03); k.glow(u, .86 + .14 * s, -d + .42 + .155 * s, .12 * s, .05 * s, .01, pick([CYAN, LIME, AMBER]), 1.3, R.random())
+    k.turn((.85, .86, -d + .55), [(.2, 0), (.2, .03), (.16, .05), (0, .05)], TEAL, .3, n=20); k.turn((.85, .915, -d + .55), [(.15, 0), (0, .004)], CYAN, 1, 'glow', (1.5, .2), 20)      # the little one sleeps here
+    u, q = 4.5, -d + .06                                                                     # the mirror
+    k.soft((u, 1.3, q), (1.22, 2.36, .16), rgb('8fb7c4'), .3, 4.5, n=36); k.soft((u, 1.3, q + .06), (1.02, 2.14, .1), rgb('16203a'), .08, 4.5, n=36)
+    for s in (-1, 1): k.glow(u + s * .56, 1.3, q + .09, .035, 1.9, .03, WHITE, 1.9, .2)
+    for a, b, h in ((-.24, 1.9, .5), (.2, 1.2, .8), (-.1, .7, .3)): k.glow(u + a, b, q + .115, .025, h, .004, tint(CYAN, .8), .5)
+    dots(k, u, 2.78, -d + .03, 'star', .07, AMBER, .3); k.turn((u, .03, -d + 1.0), [(.62, 0), (.62, .05), (.56, .08), (0, .08)], STEEL, .3, n=34); k.turn((u, .09, -d + 1.0), [(.57, -.01), (.585, .0), (.57, .012), (.555, .0), (.57, -.01)], CYAN, 1, 'glow', (1.8, .1), 34)
+    u, q = 6.3, -2.9                                                                         # a big friendly robot that is being mended
+    k.soft((u, .95, q), (1.06, 1.0, .74), rgb('e0a03c'), .35, 3.4, n=36); k.soft((u, 1.72, q), (.78, .56, .6), CREAM, .3, 3.2, n=32); k.box(u, 1.73, q + .29, .56, .3, .03, DARK, .1, .03); k.box(u, .32, q, .7, .3, .5, DARK, .5, .06); k.box(u, .12, q, 1.0, .2, .9, tint(STEEL, .6), .6, .05)
     for s in (-1, 1):
-        k.glow(u + s * .13, 1.74, -1.04, .1, .13, .012, AMBER, 2.0); k.tube([(u + s * .55, 1.25, -1.35), (u + s * .74, .95, -1.25), (u + s * .62, .62, -1.0)], [.1, .085, .08], STEEL, .4, n=12, curve=10); k.ball((u + s * .55, 1.27, -1.35), .15, rgb('e0a03c'), .4); k.ball((u + s * .6, .56, -.97), .12, CREAM, .4)
-    k.tube([(u, 1.98, -1.35), (u, 2.2, -1.35)], .02, DARK, n=6); k.ball((u, 2.23, -1.35), .05, RED, 1, 'glow', (2., .2), 9); k.glow(u - .2, 1.1, -.99, .2, .12, .02, CYAN, 1.3); k.turn((u + .2, 1.1, -1.0), [(.09, 0), (.09, .02), (0, .025)], RED, .3, axis=2)
-    for i in range(6): k.tube([(W * .2 + i * .6, 3.1, -.7), (W * .2 + i * .6 + .1, 2.5 - .1 * (i % 3), -.7), (W * .2 + i * .6, 2.2 - .1 * (i % 3), -.75)], .02, pick([RED, CYAN, AMBER]) * .6, .5, n=6, curve=9)
-    for i in range(4): c = pick([RUST, TEAL, STEEL]); k.box(.8 + .1 * i, .2 + i * .0, .55 + i * .0 + .5 * i, .01, .01, .01, c)
-    for x, y, s in ((.85, .25, .5), (.95, .7, .4), (1.45, .2, .4)): k.crate(x, y, .42, s, rgb('6b7a5a') if s == .5 else RUST)
+        k.glow(u + s * .13, 1.74, q + .31, .1, .13, .012, AMBER, 2.0); k.tube([(u + s * .55, 1.25, q), (u + s * .74, .95, q + .1), (u + s * .62, .62, q + .35)], [.1, .085, .08], STEEL, .4, n=12, curve=10); k.ball((u + s * .55, 1.27, q), .15, rgb('e0a03c'), .4); k.ball((u + s * .6, .56, q + .38), .12, CREAM, .4)
+    k.tube([(u, 1.98, q), (u, 2.2, q)], .02, DARK, n=6); k.ball((u, 2.23, q), .05, RED, 1, 'glow', (2., .2), 9); k.glow(u - .2, 1.1, q + .36, .2, .12, .02, CYAN, 1.3); k.turn((u + .2, 1.1, q + .35), [(.09, 0), (.09, .02), (0, .025)], RED, .3, axis=2)
+    for i in range(7): k.tube([(1.2 + i * .85, 3.1, -1.5), (1.3 + i * .85, 2.6 - .1 * (i % 3), -1.5), (1.2 + i * .85, 2.35 - .1 * (i % 3), -1.55)], .02, pick([RED, CYAN, AMBER]) * .6, .5, n=6, curve=9)
+    for x, y, q, s in ((.75, .28, -.75, .5), (.78, .73, -.75, .4), (.72, .23, -1.3, .4)): k.crate(x, y, q, s, rgb('6b7a5a') if s == .5 else RUST)
+    for i in range(3): k.glow(W / 2, 3.1, -.9 - i * 1.2, 2.6, .05, .1, WHITE, 1.1, i * .2)
+    for i in range(5): k.box(W / 2 - 2.6 + i * 1.3, .034, -1.1, .7, .008, .1, AMBER * .8, .6)
+def bolt(k):
+    """the small lamp robot that comes along; it floats, so it has no legs"""
+    k.on('bolt'); k.soft((0, 0, 0), (.34, .30, .30), CREAM, .25, 2.8, n=30); k.soft((0, .0, .1), (.27, .2, .14), rgb('16203a'), .1, 3.2, n=26)
+    for s in (-1, 1): k.soft((s * .06, .01, .172), (.05, .075, .014), CYAN, 1, 2.2, 'glow', (2.2, .1), 14); k.soft((s * .19, -.02, 0), (.06, .14, .12), rgb('ff9a5a'), .3, 2.6, n=16); k.tube([(s * .19, -.1, 0), (s * .23, -.19, .05)], [.022, .03], STEEL, .3, n=8)
+    k.turn((0, -.15, 0), [(.1, .02), (.12, -.02), (.07, -.06), (0, -.06)], STEEL, .3, n=20); k.turn((0, -.215, 0), [(.065, 0), (.03, -.05), (0, -.06)], AMBER, 1, 'glow', (2.0, .4), 16); k.tube([(0, .14, 0), (.02, .25, -.02)], .009, STEEL, n=6); k.ball((.02, .27, -.02), .032, AMBER, 1, 'glow', (2.4, .7), 12)
 
 
 # ------------------------------------------------------------------ the capsules and the home
@@ -395,10 +438,10 @@ def street(k):
             k.glow(x + s * .385, .72 + i * .3, z, .02, .02, .78, WHITE, 1.0)
             for j in range(6): k.turn((x + s * .4, .74 + i * .3, z - .32 + j * .128), [(.035, 0), (.04, .01), (.04, .15), (.02, .18), (0, .18)], pick([RED, CYAN, LIME, AMBER, PINK, VIOLET]), 1, 'glow', (.7, 0), 7)
         k.box(x + s * .38, .35, z, .03, .22, .6, DARK, .3)
-    vend(-3.95, -4.6, 1, rgb('b8354a'), PINK); vend(-3.95, -5.75, 1, rgb('2c5f9a'), CYAN); vend(3.95, -2.55, -1, rgb('2f7a6a'), LIME); bin_(-3.9, -3.7, TEAL); bin_(3.9, -10.4, PLUM)
+    vend(3.95, -1.42, -1, rgb('b8354a'), PINK); vend(3.95, -.29, -1, rgb('2c5f9a'), CYAN); vend(3.95, -2.55, -1, rgb('2f7a6a'), LIME); bin_(-3.9, -3.7, TEAL); bin_(3.9, -10.4, PLUM)
     for x, z, t in ((-3.2, 6.8, 0), (3.2, .6, 0), (-3.2, -7.8, 0), (3.2, -9.5, 0)): lamp(k, x, z, -1 if x > 0 else 1)
     for x, z in ((3.75, 8.6), (-3.75, 11.0), (-6.6, -20.6), (6.8, -20.8), (8.1, -11.4), (8.2, -12.3)): plantpot(k, x, 0, z, 2.3, leaf=pick([rgb('4fae7a'), rgb('3f9aa0'), rgb('b05aa8')]))
-    for x, z in ((3.6, -4.3), (3.3, -4.9), (3.75, -5.2)): h = R.uniform(.4, .6); k.crate(x, h / 2, z, h, pick([RUST, rgb('8a7a55'), TEAL]))
+    for x, z in ((3.95, 4.7), (3.65, 5.2), (4.0, 5.4)): h = R.uniform(.4, .6); k.crate(x, h / 2, z, h, pick([RUST, rgb('8a7a55'), TEAL]))
     # a scooter that floats a little
     x, z = 3.0, 6.5; paint, dark = rgb('ff7a4a'), rgb('2a2b3d')
     k.soft((x, .62, z + .36), (.36, .36, .80), paint, .22, 2.8); k.soft((x, .56, z + .74), (.26, .22, .2), dark, .5); k.soft((x, .86, z + .40), (.30, .15, .66), dark, .7, 3.2); k.soft((x, .34, z - .22), (.34, .10, .92), dark, .5, 3.6)
@@ -530,9 +573,9 @@ def light(k):
 
 X = 4.45
 def main():
-    todo = set(sys.argv[1:]) or {'grunge', 'street', 'home', 'canal', 'boat', 'bus', 'city', 'flyer', 'koi', 'ember', 'finds', 'light'}
+    todo = set(sys.argv[1:]) or {'grunge', 'street', 'home', 'canal', 'boat', 'bus', 'city', 'flyer', 'koi', 'ember', 'bolt', 'finds', 'light'}
     if 'grunge' in todo: grunge()
-    for f in (city, flyer, koi):
+    for f in (city, flyer, koi, bolt):
         if f.__name__ in todo: q = Kit(); f(q); q.save('neon_' + f.__name__)
     if 'ember' in todo:
         import neon_folk as e
@@ -551,13 +594,13 @@ def made(*how):
 def whole_street():
     k = Kit()
     # left side, from near to far (they look to +x, so u runs away from us)
-    k.on('arcade', (-X, 0, 11.6), 'x'); front(k, 7.8, 15.5, 0, rgb('4a4470'), PINK, seed=2); shop(k, 7.8, 2.9, rgb('4a4470'), PINK, inside=PLUM * .8, floor=rgb('2a2350')); arcade(k, 7.8, 2.9)
+    k.on('arcade', (-X, 0, 11.6), 'x'); front(k, 7.8, 15.5, 0, rgb('4a4470'), PINK, seed=2); shop(k, 7.8, 5.4, rgb('4a4470'), PINK, inside=PLUM * .8, floor=rgb('2a2350')); arcade(k, 7.8, 5.4)
     k.on('noodle', (-X, 0, 3.7), 'x'); front(k, 7.0, 12.6, 0, rgb('6a4a50'), AMBER, seed=4, floors0=3.9); shop(k, 7.0, 2.6, rgb('6a4a50'), AMBER, inside=rgb('6b4a40'), high=3.7); noodles(k, 7.0, 2.6)
-    k.on('potion', (-X, 0, -3.4), 'x'); front(k, 7.4, 18.5, 0, rgb('3a4668'), VIOLET, seed=7); shop(k, 7.4, 2.4, rgb('3a4668'), VIOLET, inside=rgb('3a2a4a')); potions(k, 7.4, 2.4)
+    k.on('potion', (-X, 0, -3.4), 'x'); front(k, 7.4, 18.5, 0, rgb('3a4668'), VIOLET, seed=7); shop(k, 7.4, 5.2, rgb('3a4668'), VIOLET, inside=rgb('3a2a4a')); potions(k, 7.4, 5.2)
     # right side (they look to -x, u runs towards us)
     global R; R = np.random.default_rng(21); k.on('capsules', (X, 0, -2.2), 'X'); capsules(k, 11.2, 11.4); k.box(-.4, 8, -2.6, .8, 16, 5, NAVY, .9, .05); k.box(12.0, 8, -2.6, 1.6, 16, 5, NAVY, .9, .05)
     k.on('home', (X, 0, 3.4), 'X'); home(k)
-    k.on('repair', (X, 0, -10.8), 'X'); front(k, 7.8, 14.5, 0, rgb('41586a'), CYAN, seed=9); shop(k, 7.8, 2.6, rgb('41586a'), CYAN, inside=rgb('4a5560')); repairs(k, 7.8, 2.6)
+    k.on('repair', (X, 0, -10.8), 'X'); front(k, 7.8, 14.5, 0, rgb('41586a'), CYAN, seed=9); shop(k, 7.8, 4.2, rgb('41586a'), CYAN, inside=rgb('4a5560')); repairs(k, 7.8, 4.2)
     # round the square
     k.on('west', (-8.8, 0, -10.8), 'x'); front(k, 12.8, 16.5, 0, rgb('4c3a66'), CYAN, seed=13, floors0=3.4); lower(k, 12.8, rgb('4c3a66'), 3.4)
     for z, w, h, c, q in ((-14.3, 3.5, 15.2, rgb('4a3f66'), 17), (-23.6, 2.9, 12.6, rgb('5a4460'), 19)):       # two towers, and between them there is room for one small house

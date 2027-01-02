@@ -1,0 +1,189 @@
+{
+ "id": "juniper",
+ "name": "Juniper",
+ "kind": "neon_juniper",
+ "coat": "4f8f7a",
+ "scarf": "f2b5c4",
+ "hum": "reed",
+ "pitch": 0.85,
+ "birthday": "03-21",
+ "game": "teacup",
+ "manner": "keeper of the potions; warm, slow, calls everybody dear, listens with a spoon in one hand",
+ "about": "A ram of very soft wool who once ran a tea shop. The drinks here are only tea that got ideas.",
+ "knows": [
+  "Stirs to the left for courage and to the right for sleep.",
+  "Remembers what everybody drinks, and what they drank before they were sad.",
+  "Has never spilled anything. Some things have left the cup on purpose."
+ ],
+ "loves": [
+  "mushroom",
+  "root_like_you",
+  "blue_hour_butterfly"
+ ],
+ "likes": [
+  "acorn",
+  "apple",
+  "shell",
+  "branch",
+  "feather"
+ ],
+ "dislikes": [
+  "probe_screw"
+ ],
+ "home": [
+  -8.2,
+  -15.6
+ ],
+ "home_turn": 90,
+ "day": [
+  [
+   8,
+   "bar",
+   "stand"
+  ],
+  [
+   16,
+   "rail",
+   "look"
+  ],
+  [
+   17.5,
+   "bar",
+   "stand"
+  ],
+  [
+   23.5,
+   "home",
+   "in"
+  ]
+ ],
+ "rain": [
+  [
+   8,
+   "bar",
+   "stand"
+  ],
+  [
+   23.5,
+   "home",
+   "in"
+  ]
+ ],
+ "hello": {
+  "dawn": [
+   "So early, dear. Then something warm, and no questions."
+  ],
+  "morning": [
+   "Good morning, dear. Shall it be the green one today?",
+   "Come in, come in. The steam has been asking after you."
+  ],
+  "midday": [
+   "Hello, dear. I was just tasting the weather."
+  ],
+  "afternoon": [
+   "There you are. I had a cup ready, and the cup was ready too.",
+   "Sit, dear. The table for two likes to be three."
+  ],
+  "evening": [
+   "Good evening. This is the hour when the bottles sing, if one is quiet."
+  ],
+  "night": [
+   "Still awake? I have something for that. I also have something for staying awake. We shall ask your eyes."
+  ]
+ },
+ "chat": {
+  "any": [
+   "There is no charge, dear. I tried charging once. The drinks went sour from the worry.",
+   "That blue bottle up there has been empty for years. It is only blue because it likes to be.",
+   "A good potion is nine parts water and one part somebody making it for you.",
+   "I once put too much moonlight into the jam. We could read by breakfast.",
+   "People ask for something against being sad. I give them a cup and a second chair. It is mostly the chair.",
+   "The pink one makes one blossom. It wears off. So does everything, dear, and then one has another.",
+   "I do not read tea leaves. I let them read me. They say I should sit down more.",
+   "My wool takes in every smell. Today I am cinnamon. On Tuesday I was a thunderstorm.",
+   "Never shake a potion before noon. It is rude.",
+   "The kettle is older than the street. It was here first, and we built a shop round it.",
+   "If you grow too tall, think of something embarrassing. It brings one right down.",
+   "I knit in the evenings. I do not have to go far for the wool."
+  ],
+  "morning": [
+   "I open the shutters slowly, so the bottles can get used to it."
+  ],
+  "afternoon": [
+   "In the afternoon I go and look at the water for a while. One has to see where one's ingredients live."
+  ],
+  "evening": [
+   "Evenings taste of plum here. Do not ask me how I know the wall tastes of plum."
+  ],
+  "night": [
+   "Camomile, and a light left on. I have not found a better recipe yet."
+  ],
+  "rain": [
+   "Put a cup outside, dear. City rain makes the best broth. It has seen so much."
+  ],
+  "wind": [
+   "The wind has mixed up all my labels. Today will be interesting."
+  ],
+  "spade": [
+   "Oh, you look under stones? Then say hello to the moss. It is an old supplier of mine."
+  ],
+  "net": [
+   "Catch gently, dear. Things with wings remember who was kind."
+  ],
+  "game": [
+   "Every morning a boat brought new leaves. One did not know what would be in the crate. One hoped, and put the water on.",
+   "There was a captain who only ever ordered hot water. It took me a year to find out that he had no cup at home.",
+   "A small shop is a big thing, dear. Six seats, and by closing time the whole harbour has sat in them."
+  ],
+  "level2": [
+   "I have put a cup on the shelf with your name under it. Under it, dear, where only the shelf can see."
+  ],
+  "level3": [
+   "I will tell you what is in the white one. It is only milk. And that I thought of you while I poured it."
+  ],
+  "level4": [
+   "When I shut the old shop I thought that was that. And then you came in, and sat down as if it had never been shut. Thank you, dear."
+  ]
+ },
+ "gifts": {
+  "love": [
+   "Oh, dear. Oh, this goes in nothing. This goes on the windowsill.",
+   "For me? That is exactly what has been missing, and I had not known where."
+  ],
+  "like": [
+   "How thoughtful. It will steep beautifully.",
+   "I know just the jar for this. It has been lonely."
+  ],
+  "fine": [
+   "Thank you, dear. Everything is an ingredient, if one is patient."
+  ],
+  "dislike": [
+   "A screw. Hm. It makes the tea taste of Mondays. But thank you, dear, truly."
+  ]
+ },
+ "favours": [
+  {
+   "id": "soup",
+   "want": "mushroom",
+   "n": 3,
+   "ask": "I am trying a soup that tells one what one dreamed. Would you look for three mushrooms?",
+   "thanks": "It works, dear. I dreamed of soup.",
+   "back": "shell"
+  }
+ ],
+ "story": [
+  {
+   "level": 1,
+   "pages": [
+    "I had a shop by the water. Six seats, and a bell that was always a little late.",
+    "One morning no boat came. I made tea all the same, for the chairs. They were very good company.",
+    "Then I followed the steam, to see where it goes. It goes here, dear."
+   ]
+  }
+ ],
+ "own_game": [
+  "You ask where the cups are from? They are from where I come from, dear. It is called {game}. A tiny shop, and boats in the morning. Would you like to see?",
+  "I still hear the harbour bell sometimes. {game}, that is where I come from. Nobody hurries there. Shall I pour you a look at it?",
+  "Each morning smells different in {game}, dear, because each boat brings other leaves. That is where I come from. May I show you?"
+ ]
+}

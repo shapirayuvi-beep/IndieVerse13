@@ -10,5 +10,13 @@
 {"id": "key", "who": ["pixel", "heron"], "when": "any", "lines": [["pixel", "Do you have the key?"], ["heron", "Which one? I have a list of keys."], ["pixel", "Nobody has ever asked me that before."]]},
 {"id": "sides", "who": ["pixel", "oswin"], "when": "evening", "lines": [["pixel", "Oswin, are you guarding something?"], ["oswin", "My eyelids. They are heavily outnumbered."], ["pixel", "I shall take the left one."]]},
 {"id": "stay", "who": ["ember", "pixel"], "when": "any", "lines": [["ember", "Will you stay a while, little one?"], ["pixel", "I have stood here since seven."], ["ember", "Good. Then sit."]]},
-{"id": "squelch", "who": ["heron", "pixel"], "when": "rain", "lines": [["heron", "You squelch."], ["pixel", "In sixteen places."], ["heron", "I have a list for that. And a towel."]]}
+{"id": "squelch", "who": ["heron", "pixel"], "when": "rain", "lines": [["heron", "You squelch."], ["pixel", "In sixteen places."], ["heron", "I have a list for that. And a towel."]]},
+{"id": "saucer", "who": ["juniper", "crease"], "when": "any", "lines": [["juniper", "A little more, dear?"], ["crease", "I am full to the third fold."], ["juniper", "Then half a cup."]]},
+{"id": "sunday", "who": ["crumb", "crease"], "when": "any", "lines": [["crumb", "You should eat something."], ["crease", "I am made of paper."], ["crumb", "A light pastry, then."]]},
+{"id": "bounce", "who": ["bix", "clover"], "when": "any", "lines": [["bix", "How high today?"], ["clover", "Up to the noodle chair!"], ["bix", "Did you sit?"], ["clover", "One whole second!"]]},
+{"id": "still", "who": ["clover", "bix"], "when": "any", "lines": [["clover", "Let us stand still. Ready?"], ["bix", "Ready."], ["clover", "I won!"], ["bix", "No, I did, I was up in the air."]]},
+{"id": "claw", "who": ["bix", "crumb"], "when": "any", "lines": [["bix", "You are looking at the claw again."], ["crumb", "It is looking at me."], ["bix", "It likes you! It drops things when you come!"]]},
+{"id": "roll", "who": ["crumb", "pixel"], "when": "any", "lines": [["crumb", "Square or round?"], ["pixel", "I did not know that one could ask."], ["crumb", "Square, then."]]},
+{"id": "list", "who": ["crumb", "heron"], "when": "any", "lines": [["heron", "What did you catch this morning?"], ["crumb", "A cold, nearly."], ["heron", "I shall put it under fish."]]},
+{"id": "ticks", "who": ["tock", "heron"], "when": "any", "lines": [["heron", "What is wrong with the big one?"], ["tock", "Nothing."], ["heron", "And when will that be mended?"], ["tock", "I hope never."]]}
 ]}

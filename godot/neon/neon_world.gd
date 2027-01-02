@@ -11,12 +11,21 @@ const LIGHTS: Array[Color] = [Color("ffb673"), Color("ff7eb0"), Color("6fdcff"),
 ## in the room: from the street through the wall that is not drawn then, from the back wall towards the window, and up on the loft. from, to, how near things may come
 const HOME_EYES: Array[Array] = [[Vector3(5.75, 2.75, -17.5), Vector3(12.0, 1.30, -17.5), 2.75], [Vector3(14.25, 1.95, -16.75), Vector3(8.8, 1.20, -18.1), 0.12], [Vector3(9.35, 4.45, -17.9), Vector3(14.0, 3.35, -18.1), 2.4]]
 
+## and into the three shops: how high, how far in and how deep we look; the eye goes a little to the side with us
+const SHOP_EYE: Array[float] = [0.95, 2.45, 8.0, 0.9]
+
 const NO_BONES: PackedStringArray = ["neon_ember", "neon_pip", "neon_moss"]
 static var SPOTS: Dictionary[String, Array] = {
 	"keeper": [Vector2(2.1, -18.0), -46.0], "watch": [Vector2(2.8, -13.3), -20.0], "arcade": [Vector2(-3.7, 8.7), -90.0], "tree_pixel": [Vector2(-3.5, -14.6), -138.0], "tree": [Vector2(-3.95, -16.05), 73.0, -0.02],
 	"core_heron": _cushion(0), "core_pixel": _cushion(2), "core_oswin": _cushion(3), "core": _cushion(5),
 	"stool_pixel": [Vector2(-3.83, 1.3), -90.0, 0.22], "stool_heron": [Vector2(-3.83, 0.2), -90.0, 0.22], "stool_oswin": [Vector2(-3.83, -0.9), -90.0, 0.22], "stool": [Vector2(-3.83, -2.0), -90.0, 0.22],
 	"quay": [Vector2(1.6, -27.8), 180.0], "bench": [Vector2(4.0, -26.05), 180.0, 0.0], "repairs": [Vector2(3.7, -7.3), 90.0], "rail": [Vector2(3.2, -22.7), 180.0], "rail_oswin": [Vector2(-3.4, -22.7), 180.0], "stop": [Vector2(-6.2, -13.75), 180.0],
+	# in the shops
+	"counter": [Vector2(-6.45, 10.15), 150.0], "machines": [Vector2(-8.5, 9.67), -90.0], "floor": [Vector2(-6.5, 7.3), 70.0], "floor_bix": [Vector2(-5.9, 8.9), 110.0], "claw": [Vector2(-7.05, 5.1), 90.0],
+	"bar": [Vector2(-8.8, -6.7), 90.0], "table_crease": [Vector2(-5.95, -4.32), 180.0, 0.22], "table": [Vector2(-5.95, -5.68), 0.0, 0.22],
+	"workbench": [Vector2(7.0, -8.6), -75.0], "mend": [Vector2(6.35, -4.55), 90.0],
+	# and who came later, in the street
+	"stool_crumb": [Vector2(-3.83, 2.4), -90.0, 0.22], "quay_crumb": [Vector2(4.3, -27.75), 180.0], "core_clover": _cushion(6), "rail_clover": [Vector2(5.7, -22.7), 180.0], "rail_juniper": [Vector2(-5.5, -22.7), 180.0], "square": [Vector2(4.4, -18.9), -58.0], "start": [Vector2(-2.3, 9.9), 120.0],
 }
 ## the homes of those who live in one: model, place, what stands in the way then
 const HOMES: Dictionary[String, Array] = {"heron": ["neon_boat", Vector3(-4.1, -1.75, -29.45), Rect2()], "oswin": ["neon_bus", Vector3(-6.5, 0.0, -12.4), BUS_WALL]}
@@ -33,6 +42,8 @@ var _above: Array[Act] = []            ## what one can do on the loft
 var air: NeonSound
 var _letter: MeshInstance3D
 var cat: NeonCat = NeonCat.new()
+var shops: NeonShops
+var shop: String = ""                  ## the open shop we are in
 
 
 func _ready() -> void:
@@ -51,6 +62,8 @@ func _ready() -> void:
 	eye.make_current()
 	_letter = _card()
 	add_child(cat)
+	shops = NeonShops.new(self)
+	add_child(shops)
 	trees = [Vector2(-5.1, -16.4)]
 	tree_nodes = [street.tree]
 	tree_reach = 2.05
@@ -70,6 +83,7 @@ func live(dt: float) -> void:
 	eye.follow(who.position, who.going, dt)
 	street.reflect(who.at, dt)
 	street.live(dt)
+	shops.live(dt)
 	_listen(dt)
 
 
@@ -93,10 +107,11 @@ func _look_in() -> void:
 	var e: NeonEye = eye as NeonEye
 	var look: int = -1 if not indoors() or not shot.is_empty() else (2 if upstairs() else (1 if seat == "window" else posmod(e.turn, 2)))
 	e.room = look
+	_in_a_shop(e)
 	for m: MeshInstance3D in Art.meshes(street.home):
 		if m.name.begins_with("house_front") or m.name.begins_with("door") or m.name.begins_with("flap"):
 			m.visible = look != 0 and look != 2
-	street.rain.visible = sky.x > 0.02 and (look < 0 or look == 1)
+	street.rain.visible = sky.x > 0.02 and ((look < 0 and shop == "") or look == 1)
 	e.near = NeonEye.CLOSE
 	var here: Array[Vector3] = shot.duplicate()
 	if not here.is_empty():
@@ -106,9 +121,25 @@ func _look_in() -> void:
 		var side: Vector3 = Vector3(0.0, 0.0, clampf(who.at.y + 17.5, -2.0, 2.0) * (0.22 if look == 0 else 0.12))
 		here = [v[0] + side, v[1] + side]
 		e.near = v[2]
+	elif shop != "":
+		var ground: Rect2 = NeonMap.SHOPS[shop]
+		var side: float = signf(ground.position.x)
+		var mid: float = ground.get_center().y
+		var along: float = clampf((who.at.y if e.close == Vector3.INF else e.close.z) - mid, -3.0, 3.0)
+		here = [Vector3(side * SHOP_EYE[0], SHOP_EYE[1], mid + along * 0.38), Vector3(side * SHOP_EYE[2], SHOP_EYE[3], mid + along * 0.62)]
+		e.near = 3.5 if e.close == Vector3.INF else 1.1         # what stands in the street between us and the shop is not drawn
 	elif seat == "noodles":
 		here = [Vector3(-0.9, 1.9, who.at.y + 2.5), Vector3(-4.7, 1.2, who.at.y - 0.5)]
 	e.fixed = here
+
+
+## one is in a shop from a step behind its front on, and out again a step before it: the eye does not flutter at the door
+func _in_a_shop(e: NeonEye) -> void:
+	var p: Vector2 = who.at if e.close == Vector3.INF else Vector2(e.close.x, e.close.z)
+	var now: String = NeonMap.shop_at(p) if shot.is_empty() and not indoors() else ""
+	if now == "" or now == shop or absf(p.x) > 4.95:
+		shop = now
+	e.shop = 0 if shop == "" else int(signf(NeonMap.SHOPS[shop].position.x))
 
 
 # ------------------------------------------------------------------ what a place tells the game
@@ -434,6 +465,7 @@ func places(g: Game) -> void:
 		g.sounds.play("purr", -9.0)
 		g.tell_of("cat"), 1.0, 2.2)
 	cat.where = ""
+	shops.places(g)
 	for i: int in 5:
 		var z: float = 2.4 - i * 1.1
 		add_act(Vector2(-3.83, z), func() -> String: return Words.t("act.noodles") if who.busy != "sit" and _free(Vector2(-3.83, z)) else "", _eat.bind(z, g), 0.75)

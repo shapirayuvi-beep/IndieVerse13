@@ -26,6 +26,8 @@ func run() -> void:
 	_finds()
 	_the_cat()
 	_the_air()
+	_the_shops()
+	_hops()
 	Cast.use(Cast.HEARTH)
 	Words.use("")
 
@@ -61,6 +63,15 @@ func _ground() -> void:
 		if not NeonMap.AT_HOME[id][4]:
 			check.call(ways.can_reach(NeonMap.DOOR_IN, NeonMap.AT_HOME[id][0]), "in the house one gets to " + id)
 	check.call(ways.can_reach(NeonMap.DOOR_IN, NeonMap.STAIRS), "and to the stairs")
+	for i: int in NeonShops.MACHINES:
+		check.call(ways.can_reach(NeonWorld.START, NeonShops.machine(i)), "to machine %d" % i)
+	for i: int in NeonShops.DRINKS.size():
+		check.call(ways.can_reach(NeonWorld.START, NeonShops.glass(i)), "to the %s drink" % NeonShops.DRINKS[i])
+	for id: String in NeonWorld.SPOTS:
+		var seat: bool = NeonWorld.SPOTS[id].size() > 2
+		check.call(seat or ways.is_open(NeonWorld.SPOTS[id][0], 0.16), "nothing stands at " + id)
+	for p: Vector2 in [NeonShops.STAND, Vector2(7.4, -9.5), Vector2(6.5, -5.35), Vector2(-5.85, -9.1), Vector2(-6.05, 5.85), Vector2(-7.0, 10.15), Vector2(-8.8, -7.1)]:
+		check.call(ways.can_reach(NeonWorld.START, p), "in the shops one gets to %s" % p)
 	m.up = true
 	var above: Paths = Paths.new(m)
 	check.call(above.can_reach(NeonMap.STAIRS_UP, NeonMap.AT_HOME["bed"][0]), "up there one gets to the bed")
@@ -89,7 +100,7 @@ func _looks() -> void:
 	for i: int in range(-8, 9, 2):
 		for k: int in range(-28, 11, 2):
 			var p: Vector2 = Vector2(i, k)
-			if not m.ground(p, 0.3) or m.walls.any(func(w: Rect2) -> bool: return w.grow(0.3).has_point(p)):
+			if NeonMap.shop_at(p) != "" or not m.ground(p, 0.3) or m.walls.any(func(w: Rect2) -> bool: return w.grow(0.3).has_point(p)):
 				continue
 			for t: int in 12:
 				for l: int in 3:
@@ -213,19 +224,22 @@ func _words() -> void:
 
 
 const HERE: String = "res://data/neon/neighbours"
+const ALL: Array = ["bix", "clover", "crease", "crumb", "ember", "heron", "juniper", "oswin", "pixel", "tock"]
+const FROM: Dictionary = {"pixel": "rookruin", "heron": "saltwind", "oswin": "moths", "ember": "snowdrop", "bix": "hopcomet", "juniper": "teacup", "tock": "clockgarden", "clover": "rabbit", "crease": "foldlight", "crumb": "ring9"}
 
 
 ## who lives here: the files alone
 func _files() -> void:
 	var wrong: PackedStringArray = DataCheck.neighbours(HERE, NeonWorld.SPOTS, true)
-	check.call(wrong.is_empty(), "the four files are whole: " + "; ".join(wrong.slice(0, 6)))
+	check.call(wrong.is_empty(), "all files are whole: " + "; ".join(wrong.slice(0, 6)))
 	Cast.use(Cast.HEARTH)
 	var much: int = DataCheck.lines(Cast.one("heron")).size()
 	Cast.use(HERE)
-	check.call(Cast.all() == PackedStringArray(["ember", "heron", "oswin", "pixel"]), "four live here: %s" % [Cast.all()])
+	check.call(Cast.all() == PackedStringArray(ALL), "ten live here: %s" % [Cast.all()])
 	var no: RegEx = RegEx.create_from_string("(?i)\\b(meadow|forest|sea|tent|ship|campfire)s?\\b")
 	for id: String in Cast.all():
 		var all: PackedStringArray = DataCheck.lines(Cast.one(id))
+		check.call(all.size() >= 45, "%s has enough to say: %d" % [id, all.size()])
 		if id in ["heron", "oswin"]:
 			check.call(all.size() >= much, "%s has %d lines, on the meadow Heron has %d" % [id, all.size(), much])
 		for s: String in all:
@@ -253,7 +267,7 @@ func _dice(n: int) -> RandomNumberGenerator:
 func _own_games() -> void:
 	Cast.use(HERE)
 	var around: Dictionary = {"hour": 12.0, "rain": 0.0, "wind": 0.0}
-	var from: Dictionary = {"pixel": "rookruin", "heron": "saltwind", "oswin": "moths", "ember": "snowdrop"}
+	var from: Dictionary = FROM
 	for id: String in from:
 		check.call(Cast.of_game(from[id]) == PackedStringArray([id]), "%s comes from %s" % [id, from[id]])
 		for turn: int in 8:
@@ -286,15 +300,15 @@ func _a_fifth() -> void:
 		if f.ends_with(".json"):
 			DirAccess.copy_absolute(HERE.path_join(f), to.path_join(f))
 	var q: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(HERE + "/pixel.json"))
-	q.merge({"id": "guest", "name": "The Guest", "kind": "neon_fox", "game": "lanternfall", "home": [3.9, 6.8], "day": [[6, "bench", "sit"], [12, "stool", "sit"], [20, "home", "in"]], "rain": [[6, "stool", "sit"], [20, "home", "in"]]}, true)
+	q.merge({"id": "guest", "name": "The Guest", "kind": "neon_fox", "game": "lanternfall", "home": [3.9, 7.9], "day": [[6, "bench", "sit"], [12, "stool", "sit"], [20, "home", "in"]], "rain": [[6, "stool", "sit"], [20, "home", "in"]]}, true)
 	q["own_game"] = ["One: {game} is where I come from.", "Two: {game} is where I come from.", "Three: {game} is where I come from."]
 	if Shelf.one("games", "lanternfall").is_empty():
-		q["game"] = Shelf.rows("games").filter(func(g: Dictionary) -> bool: return g["id"] not in ["rookruin", "saltwind", "moths", "snowdrop"])[0]["id"]
+		q["game"] = Shelf.rows("games").filter(func(g: Dictionary) -> bool: return g["id"] not in FROM.values())[0]["id"]
 	var f2: FileAccess = FileAccess.open(to.path_join("guest.json"), FileAccess.WRITE)
 	f2.store_string(JSON.stringify(q))
 	f2.close()
 	var g: Game = _game(9.0, to)
-	check.call(g.company.folks.size() == 5 and g.company.folks["guest"].place == "bench" and g.company.folks["guest"].there(), "a fifth one lives here")
+	check.call(g.company.folks.size() == ALL.size() + 1 and g.company.folks["guest"].place == "bench" and g.company.folks["guest"].there(), "one more lives here")
 	check.call(g.life.person("guest")["met"] and g.company._ways("guest").has("chat") and Talk.chat(g.life, "guest", g.company.around(), _dice(1)) != "", "and talks")
 	g.life.person("guest")["talks"] = 2
 	check.call(g.company._ways("guest").has("game") and Talk.game(g.life, "guest", _dice(2)).get("id") == q["game"], "and tells where they come from")
@@ -361,6 +375,8 @@ func _make_way() -> void:
 	for id: String in g.company.folks:
 		var who: Neighbour = g.company.folks[id]
 		who.live(0.02, 12.0, false)
+		if NeonMap.shop_at(who.at) != "":                # there the eye looks in from the street
+			continue
 		for t: int in 12:
 			eye.turn = t
 			w.at = who.at + Vector2.from_angle(PI * 0.5 - who.facing) * 1.2
@@ -439,7 +455,7 @@ func _all_open() -> void:
 		var city: NeonWorld = g.world as NeonWorld
 		var all: Array = g.company.folks.keys()
 		all.sort()
-		check.call(all == ["ember", "heron", "oswin", "pixel"] and city.homes.size() == 2, "%s: everybody is here: %s" % [step, all])
+		check.call(all == ALL and city.homes.size() == 2, "%s: everybody is here: %s" % [step, all])
 		check.call(city.ours and l.step == "over" and l.tools.size() == 3 and city.fire == 1.0 and l.clock.story < 0.0, step + ": a house, the tools, the light, the real hour")
 		check.call(int(l.tent["light"]) == (0 if step in ["new", "land", "tent"] else 3), step + ": the chosen light stays")
 		check.call(city.indoors() == (step == "new") and (step == "new" or city.who.at.distance_to(Vector2(1.0, -21.0)) < 0.1), "%s: we stand where we should: %s" % [step, city.who.at])
@@ -534,3 +550,118 @@ func _the_air() -> void:
 	var cracks: Array[Dictionary] = g.wilds.things.filter(func(t: Dictionary) -> bool: return t["id"] == "crack")
 	check.call(not cracks.is_empty() and a.near_stone((cracks[0]["at"] as Vector2) + Vector2(0.1, 0.0)) == cracks[0]["at"], "a loose stone hums where it lies")
 	_away(g)
+
+
+## the open shops: real games in the machines, drinks that end, a robot that comes along, and keys that keep their way
+func _the_shops() -> void:
+	var g: Game = _game(12.0)
+	var city: NeonWorld = g.world as NeonWorld
+	var s: NeonShops = city.shops
+	city.shot = []
+	s.live(0.1)
+	var first: Array = s.games.duplicate()
+	var catalog: Dictionary = g.life.finder.catalog.games
+	check.call(first.size() == 6 and first.all(func(id: String) -> bool: return catalog.has(id) and ResourceLoader.exists("res://art/covers/%s.png" % id)), "six real games: %s" % [first])
+	g.life.finder.answer(first[0], "no")
+	s.choose()
+	check.call(s.games == first, "the same ones all day")
+	var again: Life = Life.from_dict(JSON.parse_string(JSON.stringify(g.life.to_dict())))
+	check.call(again.me["arcade"]["games"] == first and again.me["kind"] == g.life.me["kind"], "and after coming back")
+	var seen: Dictionary = {}
+	for d: int in range(1, 60):
+		g.life.day = 20000 + d
+		s.live(0.01)
+		var twice: Dictionary = {}
+		for id: String in s.games:
+			seen[id] = true
+			twice[id] = true
+			if "scary" in g.life.finder.catalog.tags(id) or id == first[0]:
+				check.call(false, "%s should not be there" % id)
+		check.call(twice.size() == 6, "day %d: six different ones" % d)
+	check.call(seen.size() > 14, "in two months one sees many: %d" % seen.size())
+	for id: String in catalog:
+		if g.life.finder.memory["passed"].has(id) or id == s.games[0]:
+			continue
+		g.life.finder.memory["passed"].append(id)
+	g.life.day += 1
+	s.live(0.01)
+	check.call(s.games.size() <= 1, "who knows nearly all sees what is left: %s" % [s.games])
+	# the drinks
+	var w: NeonWalker = city.who as NeonWalker
+	w.at = NeonShops.glass(0)
+	for k: String in NeonShops.DRINKS:
+		s._feel(k)
+		check.call(s.drunk == k and (w.floats > 0.0) == (k == "light") and (w.shine != null) == (k == "glow"), "it works: " + k)
+		w.wear("fox", 1, 2)
+		check.call((Art.meshes(w._body)[0] as MeshInstance3D).material_overlay == w.shine, "also in other clothes")
+	for i: int in 1230:
+		s.live(0.1)
+	check.call(s.drunk == "" and w.floats == 0.0 and w.shine == null, "after two minutes it is over")
+	# the small robot
+	check.call(not s.along() and s._bolt.position == NeonShops.BED, "it sleeps")
+	s._wake()
+	w.at = Vector2(0.0, -12.0)
+	w._show(0.0)
+	for i: int in 200:
+		s.live(0.05)
+	check.call(s._bolt.position.distance_to(w.position) < 2.0 and Life.from_dict(JSON.parse_string(JSON.stringify(g.life.to_dict()))).me["bolt"] == true, "it comes along, and still does tomorrow")
+	s._wake()
+	s.live(0.0)
+	check.call(s._bolt.position == NeonShops.BED, "and sleeps again")
+	# in from the street and out again with one key held: nobody turns on the spot
+	for side: Array in [["potion", Vector2(-3.0, -7.1), Vector2(-1.0, 0.0)], ["arcade", Vector2(-3.0, 8.2), Vector2(-1.0, 0.0)], ["repair", Vector2(3.0, -7.4), Vector2(1.0, 0.0)]]:
+		w.at = side[1]
+		w.going = Vector2.ZERO
+		city.eye.turn = 0
+		city.live(0.02)
+		city.eye.jump(w.position)
+		city.eye.on_map(Vector2.ZERO)
+		var key: Vector2 = side[2]
+		for i: int in 60:
+			w.walk(city.eye.on_map(key), false, 0.02)
+			city.live(0.02)
+		check.call(city.shop == side[0] and absf(w.at.y - side[1].y) < 0.15, "straight into the %s: %s" % [side[0], w.at])
+		city.eye.on_map(Vector2.ZERO)
+		check.call(signf(city.eye.on_map(Vector2(0.0, -1.0)).x) == signf(side[2].x), "there 'up' goes further in")
+		for i: int in 160:
+			w.walk(city.eye.on_map(Vector2(0.0, 1.0)), false, 0.02)
+			city.live(0.02)
+			if city.shop == "":
+				break
+		check.call(city.shop == "", "and 'down' goes out again: %s" % w.at)
+	# the eye stands in the street, before everything that is in the shop
+	for k: String in NeonMap.SHOPS:
+		var ground: Rect2 = NeonMap.SHOPS[k]
+		for i: int in 9:
+			w.at = Vector2(ground.get_center().x, lerpf(ground.position.y + 0.4, ground.end.y - 0.4, i / 8.0))
+			w._show(0.0)
+			city.eye.close = Vector3.INF
+			city._look_in()
+			city.eye.jump(w.position)
+			check.call(absf(city.eye.at().x) < 1.2 and city.eye.is_position_in_frustum(w.position + Vector3.UP), "%s: we are in the picture at %s" % [k, w.at])
+	_away(g)
+
+
+## somebody who lets go at the right moment gets on, somebody who never looks gets home again, and nobody is ever told that they lost
+func _hops() -> void:
+	var s: Sounds = Sounds.new()
+	tree.root.add_child(s)
+	for how: String in ["good", "blind"]:
+		var p: HopPage = HopPage.new(Life.new(), s)
+		p.dice.seed = 5
+		tree.root.add_child(p)
+		p.set_process(false)
+		var most: int = 0
+		var skies: Dictionary = {}
+		for i: int in 60 * 90:
+			var q: Vector3 = p.planets[p.here + 1]
+			var to: Vector2 = Vector2(q.x, q.y) - p.at
+			if (how == "good" and absf(Vector2.from_angle(p.angle).angle_to(to)) < 0.12) or (how == "blind" and i % 97 == 0):
+				p.go()
+			p.live(1.0 / 60.0)
+			most = maxi(most, p.here)
+			skies[p.sky] = true
+		check.call(most > (25 if how == "good" else 3), "%s: %d planets in a minute and a half" % [how, most])
+		check.call(how == "blind" or skies.size() == 3, "and all the pictures: %s" % [skies.keys()])
+		p.free()
+	s.free()

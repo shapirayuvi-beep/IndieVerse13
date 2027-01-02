@@ -22,7 +22,7 @@ func _ready() -> void:
 	DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_NO_FOCUS, true)      # whoever works at this computer keeps their keyboard
 	for a: String in args:
 		var p: PackedStringArray = a.trim_prefix("--").split("=")
-		if p[0] in ["shots", "bench", "evening", "day", "title", "walk", "pages", "sound", "two", "start"]:
+		if p[0] in ["shots", "bench", "evening", "day", "title", "walk", "pages", "sound", "two", "start", "shops"]:
 			folder = p[1] if p.size() > 1 else ""
 			game.file.folder += "_%d" % OS.get_process_id()
 			if p[0] != "title":
@@ -355,8 +355,11 @@ func _day(to: String) -> void:
 func _talk_over(to: String) -> void:
 	var life: Life = game.life
 	var n: Neighbour = game.company.folks["heron"]
-	await _go(game.evening._beside(n.at, world.who.at, 0.95))
-	await _wait(0.4)
+	for go: int in 6:                      # who has just set out for another place is followed there
+		await _go(game.evening._beside(n.at, world.who.at, 0.95))
+		await _wait(0.4)
+		if n.at.distance_to(world.who.at) < 1.3:
+			break
 	var saw: String = world.nearest_act().what.call() if world.nearest_act() else "nothing"
 	await _tap(KEY_E)
 	await _wait(2.0)
@@ -559,6 +562,26 @@ func _fish(to: String) -> void:
 	check(not game.life.finds.is_empty(), "caught with the rod: %s" % [game.life.finds.keys()])
 
 
+## in a wide bow to a place five steps away from which nothing stands between us and it: from there on tiptoe
+func _come_near(p: Vector2) -> void:
+	var best: Vector2 = Vector2.INF
+	var least: float = INF
+	for i: int in 24:
+		var from: Vector2 = p + Vector2.from_angle(TAU * i / 24.0) * (4.8 if i % 2 == 0 else 3.6)
+		if not world.paths.can_reach(world.who.at, from) or not range(25).all(func(k: int) -> bool: return from.move_toward(p, k * 0.15).distance_to(p) < 1.2 or world.paths.is_open(from.move_toward(p, k * 0.15), 0.2)):
+			continue
+		var cost: float = 0.0 if i % 2 == 0 else 3.0
+		var at: Vector2 = world.who.at
+		for q: Vector2 in world.paths.way(at, from):
+			cost += at.distance_to(q) + (40.0 if Geometry2D.get_closest_point_to_segment(p, at, q).distance_to(p) < 3.3 else 0.0)
+			at = q
+		if cost < least:
+			least = cost
+			best = from
+	if best != Vector2.INF and world.who.at.distance_to(best) > 0.5:
+		await _go(best)
+
+
 func _net(to: String) -> void:
 	await _tap(KEY_3)
 	var before: int = game.life.finds.size()
@@ -573,6 +596,9 @@ func _net(to: String) -> void:
 			await _wait(1.5)
 			continue
 		tried.append(best)
+		await _come_near(Vector2(best.at.x, best.at.z))
+		if not is_instance_valid(best) or best.gone:
+			continue
 		_key(KEY_SPACE, true)
 		if go == 0:
 			await _wait(0.4)
